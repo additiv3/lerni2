@@ -1,0 +1,122 @@
+/* Selbsttest im Browser: dist/index.html?selftest (lädt diese Datei nach). Ergänzt die Kern-Tests (tools/test.js).
+   Beantwortet jede Frage über die echte Oberfläche, bedient jede Abbildung, die Weltkarte und eine ganze Prüfung und öffnet
+   jede Seite in Hell und Dunkel (Titel, Zurück, Tippflächen ≥ 44 px, nichts breiter als der Bildschirm).
+   Ergebnis: window.selbsttest = { ok, fails, errors, n, ms, karteMs } – fails und errors müssen leer sein.
+   Der Lernstand wird vorher gesichert und danach wiederhergestellt.
+   Neue Funktion → hier einen Abschnitt fang('…', () => { … }) ergänzen. */
+(function () {
+  'use strict';
+  const t0 = performance.now(), fails = [], errors = [];
+  let n = 0, bild = 0;
+  const ok = (cond, text) => { n++; if (!cond) fails.push(text); };
+  const gleich = (a, b, text) => ok(JSON.stringify(a) === JSON.stringify(b), text + ' – erwartet ' + JSON.stringify(b) + ', war ' + JSON.stringify(a));
+  const fang = (text, fn) => { try { fn(); } catch (e) { errors.push(text + ': ' + (e && e.stack || e)); } };
+  const onErr = (e) => errors.push('window.onerror: ' + (e.message || e.reason || e));
+  window.addEventListener('error', onErr); window.addEventListener('unhandledrejection', onErr);
+
+  const { App, Store, Atlas, Geo, Lernlogik, Bewerter } = window.app;
+  const altStand = JSON.stringify(Store.data), KEYS = ['.vorImport', '.pruefung'].map((x) => APP.kuerzel + x), altKeys = KEYS.map((k) => localStorage.getItem(k));
+  const $ = (q) => App.view.querySelector(q), $$ = (q) => [...App.view.querySelectorAll(q)], klick = (x) => { if (!x) throw new Error('Element fehlt'); x.click(); }, txt = (e) => (e ? e.textContent.replace(/\s+/g, ' ').trim() : '');
+  const tipp = (x, wert) => { x.value = wert; x.dispatchEvent(new Event(x.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); };
+  const text = (md) => { const d = document.createElement('div'); d.innerHTML = U.inline(U.esc(md)); return txt(d); };
+  const knopf = (liste, t) => { const k = liste.find((b) => txt(b).replace(/^\d+(?=\D)/, '').startsWith(text(t))); if (!k) throw new Error('Knopf „' + t + '“ fehlt'); return k; };
+  const alle = Atlas.alle;
+
+  fang('Inhalte', () => { const p = Atlas.pruefen(); ok(!p.fehler.length, 'Inhaltsfehler: ' + p.fehler.join(' | ')); ok(alle.length > 0, 'keine Fragen'); });
+
+  /* ---------- Frage über die echte Oberfläche richtig beantworten ---------- */
+  const antworte = {
+    mc: (f) => f.optionen.filter((o) => o.r).forEach((o) => klick(knopf($$('.opts .opt'), o.t))),
+    wf: (f) => klick(knopf($$('.opt'), f.wahr ? 'Wahr' : 'Falsch')),
+    luecke: (f) => Atlas.luecken(f.text).luecken.forEach((l, i) => tipp($$('.luecke')[i], l[0])),
+    zahl: (f) => tipp($('.zahl'), String(f.loesung).replace('.', ',')),
+    reihe: (f) => f.schritte.forEach((s) => klick(knopf($$('.reihe > .chips .chip'), s))),
+    paare: (f) => f.paare.forEach((p) => { klick(knopf($$('.spalten > div:first-child .opt'), p[0])); klick(knopf($$('.spalten > div:last-child .opt'), p[1])); }),
+    offen: () => { if ($('textarea')) tipp($('textarea'), 'Test'); },
+    karte: () => {},
+    beschriften: (f) => Atlas.teile(f).forEach(() => { const m = $('.marke.an'), F = Atlas.figuren[f.figur], x = parseFloat(m.style.left) / 100 * F.breite, y = parseFloat(m.style.top) / 100 * F.hoehe; const t = Atlas.teile(f).find((q) => Math.abs(q.x - x) < 0.1 && Math.abs(q.y - y) < 0.1); klick(knopf($$('.beschriften .chip:not(.belegt)'), t.name)); }),
+    antippen: (f) => { const F = Atlas.figuren[f.figur], t = F.teile.find((q) => q.id === f.teil), r = $('.bildfeld').getBoundingClientRect(); $('.bildfeld').dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + t.x / F.breite * r.width, clientY: r.top + t.y / F.hoehe * r.height })); },
+    ort: (f) => { const o = Geo.finde(f.ziel.art, f.ziel.id), m = Geo.mitte(f.ziel.art, o); $('.weltkarte')._karte.onTipp(m[0], m[1]); },
+  };
+  const runde = (l) => App.oeffne(App.runde, { r: new Runde(l, 'Test'), a: null, loesung: false, merk: {} });
+  fang('Lernrunde', () => {
+    Store.data = Store.defaults(); App.tab('ueben'); runde(alle); ok(document.body.classList.contains('ohne-tabs'), 'Runde ohne Reiterleiste');
+    for (const f of alle) {
+      let stelle = f.typ;
+      try {
+        if (!TYPEN[f.typ].selbst) ok($('#pruefen').disabled, f.qid + ': Prüfen erst nach Antwort');
+        antworte[f.typ](f); stelle = 'prüfen'; klick($('#pruefen')); stelle = 'weiter';
+        if (f.typ === 'karte') klick($('[data-s="1"]')); else { if (f.typ === 'offen') $$('.opts .opt').forEach(klick); else ok(/^Richtig$/.test(txt($('.urteil'))), f.qid + ': nicht als richtig gewertet (' + txt($('.urteil')) + ')'); klick($('#weiter')); }
+        ok(Store.rec(f.qid) && Store.rec(f.qid).r === 1, f.qid + ': nicht als gewusst gespeichert');
+      } catch (e) { errors.push(f.qid + ' (' + stelle + '): ' + e.message); break; }
+    }
+    ok(txt($('.kopf h1')) === 'Geschafft' && !$('#nochmal'), 'Ergebnis nach fehlerfreier Runde');
+    klick($('#fertig')); ok(txt($('.kopf h1')) === 'Üben', 'Fertig führt zurück');
+  });
+  fang('Falsch und Wiederkehr', () => {
+    const f = alle.find((x) => x.typ === 'mc'), g = alle.find((x) => x.typ === 'wf') || alle.find((x) => x !== f && !TYPEN[x.typ].selbst); if (!f || !g) return;       // noch zu wenig Inhalte
+    runde([f, g]);
+    klick($('#weissnicht')); ok(/So ist es richtig/.test(txt($('.urteil'))) && !$('#geraten'), 'Weiß nicht zeigt die Lösung'); klick($('#weiter')); ok(txt($('.zaehler')) === '2/3', 'kommt wieder'); App.neu(); ok(txt($('.zaehler')) === '2/3', 'Neu zeichnen behält den Stand');
+    antworte[g.typ](g); klick($('#pruefen')); if ($('#geraten')) klick($('#geraten')); else klick($('#weiter')); antworte.mc(f); klick($('#pruefen')); klick($('#weiter')); ok(/1 Frage nochmal/.test(txt($('#nochmal'))), 'Ergebnis bietet „nochmal“ an'); klick($('#nochmal')); ok(txt($('.zaehler')) === '1/1', '„nochmal“ startet');
+    const l = alle.find((x) => x.typ === 'luecke' && !x.auswahl); if (l) { runde([l]); tipp($$('.luecke')[0], 'xyzxyz'); klick($('#pruefen')); klick(knopf($$('.lueckentext .btn'), 'Doch richtig')); ok($$('.luecke')[0].classList.contains('ok'), '„Doch richtig“ wirkt'); }
+  });
+
+  /* ---------- Abbildungen ---------- */
+  fang('Abbildungen', () => {
+    for (const id in Atlas.figuren) { const F = Atlas.figuren[id]; App.oeffne(App.figurSeite, id);
+      const box = $('.bildfeld').getBoundingClientRect(); ok(Math.abs(box.width / box.height - F.breite / F.hoehe) < 0.03, id + ': Seitenverhältnis');
+      for (let i = 0; i < (F.schritte || []).length; i++) { klick($('.schritte .btn')); ok(txt($('.bildtext')).includes(text(F.schritte[i].titel || '')), id + ': Schritt ' + (i + 1)); }
+      if (F.teile) { klick($('.legende button')); ok(txt($('.bildtext')).startsWith(F.teile[0].name) && $$('.marke.an').length === 1, id + ': Teil antippen'); }
+      if (F.regler) { const v = txt($('.regler output')); tipp($('.regler input'), String(F.regler.max)); ok(txt($('.regler output')) !== v, id + ': Regler wirkt'); } }
+  });
+
+  /* ---------- Weltkarte ---------- */
+  fang('Weltkarte', () => {
+    for (const modus of ['globus', 'flach']) for (const stil of ['physisch', 'politisch']) {
+      const k = new Weltkarte({ modus, stil, ansicht: 'europa', namen: ['meer', 'land', 'region', 'fluss', 'stadt'], ebenen: ['fluesse', 'seen', 'grenzen', 'staedte'], ziele: [{ art: 'land', id: 'DEU', name: true }] }); k.el.style.width = '358px'; App.view.appendChild(k.el);
+      const t1 = performance.now(); k.groesse(); const ms = performance.now() - t1; ok(ms < 400, 'Karte zeichnet schnell genug (' + Math.round(ms) + ' ms)'); bild = Math.max(bild, ms);
+      const p = k.punkt(10, 51), px = k.c.getContext('2d').getImageData(Math.round(p[0] * k.dpr), Math.round(p[1] * k.dpr), 1, 1).data; ok(px[3] === 255 && px[0] > px[2], modus + '/' + stil + ': Deutschland markiert');
+      let tr = null; k.onTipp = (a, b) => { tr = [a, b]; }; const r = k.c.getBoundingClientRect(), ev = (n, x, y) => k.c.dispatchEvent(new PointerEvent(n, { pointerId: 5, clientX: r.left + x, clientY: r.top + y, bubbles: true }));
+      ev('pointerdown', p[0], p[1]); ev('pointerup', p[0], p[1]); ok(tr && Math.abs(tr[0] - 10) < 0.2 && Math.abs(tr[1] - 51) < 0.2, modus + ': Antippen trifft den Ort');
+      const lon = k.lon; tr = null; ev('pointerdown', 180, 160); ev('pointermove', 120, 160); ev('pointerup', 120, 160); ok(k.lon > lon && !tr, modus + ': Ziehen dreht und zählt nicht als Tipp'); k.ende(); k.el.remove();
+    }
+  });
+
+  /* ---------- Prüfung ---------- */
+  fang('Prüfung', () => {
+    Store.data = Store.defaults(); Store.pruefungMerken(null); App.tab('ueben'); klick($('#pruefungStart')); const P = Store.pruefungLaden(), L = App._pFragen(P); ok(L.length > 0 && /^\d+:\d\d$/.test(txt($('.uhr'))), 'Prüfung läuft mit Uhr');
+    L.forEach(({ f }, i) => { antworte[f.typ](f); ok(!$('.urteil'), 'keine Rückmeldung in der Prüfung'); if (i < L.length - 1) klick($('#pWeiter')); });
+    App.tab('start'); ok(/Angefangene Prüfung/.test(txt($('.hinweis'))), 'Startseite bietet Fortsetzen an'); App.oeffne(App.pruefungLauf); klick($('#pAbgeben')); ok(txt($('.kopf h1')) === 'Auswertung', 'Auswertung');
+    $$('details[open] .opts.mehr .opt').forEach(klick); $$('details:not([open])').forEach((d) => { d.open = true; }); const von = L.reduce((s, x) => s + x.teil.punkte, 0);
+    ok(txt($('.ergebnis b')) === U.fmtNum(von) + ' von ' + U.fmtNum(von) + ' Punkten', 'alles richtig = volle Punktzahl (' + txt($('.ergebnis b')) + ')'); klick($('#pFertig')); ok(Store.data.pruef.length === 1 && !Store.pruefungLaden() && /Prüfungen/.test(txt(App.view)), 'Ergebnis gespeichert');
+  });
+
+  /* ---------- Speicher und alle Seiten; Tippflächen und Breite in beiden Farbschemata ---------- */
+  fang('Sicherung', () => { const vorher = JSON.stringify(Store.data.k), t = Store.exportText(); Store.data = Store.defaults(); Store.importText(t); gleich(JSON.stringify(Store.data.k), vorher, 'Sicherung hin und zurück'); Store.zuruecksetzen(); ok(Store.vorImportZurueck() && JSON.stringify(Store.data.k) === vorher, 'Zurückholen'); });
+  fang('Seiten', () => {
+    const seiten = [['Start', () => App.tab('start')], ['Atlas', () => App.tab('atlas')], ['Üben', () => App.tab('ueben')], ['Stand', () => App.tab('stand')], ['Einstellungen', () => App.oeffne(App.einstellungen)], ['Bildnachweis', () => App.oeffne(App.bildnachweis)]];
+    for (const k of Atlas.kapitelListe) { seiten.push([k.id, () => { App.tab('start'); App.oeffne(App.kapitel, k.id); }]); for (const a of k.abschnitte) seiten.push([k.id + '/' + a.id, () => { App.tab('start'); App.oeffne(App.abschnitt, k.id, a.id); }]); }
+    for (const theme of ['dunkel', 'hell']) { Store.data.set.theme = theme; App.theme(); for (const [name, fn] of seiten) fang('Seite ' + name, () => {
+      fn(); ok(txt($('.kopf h1')).length > 0, name + ': ohne Titel'); ok(App.stapel.length === 1 || !!$('.kopf .ib'), name + ': ohne Zurück'); ok(App.view.scrollWidth <= App.view.clientWidth + 1, name + ': breiter als der Bildschirm (' + App.view.scrollWidth + ')');
+      const klein = $$('button').filter((b) => { const r = b.getBoundingClientRect(); return r.width && (r.height < 43.5 || r.width < 43.5); }); ok(!klein.length, name + ': Tippfläche zu klein: ' + klein.map((b) => txt(b) || b.className).slice(0, 3).join(', '));
+    }); }
+    App.tab('atlas'); tipp($('.suche input'), 'donau'); ok(/Donau/.test(txt($('.treffer'))), 'Suche findet die Donau'); klick($('.treffer button')); ok(/Donau/.test(txt($('.karteninfo'))), 'Suche zeigt die Donau');
+    App.bestaetigen('Test', 'Text'); const d = document.querySelector('.dlg'); klick([...d.querySelectorAll('button')].find((b) => txt(b) === 'Abbrechen')); ok(!document.querySelector('.dlg'), 'Dialog schließt');
+  });
+
+  /* ---------- Aufräumen, Ergebnis ---------- */
+  window.removeEventListener('error', onErr); window.removeEventListener('unhandledrejection', onErr);
+  Store.data = JSON.parse(altStand); Store.save(); App.theme();
+  KEYS.forEach((k, i) => { if (altKeys[i] == null) localStorage.removeItem(k); else localStorage.setItem(k, altKeys[i]); });
+  App.tab('start');
+  const res = { ok: !fails.length && !errors.length, fails, errors, n, ms: Math.round(performance.now() - t0), karteMs: Math.round(bild) };
+  window.selbsttest = res;
+  const zeilen = ['Selbsttest: ' + (res.ok ? 'alles in Ordnung' : 'PROBLEME') + ' · ' + n + ' Prüfungen · ' + res.ms + ' ms'].concat(errors.map((e) => 'FEHLER ' + e), fails.map((f) => 'NICHT ERFÜLLT ' + f));
+  console[res.ok ? 'log' : 'error'](zeilen.join('\n'));
+  const box = document.createElement('pre');
+  box.id = 'selftest';
+  box.style.cssText = 'position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 8px);z-index:99;max-height:60vh;overflow:auto;padding:12px;border-radius:12px;font:12px/1.4 ui-monospace,monospace;white-space:pre-wrap;background:' + (res.ok ? '#e4f5ea' : '#fde7e7') + ';color:#111';
+  box.textContent = zeilen.join('\n') + '\n\n(Tippen zum Schließen)';
+  box.onclick = () => box.remove();
+  document.body.appendChild(box);
+})();
