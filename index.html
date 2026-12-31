@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Gebaut 31.12.2026, 15:29. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
+<!-- Gebaut 01.01.2027, 00:39. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
@@ -109,7 +109,7 @@ p { margin: 0 0 8px; } .hidden { display: none !important; } .muted { color: var
 .row { display: flex; gap: 8px; margin-top: 10px; } .wrap { flex-wrap: wrap; } .tipp { color: var(--leise); font-size: 14px; margin: 10px 0; } .leer { color: var(--leise); }
 .einst { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 10px 0; border-bottom: 1px solid var(--linie); } .einst:last-child { border: 0; } .einst > div:first-child { flex: 1 1 150px; } .einst small { color: var(--leise); display: block; } .et { font-weight: 600; }
 input[type=date], input[type=search], textarea, .zahl { min-height: 46px; padding: 8px 12px; border: 1.5px solid var(--linie); border-radius: var(--r); background: var(--blatt); font-size: 16px; } textarea { width: 100%; }
-.md ul, .md ol { padding-left: 22px; margin: 4px 0 10px; } .md li { margin: 3px 0; } .md > :last-child { margin-bottom: 0; } mark { background: color-mix(in srgb, var(--k-ziel) 22%, transparent); color: inherit; padding: 0 3px; border-radius: 2px; } a { color: var(--haupt); }
+.md ul, .md ol { padding-left: 22px; margin: 4px 0 10px; } .md li { margin: 3px 0; } .md > :last-child { margin-bottom: 0; } .fb { text-decoration: underline dotted; text-decoration-color: var(--thema); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; } mark { background: color-mix(in srgb, var(--k-ziel) 22%, transparent); color: inherit; padding: 0 3px; border-radius: 2px; } a { color: var(--haupt); }
 .lesetext { font-size: 17px; line-height: 1.6; margin-top: 16px; max-width: 62ch; }
 #toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 84px); transform: translate(-50%, 12px); max-width: 88vw; padding: 11px 18px; border-radius: var(--r); background: var(--tinte); color: var(--papier); opacity: 0; pointer-events: none; transition: .2s; z-index: 20; } #toast.show { opacity: 1; transform: translate(-50%, 0); }
 #banner { display: flex; align-items: center; gap: 8px; padding: calc(env(safe-area-inset-top) + 8px) 16px 8px; background: var(--blatt); border-bottom: 1px solid var(--linie); font-size: 14px; } #banner span { flex: 1; }
@@ -131,7 +131,7 @@ input[type=date], input[type=search], textarea, .zahl { min-height: 46px; paddin
 /* ---------- Lernmodi, roter Faden ---------- */
 .zeitwahl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .zeitwahl button { min-height: 58px; padding: 6px 2px; border: 1.5px solid var(--linie); border-radius: var(--r); background: var(--blatt); line-height: 1.25; } .zeitwahl b, .zeitwahl small { display: block; } .zeitwahl small { color: var(--leise); } .zeitwahl .on { background: var(--haupt); border-color: var(--haupt); color: var(--auf-haupt); } .zeitwahl .on small { color: inherit; }
 .ueben h2:first-child { margin-top: 8px; } .zahlr small { display: block; font-weight: 400; } .ueben .zahlr { text-align: right; line-height: 1.2; } .trenn { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--linie); }
-.schnell { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; } .schnell .btn { flex-direction: column; gap: 0; padding: 7px 8px; line-height: 1.25; } .schnell small { font-weight: 400; color: var(--leise); } .weiter { margin-bottom: 18px; } .teilsatz { margin-top: -6px; }
+.schnell { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; margin-bottom: 14px; } .schnell .btn { flex-direction: column; gap: 0; padding: 7px 8px; line-height: 1.25; } .schnell small { font-weight: 400; color: var(--leise); } .weiter { margin-bottom: 18px; } .teilsatz { margin-top: -6px; }
 .hak { flex: none; width: 28px; height: 28px; border: 2px solid var(--thema); border-radius: var(--r); display: grid; place-items: center; color: transparent; } .hak svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } .thema.an .hak { background: var(--thema); color: var(--papier); }
 .leitfrage { font: italic 18px/1.45 var(--schrift-wasser); margin: 10px 0 14px; } .kapknoepfe { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; } .kapknoepfe .btn { padding: 8px 10px; }
 .uebergang { margin-top: 26px; } .uebergang > p { padding-left: 14px; border-left: 3px solid var(--thema); margin-bottom: 12px; } .uebergang .zeile { border-top: 1px solid var(--linie); }
@@ -147,11 +147,14 @@ input[type=date], input[type=search], textarea, .zahl { min-height: 46px; paddin
 .marke.an i { background: var(--k-ziel); border-color: var(--k-ziel); color: #fff; transform: scale(1.18); } .marke.belegt i { background: var(--tinte); color: var(--papier); } .marke.weg { opacity: 0; pointer-events: none; } .marke.ok i { background: var(--ok); border-color: var(--ok); color: var(--papier); } .marke.falsch i { background: var(--falsch); border-color: var(--falsch); color: var(--papier); }
 .marke.punkt i { width: 16px; height: 16px; opacity: .85; } .marke.punkt.an i, .marke.punkt.ok i, .marke.punkt.falsch i { width: 26px; height: 26px; opacity: 1; }
 .bildtext { margin-top: 12px; padding: 2px 0 2px 14px; border-left: 3px solid var(--thema); min-height: 48px; } .bildtext p { margin: 2px 0 0; }
-.schritte { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; } .punkte { display: flex; gap: 6px; } .punkte i { width: 20px; height: 5px; border-radius: 3px; background: var(--linie); } .punkte i.an { background: var(--thema); }
+.schritte { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; } .punkte { display: flex; gap: 6px; min-width: 0; } .punkte i { flex: 0 1 20px; width: 20px; min-width: 4px; height: 5px; border-radius: 3px; background: var(--linie); } .punkte i.an { background: var(--thema); }
 .legende { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 0 12px; margin-top: 10px; } .legende button { min-height: 44px; display: flex; align-items: center; gap: 9px; padding: 4px 0; border: 0; background: none; text-align: left; font-size: 15px; line-height: 1.2; } .legende .an { font-weight: 700; } .legende .an i { background: var(--k-ziel); color: #fff; }
 .regler { margin-top: 12px; } .regler label { display: flex; justify-content: space-between; gap: 14px; font-weight: 600; } .regler output { font-variant-numeric: tabular-nums; text-align: right; } .reglerzeile { display: flex; align-items: center; gap: 4px; } .reglerzeile .ib { margin-left: -10px; color: var(--thema); } .regler input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--haupt); touch-action: pan-y; }
 .mini { flex: none; width: 104px; pointer-events: none; } .kugel { height: 72px; display: grid; place-items: center; border: 1px solid var(--k-rand); border-radius: 3px; background: var(--k-meer); color: var(--k-fluss); } .kugel svg { width: 40px; height: 40px; }
 .klappe { border-bottom: 1px solid var(--linie); } .klappe summary { min-height: 56px; } .klappe summary::after { content: ''; width: 9px; height: 9px; margin: 0 6px; border: solid var(--leise); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; } .klappe[open] summary::after { transform: rotate(225deg); } .klappe[open] { padding-bottom: 18px; }
+.begriffe { margin-top: 18px; border-top: 1px solid var(--linie); } .begriffe dl { margin: 0 0 14px; } .begriffe dt { font-weight: 600; } .begriffe dd { margin: 0 0 10px; color: var(--leise); }
+.nummern { gap: 6px; } .nummern .chip { min-width: 44px; padding: 0; justify-content: center; } .nummern .chip i { background: var(--thema); width: 30px; height: 30px; line-height: 30px; font-size: 15px; } .fbchip { border-style: dashed; }
+.lexikon { max-width: 62ch; } .lexikon .zeile { border-bottom: 1px solid var(--linie); content-visibility: auto; contain-intrinsic-size: auto 76px; } .stufenpunkt { flex: none; width: 12px; height: 12px; border-radius: 50%; }
 .galerie { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .galerie button { border: 0; padding: 0; background: none; text-align: left; font-size: 14px; line-height: 1.25; } .galerie .mini { width: 100%; margin-bottom: 6px; }
 
 .f-himmel { fill: var(--f-himmel); } .f-dunkel { fill: var(--f-dunkel); } .f-wasser { fill: var(--f-wasser); } .f-tief { fill: var(--f-tief); } .f-land { fill: var(--f-land); } .f-huegel { fill: var(--f-huegel); } .f-fels { fill: var(--f-fels); } .f-schnee { fill: var(--f-schnee); } .f-boden { fill: var(--f-boden); } .f-erde { fill: var(--f-erde); } .f-glut { fill: var(--f-glut); } .f-eis { fill: var(--f-eis); } .f-weiss { fill: var(--f-weiss); } .f-wolke { fill: var(--f-wolke); } .f-wald { fill: var(--f-wald); } .f-tinte { fill: var(--f-tinte); }
@@ -201,12 +204,19 @@ summary { display: flex; align-items: center; gap: 12px; min-height: 44px; curso
 .folie img, .foliefeld img { display: block; width: 100%; height: auto; } .folie { min-height: 44px; }
 .foliefeld { max-height: 72vh; overflow: auto; border: 1px solid var(--linie); border-radius: 10px; background: #fff; -webkit-overflow-scrolling: touch; } .foliefeld.gross img { width: 300%; max-width: none; }
 
+/* Kleine iPhones (bis 350 px): lange Fachwörter trennen, Schnellknöpfe in zwei Reihen */
+body { overflow-wrap: break-word; }
+@media (max-width: 350px) {
+  h1, h2, .zt, .zm, .frage, .md { -webkit-hyphens: auto; hyphens: auto; }
+  .schnell { grid-template-columns: 1fr 1fr; } .schnell .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
   </style>
 </head>
 <body>
   <noscript>Lerni 2 braucht JavaScript.</noscript>
 <script>const APP = {"name": "Lerni 2", "kurzname": "Lerni 2", "kuerzel": "lerni2", "farbe": "#14607a", "url": "https://additiv3.github.io/lerni2/"};
-const BUILD = {"id": "22cb861-20261231152928", "stamp": "31.12.2026, 15:29", "commit": "22cb861"};</script>
+const BUILD = {"id": "042675c-20270101003940", "stamp": "01.01.2027, 00:39", "commit": "042675c"};</script>
 <script>
 /* Hilfsfunktionen: DOM, Datum, Text, Zufall, toleranter Textvergleich.
    Läuft auch in Node (tools/check.js): beim Laden nichts am DOM anfassen. */
@@ -1466,6 +1476,7 @@ const Geo = {
      von Hand:  die id der Frage, z. B. 'k01-03'
      Abbildung: 'bild:<figur>:beschriften', 'bild:<figur>:<teil>'
      Karte:     'karte:<art>:<id>:ort | name | hauptstadt'  (gleich in jedem Kartenset, der Lernstand gilt überall)
+     Begriff:   'begriff:<id>:name | karte'  (Fachbegriffe aus content/begriffe/, eigener Vorrat: Atlas.vokabeln)
    IDs von Kapiteln, Figuren, Teilen und Fragen deshalb nie ändern und nie wiederverwenden. */
 'use strict';
 
@@ -1489,12 +1500,13 @@ const ID_MUSTER = /^[a-z0-9][a-z0-9_-]*$/;
 
 const Atlas = {
   kapitelListe: [], kapitelById: {}, figuren: {}, sets: {}, fragen: {}, alle: [],
+  begriffListe: [], begriffById: {}, vokabeln: [], vorrat: [],     // Lexikon; vokabeln = Fragen zu Begriffen, vorrat = alle + vokabeln
   pruefungsform: { titel: 'Prüfung', datum: '', minuten: 30, bestehen: 0.5, teile: [
     { name: 'Abbildungen und Karte', typen: ['beschriften', 'antippen', 'ort'], anzahl: 5, punkte: 2 },
     { name: 'Wissen', typen: ['mc', 'wf', 'paare', 'reihe', 'luecke', 'zahl'], anzahl: 8, punkte: 1 },
     { name: 'Erklären', typen: ['offen'], anzahl: 2, punkte: 5 }] },
   faden: { teile: [], kapitel: {}, siehe: [] },                    // roter Faden (Atlas.leitfaden), docs/INHALTE.md
-  _entfernt: [], _doppelt: [],
+  _entfernt: [], _doppelt: [], _begriffe: [],
 
   kapitel(def) { this.kapitelListe.push(def); },
   figur(id, def) { if (this.figuren[id]) this._doppelt.push('Figur ' + id); def.id = id; this.figuren[id] = def; },
@@ -1504,6 +1516,15 @@ const Atlas = {
   pruefung(def) { Object.assign(this.pruefungsform, def); },
   leitfaden(def) { Object.assign(this.faden, def); },
   entfernt(...ids) { this._entfernt.push(...ids); },
+  /* Fachbegriffe eines Kapitels, eine Zeile je Begriff: id | Name | Definition | Abschnitt | Seite | auch: … | wort: … | nicht: … | still: ja */
+  begriffe(kid, quelle, text) {
+    for (const z of text.split('\n')) {
+      if (!z.trim()) continue;
+      const [id, name, def, abschnitt, seite, ...rest] = z.split(' | ').map((s) => s.trim()), b = { id, name, text: def, kapitel: kid, abschnitt, quelle: seite && (seite[0] === 'H' ? 'Horizontsymbole, S. ' + seite.slice(1) : quelle + ', S. ' + seite), auch: [], nicht: [] };
+      for (const r of rest) { const [, k, v] = /^(auch|wort|nicht|still): (.+)$/.exec(r) || []; if (!k) this._doppelt.push('Begriff ' + id + ': Zusatz „' + r + '“ unbekannt, nicht'); else b[k] = k === 'auch' ? v.split(/[,;] /) : k === 'nicht' ? v.split(' ') : v; }
+      this._begriffe.push(b);
+    }
+  },
 
   /* ---------- Nach dem Laden: Reihenfolge, Verknüpfungen, erzeugte Fragen ---------- */
   fertig() {
@@ -1526,6 +1547,42 @@ const Atlas = {
         });
       });
     });
+    this._lexikon();
+  },
+  /* Begriffe ihren Kapiteln und Abschnitten zuordnen (in der Reihenfolge des Stoffs) und je zwei Fragen erzeugen */
+  _lexikon() {
+    this.begriffListe = []; this.begriffById = {}; this.vokabeln = [];
+    this.kapitelListe.forEach((k, ki) => {
+      const ort = (b) => k.abschnitte.findIndex((a) => a.id === b.abschnitt); k.vokabeln = []; (k.abschnitte || []).forEach((a) => { a.begriffe = []; });
+      k.begriffe = this._begriffe.filter((b) => b.kapitel === k.id && ort(b) >= 0).map((b, i) => [ort(b), i, b]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map((x) => x[2]);
+      k.begriffe.forEach((b, i) => {
+        if (this.begriffById[b.id]) { this._doppelt.push('Begriff ' + b.id); return; }
+        const ai = ort(b), F = { auto: true, begriff: b.id, kapitel: k.id, abschnitt: b.abschnitt, farbe: k.farbe, wichtig: 1, quelle: b.quelle }, zusatz = (b.auch.length ? '\n\nAuch: ' + b.auch.join(', ') : '') + (b.wort ? '\n\nWortherkunft: ' + b.wort : '');
+        b.farbe = k.farbe; b.nr = k.nr; b.fragen = [
+          Object.assign({ qid: 'begriff:' + b.id + ':name', typ: 'mc', stufe: 1, ord: ki * 1e6 + ai * 1e4 + i * 2, frage: 'Welcher Fachbegriff ist gemeint?\n\n' + b.text, optionen: [{ t: b.name, r: true }].concat(this._ablenkerBegriff(b, k.begriffe).map((x) => ({ t: x.name, warum: x.text }))), erklaerung: zusatz.trim() || undefined }, F),
+          Object.assign({ qid: 'begriff:' + b.id + ':karte', typ: 'karte', stufe: 2, ord: ki * 1e6 + ai * 1e4 + i * 2 + 1, frage: 'Was bedeutet **' + b.name + '**?', antwort: b.text + zusatz }, F)];
+        this.begriffById[b.id] = b; this.begriffListe.push(b); k.abschnitte[ai].begriffe.push(b);
+        for (const f of b.fragen) { this.fragen[f.qid] = f; k.vokabeln.push(f); this.vokabeln.push(f); }
+      });
+    });
+    this.vorrat = this.alle.concat(this.vokabeln); this._muster = null;
+  },
+  /* Drei falsche Begriffe: aus demselben Kapitel, am liebsten ähnlich gebaut und aus der Nähe. Ober- und Unterbegriffe (Karren – Rillenkarren) scheiden aus. */
+  _ablenkerBegriff(b, L) {
+    const n = b.name.toLowerCase(), i = L.indexOf(b), klein = (s) => s[0] === s[0].toLowerCase(), teile = [b.name].concat(b.auch).map((s) => s.toLowerCase());
+    return L.map((x, j) => { const m = x.name.toLowerCase(); return [Math.abs(i - j) + (x.abschnitt === b.abschnitt ? 0 : 3) + (klein(x.name) === klein(b.name) ? 0 : 20) - (m.slice(-5) === n.slice(-5) ? 6 : 0), j, x, m]; })
+      .filter(([, j, x, m]) => j !== i && !b.nicht.includes(x.id) && !x.nicht.includes(b.id) && !n.includes(m) && !m.includes(n) && !x.auch.some((s) => teile.includes(s.toLowerCase())))
+      .sort((x, y) => x[0] - y[0] || x[1] - y[1]).slice(0, 3).map((x) => x[2]);
+  },
+  /* Fachbegriffe in einem Text finden: [{ von, bis, b }], jeden nur einmal. Gebeugte Formen zählen mit, „still“ markierte Alltagswörter nicht. */
+  begriffeIm(text) {
+    if (!this._muster) {
+      const N = new Map(); for (const b of this.begriffListe) if (!b.still) for (const s of [b.name].concat(b.auch)) if (s.length > 3 && !N.has(s)) N.set(s, b);
+      this._muster = { N, re: new RegExp('(?<![\\p{L}\\d-])(' + [...N.keys()].sort((x, y) => y.length - x.length).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?:e?s|e?n)?(?![\\p{L}\\d-])', 'gu') };
+    }
+    const da = new Set(), out = []; if (!this._muster.N.size) return out;
+    for (const m of text.matchAll(this._muster.re)) { const b = this._muster.N.get(m[1]); if (!da.has(b.id)) { da.add(b.id); out.push({ von: m.index, bis: m.index + m[0].length, b }); } }
+    return out;
   },
   _ausFigur(F) {
     if (!F || F.abfrage === false || !F.teile || !F.teile.length) return [];
@@ -1633,6 +1690,18 @@ const Atlas = {
         for (const f of a.fragen || []) this._frage(f, wa, F, H, weg, genutzt);
       }
     }
+    for (const f of this.alle) if (f.typ === 'mc' && !f.auto) { const R = f.optionen.filter((o) => o.r), x = Math.max(...f.optionen.filter((o) => !o.r).map((o) => o.t.length)); if (R.length === 1 && R[0].t.length > 25 && R[0].t.length > 1.35 * x) H.push(f.qid + ': Die richtige Antwort ist auffallend länger als die falschen'); }
+    for (const b of this._begriffe) {
+      const w = 'Begriff ' + (b.id || '?'), K = this.kapitelById[b.kapitel], n = U.norm(b.name);
+      if (!b.id || !ID_MUSTER.test(b.id)) F.push(w + ': ungültige id'); if (weg.has('begriff:' + b.id)) F.push(w + ': id wurde entfernt – neue id nehmen');
+      for (const x of ['name', 'text', 'quelle']) if (!b[x]) F.push(w + ': ' + x + ' fehlt');
+      if (!K || !K.abschnitte.some((a) => a.id === b.abschnitt)) F.push(w + ': Abschnitt ' + b.kapitel + '/' + b.abschnitt + ' gibt es nicht');
+      else if (this.begriffById[b.id] === b && b.fragen[0].optionen.length < 4) H.push(w + ': weniger als drei Ablenker');
+      if (n && (' ' + U.norm(b.text) + ' ').includes(' ' + n + ' ')) F.push(w + ': Die Definition verrät den Begriff');
+      if (b.text && b.text.length > 170) H.push(w + ': Definition ist lang (' + b.text.length + ' Zeichen)');
+      for (const x of b.nicht) if (!this.begriffById[x]) F.push(w + ': nicht: ' + x + ' gibt es nicht');
+    }
+    if (this._begriffe.length) for (const k of this.kapitelListe) if (!k.begriffe.length) H.push('Kapitel ' + k.id + ': noch keine Fachbegriffe (content/begriffe/)');
     for (const id in this.figuren) if (!genutzt.has(id)) H.push('Figur ' + id + ' wird nirgends verwendet');
     for (const id in this.sets) if (!setsGenutzt.has(id)) H.push('Kartenset ' + id + ' wird nirgends verwendet');
     for (const t of this.pruefungsform.teile) for (const y of t.typen) if (!TYPEN[y] || y === 'karte') F.push('Prüfung, Teil ' + t.name + ': Typ ' + y + ' geht nicht');
@@ -1848,7 +1917,7 @@ Atlas.kapitel({
 - ==Bodenkunde== untersucht Eigenschaften, Entwicklung, Verbreitung und Nutzung der Böden.
 - ==Bodengeographie== fragt nach ihrer **räumlichen** Verteilung und den Ursachen.`,
       fragen: [
-        { id: 'b01-01', typ: 'mc', wichtig: 2, frage: 'Womit befasst sich die **Bodengeographie** vor allem?', optionen: [{ t: 'mit der räumlichen Differenzierung der Böden und deren Ursachen', r: true }, { t: 'nur mit der chemischen Analyse von Bodenproben' }, { t: 'mit dem Aufbau des Erdmantels' }, { t: 'mit der Züchtung von Nutzpflanzen' }], quelle: 'Boden 01, S. 3' },
+        { id: 'b01-01', typ: 'mc', wichtig: 2, frage: 'Womit befasst sich die **Bodengeographie** vor allem?', optionen: [{ t: 'mit der räumlichen Differenzierung der Böden und deren Ursachen', r: true }, { t: 'mit der chemischen Analyse einzelner Bodenproben im Labor' }, { t: 'mit dem Aufbau der Erdkruste unterhalb der Bodenhorizonte' }, { t: 'mit der Ertragssteigerung in der Land- und Forstwirtschaft' }], quelle: 'Boden 01, S. 3' },
         { id: 'b01-02', typ: 'mc', wichtig: 3, frage: 'Wie heißt die Sphäre, in der sich Atmo-, Bio-, Hydro- und Lithosphäre durchdringen?', optionen: [{ t: 'Pedosphäre', r: true }, { t: 'Kryosphäre', warum: 'Das ist der Bereich des Eises.' }, { t: 'Asthenosphäre', warum: 'Sie liegt im oberen Erdmantel.' }, { t: 'Stratosphäre' }], quelle: 'Boden 01, S. 4' },
       ] },
     { id: 'definition', titel: 'Was ist Boden?', figur: 'boden-entsteht',
@@ -1857,7 +1926,7 @@ Atlas.kapitel({
 Er ist ein **Umwandlungsprodukt** aus mineralischen und organischen Stoffen. Das braucht Zeit.`,
       fragen: [
         { id: 'b01-03', typ: 'mc', wichtig: 3, frage: 'Was begrenzt den Boden nach unten?', optionen: [{ t: 'festes oder lockeres Gestein', r: true }, { t: 'der Grundwasserspiegel' }, { t: 'die Moho', warum: 'Das ist die Grenze zwischen Kruste und Mantel.' }, { t: 'der Ah-Horizont', warum: 'Er ist der humose Oberboden.' }], quelle: 'Boden 01, S. 5' },
-        { id: 'b01-04', typ: 'mc', wichtig: 2, frage: 'In welcher Reihenfolge entwickelt sich ein Boden auf Festgestein?', optionen: [{ t: 'Ai–Cv, dann Ah–Cv, dann Ah–Bv–Cv', r: true }, { t: 'Ah–Bv–Cv, dann Ai–Cv', warum: 'Der Rohboden (Ai) steht am Anfang.' }, { t: 'Bv–Cv, dann Ai–Bv' }, { t: 'Cn–Ah, dann Ai–Cv' }], quelle: 'Boden 01, S. 8' },
+        { id: 'b01-04', typ: 'mc', wichtig: 2, frage: 'In welcher Reihenfolge entwickelt sich ein Boden auf Festgestein?', optionen: [{ t: 'Ai–Cv, dann Ah–Cv, dann Ah–Bv–Cv', r: true }, { t: 'Ah–Bv–Cv, dann Ah–Cv, dann Ai–Cv', warum: 'Der Rohboden (Ai) steht am Anfang.' }, { t: 'Ai–Cv, dann Ah–Bv–Cv, dann Ah–Cv', warum: 'Der Bv kommt zuletzt dazu.' }, { t: 'Ah–Cv, dann Ai–Cv, dann Ah–Bv–Cv' }], quelle: 'Boden 01, S. 8' },
         { id: 'b01-05', typ: 'mc', frage: 'Welche Aussage passt zur Definition von Boden nach Schröder (1992)?', optionen: [{ t: 'Boden kann höheren Pflanzen als Standort dienen', r: true }, { t: 'Boden besteht nur aus Mineralen', warum: 'Er enthält auch organische Stoffe, Wasser, Luft und Lebewesen.' }, { t: 'Boden entsteht ohne Einfluss der Umwelt' }, { t: 'Boden ist unverwittertes Gestein' }], quelle: 'Boden 01, S. 5' },
       ] },
     { id: 'profil', titel: 'Profil, Horizont, Pedon', figur: 'bodenprofil',
@@ -1866,7 +1935,7 @@ Er ist ein **Umwandlungsprodukt** aus mineralischen und organischen Stoffen. Das
 - ==Pedon== = Bodensäule als Baustein der Landschaft (Mehrzahl: Peda)`,
       fragen: [
         { id: 'b01-06', typ: 'mc', wichtig: 3, frage: 'Wofür steht der **B-Horizont**?', optionen: [{ t: 'mineralischer, verwitterter Unterboden', r: true }, { t: 'mineralischer Oberboden mit Humus', warum: 'Das ist der A-Horizont.' }, { t: 'Ausgangsgestein', warum: 'Das ist der C-Horizont.' }, { t: 'organische Auflage', warum: 'Das sind L und O.' }], quelle: 'Horizontsymbole, S. 1' },
-        { id: 'b01-07', typ: 'mc', frage: 'Was ist ein **Pedon**?', optionen: [{ t: 'eine Bodensäule mit ihren Horizonten, ein Baustein der Landschaft', r: true }, { t: 'ein einzelnes Bodentier' }, { t: 'ein Gerät zur Bodenentnahme' }, { t: 'eine Schicht aus Torf', warum: 'Das ist der H-Horizont.' }], quelle: 'Boden 01, S. 7' },
+        { id: 'b01-07', typ: 'mc', frage: 'Was ist ein **Pedon**?', optionen: [{ t: 'eine Bodensäule mit ihren Horizonten, ein Baustein der Landschaft', r: true }, { t: 'die unterste, noch unverwitterte Lage eines Bodenprofils' }, { t: 'eine Fläche mit überall gleicher Bodennutzung' }, { t: 'ein organischer Horizont aus Torf, meist unter Wassereinfluss', warum: 'Das ist der H-Horizont.' }], quelle: 'Boden 01, S. 7' },
       ] },
     { id: 'gestein', titel: 'Tonstein oder Gips?', figur: 'gestein-boden',
       text: `Zwei Böden aus der Vorlesung: Auf unterschiedlichem Gestein entsteht unterschiedlich **viel** Boden.`,
@@ -1885,7 +1954,7 @@ Böden sind außerdem **Archive** der Natur- und Kulturgeschichte.`,
     { id: 'kreislauf', titel: 'Boden im Kreislauf', figur: 'boden-kreislauf',
       text: `Der Boden verbindet Pflanzen, Wasser, Luft und Menschen.`,
       fragen: [
-        { id: 'b01-12', typ: 'mc', frage: 'Welche Rolle spielt der Boden für das Trinkwasser?', optionen: [{ t: 'Er filtert das Sickerwasser auf dem Weg ins Grundwasser', r: true }, { t: 'Er verhindert jede Versickerung' }, { t: 'Er erzeugt Wasser aus Mineralen' }, { t: 'Er hat keinen Einfluss' }], quelle: 'Boden 01, S. 10' },
+        { id: 'b01-12', typ: 'mc', frage: 'Welche Rolle spielt der Boden für das Trinkwasser?', optionen: [{ t: 'Er filtert das Sickerwasser auf dem Weg ins Grundwasser', r: true }, { t: 'Er dichtet den Untergrund ab und verhindert Versickerung' }, { t: 'Er setzt beim Verwittern neues Wasser aus Mineralen frei' }, { t: 'Er leitet das Wasser unverändert ins Grundwasser' }], quelle: 'Boden 01, S. 10' },
       ] },
     { id: 'verbrauch', titel: 'Flächenverbrauch', figur: 'flaechenverbrauch',
       text: `==Flächenverbrauch== = Umwandlung von Acker oder Natur in **Siedlungs- und Verkehrsfläche**.
@@ -1897,13 +1966,13 @@ Ziel für 2020 waren 30 Hektar pro Tag, für 2030 „30 minus X“.`,
     { id: 'versiegelung', titel: 'Verbraucht oder versiegelt?', figur: 'versiegelung',
       text: `Zur Siedlungsfläche gehören auch Gärten und Parks. Versiegelt ist nur der **bedeckte** Teil.`,
       fragen: [
-        { id: 'b01-14', typ: 'mc', wichtig: 3, frage: 'Welche Aussage zum Flächenverbrauch stimmt?', optionen: [{ t: 'Verbrauchte Fläche wird umgewandelt, aber nur teilweise versiegelt', r: true }, { t: 'Verbrauchte Fläche ist immer vollständig versiegelt', warum: 'Das ist das häufigste Missverständnis.' }, { t: 'Flächenverbrauch meint nur Bodenerosion' }, { t: 'Flächenverbrauch betrifft nur Wälder' }], quelle: 'Boden 01, S. 14' },
+        { id: 'b01-14', typ: 'mc', wichtig: 3, frage: 'Welche Aussage zum Flächenverbrauch stimmt?', optionen: [{ t: 'Verbrauchte Fläche wird umgewandelt, aber nur teilweise versiegelt', r: true }, { t: 'Verbrauchte Fläche ist immer vollständig versiegelt', warum: 'Das ist das häufigste Missverständnis.' }, { t: 'Flächenverbrauch meint den Abtrag von Boden durch Wasser und Wind' }, { t: 'Verbrauchte Fläche ist nur die Fläche unter Gebäuden und Straßen' }], quelle: 'Boden 01, S. 14' },
       ] },
     { id: 'degradation', titel: 'Bodendegradation', figur: 'bodendegradation',
       text: `==Bodendegradation== = Verringerung oder Verlust von **Produktivität und Vielfalt**, verursacht durch den **Menschen**.`,
       fragen: [
-        { id: 'b01-15', typ: 'mc', wichtig: 3, frage: 'Wodurch wird Bodendegradation verursacht?', optionen: [{ t: 'durch Eingriffe des Menschen', r: true }, { t: 'nur durch Vulkanausbrüche' }, { t: 'durch Plattentektonik' }, { t: 'durch natürliche Bodenbildung' }], quelle: 'Boden 01, S. 15' },
-        { id: 'b01-16', typ: 'mc', wichtig: 2, frage: 'Was ist **Bodenerosion**?', optionen: [{ t: 'Abtrag und Transport von Bodenmaterial durch Wasser oder Wind', r: true }, { t: 'Anreicherung von Schwermetallen', warum: 'Das ist eine stoffliche Belastung.' }, { t: 'Bedeckung mit Asphalt', warum: 'Das ist Versiegelung.' }, { t: 'Auswaschung von Ton in den Unterboden', warum: 'Das ist ein Prozess im Boden (Al und Bt).' }], quelle: 'Boden 01, S. 16' },
+        { id: 'b01-15', typ: 'mc', wichtig: 3, frage: 'Wodurch wird Bodendegradation verursacht?', optionen: [{ t: 'durch Eingriffe des Menschen', r: true }, { t: 'durch seltene Vulkanausbrüche' }, { t: 'durch die Hebung von Gebirgen' }, { t: 'durch die natürliche Bodenbildung' }], quelle: 'Boden 01, S. 15' },
+        { id: 'b01-16', typ: 'mc', wichtig: 2, frage: 'Was ist **Bodenerosion**?', optionen: [{ t: 'Abtrag und Transport von Bodenmaterial durch Wasser oder Wind', r: true }, { t: 'Anreicherung von Schwermetallen durch Abgase oder Abfälle', warum: 'Das ist eine stoffliche Belastung.' }, { t: 'Bedeckung des Bodens mit Asphalt, Beton oder Gebäuden', warum: 'Das ist Versiegelung.' }, { t: 'Auswaschung von Ton in den Unterboden', warum: 'Das ist ein Prozess im Boden (Al und Bt).' }], quelle: 'Boden 01, S. 16' },
         { id: 'b01-17', typ: 'mc', frage: 'Was gehört **nicht** zu den genannten Formen der Bodendegradation?', optionen: [{ t: 'Humusanreicherung', r: true }, { t: 'Versalzung' }, { t: 'Versauerung' }, { t: 'Verdichtung' }], quelle: 'Boden 01, S. 16' },
       ] },
     { id: 'auflage', titel: 'L und O: die Auflage', figur: 'auflagehorizonte',
@@ -1917,14 +1986,14 @@ Ziel für 2020 waren 30 Hektar pro Tag, für 2030 „30 minus X“.`,
       fragen: [
         { id: 'b01-20', typ: 'mc', wichtig: 3, frage: 'Welcher Horizont entsteht durch regelmäßiges Pflügen?', optionen: [{ t: 'Ap', r: true }, { t: 'Ah' }, { t: 'Ae' }, { t: 'Al' }], quelle: 'Horizontsymbole, S. 1' },
         { id: 'b01-21', typ: 'mc', wichtig: 3, frage: 'Ein Oberboden ist sauer gebleicht, Humusstoffe, Eisen und Aluminium sind ausgewaschen. Welches Symbol?', optionen: [{ t: 'Ae', r: true }, { t: 'Al', warum: 'Aus dem Al wurde Ton ausgewaschen.' }, { t: 'Ai' }, { t: 'Bs', warum: 'Dort wird Eisen und Aluminium angereichert.' }], quelle: 'Horizontsymbole, S. 1' },
-        { id: 'b01-22', typ: 'mc', wichtig: 2, frage: 'Welche Bodenbildung zeigt ein **Ai**-Horizont an?', optionen: [{ t: 'ein Anfangsstadium ohne sichtbaren Humus', r: true }, { t: 'einen alten, tief verwitterten Boden' }, { t: 'einen Boden mit Grundwasser' }, { t: 'einen gepflügten Acker' }], quelle: 'Horizontsymbole, S. 1' },
+        { id: 'b01-22', typ: 'mc', wichtig: 2, frage: 'Welche Bodenbildung zeigt ein **Ai**-Horizont an?', optionen: [{ t: 'ein Anfangsstadium ohne sichtbaren Humus', r: true }, { t: 'einen alten Boden mit tiefer Verwitterung' }, { t: 'einen Boden unter Einfluss von Grundwasser' }, { t: 'einen regelmäßig gepflügten Ackerboden' }], quelle: 'Horizontsymbole, S. 1' },
       ] },
     { id: 'unterboden', titel: 'B: der Unterboden', figur: 'unterboden',
       text: `v = verwittert, t = tonangereichert, s = Sesquioxide (Eisen, Aluminium), h = Humusstoffe.`,
       fragen: [
-        { id: 'b01-23', typ: 'mc', wichtig: 3, frage: 'Woran erkennt man einen **Bt**-Horizont?', optionen: [{ t: 'an kräftig braunen Tonüberzügen auf den Hohlräumen', r: true }, { t: 'an gebleichter, heller Farbe', warum: 'Das passt zum Ae.' }, { t: 'an unzersetzter Streu' }, { t: 'an frischem, massivem Fels', warum: 'Das ist Cn.' }], quelle: 'Horizontsymbole, S. 1' },
+        { id: 'b01-23', typ: 'mc', wichtig: 3, frage: 'Woran erkennt man einen **Bt**-Horizont?', optionen: [{ t: 'an kräftig braunen Tonüberzügen auf den Hohlräumen', r: true }, { t: 'an einer hellen, sauer gebleichten Farbe', warum: 'Das passt zum Ae.' }, { t: 'an kaum zersetzter Streu aus Blättern und Nadeln', warum: 'Das ist die Auflage L.' }, { t: 'an frischem, unverwittertem und massivem Fels', warum: 'Das ist Cn.' }], quelle: 'Horizontsymbole, S. 1' },
         { id: 'b01-24', typ: 'mc', wichtig: 3, frage: 'Welcher Horizont ist durch Verwitterung verbraunt und verlehmt?', optionen: [{ t: 'Bv', r: true }, { t: 'Bh' }, { t: 'Cn' }, { t: 'Ap' }], quelle: 'Horizontsymbole, S. 1' },
-        { id: 'b01-25', typ: 'mc', wichtig: 2, frage: 'Warum ist ein **Bs**-Horizont rötlicher als seine Nachbarn?', optionen: [{ t: 'Eisen- und Aluminiumoxide wurden eingewaschen', r: true }, { t: 'Humusstoffe wurden eingewaschen', warum: 'Das ist der Bh.' }, { t: 'Ton wurde ausgewaschen' }, { t: 'Er wurde gepflügt' }], quelle: 'Horizontsymbole, S. 2' },
+        { id: 'b01-25', typ: 'mc', wichtig: 2, frage: 'Warum ist ein **Bs**-Horizont rötlicher als seine Nachbarn?', optionen: [{ t: 'Eisen- und Aluminiumoxide wurden eingewaschen', r: true }, { t: 'Dunkle Humusstoffe wurden eingewaschen', warum: 'Das ist der Bh.' }, { t: 'Ton wurde nach unten ausgewaschen', warum: 'Das ist der Al.' }, { t: 'Er wurde regelmäßig gepflügt und gemischt' }], quelle: 'Horizontsymbole, S. 2' },
       ] },
     { id: 'verlagerung', titel: 'Stoffe wandern nach unten', figur: 'bodenverlagerung',
       text: `Horizonte treten oft als **Paar** auf: oben verarmt (eluvial), unten angereichert (illuvial).`,
@@ -1954,6 +2023,700 @@ Zusatzzeichen: o = oxidiert, r = reduziert, g = haftnässebeeinflusst, w = wasse
   ],
 });
 //# sourceURL=content/b01-boden.js
+</script>
+<script>
+/* Fachbegriffe Boden 1 (Format: docs/INHALTE.md). Horizontsymbole stehen im Skript „Häufige Bodenhorizontsymbole“ (Seite mit H davor). */
+'use strict';
+Atlas.begriffe('b01', 'Boden 01', `
+pedosphaere | Pedosphäre | Bodenhülle der Erde, in der sich Gestein, Wasser, Luft und Leben durchdringen | schnittstelle | 4
+bodenkunde | Bodenkunde | Wissenschaft von Eigenschaften, Entwicklung, Verbreitung und Nutzung der Böden | schnittstelle | 3
+bodengeographie | Bodengeographie | Befasst sich mit der räumlichen Differenzierung der Böden und deren Ursachen | schnittstelle | 3
+boden | Boden | Belebter, oberster Teil der Erdkruste, unten vom Gestein und oben von Pflanzen oder Luft begrenzt | definition | 5 | still: ja
+pedon | Pedon | Kleinste Säule mit allen Horizonten, Baustein der Landschaft (Mehrzahl: Peda) | profil | 7
+horizont | Horizont | Lage im Boden mit einheitlichen Merkmalen | profil | H1 | still: ja
+bodenprofil | Bodenprofil | Senkrechte Abfolge der Horizonte von der Oberfläche bis zum Gestein | profil | 7
+regelungsfunktion | Regelungsfunktion | Der Boden filtert, puffert und wandelt Stoffe um | funktionen | 11
+traegerfunktion | Trägerfunktion | Der Boden bietet Fläche für Siedlung und Verkehr und nimmt Abfälle auf | funktionen | 11
+produktionsfunktion | Produktionsfunktion | Der Boden dient Land- und Forstwirtschaft, Gartenbau und Rohstoffgewinnung | funktionen | 11
+lebensraumfunktion | Lebensraumfunktion | Der Boden ist Lebensgrundlage für Menschen, Pflanzen und Tiere | funktionen | 11
+kulturfunktion | Kulturfunktion | Der Boden ist Grundlage menschlicher Geschichte und Kultur | funktionen | 11
+flaechenverbrauch | Flächenverbrauch | Umwandlung von Acker oder Natur in Siedlungs- und Verkehrsfläche | verbrauch | 14
+versiegelung | Bodenversiegelung | Der Boden wird mit Asphalt oder Gebäuden bedeckt | versiegelung | 16
+degradation | Bodendegradation | Vom Menschen verursachter Verlust von Produktivität und Vielfalt | degradation | 15
+bodenerosion | Bodenerosion | Abtrag und Transport von Bodenmaterial durch Wasser oder Wind | degradation | 16
+l-horizont | L-Horizont | Auflage aus nicht oder kaum zersetzter Streu | auflage | H1
+o-horizont | O-Horizont | Organische Auflage mit mindestens 30 % organischer Substanz | auflage | H1
+of-horizont | Of-Horizont | Teilweise zersetzte Auflage mit noch wenig Huminstoffen (fermentiert) | auflage | H1 | nicht: o-horizont
+oh-horizont | Oh-Horizont | Weitgehend zersetzte Auflage, überwiegend aus Huminstoffen (humifiziert) | auflage | H1 | nicht: o-horizont
+a-horizont | A-Horizont | Mineralischer Oberboden, meist reich an Humus | oberboden | H1 | nicht: ah-horizont
+ah-horizont | Ah-Horizont | Humoser Oberboden mit weniger als 30 % organischer Substanz | oberboden | H1 | nicht: a-horizont
+ap-horizont | Ap-Horizont | Durch regelmäßiges Pflügen entstandener Mischhorizont | oberboden | H1 | nicht: a-horizont
+al-horizont | Al-Horizont | Oberboden, aus dem Ton ausgewaschen wurde | oberboden | H1 | wort: l = lessiviert | nicht: a-horizont
+ae-horizont | Ae-Horizont | Gebleichter Oberboden, aus dem Humusstoffe, Eisen und Aluminium ausgewaschen wurden | oberboden | H1 | wort: e = eluvial, herausgelöst | nicht: a-horizont
+b-horizont | B-Horizont | Mineralischer, verwitterter Unterboden, von der Bodenbildung geprägt | unterboden | H1 | nicht: bv-horizont
+bv-horizont | Bv-Horizont | Durch Verwitterung verbraunter und verlehmter Unterboden | unterboden | H1 | nicht: b-horizont
+bt-horizont | Bt-Horizont | Unterboden, in den Ton eingewaschen wurde, mit Tonüberzügen (Tapeten) | unterboden | H1 | nicht: b-horizont
+bs-horizont | Bs-Horizont | Unterboden, rötlich durch eingewaschene Eisen- und Aluminiumoxide (Sesquioxide) | unterboden | H2 | nicht: b-horizont
+bh-horizont | Bh-Horizont | Unterboden mit eingewaschenen Humusstoffen | unterboden | H2 | nicht: b-horizont
+illuvial | Illuvialhorizont | Horizont, in dem sich eingewaschene Stoffe anreichern | verlagerung | H2 | nicht: bs-horizont bh-horizont bt-horizont
+eluvial | eluvial | Ausgewaschen: Stoffe wurden aus dem Horizont herausgelöst | verlagerung | H3
+cv-horizont | Cv-Horizont | Schwach verwitterter Übergang zum frischen Gestein | untergrund | H2
+cn-horizont | Cn-Horizont | Unverwittertes, frisches Gestein | untergrund | H2 | wort: n von novus = frisch
+g-horizont | G-Horizont | Mineralischer Horizont, der vom Grundwasser beeinflusst ist | wasser | H2
+s-horizont | S-Horizont | Mineralischer Unterboden mit Stauwasser, zeitweise oder ständig luftarm | wasser | H2
+m-horizont | M-Horizont | Bodenmaterial, das am Hang abgeschwemmt und umgelagert wurde | sonder | H2
+kolluvisol | Kolluvisol | Boden aus umgelagertem Bodenmaterial, meist durch Landnutzung am Hang | sonder | H2 | nicht: m-horizont
+e-horizont | E-Horizont | Aus aufgetragenen Plaggen entstanden, tiefer als der Pflug humos | sonder | H2 | auch: Esch
+h-horizont | H-Horizont | Organischer Horizont aus Torf | sonder | H2
+r-horizont | R-Horizont | Vom Menschen geschaffener Mischhorizont | sonder | H2 | nicht: ap-horizont
+y-horizont | Y-Horizont | Entstanden aus künstlichen Aufschüttungen oder Aufspülungen | sonder | H2
+`);
+//# sourceURL=content/begriffe/b01.js
+</script>
+<script>
+/* Fachbegriffe Kapitel 1. Zeile: id | Name | Definition | Abschnitt | Seite | auch: … | wort: … | nicht: … (Format: docs/INHALTE.md, Abschnitt „Fachbegriffe“) */
+'use strict';
+Atlas.begriffe('k01', 'VL01', `
+geomorphologie | Geomorphologie | Lehre von den Formen der festen Erdoberfläche und von den Prozessen, die sie entstehen lassen und weiterbilden | was | 4 | wort: griech. gé = Erde, morphé = Form, logia = Lehre
+allgemeine-geomorphologie | Allgemeine Geomorphologie | Forschungsrichtung, die nach Gesetzmäßigkeiten der Reliefentwicklung sucht | was | 61
+regionale-geomorphologie | Regionale Geomorphologie | Forschungsrichtung, die alle Formen eines abgegrenzten Raums erfasst und daraus seine Landschaftsgeschichte rekonstruiert | was | 61
+atmosphaere | Atmosphäre | Lufthülle der Erde | was | 35
+hydrosphaere | Hydrosphäre | Wasserhülle der Erde | was | 35
+biosphaere | Biosphäre | Lebensbereich auf der Erde, mit Pflanzen und Tieren | was | 35 | nicht: anthroposphaere
+anthroposphaere | Anthroposphäre | Lebensbereich des Menschen | was | 35
+morphographie | Morphographie | Qualitative Beschreibung der Formen: Sie ordnet sie Grundtypen zu, etwa Berg oder Tal | beschreiben | 62
+morphometrie | Morphometrie | Quantitative Beschreibung: Die Formen werden gemessen | beschreiben | 62
+morphogenese | Morphogenese | Betrachtungsweise, die nach der Entstehung einer Form fragt | beschreiben | 62
+morphodynamik | Morphodynamik | Betrachtungsweise, die die Formungsprozesse und ihre Medien untersucht: Eis, Wasser, Wind | beschreiben | 62
+morphochronologie | Morphochronologie | Altersbestimmung der Formen und Einordnung in die Erdgeschichte | beschreiben | 62 | auch: Datierung
+vollform | Vollform | Erhabene Reliefform, zum Beispiel Berg, Hügel oder Stufe | beschreiben | 63
+offene-hohlform | Offene Hohlform | Vertiefung, die nach mindestens einer Seite offen ist, zum Beispiel ein Tal | beschreiben | 63
+geschlossene-hohlform | Geschlossene Hohlform | Vertiefung, die ringsum begrenzt ist, zum Beispiel Becken oder Trichter | beschreiben | 63
+rumpfflaeche | Rumpffläche | Schwach geneigte Fläche, die durch Abtragung entstanden ist | beschreiben | 63
+exposition | Exposition | Himmelsrichtung, in die ein Hang zeigt | beschreiben | 64
+endogen | endogen | Aus dem Erdinneren angetrieben: Krustenbewegungen und Vulkanismus, vorwiegend relieferhöhend | energie | 78
+exogen | exogen | Von außen angetrieben: Verwitterung, Abtragung und Ablagerung, vorwiegend reliefvermindernd | energie | 78
+strukturform | Strukturform | Reliefform, die vor allem durch endogene Prozesse bestimmt ist | energie | 78
+skulpturform | Skulpturform | Reliefform, die vor allem durch exogene Prozesse bestimmt ist | energie | 78
+fluvial | fluvial | Durch fließendes Wasser, also durch Flüsse bedingt | energie | 86
+glazial | glazial | Durch Gletscher bedingt | energie | 88
+litoral | litoral | An der Küste, durch das Meer bedingt | energie | 92
+gravitativ | gravitativ | Durch die Schwerkraft bedingt | energie | 84
+anthropogen | anthropogen | Durch den Menschen bedingt | energie | 93
+`);
+//# sourceURL=content/begriffe/k01.js
+</script>
+<script>
+/* Fachbegriffe Kapitel 2 (Format: docs/INHALTE.md) */
+'use strict';
+Atlas.begriffe('k02', 'VL02', `
+erdkruste | Erdkruste | Feste äußerste Schale der Erde, nur 0,4 % ihrer Masse | schalen | 33
+lithosphaere | Lithosphäre | Feste, starre Außenschale der Erde: Kruste und oberster Teil des Mantels zusammen | lithosphaere | 34 | wort: griech. lithos = Stein
+asthenosphaere | Asthenosphäre | Plastische, teilweise geschmolzene Schicht im oberen Mantel. Auf ihr „schwimmen“ die Platten | lithosphaere | 34 | wort: griech. asthenos = weich
+moho | Moho | Grenze zwischen Erdkruste und Erdmantel | lithosphaere | 33 | auch: Mohorovičić-Diskontinuität
+seismische-moho | Seismische Moho | Untergrenze der Kruste, bestimmt aus den Laufzeiten von Erdbebenwellen | lithosphaere | 33
+petrologische-moho | Petrologische Moho | Untergrenze der Kruste, bestimmt am Wechsel des Gesteins | lithosphaere | 33
+isostasie | Isostasie | Schwimmgleichgewicht der Kruste: Ein schwimmender Körper verdrängt so viel Masse des Mediums, wie er selbst hat | isostasie | 35
+glazialisostasie | Glazialisostasie | Senkung oder Hebung der Kruste, weil Eis sie belastet oder nach dem Schmelzen entlastet | eis | 36
+hydroisostasie | Hydroisostasie | Senkung oder Hebung der Kruste durch die Last von Wasser | eis | 36
+sedimentisostasie | Sedimentationsisostasie | Senkung der Kruste, weil abgelagertes Material sie belastet | erosion | 36
+denudationsisostasie | Denudationsisostasie | Hebung der Kruste, weil Abtragung sie entlastet | erosion | 36
+delamination | Delamination | Ein Teil des schweren lithosphärischen Mantels löst sich ab. Der Rest wird leichter und hebt sich | erosion | 42
+differentiation | Differentiation | Trennung der Stoffe nach ihrer Dichte in der jungen Erde. So entstanden die Schalen | entstehung | 52
+`);
+//# sourceURL=content/begriffe/k02.js
+</script>
+<script>
+/* Fachbegriffe Kapitel 3 (Format: docs/INHALTE.md) */
+'use strict';
+Atlas.begriffe('k03', 'VL03', `
+aeon | Äon | Größte Zeiteinheit der Erdgeschichte, darunter folgt die Ära | zeittafel | 26
+aera | Ära | Zeiteinheit zwischen Äon und Periode, zum Beispiel das Mesozoikum | zeittafel | 27
+periode | Periode | Zeiteinheit unterhalb der Ära, zum Beispiel Trias oder Quartär | zeittafel | 27 | still: ja
+phanerozoikum | Phanerozoikum | Das jüngste Äon: die letzten 538,8 Millionen Jahre, vom Kambrium bis heute | zeittafel | 26
+palaeozoikum | Paläozoikum | Erste Ära des Phanerozoikums, vom Kambrium bis zum Perm | zeittafel | 27
+mesozoikum | Mesozoikum | Ära aus Trias, Jura und Kreide | zeittafel | 49
+kaenozoikum | Känozoikum | Jüngste Ära: Paläogen, Neogen und Quartär | zeittafel | 113
+tertiaer | Tertiär | Alte Bezeichnung für Paläogen und Neogen zusammen | kaenozoikum | 104
+kambrische-explosion | Kambrische Explosion | Rasche Entfaltung des Lebens im Ozean vor rund 540 Millionen Jahren. Landlebewesen fehlten noch | ereignisse | 28
+kellwasser | Kellwasser-Ereignis | Zweites Massenaussterben des Phanerozoikums, im Devon. Die Ursache ist noch nicht vollständig geklärt | ereignisse | 39 | auch: Kellerwasser-Ereignis (so auf der Folie)
+kaledonisch | Kaledonische Orogenese | Gebirgsbildung um das Silur, durch die der Großkontinent Laurussia entstand | ereignisse | 37
+variszisch | Variszische Orogenese | Gebirgsbildung vom Karbon bis zum Perm, durch die Pangäa entstand | ereignisse | 41
+alpidisch | Alpidische Orogenese | Jüngste Gebirgsbildung im Känozoikum: Alpen und andere junge Faltengebirge | ereignisse | 93
+permokarbon | Permokarbonische Vereisung | Globale Eiszeit vor rund 300 Millionen Jahren, ausgelöst durch einen stark sinkenden CO₂-Gehalt. Ein Massenaussterben folgte nicht | ereignisse | 43
+pangaea | Pangäa | Vorerst letzter Superkontinent, im Perm fertig, ab der Trias zerfallen | ereignisse | 46
+gondwana | Gondwana | Großkontinent des Kambriums, umgeben vom Panthalassa-Ozean | ereignisse | 28
+siberian-traps | Sibirische Trapps | Gewaltiger Vulkanismus an der Grenze Perm/Trias. Er löste das größte Massenaussterben aus | ereignisse | 48 | auch: Siberian Traps
+camp | CAMP | Vermutlich das größte Flutbasaltereignis aller Zeiten, beim Aufbrechen Pangäas am Ende der Trias | ereignisse | 78 | auch: Zentralatlantische Magmenprovinz
+chicxulub | Chicxulub-Krater | Einschlagstelle des Asteroiden auf Yucatán, der das Ende der Dinosaurier mit auslöste | ereignisse | 88
+germanisches-becken | Germanisches Becken | Warmes, subtropisches Flachmeer der Trias in Mitteleuropa, nur über schmale Durchbrüche mit der Tethys verbunden | trias | 70
+tethys | Tethys | Ozean, der sich in der Trias beim Zerfall Pangäas öffnete. Seine Reste schlossen sich im Paläogen | trias | 56 | auch: Neotethys
+buntsandstein | Buntsandstein | Unterste, älteste Abteilung der Trias in Mitteleuropa: rote Sandsteine | franken | 53
+muschelkalk | Muschelkalk | Mittlere Abteilung der Trias in Mitteleuropa: Kalke aus einem warmen Flachmeer | franken | 70
+keuper | Keuper | Oberste, jüngste Abteilung der Trias in Mitteleuropa: bunte, bröckelige und tonige Gesteine | franken | 73 | wort: fränkisch „Keiper“ oder „Kieber“
+molassebecken | Molassebecken | Senke im nördlichen Alpenvorland, im Paläogen vom Meer überflutet | kaenozoikum | 100
+pleistozaen | Pleistozän | Älterer Abschnitt des Quartärs mit dem Wechsel von Kalt- und Warmzeiten, bis vor 11.700 Jahren | quartaer | 113
+holozaen | Holozän | Aktuelle Warmzeit, seit 11.700 Jahren | quartaer | 113
+milankovic | Milanković-Zyklen | Regelmäßige Änderungen von Erdbahn und Erdachse, die den Wechsel von Kalt- und Warmzeiten takten | milankovic | 111 | auch: orbitale Parameter
+exzentrizitaet | Exzentrizität | Die Erdbahn wechselt zwischen eher rund und eher elliptisch, Dauer 100.000 (und 400.000) Jahre | milankovic | 111
+schiefe | Schiefe der Ekliptik | Die Neigung der Erdachse ändert sich, Dauer 41.000 Jahre | milankovic | 111 | auch: Schiefe der Erdachse
+praezession | Präzession | Die Erdachse taumelt wie ein Kreisel, Dauer 21.000 Jahre | milankovic | 111
+`);
+//# sourceURL=content/begriffe/k03.js
+</script>
+<script>
+/* Fachbegriffe Kapitel 4 (Format: docs/INHALTE.md) */
+'use strict';
+Atlas.begriffe('k04', 'VL04', `
+kontinentalverschiebung | Kontinentalverschiebung | Alfred Wegeners Idee von 1912: Die Kontinente bewegen sich. Den Antrieb konnte er nicht erklären | idee | 37
+konvektion | Konvektionsströme | Kreislauf im Mantel: Heißes Material steigt auf, kühlt ab, bewegt sich zur Seite und sinkt wieder | antrieb | 38
+slab-pull | Slab Pull | Die kalte, schwere Platte taucht ab und zieht den Rest hinter sich her | antrieb | 45
+ridge-push | Ridge Push | Der hohe mittelozeanische Rücken drückt die Platten zur Seite | antrieb | 45
+divergenz | Divergenz | Platten bewegen sich voneinander weg, neue Kruste entsteht (konstruktiv) | grenzen | 68
+konvergenz | Konvergenz | Platten bewegen sich aufeinander zu, Kruste taucht ab und wird im Mantel aufgenommen (destruktiv) | grenzen | 82
+transformstoerung | Transformstörung | Platten gleiten aneinander vorbei, Kruste wird weder gebildet noch zerstört (konservativ) | grenzen | 91
+seafloor | Sea-floor Spreading | Neubildung von Ozeanboden an auseinanderweichenden Platten | ozeanboden | 51
+mor | Mittelozeanischer Rücken | Untermeerischer Gebirgszug, in dessen Mitte der jüngste Meeresboden liegt | ozeanboden | 52 | auch: MOR
+grabenbruch | Grabenbruch | Gedehnte kontinentale Kruste bricht, die Mitte sinkt ein und die Schultern heben sich. Beispiel: Oberrhein | graben | 57 | auch: Rift
+subduktion | Subduktion | Abtauchen der dichteren, meist ozeanischen Platte unter eine andere | subduktion | 72
+tiefseerinne | Tiefseerinne | Tiefste Stellen der Meere, dort, wo die abtauchende Platte abbiegt | subduktion | 75 | auch: Tiefseegraben
+akkretionskeil | Akkretionskeil | Sedimente, die von der abtauchenden Platte abgeschabt und zusammengeschoben werden | subduktion | 75
+wadati-benioff | Wadati-Benioff-Zone | Schräge Erdbebenzone entlang der abtauchenden Platte | subduktion | 75
+backarc | Backarc-Becken | Gedehnte Kruste hinter einem Vulkanbogen. Beispiel: Japanisches Meer | subduktion | 75 | auch: Randbecken
+ensimatisch | Ensimatischer Inselbogen | Vulkaninseln auf ozeanischer Kruste | konvergenz | 71 | wort: Sima = Silizium + Magnesium (veraltet)
+ensialisch | Ensialischer Inselbogen | Vulkaninseln auf kontinentaler Kruste | konvergenz | 74 | wort: Sial = Silizium + Aluminium (veraltet)
+orogenese | Orogenese | Gebirgsbildung, zum Beispiel durch den Zusammenstoß zweier Kontinente | orogenese | 80
+decken | Decken | Gesteinspakete, die bei der Kollision von Kontinenten übereinandergeschoben werden | orogenese | 80 | still: ja
+flysch | Flysch | Synorogenes Sediment: entsteht während der Gebirgsbildung und wird in sie einbezogen | orogenese | 80
+molasse | Molasse | Postorogenes Sediment: Abtragungsschutt in der Senke vor dem Gebirge | orogenese | 80
+terran | Terran | Regionaler Krustenblock, der durch Subduktion an einen Kontinent angelagert wird | terran | 81
+akkretion | Akkretion | Anschweißen eines Krustenblocks an einen Kontinent | terran | 81 | nicht: akkretionskeil
+hotspot | Hot Spot | Ortsfester heißer Fleck unter der wandernden Platte. Dort liegen etwa 5 % aller Vulkane | hotspot | 95 | auch: Heißer Fleck
+aktiver-rand | Aktiver Kontinentalrand | Kontinentrand, der mit einer Subduktionszone zusammenfällt. Beispiel: Westen Südamerikas | raender | 96
+passiver-rand | Passiver Kontinentalrand | Kontinentrand mitten in einer Platte, nur Übergang zum ozeanischen Teil. Beispiel: Westen Afrikas | raender | 96
+farallon | Farallon-Platte | Ehemalige Großplatte im Pazifik. Cocos- und Nazca-Platte sind ihre Reste | raender | 98
+wilson-zyklus | Wilson-Zyklus | Öffnen und Schließen eines Ozeans in 200 bis 500 Millionen Jahren | wilson | 100
+eistektonik | Eistektonik | Vermutete Bewegung der Eiskruste auf dem Jupitermond Europa | andere | 116
+`);
+//# sourceURL=content/begriffe/k04.js
+</script>
+<script>
+/* Fachbegriffe Kapitel 5 (Format: docs/INHALTE.md) */
+'use strict';
+Atlas.begriffe('k05', 'VL05', `
+magma | Magma | Gesteinsschmelze unter der Erdoberfläche | aufbau | 29 | still: ja
+lava | Lava | Gesteinsschmelze, die an der Oberfläche ausgetreten ist | aufbau | 29 | still: ja
+tephra | Tephra | Oberbegriff für vulkanisches Lockermaterial wie Asche, Lapilli und Bims | aufbau | 39 | auch: pyroklastische Ablagerungen
+lapilli | Lapilli | Ausgeworfene vulkanische Steinchen, die mit Schlacken die Hänge eines Aschenvulkans aufbauen | aufbau | 38
+zentralvulkan | Zentralvulkan | Fördert Magma aus einem einzigen Schlot | formen | 32
+spaltenvulkan | Spaltenvulkan | Fördert Magma aus einem langen Riss, wo die Kruste gedehnt wird. Typisch für Island | formen | 32
+effusiv | effusiv | Ruhiger Ausbruch, bei dem Lava ausfließt | formen | 34 | still: ja
+explosiv | explosiv | Heftiger Ausbruch, bei dem Material ausgeworfen wird | formen | 34 | still: ja
+stratovulkan | Stratovulkan | Steiler, regelmäßiger Kegel aus Wechsellagen von Lava und Tephra. Beispiele: Ätna, Fuji | formen | 39 | auch: Schichtvulkan
+schildvulkan | Schildvulkan | Sehr großer, flacher Vulkan aus dünnflüssiger Lava. Beispiel: Mauna Loa | formen | 44
+aschenvulkan | Aschenvulkan | Kegel mit Hängen aus Lapilli und Schlacken | formen | 38
+wallbergvulkan | Wallbergvulkan | Hat einen weiten Krater, aber nur einen sehr niedrigen Ring aus Asche | formen | 38 | auch: Ringbergvulkan
+tafelvulkan | Tafelvulkan | Ebene Lavadecken, aus Spalten ausgeflossen. Beispiel: Dekkan in Indien | formen | 41
+flutbasalt | Flutbasalt | Weite, ebene Decke aus basaltischer Lava, aus Spalten ausgeflossen | formen | 41 | auch: Plateaubasalt, Trappdecke | nicht: tafelvulkan
+viskositaet | Viskosität | Zähigkeit einer Schmelze oder Flüssigkeit. Bei Lava steigt sie mit dem SiO₂-Gehalt | lava | 32
+maar | Maar | Rundliche Hohlform im anstehenden Gestein, durch eine Wasserdampf-Explosion entstanden | maar | 35
+phreatomagmatisch | phreatomagmatisch | Explosiver Vulkanismus, bei dem Magma auf Wasser trifft | maar | 35
+caldera | Caldera | Großer, runder Einsturz über einer teilweise entleerten Magmakammer | caldera | 49
+subvulkanismus | Subvulkanismus | Vulkanische Vorgänge dicht unter der Erdoberfläche | kuppen | 55
+quellkuppe | Quellkuppe | Magma bleibt dicht unter der Oberfläche stecken und wölbt sie auf. Beispiel: Drachenfels | kuppen | 55
+staukuppe | Staukuppe | Zähes Magma durchbricht die Oberfläche und bleibt über dem Schlot stehen. Beispiel: Wolkenburg | kuppen | 55
+monogenetisch | monogenetisch | So heißen Vulkane, die nur ein einziges Mal ausbrechen | deutschland | 68
+mantel-plume | Mantel-Plume | Aufsteigendes heißes Mantelmaterial, zum Beispiel unter der Eifel | deutschland | 73
+vei | VEI | Maß für die Stärke explosiver Ausbrüche von 0 bis 8. Ab Stufe 2 bedeutet jede Stufe die zehnfache Tephra-Menge | vei | 85 | auch: Volcanic Explosivity Index, Vulkanexplosivitätsindex
+supervulkan | Supervulkan | Vulkan mit Ausbrüchen der Stufen 7 bis 8 auf der VEI-Skala | vei | 93
+pyroklastischer-strom | Pyroklastischer Strom | Heißes Gemisch aus Gas und Tephra, das mit über 100 km/h den Hang hinabrast | gefahren | 95 | auch: Glutlawine
+ignimbrit | Ignimbrit | Gestein aus den Ablagerungen einer Glutlawine | gefahren | 95
+trass | Trass | Name der Glutlawinen-Ablagerung im Brohltal, seit der Römerzeit als Mörtel abgebaut | gefahren | 95 | nicht: ignimbrit
+lahar | Lahar | Vulkanischer Schlamm- und Schuttstrom aus Tephra und Wasser, der Flusstälern folgt | gefahren | 98
+mofette | Mofetten und Fumarolen | Austritte vulkanischer Gase auch ohne Ausbruch. Sie zeigen aktive Magmenkörper in der Tiefe an | gefahren | 102 | auch: Mofette, Fumarole
+tephralage | Tephralage | Dünne Ascheschicht, die weit verbreitet und genau datierbar ist: ein Zeitmarker | laacher-see | 100
+sulfat-aerosole | Sulfat-Aerosole | Winzige Teilchen aus SO₂ in der Stratosphäre. Sie werfen Sonnenlicht zurück und kühlen die Erde 1–3 Jahre | klima | 104
+impaktkrater | Impaktkrater | Hohlform durch den Einschlag eines Asteroiden. Beispiel: Nördlinger Ries | ries | 108
+`);
+//# sourceURL=content/begriffe/k05.js
+</script>
+<script>
+/* Fachbegriffe Kapitel 6 (Format: docs/INHALTE.md) */
+'use strict';
+Atlas.begriffe('k06', 'VL06', `
+magmatit | Magmatit | Gestein, das aus schmelzflüssigem Magma erstarrt ist | kreislauf | 70
+sedimentit | Sedimentit | Gestein aus abgelagertem und verfestigtem Verwitterungsmaterial | kreislauf | 70 | auch: Sedimentgestein
+metamorphit | Metamorphit | Gestein, das unter Druck und Temperatur aus einem anderen umgewandelt wurde | kreislauf | 150
+anatexis | Anatexis | Aufschmelzen von Gestein in der Tiefe zu Magma | kreislauf | 66
+mineral | Mineral | Homogener, natürlich vorkommender, kristalliner, im Allgemeinen anorganischer Festkörper bestimmter chemischer Zusammensetzung | minerale | 26 | still: ja
+gestein | Gestein | Natürlich vorkommendes Gemenge aus Mineralaggregaten | minerale | 33 | still: ja
+kristall | Kristall | Homogener Körper mit ebenen Flächen, dessen Bausteine regelmäßig im Raum angeordnet sind | minerale | 24 | still: ja
+mohs | Mohs’sche Härteskala | Ritzhärte von 1 (Talk) bis 10 (Diamant): Ein Mineral ritzt alle vorangehenden | minerale | 31
+gefuege | Gefüge | Innerer Bau eines Gesteins: Struktur und Textur zusammen | minerale | 35 | still: ja
+struktur | Struktur | Größe, Form und Rundung der Bestandteile eines Gesteins | minerale | 35 | still: ja
+textur | Textur | Räumliche Anordnung und Verbindung der Bestandteile eines Gesteins, auch die Schichtung | minerale | 35 | still: ja
+silikate | Silikate | Mineralklasse aus Silizium und Sauerstoff. Sie bildet rund 90 % der gesteinsbildenden Minerale | klassen | 36
+carbonate | Carbonate | Mineralklasse mit dem Ion CO₃²⁻, zum Beispiel Calcit und Dolomit | klassen | 45 | still: ja
+oxide | Oxide | Mineralklasse: Sauerstoff, meist mit einem Metall verbunden, zum Beispiel Hämatit | klassen | 54
+sulfide | Sulfide | Mineralklasse: Schwefel (S²⁻) mit einem Metall, zum Beispiel Pyrit | klassen | 55
+sulfate | Sulfate | Mineralklasse mit dem Ion SO₄²⁻, zum Beispiel Gips und Anhydrit | klassen | 56
+halogenide | Halogenide | Mineralklasse mit Chlor, Fluor, Brom oder Jod, zum Beispiel Steinsalz | klassen | 60
+vulkanit | Vulkanit | An der Oberfläche schnell abgekühlt: kleine Kristalle oder Glas | magmatite | 73 | auch: Ergussgestein, Effusivgestein
+plutonit | Plutonit | In der Tiefe langsam abgekühlt: große Kristalle | magmatite | 73 | auch: Tiefengestein, Intrusivgestein
+intrusion | Intrusion | Magma dringt in das Nebengestein ein und erstarrt dort | magmatite | 73
+porphyr | Porphyr | Ganggestein: größere Kristalle in feinkörniger Matrix | magmatite | 73
+sauer | Saures Magma | Über 65 % SiO₂: hell, zähflüssig, gasreich, meist explosiv | sauer | 80
+basisch | Basisches Magma | Unter 52 % SiO₂: dunkel, dünnflüssig, gasarm, meist effusiv | sauer | 79
+intermediaer | Intermediäres Magma | 52 bis 65 % SiO₂ | sauer | 78
+aa-lava | Aa-Lava | Raue, gezackte und brüchige Lava, wie ein frisch gepflügter Acker | lava | 81 | auch: Brockenlava
+pahoehoe | Pahoehoe-Lava | Dünnflüssige basaltische Lava in weiten, dünnen Strömen, wulstig wie Stricke | lava | 82 | auch: Stricklava
+pillowlava | Pillowlava | Rundliche Lavakörper von 0,5 bis 1 m, unter dem Meer entstanden | lava | 83 | auch: Kissenlava
+tuff | Tuff | Verfestigte vulkanische Asche | magmatite | 88
+tuffit | Tuffit | Mischung aus vulkanischem Auswurf und klastischem Fremdmaterial | magmatite | 88 | nicht: tuff
+bims | Bims | Vulkanisches Glas mit vielen Poren, beim Entgasen der Schmelze entstanden | magmatite | 88 | auch: Bimsstein
+obsidian | Obsidian | Völlig glasiges vulkanisches Gestein ohne Hohlräume | magmatite | 88
+klastisch | Klastische Sedimente | Entstehen aus festen Gesteinsbruchstücken | sedimente | 94
+chemisch-sed | Chemische Sedimente | Entstehen, wenn gelöste Stoffe aus dem Wasser ausfallen | sedimente | 94
+biogen-sed | Biogene Sedimente | Entstehen durch Lebewesen, zum Beispiel aus Muschelschalen, Korallen oder Torf | sedimente | 94
+konglomerat | Konglomerat | Verfestigter Kies aus gerundeten Bruchstücken | rundung | 112
+brekzie | Brekzie | Verfestigter Schutt aus eckigen Bruchstücken | rundung | 112
+arkose | Arkose | Sandstein mit mehr als 25 % Feldspat, aus rasch abgetragenem Granit | korn | 119
+ton | Ton | Korngröße unter 2 µm | korn | 108
+schluff | Schluff | Korngröße von 2 bis 63 µm | korn | 108 | auch: Silt
+sand | Sand | Korngröße von 63 µm bis 2 mm | korn | 108 | still: ja
+kies | Kies | Korngröße von 2 bis 63 mm | korn | 108 | still: ja
+mergel | Mergel | Kalkhaltiger Schlamm mit der Korngröße Ton | korn | 127
+diagenese | Diagenese | Alle Vorgänge, die lockeres Sediment in festes Gestein verwandeln | diagenese | 107
+kompaktion | Kompaktion | Schritt der Verfestigung: Auflast presst das Sediment zusammen, Wasser entweicht | diagenese | 107
+zementation | Zementation | Schritt der Verfestigung: Ausgefällte Minerale verkitten die Körner | diagenese | 107
+evaporit | Evaporit | Salzgestein, das durch Verdunstung einer Lösung entsteht | salz | 133 | auch: Eindampfungsgestein
+salinarzyklus | Salinarzyklus | Salzabfolge nach Löslichkeit: Karbonat, Anhydrit und Gips, Steinsalz, Kalisalz | salz | 134
+messinisch | Messinische Salinitätskrise | Weitgehende Austrocknung des Mittelmeers vor rund 6 Millionen Jahren | messinisch | 141
+zanclean | Zanclean Megaflood | Rasche Wiederauffüllung des Mittelmeers vor 5,33 Millionen Jahren, bis zu 10 m pro Tag | messinisch | 143
+metamorphose | Metamorphose | Umwandlung eines Gesteins durch Temperatur und Druck, ohne dass es schmilzt | metamorphose | 150
+regionalmetamorphose | Regionalmetamorphose | In großen Gebieten tief unter Gebirgen steigen Druck und Temperatur und wandeln das Gestein um | metamorphose | 155
+kontaktmetamorphose | Kontaktmetamorphose | Nur die Hitze einer Magmenintrusion wandelt das Gestein ringsum um | metamorphose | 155
+hochdruckmetamorphose | Hochdruckmetamorphose | Umwandlung in Subduktionszonen: sehr hoher Druck, vergleichsweise niedrige Temperatur | metamorphose | 154
+geothermischer-gradient | Geothermischer Gradient | Zunahme der Temperatur mit der Tiefe, normal etwa 30 °C pro Kilometer | pt | 150
+`);
+//# sourceURL=content/begriffe/k06.js
+</script>
+<script>
+/* Fachbegriffe Kapitel 7 (Format: docs/INHALTE.md) */
+'use strict';
+Atlas.begriffe('k07', 'VL07', `
+massenbewegung | Gravitative Massenbewegung | Hangabwärts gerichtete Verlagerung von Fest- oder Lockergestein unter Wirkung der Schwerkraft, ohne Transportmedium | begriff | 14
+denudation | Denudation | Flächenhafte Abtragung | begriff | 13
+erosion | Erosion | Linienhafte Abtragung, zum Beispiel entlang eines Flusses | begriff | 13 | still: ja
+scherspannung | Scherspannung | Kraft pro Fläche, die parallel zum Hang nach unten zieht: τ = m · g · sin α | kraefte | 17
+normalspannung | Normalspannung | Druck senkrecht auf die Hangfläche: σ = m · g · cos α | kraefte | 17
+scherfestigkeit | Scherfestigkeit | Widerstand des Materials gegen die Schwerkraft: innere Reibung, Normalspannung und Kohäsion | kraefte | 19
+innere-reibung | Innere Reibung | Widerstand zwischen den Körnern, abhängig von Kornform und Lagerung | kraefte | 20
+kohaesion | Kohäsion | Zusammenhalt der Teilchen untereinander, zum Beispiel im Ton | kraefte | 19
+boeschungswinkel | Böschungswinkel | Größte Neigung, bei der loses Material gerade noch liegen bleibt. Hängt von Korngröße, Rundung und Wasser ab | boeschung | 21
+porenwasser-neg | Negativer Porenwasserdruck | Poren nur teilweise mit Wasser gefüllt: Die Oberflächenspannung hält die Körner zusammen | wasser | 28
+porenwasser-pos | Positiver Porenwasserdruck | Poren ganz mit Wasser gefüllt: Der Reibungswiderstand sinkt | wasser | 28
+grenzscherspannung | Grenzscherspannung | Schwellenwert, der überschritten werden muss, damit plastisches Material fließt | fliessarten | 20
+plastisches-fliessen | Plastisches Fließen | Bewegung erst ab einem Mindestwert der Scherspannung, mit Reibung und Kohäsion | fliessarten | 26
+viskoses-fliessen | Viskoses Fließen | Bewegung ohne Schwellenwert, sobald überhaupt eine Scherspannung wirkt | fliessarten | 29
+widerlager | Widerlager | Stütze am Hangfuß. Wird sie durch Fluss oder Brandung entfernt, kann der Hang abrutschen | ausloeser | 30
+druckentlastung | Druckentlastung | Der Gegendruck fällt weg, zum Beispiel wenn ein Gletscher abschmilzt | ausloeser | 30
+thixotropie | Thixotropie | Verflüssigung eines Materials, sobald es bewegt wird | ausloeser | 30
+quickton | Quickton | Ton, der sich etwa bei einem Erdbeben schlagartig verflüssigt | ausloeser | 82 | nicht: thixotropie
+dispositiv | Dispositive Faktoren | Bereiten eine Massenbewegung vor: Verwitterung, Tongehalt, Klüfte | disposition | 46
+ausloesend | Auslösende Faktoren | Geben den Anstoß: Starkregen, Erdbeben, plötzliche Auflast | disposition | 46
+kontrollierend | Kontrollierende Faktoren | Steuern den Ablauf einer Massenbewegung: Hangneigung, Bewaldung, Verbauung | disposition | 46
+prozesskaskade | Prozesskaskade | Ein Ereignis löst das nächste aus, wie 2025 in Blatten: Felssturz, Gletscherabbruch, Aufstau | blatten | 38
+nullzone | Biologische Nullzone | Fläche, die nach einem Bergrutsch ungestört neu besiedelt wird, wie in Mössingen | moessingen | 42
+fallen | Fallen | Material stürzt frei, springend oder rollend ab, fast ohne Scherbewegung | begriff | 51 | still: ja
+kippen | Kippen | Vorwärtsdrehung um einen Punkt unterhalb des Schwerpunkts | begriff | 51 | still: ja
+gleiten | Gleiten | Bewegung auf einer Fläche oder dünnen Scherzone | begriff | 51 | still: ja
+driften | Driften | Feste Decken bewegen sich seitlich auf weichem Untergrund und sinken in ihn ein | begriff | 51 | still: ja
+bergsturz | Bergsturz | Größter Fallprozess: mindestens 1 Million m³ Festgestein | fallen | 55
+steinschlag | Steinschlag | Kleinster Fallprozess: Einzelne Steine lösen sich aus der Wand | fallen | 60
+sturzhalde | Sturzhalde | Trümmer am Fuß einer Felswand. Die größten Blöcke liegen am weitesten unten | halde | 61
+anriss | Anriss | Stelle in der Wand, an der sich das Gestein gelöst hat | halde | 64 | still: ja
+felsgleiten | Felsgleiten | Festgestein rutscht als geschlossene Einheit sehr rasch ab | gleiten | 72 | auch: Bergrutsch
+rotationsrutschung | Rotationsrutschung | Lockergestein rutscht auf einer gebogenen Scherfläche, der Kopf kippt nach hinten | gleiten | 73
+bodenkriechen | Bodenkriechen | Langsamste Bewegung: 1–10 mm pro Jahr, erkennbar an Säbelwuchs und schiefen Masten | kriechen | 84
+saebelwuchs | Säbelwuchs | Bäume werden schräg gedrückt und wachsen wieder senkrecht: gebogene Stämme | kriechen | 84
+versatzdenudation | Versatzdenudation | Bodenteilchen werden immer wieder angehoben und abgesetzt und wandern so langsam hangabwärts | versatz | 85
+bodenfliessen | Bodenfließen | Rasche Bewegung von wassergesättigtem Lockermaterial | einordnen | 87
+schuttstrom | Schuttstrom | Gesteinsbruchstücke in feiner Matrix, bis zu 100 km/h schnell | mure | 88
+mure | Mure | Rascher Strom aus Wasser und blockigem bis feinem Material in einer steilen Rinne | mure | 91 | auch: Murgang | nicht: schuttstrom
+levees | Levees | Wälle aus groben Blöcken an beiden Seiten einer Murenrinne | mure | 91
+submarine-rutschung | Submarine Rutschung | Massenbewegung unter dem Meer, oft über 1000 km³ groß | submarin | 94
+gleithorizont | Gleithorizont | Ton-, Asche- oder feine Sedimentlage, auf der ein Hang versagt | submarin | 94
+gashydrat | Gashydrat | Im Meeresboden gebundenes Gas. Löst es sich auf, verliert das Sediment Halt | submarin | 95
+truebestrom | Trübestrom | Dichter Strom aus Wasser und Sediment am Meeresgrund | submarin | 94
+turbidit | Turbidit | Ablagerung eines Trübestroms in der Tiefsee | submarin | 94
+tsunami | Tsunami | Lange, schnelle Welle: auf See oft nur 10–50 cm hoch, an der Küste sehr hoch | tsunami | 98
+run-up | Run-up | So weit läuft das Wasser eines Tsunamis landeinwärts | storegga | 108
+`);
+//# sourceURL=content/begriffe/k07.js
+</script>
+<script>
+/* Fachbegriffe Kapitel 8 (Format: docs/INHALTE.md) */
+'use strict';
+Atlas.begriffe('k08', 'VL08', `
+periglazial | periglazial | Kalt, aber nicht vergletschert, mit typischen Prozessen und Formen. Ein Gletscher muss nicht in der Nähe sein | begriff | 5 | wort: „das Eis umgebend“
+permafrost | Permafrost | Fest- oder Lockergestein mit höchstens 0 °C in mindestens zwei aufeinanderfolgenden Jahren. Eis muss nicht enthalten sein | begriff | 6
+auftauschicht | Auftauschicht | Oberste Bodenlage über dem Permafrost, die jeden Sommer taut und im Winter wieder gefriert | begriff | 7 und 12 | auch: active layer
+talik | Talik | Ungefrorener Bereich zwischen oder unter dem Permafrost | begriff | 7 und 12
+kontinuierlich | Kontinuierlicher Permafrost | Über 90 % der Fläche sind dauernd gefroren | begriff | 7 und 12
+diskontinuierlich | Diskontinuierlicher Permafrost | 50 bis 90 % der Fläche sind dauernd gefroren | begriff | 7 und 12
+lgm | Letztes Glazialmaximum | Höhepunkt der letzten Kaltzeit vor rund 21.000 Jahren. Würzburg lag im Permafrost | eiszeit | 18 | auch: LGM
+nullamplitude | Thermische Null-Amplitude | Tiefe, ab der die Temperatur im Boden das ganze Jahr gleich bleibt | temperatur | 15
+permafrosttafel | Permafrosttafel | Obergrenze des dauernd gefrorenen Untergrunds | temperatur | 15
+frostsprengung | Frostsprengung | Gefrierendes Wasser lockert und zerbricht das Gestein: wichtigste Verwitterung im Periglazial | frost | 20 | auch: Frostverwitterung
+volumenausdehnung | Volumenausdehnung | Wasser wird beim Gefrieren um 9 % größer. Wirkt nur in fast wassergesättigten, geschlossenen Klüften | frost | 20
+eissegregation | Eissegregation | Wasser wandert zu wachsenden Eislinsen und weitet Risse auf, am besten bei −3 bis −8 °C | frost | 20
+frostschutt | Frostschutt | Kantige Bruchstücke durch Frostverwitterung, vom Grus bis zum Block | frost | 22
+eiskeil | Eiskeil | Frostriss im Permafrost, der sich mit Wasser füllt und Jahr für Jahr breiter wird | eiskeil | 27
+eiskeilpseudomorphose | Eiskeilpseudomorphose | Mit Sediment verfüllte Form eines ehemaligen Frostkeils: wichtigster Beweis für früheren Permafrost | eiskeil | 30
+epigenetischer-keil | Epigenetischer Eiskeil | Wächst in schon vorhandenem Sediment. Die Oberfläche bleibt gleich, er wird nur breiter | eiskeiltypen | 28
+syngenetischer-keil | Syngenetischer Eiskeil | Wächst nach oben mit, während Sediment abgelagert wird | eiskeiltypen | 28
+kryoturbation | Kryoturbation | Durchmischung und Verwürgung des Bodens durch Gefrieren und Tauen | jahr | 33
+wuergeboden | Würgeboden | Verknetete Bodenschichten, entstanden durch den Druck beim Wiedergefrieren | jahr | 42 | nicht: kryoturbation
+thufur | Thufur | Kleiner Erdhügel unter 50 cm durch ungleichen Frosthub. Kommt auch ohne Permafrost vor | huegel | 33 | auch: Erdbülte
+palsa | Palsa | Torfhügel mit gefrorenem Kern, bis 10 m hoch | huegel | 34
+lithalsa | Lithalsa | Frosthügel mit gefrorenem Kern ohne Torf. Reste liegen im Hohen Venn | huegel | 37 | nicht: palsa
+pingo | Pingo | Hügel mit dauerhaftem Eiskern, bis 70 m hoch und 800 m breit | pingo | 39
+frosthub | Frosthub | Gefrierender Boden hebt sich und drückt Steine nach oben | frosthub | 44
+strukturboden | Strukturboden | Regelmäßiges Muster aus sortiertem grobem und feinem Material | steinringe | 45 | auch: Frostmusterboden
+steinring | Steinring | Kreisförmiges Muster aus groben Steinen auf fast ebenem Boden (unter 2°) | steinringe | 46 | auch: Steinpolygon | nicht: strukturboden
+steinstreifen | Steinstreifen | Muster aus Steinen am Hang, die in Richtung des Gefälles gezogen sind | neigung | 48 | nicht: strukturboden
+solifluktion | Solifluktion | Langsames Fließen von wassergesättigtem Boden hangabwärts | solifluktion | 53 | nicht: gelifluktion
+gelifluktion | Gelifluktion | Fließen des Auftaubodens über gefrorenem Untergrund | solifluktion | 53 | wort: lat. gelare = gefrieren | nicht: solifluktion
+solifluktionslobus | Solifluktionslobus | Zungenförmiger Wulst am Hang, wo Pflanzen den fließenden Boden festhalten | solifluktion | 52
+periglaziale-lagen | Periglaziale Lagen | Kaltzeitliche Fließerden, die fast alle Hänge Mitteleuropas bedecken. In ihnen entstanden unsere Böden | lagen | 54 | auch: Deckschichten
+hauptlage | Hauptlage | Oberste Deckschicht, meist rund 50 cm, mit Löss und oft Laacher-See-Tephra | lagen | 55
+mittellage | Mittellage | Deckschicht mit Löss, nur an Unterhängen und in Mulden erhalten | lagen | 55
+basislage | Basislage | Unterste, älteste Deckschicht: dicht, steinreich, ohne Löss. Sie staut Sickerwasser | lagen | 55
+juengere-dryas | Jüngere Dryas | Letzter Kälterückfall vor 12.900 bis 11.700 Jahren | lagen | 55
+blockgletscher | Blockgletscher | Zungenförmiger Schuttkörper mit Eis im Inneren, der langsam kriecht. Wichtigster Anzeiger für Permafrost im Gebirge | blockgletscher | 58
+reliktischer-bg | Reliktischer Blockgletscher | Ehemals kriechender Schuttkörper ohne Eis. Er zeigt die frühere Untergrenze des Permafrosts | blockgletscher | 58
+thermokarst | Thermokarst | Eisreicher Permafrost taut, der Boden sackt ein. Beispiel: Batagaika-Krater | thermokarst | 62
+kippelement | Kippelement | Teil des Klimasystems, der sich ab einer Schwelle stark verändert, zum Beispiel der Permafrost | klima | 66
+`);
+//# sourceURL=content/begriffe/k08.js
+</script>
+<script>
+/* Fachbegriffe Kapitel 9 (Format: docs/INHALTE.md) */
+'use strict';
+Atlas.begriffe('k09', 'VL09', `
+verweildauer | Mittlere Verweildauer | Zeit, die Wasser im Durchschnitt in einem Speicher bleibt: im Fluss 12,5 Tage | speicher | 21
+wasserhaushalt | Wasserhaushaltsgleichung | N = V + Q + ΔS: Niederschlag ist Verdunstung plus Abfluss plus Speicheränderung | gleichung | 25
+infiltration | Infiltration | Eindringen von Niederschlag in den Boden | abflussbildung | 30
+oberflaechenabfluss | Oberflächenabfluss | Schnellste Art des Abflusses: Das Wasser kann nicht versickern und läuft über den Boden | abflussbildung | 30 | nicht: horton saturation direktabfluss
+interflow | Zwischenabfluss | Fließt oberflächennah im lockeren Oberboden, nur wenig verzögert | abflussbildung | 33 | auch: Interflow, Hangwasserabfluss
+direktabfluss | Direktabfluss | Summe aus Oberflächen- und Zwischenabfluss. Lässt den Fluss nach Regen schnell steigen | abflussbildung | 33 | auch: Quickflow
+basisabfluss | Basisabfluss | Oberflächennahes Grundwasser, das dem Fluss mit Tagen bis Wochen Verzögerung zufließt | abflussbildung | 35 | auch: Grundwasserabfluss
+vorfluter | Vorfluter | Gewässer, dem das Wasser aus der Umgebung zufließt | abflussbildung | 33
+horton | Horton-Abfluss | Es regnet stärker, als der Boden aufnehmen kann. Das Wasser läuft oben ab | oberflaeche | 30
+saturation | Sättigungsabfluss | Der Boden ist voll mit Wasser und nimmt nichts mehr auf. Jeder weitere Regen läuft oben ab | oberflaeche | 30 | auch: Saturation Overland Flow
+infiltrationskapazitaet | Infiltrationskapazität | Höchste Regenmenge pro Zeit, die der Boden aufnehmen kann | oberflaeche | 30
+rainsplash | Rainsplash | Aufprallende Regentropfen lösen Bodenteilchen und schleudern sie weg | oberflaeche | 31
+rauigkeit | Oberflächenrauigkeit | Bremst den Abfluss am Boden. Hängt von Bewuchs und Bodenbearbeitung ab | oberflaeche | 32
+einzugsgebiet | Einzugsgebiet | Fläche, deren Wasser in einen bestimmten Fluss gelangt | einzugsgebiet | 36
+wasserscheide | Wasserscheide | Grenze zwischen den Entwässerungsflächen zweier Flüsse | einzugsgebiet | 36
+aquifer | Aquifer | Durchlässige Schicht, die Grundwasser führt | einzugsgebiet | 53 | auch: Grundwasserleiter
+aquiclude | Aquiclude | Undurchlässige Schicht, zum Beispiel Ton | einzugsgebiet | 53 | auch: Grundwassernichtleiter
+grundwasserneubildung | Grundwasserneubildung | Sickerwasser erreicht die gesättigte Zone, sobald der Boden mehr enthält, als er halten kann | grundwasser | 35
+feldkapazitaet | Feldkapazität | Wassermenge, die ein Boden gegen die Schwerkraft halten kann | grundwasser | 35
+grundwasseroberflaeche | Grundwasseroberfläche | Grenze zwischen ungesättigter und gesättigter Zone | grundwasser | 41
+darcy | Darcy-Gesetz | Q = A · K · h / l: Fließen des Grundwassers nach Fläche, Durchlässigkeit, Druckhöhe und Fließlänge | darcy | 49
+permeabilitaet | Permeabilität | Durchlässigkeit des Gesteins für Wasser (K in m/s) | darcy | 49 | auch: hydraulische Leitfähigkeit
+filtergeschwindigkeit | Filtergeschwindigkeit | Grundwassermenge geteilt durch die durchflossene Fläche: Q / A | darcy | 49
+schichtquelle | Schichtquelle | Wasser tritt dort aus, wo eine durchlässige Schicht über einer stauenden liegt | quellen | 52
+verwerfungsquelle | Verwerfungsquelle | Wasser staut sich an einer Störung, an der der Aquifer auf dichtes Gestein trifft, und steigt auf | quellen | 53
+artesisch | Artesische Quelle | Grundwasser zwischen zwei dichten Schichten steht unter Druck und tritt von selbst aus | quellen | 54
+gespannt | Gespanntes Grundwasser | Zwischen zwei undurchlässigen Schichten eingeschlossen und deshalb unter Druck | quellen | 54 | nicht: artesisch
+geysir | Geysir | Heiße Quelle in einem Vulkangebiet, die Wasser ausstößt. Beispiel: Old Faithful | quellen | 58
+abfluss-q | Abfluss | Wasservolumen pro Zeit in einem Fließquerschnitt: Q = v · B · T | messung | 60 | still: ja
+gerinne | Gerinne | Bett, das ein fließendes Gewässer umschließt | messung | 61 | auch: Flussbett
+stromstrich | Stromstrich | Linie der höchsten Fließgeschwindigkeit in einem Fluss | messung | 61
+perennierend | perennierend | Führt das ganze Jahr Wasser | regime | 70
+periodisch | periodisch | Fällt jedes Jahr mindestens einen Monat trocken | regime | 70 | still: ja
+episodisch | episodisch | Führt nur nach seltenem Regen Wasser, wie ein Wadi | regime | 70
+ganglinie | Abflussganglinie | Kurve des Abflusses im Lauf der Zeit: die Antwort des Einzugsgebiets auf den Regen | ganglinie | 72
+abflusskurve | Abflusskurve | Beziehung, mit der man aus dem Wasserstand den Abfluss berechnet: Q = f(W) | ganglinie | 72
+gabelungsfaktor | Gabelungsfaktor | Maß für die Verzweigung eines Flussnetzes. Er beeinflusst die Form der Hochwasserwelle | form | 74
+konnektivitaet | Konnektivität | Grad der Verbindung zwischen Hängen, Bächen und Fluss. Ist sie hoch, steigt Hochwasser schnell | ahr | 82
+abflussregime | Abflussregime | Typisches, jedes Jahr wiederkehrendes Verhalten der Wasserführung eines Flusses | regime | 89
+parde | Pardé-Koeffizient | Mittlerer Monatsabfluss geteilt durch den mittleren Jahresabfluss | regime | 90 | auch: Abflusskoeffizient
+einfaches-regime | Einfaches Regime | Ein Maximum und ein Minimum der Wasserführung im Jahr | regime | 92
+komplexes-regime | Komplexes Regime | Mindestens zwei Maxima und Minima der Wasserführung im Jahr | regime | 92
+glaziales-regime | Glaziales Regime | Höchster Abfluss durch die Gletscherschmelze | regime | 93
+nivales-regime | Nivales Regime | Höchster Abfluss durch die Schneeschmelze | regime | 94
+ozeanisches-regime | Ozeanisches Regime | In immerfeuchten Gebieten: Das Verhältnis von Niederschlag und Verdunstung bestimmt den Jahresgang | regime | 96
+tropisches-regime | Tropisches Regime | Regen- und Trockenzeiten bestimmen den Jahresgang | regime | 96
+`);
+//# sourceURL=content/begriffe/k09.js
+</script>
+<script>
+/* Fachbegriffe Kapitel 10 (Format: docs/INHALTE.md) */
+'use strict';
+Atlas.begriffe('k10', 'VL10', `
+laminar | laminar | Die Stromlinien verlaufen parallel, die Schichten mischen sich nicht | stroemung | 35
+turbulent | turbulent | Das Wasser wird beim Fließen durchmischt. So fließen alle Flüsse | stroemung | 35
+reynolds | Reynolds-Zahl | Re = v · T / ν: unterscheidet ruhiges Schichtfließen (unter 500) von durchmischtem Fließen (über 2000) | stroemung | 37
+froude-zahl | Froude-Zahl | Fr = v / √(g · T): unterscheidet Strömen (unter 1) von Schießen (über 1) | froude | 42
+stroemen | Strömen | Das Wasser ist langsamer als seine Oberflächenwellen, sie laufen auch flussaufwärts | froude | 40 | still: ja
+schiessen | Schießen | Das Wasser ist schneller als seine Oberflächenwellen, sie werden stromab mitgerissen | froude | 40 | still: ja
+tiefenerosion | Tiefenerosion | Tieferlegung der Flusssohle | erosion | 45
+seitenerosion | Seitenerosion | Ufer werden unterschnitten, stürzen nach und weichen zurück | erosion | 45
+rueckschreitende | Rückschreitende Erosion | Abtragung arbeitet sich flussaufwärts vor, zum Beispiel ein wandernder Wasserfall | rueckschreitend | 46
+kolk | Kolk | Vom Wasser ausgehöhlte tiefe Stelle, zum Beispiel am Fuß eines Wasserfalls | rueckschreitend | 47 | auch: Pool
+schleppkraft | Schleppkraft | Kraft des Wassers auf die Sohle: τ = ρ · g · T · S | korn | 49 | auch: Sohlschubspannung
+kritische-schleppkraft | Kritische Schleppkraft | Schwelle, ab der sich ein Korn in Bewegung setzt | korn | 48
+belastungsverhaeltnis | Belastungsverhältnis | Sedimentlast geteilt durch Schleppkraft. Unter 1 wird erodiert, über 1 abgelagert | belastung | 50
+kompetenz | Erosionskompetenz | Sagt, welche Korngröße ein Fluss bewegen kann | belastung | 52
+kapazitaet | Kapazität | Sagt, wie viel Material ein Fluss bewegen kann | belastung | 52 | still: ja
+loesungsfracht | Lösungsfracht | Im Wasser gelöste Ionen, Moleküle und Atome | fracht | 54
+schwebfracht | Schwebfracht | Feine Teilchen, die die Turbulenz in Schwebe hält | fracht | 54 | auch: Suspension
+geschiebe | Geröll | Steine, die an der Gewässersohle gleiten und rollen | fracht | 54 | auch: Flussgeschiebe | still: ja
+schwimmfracht | Schwimmfracht | Treibt an der Wasseroberfläche, zum Beispiel Holz | fracht | 54
+schwemmfaecher | Schwemmfächer | Sanft geneigte, vorwiegend sandige Ablagerung am Talausgang | faecher | 59
+schotterfaecher | Schotterfächer | Sanft geneigte, vorwiegend kiesige Ablagerung am Talausgang | faecher | 59
+schwemmkegel | Schwemmkegel | Steil geneigte, vorwiegend sandige Ablagerung am Talausgang | faecher | 59
+schotterkegel | Schotterkegel | Steil geneigte, vorwiegend kiesige Ablagerung am Talausgang | faecher | 59
+delta | Delta | Anschwemmungsland an der Mündung: Der Fluss bringt mehr Sediment, als Wellen und Gezeiten wegräumen | delta | 64 | still: ja
+vogelfussdelta | Vogelfußdelta | Mündungsform, bei der die Arme wie Finger ins Meer wachsen. Beispiel: Mississippi | delta | 65 | auch: Fingerdelta
+aestuardelta | Ästuardelta | Mündungsform mit trichterförmig aufgeweiteten Armen. Beispiel: Rhein und Maas | delta | 65
+sinuositaet | Sinuosität | Flusslänge geteilt durch Tallänge | grundriss | 83
+braided | Verwilderter Fluss | Viele Arme zwischen kahlen Schotterbänken, viel Fracht, stark schwankender Abfluss | grundriss | 84 | auch: braided river
+anastomosierend | Anastomosierender Fluss | Mehrere Arme um stabile, bewachsene Inseln bei sehr geringem Gefälle | grundriss | 85
+prallhang | Prallhang | Steile Außenseite einer Flusskurve, hier wird erodiert | maeander | 74
+gleithang | Gleithang | Flache Innenseite einer Flusskurve, hier wird abgelagert | maeander | 74
+riffle | Riffle | Flache Stelle mit Schotter zwischen zwei Flusskurven | maeander | 74 | auch: Schwelle | still: ja
+umlaufberg | Umlaufberg | Vom Fluss umflossener Berg, nach dem Durchbruch des Mäanderhalses abgetrennt. Beispiel: Lauffen am Neckar | umlaufberg | 79
+altarm | Altarm | Verlassene Flussschlinge nach einem Mäanderdurchbruch | umlaufberg | 79
+talmaeander | Talmäander | Das ganze Tal macht die Schlingen mit. Beispiel: Main bei Würzburg | maeander | 82
+freie-maeander | Freie Mäander | Der Fluss pendelt in einer weiten Aue. Beispiel: Weser bei Nienburg | maeander | 82
+dendritisch | dendritisch | Flussnetz, das wie ein Baum verzweigt ist, typisch bei gleichmäßigem Untergrund | netze | 88
+spalierartig | spalierartig | Flussnetz in gefaltetem Gestein: lange Flüsse in den Mulden, kurze Zuflüsse quer dazu | netze | 88
+zentripetal | zentripetal | Flussnetz, das von allen Seiten in ein Becken läuft | netze | 88
+radial | radial | Flussnetz, das von einem Berg nach allen Seiten läuft | netze | 88 | still: ja
+strahler | Flussordnung nach Strahler | Die Zahl steigt nur, wenn zwei gleich hohe Flüsse zusammenkommen | ordnung | 90
+shreve | Flussordnung nach Shreve | Beim Zusammenfluss werden die Zahlen addiert | ordnung | 90
+klamm | Klamm | Tal mit senkrechten, teils überhängenden Wänden | talformen | 96
+kerbtal | Kerbtal | V-förmiges Tal: Tiefenerosion und Hangabtrag wirken zusammen | talformen | 98
+canyon | Canyon | Treppenförmiges Tal in waagrechten, unterschiedlich harten Schichten | talformen | 99
+sohlental | Sohlental | Tal mit breitem, flachem Boden aus Sediment | talformen | 101
+muldental | Muldental | Tal mit sanften Hängen ohne deutliche Kante | talformen | 102
+antezedent | Antezedentes Durchbruchstal | Der Fluss ist älter als das Gebirge und schneidet sich ein, während es sich hebt. Beispiel: Mittelrhein | antezedent | 107
+epigenetisch | Epigenetisches Durchbruchstal | Der Fluss trifft beim Einschneiden auf einen verborgenen harten Rücken. Beispiel: Donau bei Kelheim | epigenetisch | 109
+erosionsbasis | Erosionsbasis | Tiefste Höhe, bis zu der ein Fluss sich einschneiden kann. Endgültig ist das der Meeresspiegel | profil | 112
+ausgleichsgefaelle | Ausgleichsgefälle | Längsprofil, auf das ein Fluss hinarbeitet: oben steil, unten flach | profil | 113
+anzapfung-begriff | Flussanzapfung | Ein Fluss erodiert rückwärts in ein fremdes Tal und lenkt dessen Wasser um | anzapfung | 120
+felssohlenterrasse | Felssohlenterrasse | Alter Talboden im Fels mit höchstens dünner Schotterdecke | felsterrasse | 122
+aufschuettungsterrasse | Aufschüttungsterrasse | Alter Talboden aus mächtigem Schotter, in den sich der Fluss später eingeschnitten hat | schotterterrasse | 124
+hauptterrasse | Hauptterrasse | Hoch gelegene, breite und alte Flussterrasse am Rhein | rhein | 130
+niederterrasse | Niederterrasse | Jüngste Flussterrasse, nur wenig über dem Fluss | rhein | 130
+terrassenkreuzung | Terrassenkreuzung | Übergang vom Hebungs- zum Senkungsgebiet: Ab hier liegen die alten Schotter unter den jungen | kreuzung | 133
+`);
+//# sourceURL=content/begriffe/k10.js
+</script>
+<script>
+/* Fachbegriffe Kapitel 11 (Format: docs/INHALTE.md) */
+'use strict';
+Atlas.begriffe('k11', 'VL11', `
+kueste | Küste | Übergangsbereich zwischen Land und Meer | begriff | 21 | still: ja
+litorale-prozesse | Litorale Prozesse | Erosion, Transport und Ablagerung durch Wellen und Strömungen des Meeres | begriff | 21
+transgression | Transgression | Das Meer dringt gegen das Land vor | meeresspiegel | 34
+regression | Regression | Das Meer zieht sich vom Land zurück | meeresspiegel | 34
+doggerland | Doggerland | Heute überflutetes Land in der Nordsee, das in der letzten Kaltzeit trocken lag | doggerland | 32
+tidenhub | Tidenhub | Höhenunterschied zwischen Hoch- und Niedrigwasser | tiden | 37
+springtide | Springtide | Besonders starke Gezeiten, wenn Sonne, Mond und Erde in einer Linie stehen | springtide | 36
+nipptide | Nipptide | Besonders schwache Gezeiten, wenn Sonne und Mond im rechten Winkel zur Erde stehen | springtide | 36
+orbitalbewegung | Orbitalbewegung | Das Wasser einer Welle kreist fast auf der Stelle, nur die Energie wandert weiter | wellen | 39
+wellenbasis | Wellenbasis | Tiefe der halben Wellenlänge. Darunter bewegt sich fast nichts mehr | wellen | 45
+wellenperiode | Periode T | Zeit zwischen zwei Wellenkämmen | wellen | 45 | auch: Wellenperiode | still: ja
+duenung | Dünung | Wellen im tiefen Wasser, die den Grund noch nicht berühren | brandung | 46
+schwall | Schwall | Wasser, das nach dem Brechen den Strand hinaufläuft | brandung | 43 | still: ja
+schwallbrecher | Schwallbrecher | Niedrige Welle, die an einem flachen Strand langsam ausschäumt | brecher | 47
+sturzbrecher | Sturzbrecher | Welle, deren Kamm über einer steileren Schorre im Bogen nach vorn stürzt | brecher | 48
+reflexionsbrecher | Reflexionsbrecher | Welle, die gegen Felsen oder Kaimauern prallt | brecher | 49
+schorre | Schorre | Bereich, der ständig unter bewegtem Wasser liegt, bis zum mittleren Niedrigwasser | flachkueste | 51
+barre | Barre | Rücken aus Sand und Kies unter Wasser, parallel zum Strand | flachkueste | 53 | auch: Riff | still: ja
+strand | Strand | Bereich vom mittleren Niedrigwasser bis zur höchsten Hochwasserlinie | flachkueste | 53 | still: ja
+strandwall | Strandwall | Wall aus grobem Material, das der Rücksog nicht mehr mitnehmen kann | flachkueste | 53
+litorale-serie | Litorale Serie | Typische Abfolge der Formen an einer Küste, von der Schorre bis zur Düne oder zum Kliff | flachkueste | 64
+refraktion | Wellenrefraktion | Wellen ändern im flachen Wasser ihre Richtung und schwenken parallel zur Küste ein | refraktion | 54
+ausgleichskueste | Ausgleichsküste | Gerader Küstenverlauf: Vorsprünge sind abgetragen, Buchten aufgefüllt oder abgeschnürt | refraktion | 57
+strandversatz | Strandversatz | Wellen laufen schräg auf und gerade zurück: Der Sand wandert im Zickzack die Küste entlang | strandversatz | 56
+haken | Haken | Sandzunge, die an einem Küstenvorsprung ins Wasser wächst | nehrung | 84 | still: ja
+nehrung | Nehrung | Langer, schmaler Sandstreifen, der eine Bucht fast abschließt | nehrung | 58
+haff | Haff | Bucht hinter einem Sandstreifen, fast vom Meer getrennt | nehrung | 84 | auch: Lagune
+strandsee | Strandsee | Ganz vom Meer abgeschnürte ehemalige Bucht | nehrung | 58
+kliffhang | Kliffhang | Steile Felswand am Meer, die immer wieder nachbricht | steilkueste | 61 | auch: Kliff
+brandungshohlkehle | Brandungshohlkehle | Von den Wellen ausgehöhlter Fuß der Steilwand | steilkueste | 62
+kliffhalde | Kliffhalde | Abgestürztes Material am Fuß der Steilwand | steilkueste | 63
+abrasionsplattform | Abrasionsplattform | Flache Felsfläche vor dem Kliff, die mit seinem Rückzug breiter wird | steilkueste | 61
+abrasion-kueste | Marine Abrasion | Abschleifen des Felsens durch Brandung und mitgeführtes Geröll | steilkueste | 60
+vorgerueckt | Vorgerückte Küste | Hauptgruppe nach Valentin: Landgewinn, die Küste wächst zum Meer hin | valentin | 70
+zurueckgewichen | Zurückgewichene Küste | Hauptgruppe nach Valentin: Landverlust, das Meer dringt vor | valentin | 70
+mangrovenkueste | Mangrovenküste | Von Pflanzen aufgebaut (phytogen) | gewinn | 79
+korallenkueste | Korallenküste | Von Tieren aufgebaut (zoogen) | gewinn | 79
+wattkueste | Wattküste | Entsteht bei starken Gezeiten, mit Prielen, Inseln und Ästuaren. Beispiel: Ostfriesland | gewinn | 85
+priel | Priel | Rinne im Watt, durch die das Wasser bei Ebbe und Flut fließt | gewinn | 85
+fjordkueste | Fjordküste | Überflutetes Trogtal eines Gletschers. Beispiel: Norwegen | verlust | 102
+schaerenkueste | Schärenküste | Überflutete, vom Eis rundgeschliffene Felsbuckel. Beispiel: Finnland | verlust | 103
+foerdenkueste | Fördenküste | Ehemalige Schmelzwasserrinnen unter dem Eis, heute überflutet. Beispiel: Schleswig-Holstein | verlust | 104
+boddenkueste | Boddenküste | Überflutete Grundmoränenlandschaft. Beispiel: Fischland-Darß-Zingst | verlust | 105
+riaskueste | Riasküste | Überflutete Flusstäler. Beispiele: Galicien, Sydney | verlust | 108
+thermoabrasion | Thermoabrasionsküste | Dauernd gefrorener Boden taut am Meer und wird von den Wellen abgetragen. Beispiel: Alaska | verlust | 114
+bioerosion | Bioerosionsküste | Lebewesen wie Seeigel und Muscheln zerstören das Gestein | verlust | 117
+eiskliff | Eiskliffküste | Steilwand aus Gletschereis am Wasser. Beispiel: Patagonien | verlust | 115
+`);
+//# sourceURL=content/begriffe/k11.js
+</script>
+<script>
+/* Fachbegriffe Kapitel 12 (Format: docs/INHALTE.md) */
+'use strict';
+Atlas.begriffe('k12', 'VL12', `
+gletscher | Gletscher | Große Eismasse aus festem Niederschlag, die sich dem Gefälle folgend bewegt | eis | 11 | still: ja
+glaziologie | Glaziologie | Wissenschaft vom Gletschereis selbst | eis | 6 | nicht: glazialgeomorphologie
+glazialgeomorphologie | Glazialgeomorphologie | Untersucht die Landformen, die Gletscher geschaffen haben | eis | 6
+firn | Firn | Durch Schmelzen, Gefrieren und Verdichten umgewandelter Altschnee, Vorstufe des Gletschereises | eis | 11
+naehrgebiet | Nährgebiet | Oberer Teil des Gletschers: Es fällt mehr Schnee, als verloren geht | aufbau | 11 | auch: Akkumulationsgebiet
+zehrgebiet | Zehrgebiet | Unterer Teil des Gletschers: Es geht mehr Eis verloren, als dazukommt | aufbau | 11 | auch: Ablationsgebiet
+gleichgewichtslinie | Gleichgewichtslinie | Grenze auf dem Gletscher, an der Gewinn und Verlust gleich groß sind | aufbau | 11
+ablation | Ablation | Verlust von Eis durch Abschmelzen und Sublimation | aufbau | 11
+klimat-schneegrenze | Klimatische Schneegrenze | Höhe, ab der im langjährigen Mittel mehr Schnee fällt, als schmilzt | schneegrenze | 10 | auch: Firnlinie
+temp-schneegrenze | Temporäre Schneegrenze | Untergrenze des Schnees an einem bestimmten Tag oder in einem Jahr | schneegrenze | 10
+basales-gleiten | Basales Gleiten | Das Eis rutscht auf einem Wasserfilm über den Untergrund | bewegung | 23
+interne-deformation | Interne Deformation | Bewegung durch Verformung im Inneren des Eises | bewegung | 23
+warmbasal | Warmbasaler Gletscher | Gleitet an der Basis und verformt sich im Inneren | bewegung | 23 | auch: temperierter Gletscher
+kaltbasal | Kaltbasaler Gletscher | Am Untergrund festgefroren, bewegt sich nur durch Verformung im Inneren | bewegung | 23 | auch: polarer Gletscher
+polybasal | Polybasaler Gletscher | Mischform, teils am Grund festgefroren, teils gleitend, meist subpolar | bewegung | 23
+querspalte | Querspalte | Riss quer zum Gletscher, wo das Eis schneller wird, etwa über einer Stufe | spalten | 26
+laengsspalte | Längsspalte | Riss in Fließrichtung, wo sich die Zunge seitlich ausbreitet | spalten | 26
+eisschild | Eisschild | Eismasse, die ganze Kontinente begräbt. Beispiel: Antarktis | typen | 31 | auch: Inlandeis
+eiskappe | Eiskappe | Eis auf einer Hochfläche, kleiner als ein Inlandeis. Beispiel: Vatnajökull | typen | 33 | auch: Plateaugletscher
+eisstromnetz | Eisstromnetz | Viele zusammenhängende Talgletscher, aus denen nur Gipfel ragen. Beispiel: Spitzbergen | typen | 42
+piedmontgletscher | Piedmontgletscher | Tritt aus dem Gebirge aus und breitet sich im flachen Vorland aus. Beispiel: Malaspina | typen | 46 | auch: Vorlandgletscher
+nunatak | Nunatak | Berggipfel, der aus einer Eisfläche herausragt | typen | 49
+kar | Kar | Halbrunde Felsmulde mit steiler Rückwand, von einem kleinen Gletscher ausgeschürft | kar | 36
+bergschrund | Bergschrund | Spalte zwischen Gletschereis und Felswand | kar | 36
+exaration | Exaration | Abtrag an der Gletscherstirn: Lockermaterial wird ausgeschürft und zusammengeschoben | erosion | 50 | wort: lat. exarare = auspflügen
+detersion | Detersion | Das Eis schleift und poliert den Fels mit mitgeführten Steinen | erosion | 51 | auch: Gletscherschliff
+detraktion | Detraktion | Das Eis bricht gelockerte Stücke aus dem Fels heraus | erosion | 52 | auch: Quarrying
+rundhoecker | Rundhöcker | Felsbuckel, vorn vom Eis glatt geschliffen, hinten rau herausgebrochen | erosion | 63
+gletscherschrammen | Gletscherschrammen | Kratzer im Fels durch Steine an der Unterseite des Eises. Sie zeigen die Fließrichtung | erosion | 63 | auch: Gletschergekritze
+gletschermilch | Gletschermilch | Grünlich-weiß trübes Schmelzwasser durch feinsten Gesteinsabrieb | erosion | 63
+trogtal | Trogtal | U-förmiges Tal, von einem Gletscher ausgeschürft | trog | 56
+fjord | Fjord | Vom Meer überflutetes Gletschertal | trog | 58
+schliffgrenze | Schliffgrenze | Obergrenze des vom Eis geglätteten Felses im Tal | trog | 59
+haengetal | Hängetal | Seitental, das hoch über dem Haupttal mündet, oft mit Wasserfall | trog | 59
+karling | Karling | Spitzer Gipfel, von mehreren Seiten durch kleine Gletscher angefressen. Beispiel: Matterhorn | gebirge | 62 | auch: Horn
+supraglazial | supraglazial | Auf dem Gletscher | schutt | 64
+englazial | englazial | Im Gletscher eingeschlossen | schutt | 64
+subglazial | subglazial | Unter dem Gletscher | schutt | 64
+moraene | Moräne | Vom Gletscher mitgeführter oder abgelagerter Schutt, auch die daraus entstandene Form | moraenen | 65
+endmoraene | Endmoräne | Wall vor der Gletscherfront. Er zeigt, wie weit das Eis reichte | moraenen | 67
+grundmoraene | Grundmoräne | Unter dem Eis abgelagerter Schutt, bildet eine wellige Landschaft | moraenen | 63
+mittelmoraene | Mittelmoräne | Schuttstreifen, wo zwei Gletscher zusammenfließen | moraenen | 66
+glof | GLOF | Plötzlicher Ausbruch eines Gletschersees | glof | 70 | auch: Glacial Lake Outburst Flood
+glazifluvial | glazifluvial | Durch das Schmelzwasser eines Gletschers geformt | os | 50
+os | Os | Dammartiger Rücken aus Schmelzwasserablagerungen, in Rinnen auf oder unter dem Eis entstanden | os | 83 | auch: Esker (Mehrzahl: Oser)
+kames | Kames | Hügel aus geschichtetem Sand und Kies, in Hohlformen zwischen zerfallendem Eis abgelagert | kames | 84
+toteis | Toteis | Eis, das keine Verbindung mehr zum Gletscher hat und sich nicht bewegt | soll | 89
+soll | Soll | Runde Hohlform, die nach dem Schmelzen eines verschütteten Eisblocks bleibt | soll | 89 | auch: Toteisloch (Mehrzahl: Sölle) | still: ja
+drumlin | Drumlin | Stromlinienförmiger Hügel in Fließrichtung des Eises: vorn steil, hinten sanft | drumlin | 86
+glaziale-serie | Glaziale Serie | Typische Abfolge der Formen am Rand einer Vereisung | serienord | 91
+sander | Sander | Sand- und Kiesfläche vor der Endmoräne, vom Schmelzwasser abgelagert | serienord | 80
+urstromtal | Urstromtal | Breites Tal, das in Norddeutschland das Schmelzwasser am Eisrand entlang abführte | serienord | 93
+zungenbecken | Zungenbecken | Vom Vorlandgletscher ausgeschürfte Hohlform, heute oft ein See | seriesued | 92
+mis | Marine Isotopenstadien | Abschnitte der Klimageschichte aus Tiefseesedimenten: gerade Zahl kalt, ungerade warm | kurve | 98 | auch: MIS
+jungmoraene | Jungmoränenlandschaft | Frische Formen der letzten Kaltzeit (Weichsel) mit vielen Hügeln und Seen | jungalt | 107
+altmoraene | Altmoränenlandschaft | Stärker abgetragene, flachere Formen aus Saale und Elster | jungalt | 107
+`);
+//# sourceURL=content/begriffe/k12.js
+</script>
+<script>
+/* Fachbegriffe Kapitel 13 (Format: docs/INHALTE.md) */
+'use strict';
+Atlas.begriffe('k13', 'VL13', `
+aeolisch | äolisch | Durch den Wind bedingt | wuesten | 5
+suspension-wind | Suspension (Wind) | Feiner Staub schwebt in der Luft, unter 20 µm sehr lange und weit | transport | 20
+saltation | Saltation | Sandkörner springen in Bögen: wichtigster Prozess beim Aufbau von Dünen | transport | 22
+reptation | Reptation | Grobe Körner rollen und kriechen, angestoßen von aufprallenden Körnern | transport | 23
+erg | Erg | Großes Dünenmeer | typen | 13 | wort: arabisch
+hamada | Hamada | Fels- und Steinwüste aus kantigem Schutt, rund 70 % der Sahara | typen | 50
+serir | Serir | Kieswüste mit oft gut gerundeten Steinen | typen | 13
+abrasion-wind | Korrasion | Windbewegte Sandkörner schleifen das Gestein | erosion | 36 | auch: Windschliff, äolische Abrasion
+deflation | Deflation | Der Wind bläst lockeres Feinmaterial aus | erosion | 45
+windkanter | Windkanter | Einzelner Stein, vom Sand zu Flächen und scharfen Kanten geschliffen | erosion | 36
+pilzfelsen | Pilzfelsen | Unten vom springenden Sand dünn geschliffen, oben bleibt eine Kappe | erosion | 37
+yardang | Yardang | Stromlinienförmiger, vom Wind geschliffener Rücken, oft in alten Seesedimenten | erosion | 39 | wort: uigurisch yar = Sandwand
+deflationswanne | Deflationswanne | Vom Wind ausgeblasene Mulde ohne Abfluss | erosion | 51
+wuestenpflaster | Wüstenpflaster | Fast geschlossene Decke aus Steinen, darunter oft Feinmaterial | pflaster1 | 44
+wuestenlack | Wüstenlack | Dunkler, glänzender Überzug auf Steinen aus Tonmineralen, Mangan- und Eisenoxiden | pflaster2 | 49 | auch: Desert varnish
+windrippel | Windrippel | Kleinste Ablagerungsform des Windes, quer zu seiner Richtung | rippel | 56
+duene | Düne | Vom Wind aufgehäufter Sandhügel | duene | 53 | still: ja
+luv | Luv | Die dem Wind zugewandte Seite | duene | 62
+lee | Lee | Die vom Wind abgewandte Seite | duene | 62
+barchan | Barchan | Sichelförmige Düne, deren Spitzen mit dem Wind zeigen. Braucht mäßig Sand und kahlen Untergrund | frei | 62
+transversalduene | Transversaldüne | Düne mit Kamm quer zum Wind, bei viel Sand und konstanter Windrichtung | frei | 71 | auch: Querdüne
+akle | Aklé | Gewellte, kleinere Düne quer zu jahreszeitlich wechselnden Winden | frei | 73 | nicht: transversalduene
+longitudinalduene | Longitudinaldüne | Düne mit Kamm längs zum Wind, von meist zwei Windrichtungen zusammengefegt | frei | 75 | auch: Längsdüne
+seif | Seif | Kleine, nur wenige Meter hohe Längsdüne | frei | 75 | wort: arabisch Seif = Schwert | nicht: longitudinalduene
+sternduene | Sterndüne | Sehr hohe Düne mit mehreren Armen bei wechselnden Windrichtungen | frei | 89
+kupste | Kupste | Sandhaufen, der sich an einer Pflanze sammelt | gebunden | 78 | auch: Nebka
+sandrampe | Sandrampe | An einen Berghang gewehter Sand | gebunden | 80
+leeduene | Leedüne | Langgestreckte Ablagerung im Windschatten eines Hindernisses | gebunden | 84
+parabelduene | Parabeldüne | Düne, deren von Pflanzen festgehaltene Arme gegen den Wind zeigen | vergleich | 82
+draa | Draa | Riesige Düne, bis 450 m hoch, oft schon im Pleistozän entstanden | groesse | 54 und 88 | auch: Megadüne
+flugsand | Flugsand | In der Kaltzeit aus Flussbetten ausgeblasener Sand, nah am Fluss abgelagert. Beispiel: Hubland | franken | 97
+loess | Löss | Vom Wind abgelagerter Schluff, meist ungeschichtet, porös und kalkhaltig | loess | 113
+palaeoboden | Paläoboden | Alter Boden zwischen zwei Lösslagen. Er zeigt eine Warmzeit an | archiv | 132 | auch: fossiler Boden
+loessplateau | Chinesisches Lössplateau | Bis 350 m mächtiges Klimaarchiv, das das ganze Quartär umfasst | china | 128
+`);
+//# sourceURL=content/begriffe/k13.js
+</script>
+<script>
+/* Fachbegriffe Kapitel 16 (Format: docs/INHALTE.md) */
+'use strict';
+Atlas.begriffe('k16', 'VL16', `
+karst | Karst | Formen und Landschaften durch Lösung von Gestein und Abfuhr des Gelösten, vor allem in Kalk | grundlagen | 4 | wort: slowenisch Kras, eine Kalkhochfläche
+wasserwegsamkeit | Wasserwegsamkeit | Durchlässigkeit für Wasser, zum Beispiel durch Klüfte | grundlagen | 4
+kohlensaeureverwitterung | Kohlensäureverwitterung | CO₂-haltiges Wasser löst Kalk: CaCO₃ + H₂CO₃ ↔ Ca(HCO₃)₂ | loesung | 10 | auch: Carbonatisierung
+karren | Karren | Kleine Lösungsformen an der Gesteinsoberfläche, Zentimeter bis Meter groß | karren | 17
+lochkarren | Lochkarren | Rundliche Löcher im Fels, in denen Regenwasser stehen bleibt | karren | 17
+rillenkarren | Rillenkarren | Parallele Rinnen von einigen Zentimetern auf geneigtem, kluftfreiem Fels | karren | 18
+kluftkarren | Kluftkarren | Tiefe Spalten, die Wasser entlang von Rissen im Fels geweitet hat | karren | 22
+trockental | Trockental | Von einem Bach geschaffen, heute ohne Gerinne. Beispiel: Oberes Dürrbachtal | trockental | 24
+karstquelle | Karstquelle | Starker, gebündelter Austritt von unterirdisch abgeführtem Wasser. Beispiel: Blaubeuren | system | 25
+doline | Doline | Geschlossene, fast kreisrunde Hohlform, wenige bis Hunderte Meter groß | loesungsdoline | 29
+loesungsdoline | Lösungsdoline | Trichter, der durch Lösung von oben entsteht, meist an Kluftkreuzungen | loesungsdoline | 30
+einsturzdoline | Einsturzdoline | Entsteht, wenn eine Höhlendecke zusammenbricht | einsturz | 33
+erdfall | Erdfall | Eine Höhle bricht ein und mit ihr das nicht lösliche Gestein darüber | erdfall | 35
+uvala | Uvala | Längliche Hohlform aus mehreren zusammengewachsenen Dolinen | hohlformen | 38
+polje | Polje | Große, geschlossene Hohlform mit ebenem Boden, oft mehrere Kilometer groß | polje | 39
+ponor | Ponor | Schluckloch, in dem ein Bach im Untergrund verschwindet | polje | 39
+hum | Hum | Einzelner Restberg aus Kalk in einer großen ebenen Senke | polje | 42
+karstrandebene | Karstrandebene | Ebene am Rand des löslichen Gesteins, bedeckt mit Verwitterungsrückständen | poljebildung | 41
+vollformenkarst | Tropischer Karst | Geprägt durch große, über die Umgebung ragende Vollformen, bei besonders starker chemischer Verwitterung | tropen | 44 | auch: Vollformenkarst
+cockpit | Cockpit | Tropische Hohlform mit ausgeweitetem, flachem Boden und nach innen vorgewölbten Hängen | tropen | 52
+turmkarst | Turmkarst | Einzelne steile Felstürme mit weiten Flächen dazwischen. Beispiel: Yunnan | tropen | 53 | nicht: vollformenkarst
+sinter | Sinter | Kalk, der aus Wasser ausgefallen ist | sinter | 60
+sinterterrassen | Sinterterrassen | Treppenförmig übereinander liegende Becken aus ausgefälltem Kalk | sinter | 60
+stalaktit | Stalaktit | Tropfstein, der von der Höhlendecke hängt | tropfstein | 76
+stalagmit | Stalagmit | Tropfstein, der vom Höhlenboden nach oben wächst | tropfstein | 76
+vados | Vadose Zone | Bereich im Karst, der nicht mit Wasser gesättigt ist | zonen | 82
+phreatisch | Phreatische Zone | Bereich im Karst, der dauernd mit Wasser gesättigt ist | zonen | 82
+hochwasserzone | Hochwasserzone | Bereich im Karst, der nur zeitweise gesättigt ist | zonen | 77 | auch: epiphreatische Zone
+mischungskorrosion | Mischungskorrosion | Zwei kalkgesättigte Wässer mischen sich und können danach wieder Kalk lösen | mischung | 79
+kalkaggressiv | kalkaggressiv | An Kalk untersättigt. Das Wasser kann noch Kalk lösen | mischung | 80
+kluftgrundwasserleiter | Kluftgrundwasserleiter | Führt Wasser in Rissen. Schmutz erreicht die Quellen in wenigen Stunden | zell | 98
+flurabstand | Flurabstand | Abstand zwischen Geländeoberfläche und Grundwasser | zell | 98
+meghalayum | Meghalayum | Spätes Holozän seit 4.250 Jahren, festgelegt an einem Tropfstein aus Indien | archiv | 101 | auch: Meghalayan
+pseudokarst | Pseudokarst | Lösungsformen in anderen Gesteinen als Karbonat, viel schwächer ausgeprägt | silikat | 69 | nicht: silikatkarst
+silikatkarst | Silikatkarst | Lösungsformen in Granit und Sandstein, am stärksten in den feuchten Tropen und Subtropen | silikat | 69 | nicht: pseudokarst
+`);
+//# sourceURL=content/begriffe/k16.js
 </script>
 <script>
 /* Kapitel 1: Einführung in die Geomorphologie (VL01). Seitenangaben = Seite der PDF-Datei. */
@@ -2955,7 +3718,7 @@ Im Bild: orange = mittelozeanische Rücken, blau = Subduktion und Kollision, dun
 Island ragt als Stück des Mittelatlantischen Rückens über den Meeresspiegel.`,
       fragen: [
         { id: 'k04-08', typ: 'offen', wichtig: 2, frage: 'Wie beweist das **Magnetstreifenmuster** das Sea-floor Spreading?', antwort: 'Am Rücken erstarrt ständig neue Kruste und speichert die Richtung des Erdmagnetfelds. Da sich das Feld immer wieder umpolt, entstehen normal und invers magnetisierte Streifen. Sie liegen spiegelbildlich zu beiden Seiten des Rückens und werden nach außen älter.', kernpunkte: ['Neue Kruste speichert das Magnetfeld', 'Magnetfeld polt sich um', 'Streifen symmetrisch zum Rücken', 'Alter nimmt nach außen zu'], quelle: 'VL04, S. 53–54' },
-        { id: 'k04-09', typ: 'mc', frage: 'Wo liegt der jüngste Meeresboden?', optionen: [{ t: 'Im Zentrum der mittelozeanischen Rücken', r: true }, { t: 'An den Küsten der Kontinente', warum: 'Dort ist der Ozeanboden eines Meeres wie des Atlantiks am ältesten.' }, { t: 'In den Tiefseerinnen' }, { t: 'Überall ist er gleich alt' }], quelle: 'VL04, S. 52' },
+        { id: 'k04-09', typ: 'mc', frage: 'Wo liegt der jüngste Meeresboden?', optionen: [{ t: 'Im Zentrum der mittelozeanischen Rücken', r: true }, { t: 'An den Küsten der Kontinente', warum: 'Dort ist der Ozeanboden eines Meeres wie des Atlantiks am ältesten.' }, { t: 'In den Tiefseerinnen vor den Kontinenten', warum: 'Dort taucht alter, kalter Meeresboden ab.' }, { t: 'Nirgends, er ist überall gleich alt' }], quelle: 'VL04, S. 52' },
       ] },
     { id: 'graben', titel: 'Divergenz im Kontinent', figur: 'grabenbruch',
       text: `Reißt ein Kontinent, entsteht ein **Grabenbruch** (Rift) mit Grabensenken, Vulkanismus und Erdbeben.
@@ -3039,7 +3802,7 @@ In etwa 250 Mio. Jahren könnte so der nächste Superkontinent entstehen: *Panga
 - **Mond**: nein
 - **Europa** (Jupitermond): vermutlich **Eistektonik**. Die Sonde *Europa Clipper* soll 2030 ankommen.`,
       fragen: [
-        { id: 'k04-29', typ: 'mc', frage: 'Warum gibt es auf dem **Mars** keine Plattentektonik?', optionen: [{ t: 'Er ist zu klein und schneller abgekühlt', r: true }, { t: 'Er hat keine Vulkane', warum: 'Doch: Olympus Mons ist ein riesiger Schildvulkan.' }, { t: 'Er besteht nur aus Eis' }, { t: 'Er ist zu heiß' }], quelle: 'VL04, S. 115' },
+        { id: 'k04-29', typ: 'mc', frage: 'Warum gibt es auf dem **Mars** keine Plattentektonik?', optionen: [{ t: 'Er ist zu klein und schneller abgekühlt', r: true }, { t: 'Er hat nie Vulkane und Lava besessen', warum: 'Doch: Olympus Mons ist ein riesiger Schildvulkan.' }, { t: 'Er besteht fast nur aus Wassereis' }, { t: 'Er ist zu groß und noch zu heiß' }], quelle: 'VL04, S. 115' },
       ] },
   ],
 });
@@ -3676,7 +4439,7 @@ Sandsteine: **Arkose** (über 25 % Feldspat), **Quarzsandstein** (fast nur Quarz
         { id: 'k06-22', typ: 'reihe', wichtig: 3, frage: 'Ordne nach der Korngröße, das Feinste zuerst.', schritte: ['Ton', 'Schluff', 'Sand', 'Kies', 'Steine und Blöcke'], quelle: 'VL06, S. 108' },
         { id: 'k06-23', typ: 'offen', wichtig: 3, frage: 'Nenne die Korngrößenklassen der klastischen Sedimente mit ihren Grenzwerten.', antwort: 'Ton: unter 2 µm. Schluff (Silt): 2 bis 63 µm. Sand: 63 µm bis 2 mm. Kies: 2 bis 63 mm. Steine und Blöcke: über 63 mm.', kernpunkte: ['Ton unter 2 µm', 'Schluff 2–63 µm', 'Sand 63 µm–2 mm', 'Kies 2–63 mm', 'Steine und Blöcke über 63 mm'], quelle: 'VL06, S. 108' },
         { id: 'k06-24', typ: 'zahl', frage: 'Bei welcher Korngröße liegt die Grenze zwischen Sand und Kies?', loesung: 2, einheit: 'mm', quelle: 'VL06, S. 108' },
-        { id: 'k06-25', typ: 'mc', frage: 'Was ist eine **Brekzie**?', optionen: [{ t: 'Verfestigtes grobes Material mit eckigen Bruchstücken', r: true }, { t: 'Verfestigter gerundeter Kies', warum: 'Das ist ein Konglomerat.' }, { t: 'Lockerer eckiger Schutt', warum: 'Eine Brekzie ist verfestigt.' }, { t: 'Ein Sandstein mit viel Feldspat', warum: 'Das ist eine Arkose.' }], quelle: 'VL06, S. 112' },
+        { id: 'k06-25', typ: 'mc', frage: 'Was ist eine **Brekzie**?', optionen: [{ t: 'Verfestigtes grobes Material mit eckigen Bruchstücken', r: true }, { t: 'Verfestigtes grobes Material mit runden Kieseln', warum: 'Das ist ein Konglomerat.' }, { t: 'Lockerer, nicht verfestigter eckiger Schutt', warum: 'Eine Brekzie ist verfestigt.' }, { t: 'Ein Sandstein mit mehr als 25 % Feldspat', warum: 'Das ist eine Arkose.' }], quelle: 'VL06, S. 112' },
       ] },
     { id: 'diagenese', titel: 'Diagenese', figur: 'diagenese',
       text: `==Diagenese== fasst alle chemischen und physikalischen Vorgänge zusammen, die ein Lockersediment in festes Gestein verwandeln. Zwei Schritte: **Kompaktion** und **Zementation**.`,
@@ -4006,7 +4769,7 @@ Gesenkt wird sie durch **Verwitterung, Porenwasser** sowie **Formveränderungen 
       fragen: [
         { id: 'k07-04', typ: 'offen', wichtig: 3, frage: 'Skizziere die Kräfte, die an einem Hang auf einen Block wirken, und erkläre, wann er sich bewegt.', bildLoesung: 'hang-kraefte', antwort: 'Die Schwerkraft g wirkt senkrecht nach unten. Sie zerlegt sich in die hangparallele Scherspannung τ = m·g·sin α und die senkrecht zum Hang wirkende Normalspannung σ = m·g·cos α. Mit der Hangneigung steigt τ, σ sinkt. Der Block bewegt sich, wenn die Scherspannung die Scherfestigkeit überschreitet.', kernpunkte: ['Schwerkraft senkrecht nach unten', 'Scherspannung τ hangparallel (sin α)', 'Normalspannung σ senkrecht zum Hang (cos α)', 'Bewegung bei Scherspannung > Scherfestigkeit'], quelle: 'VL07, S. 17 und 19' },
         { id: 'k07-05', typ: 'offen', wichtig: 3, frage: 'Wovon hängt die **Scherfestigkeit** ab und was setzt sie herab?', antwort: 'Sie hängt ab von innerer Reibung, effektiver Normalspannung und Kohäsion. Herabgesetzt wird sie durch Verwitterung, Porenwasser sowie Formveränderungen und Brüche.', kernpunkte: ['Innere Reibung', 'Normalspannung', 'Kohäsion', 'Gesenkt durch Verwitterung und Porenwasser', 'Gesenkt durch Verformung und Brüche'], quelle: 'VL07, S. 19' },
-        { id: 'k07-06', typ: 'mc', frage: 'Was passiert, wenn ein Hang steiler wird?', optionen: [{ t: 'Die Scherspannung steigt, die Normalspannung sinkt', r: true }, { t: 'Beide steigen', warum: 'σ = m·g·cos α wird mit der Neigung kleiner.' }, { t: 'Beide sinken' }, { t: 'Die Schwerkraft nimmt zu', warum: 'g bleibt gleich, nur die Aufteilung ändert sich.' }], quelle: 'VL07, S. 17' },
+        { id: 'k07-06', typ: 'mc', frage: 'Was passiert, wenn ein Hang steiler wird?', optionen: [{ t: 'Die Scherspannung steigt, die Normalspannung sinkt', r: true }, { t: 'Scherspannung und Normalspannung steigen', warum: 'σ = m·g·cos α wird mit der Neigung kleiner.' }, { t: 'Die Scherspannung sinkt, die Normalspannung steigt', warum: 'Es ist genau umgekehrt.' }, { t: 'Beide bleiben gleich, die Schwerkraft nimmt zu', warum: 'g bleibt gleich, nur die Aufteilung ändert sich.' }], quelle: 'VL07, S. 17' },
       ] },
     { id: 'boeschung', titel: 'Wie steil kann ein Haufen sein?', figur: 'boeschungswinkel',
       text: `Der **natürliche Böschungswinkel** hängt ab von **Korngröße, Rundungsgrad** und **Wassergehalt**.`,
@@ -4055,7 +4818,7 @@ Weitere Beispiele aus den Alpen:
 - **Hochvogel**: Eine über 2 m breite Spalte teilt den Gipfel.`,
       fragen: [
         { id: 'k07-13', typ: 'reihe', frage: 'Ordne die Prozesskette von **Blatten** (2025).', schritte: ['Permafrost taut, Fels wird instabil', 'Felsstürze auf den Gletscher', 'Gletscher bewegt sich schneller', 'Fels-Eis-Lawine zerstört das Dorf', 'Der Fluss wird aufgestaut'], quelle: 'VL07, S. 38' },
-        { id: 'k07-14', typ: 'mc', frage: 'Warum hilft in **Brienz/Brinzauls** ein Entwässerungsstollen?', optionen: [{ t: 'Er senkt den Porenwasserdruck und erhöht so die Scherfestigkeit', r: true }, { t: 'Er leitet den Schuttstrom am Dorf vorbei' }, { t: 'Er macht den Hang flacher' }, { t: 'Er verhindert das Tauen des Permafrosts' }], quelle: 'VL07, S. 40' },
+        { id: 'k07-14', typ: 'mc', frage: 'Warum hilft in **Brienz/Brinzauls** ein Entwässerungsstollen?', optionen: [{ t: 'Er senkt den Porenwasserdruck und erhöht so die Scherfestigkeit', r: true }, { t: 'Er leitet den Schuttstrom unterirdisch am Dorf vorbei' }, { t: 'Er macht den Hang flacher und senkt so die Scherspannung' }, { t: 'Er kühlt den Hang und verhindert das Tauen des Permafrosts' }], quelle: 'VL07, S. 40' },
       ] },
     { id: 'fallen', titel: 'Fallen: von klein bis riesig', figur: 'sturz-groesse',
       text: `Fallprozesse unterscheidet man nach der **Größe der Sturzmasse**. Wichtige Grenze: ==Bergsturz ab 1 Mio. m³==.
@@ -4068,7 +4831,7 @@ Beispiel: Beim **Bergsturz am Eibsee** (vor 3.750 Jahren) stürzten rund 200 Mio
     { id: 'halde', titel: 'Fallen: Wand und Halde', figur: 'sturzhalde',
       text: `Am Fuß der Wand sammelt sich das Material als **Sturzhalde** oder **Sturzkegel**.`,
       fragen: [
-        { id: 'k07-17', typ: 'mc', frage: 'Wo auf einer Sturzhalde liegen die größten Blöcke?', optionen: [{ t: 'Unten, am weitesten von der Wand entfernt', r: true }, { t: 'Oben, direkt an der Wand', warum: 'Große Blöcke haben mehr kinetische Energie und rollen weiter.' }, { t: 'Gleichmäßig verteilt' }], quelle: 'VL07, S. 61' },
+        { id: 'k07-17', typ: 'mc', frage: 'Wo auf einer Sturzhalde liegen die größten Blöcke?', optionen: [{ t: 'Unten, am weitesten von der Wand entfernt', r: true }, { t: 'Oben, möglichst nah an der Felswand', warum: 'Große Blöcke haben mehr kinetische Energie und rollen weiter.' }, { t: 'Überall, gleichmäßig über den Hang verteilt' }], quelle: 'VL07, S. 61' },
       ] },
     { id: 'gleiten', titel: 'Gleiten: die Rotationsrutschung', figur: 'rotationsrutschung',
       text: `Zwei Formen des Gleitens:
@@ -4103,7 +4866,7 @@ Die Spanne ist riesig: von unter 16 mm pro Jahr (extrem langsam) bis über 5 m *
 - **Mure (Murgang)**: wassergesättigt, vom feinen Korn bis zum Block`,
       fragen: [
         { id: 'k07-22', typ: 'offen', wichtig: 2, frage: 'Was ist eine **Mure**? Welche Formen hinterlässt sie?', bildLoesung: 'mure', antwort: 'Eine Mure ist ein schneller Fließprozess aus wassergesättigtem, blockigem bis feinem Material. Entlang der Rinne bleiben seitliche Wälle aus groben Blöcken (Levees) zurück, unten wird das Material abgelagert.', kernpunkte: ['Schneller Fließprozess', 'Wassergesättigt, Blöcke bis Feinmaterial', 'Seitliche Levees', 'Ablagerung am Fuß'], quelle: 'VL07, S. 91' },
-        { id: 'k07-23', typ: 'mc', frage: 'Was ist ein **Lahar**?', optionen: [{ t: 'Ein Schlamm- oder Schuttstrom an einem Vulkan', r: true }, { t: 'Ein Lavastrom', warum: 'Ein Lahar besteht aus Wasser und vulkanischem Material.' }, { t: 'Eine Glutwolke' }, { t: 'Eine Rutschung im Meer' }], quelle: 'VL07, S. 89–90' },
+        { id: 'k07-23', typ: 'mc', frage: 'Was ist ein **Lahar**?', optionen: [{ t: 'Ein Schlamm- oder Schuttstrom an einem Vulkan', r: true }, { t: 'Ein langsamer Strom aus zäher Lava', warum: 'Ein Lahar besteht aus Wasser und vulkanischem Material.' }, { t: 'Eine heiße Glutwolke aus Gas und Asche', warum: 'Das ist ein pyroklastischer Strom.' }, { t: 'Eine Rutschung am Hang unter dem Meer' }], quelle: 'VL07, S. 89–90' },
       ] },
     { id: 'submarin', titel: 'Rutschungen im Meer', figur: 'submarin',
       text: `==Submarine Massenbewegungen== gehören zu den größten überhaupt: mehrere hundert Kilometer lang, über 1000 km³ Material.`,
@@ -4443,7 +5206,7 @@ Betont man die Rolle des Gefrierens, spricht man von ==Gelifluktion==: dem Flie�
       text: `Fast alle Hänge in Mitteleuropa sind von ==kaltzeitlichen Solifluktionsdecken== bedeckt. In ihnen haben sich unsere **Böden** entwickelt.`,
       fragen: [
         { id: 'k08-20', typ: 'offen', wichtig: 3, frage: 'Beschreibe die drei **periglazialen Lagen** und ihre Bedeutung.', bildLoesung: 'deckschichten', antwort: 'Hauptlage: fast überall, rund 50 cm mächtig, mit Löss und oft Laacher-See-Tephra. Mittellage: mit Löss, nur an Unterhängen und in Mulden. Basislage: älteste Lage, ohne Löss, dicht, mit hangparallelen Steinen. Sie sind Ausgangsmaterial der Böden, die Basislage staut Wasser (Interflow), der Löss bringt Nährstoffe.', kernpunkte: ['Hauptlage: Löss, rund 50 cm, fast überall', 'Mittellage: Löss, nur stellenweise', 'Basislage: ohne Löss, dicht, eingeregelte Steine', 'Ausgangsmaterial der Böden', 'Wasserstau und Interflow'], quelle: 'VL08, S. 54–57' },
-        { id: 'k08-21', typ: 'mc', frage: 'Woran erkennt man, dass die Hauptlage jünger als etwa 13.000 Jahre ist?', optionen: [{ t: 'Sie enthält Asche vom Ausbruch des Laacher Sees', r: true }, { t: 'Sie enthält keinen Löss', warum: 'Gerade die Hauptlage enthält Löss.' }, { t: 'Sie ist die unterste Lage' }, { t: 'Ihre Steine sind gerundet' }], quelle: 'VL08, S. 55 und 57' },
+        { id: 'k08-21', typ: 'mc', frage: 'Woran erkennt man, dass die Hauptlage jünger als etwa 13.000 Jahre ist?', optionen: [{ t: 'Sie enthält Asche vom Ausbruch des Laacher Sees', r: true }, { t: 'Sie enthält im Gegensatz zu den anderen keinen Löss', warum: 'Gerade die Hauptlage enthält Löss.' }, { t: 'Sie liegt als unterste Lage direkt auf dem Gestein', warum: 'Das ist die Basislage.' }, { t: 'Ihre Steine sind vom Fluss gerundet' }], quelle: 'VL08, S. 55 und 57' },
       ] },
     { id: 'blockgletscher', titel: 'Blockgletscher', figur: 'blockgletscher',
       text: `Ein ==Blockgletscher== ist kein Gletscher, sondern ein Schuttkörper mit Eis im Inneren. Er ist der wichtigste **Anzeiger für Permafrost im Gebirge**.
@@ -5846,7 +6609,7 @@ Er entsteht, wo über lange Zeit mehr Schnee fällt, als schmilzt. Schmelzen, Wi
       fragen: [
         { id: 'k12-01', typ: 'reihe', wichtig: 2, frage: 'Ordne von locker nach dicht.', schritte: ['Neuschnee', 'Altschnee (Harsch)', 'Firn', 'Firneis', 'Gletschereis'], quelle: 'VL12, S. 11–12' },
         { id: 'k12-32', typ: 'paare', frage: 'Das Wort **glazial** hat mehrere Bedeutungen. Ordne zu.', paare: [['Räumlich', 'Verbreitung von Gletschern'], ['Zeitlich', 'Kaltzeit'], ['Prozesse', 'Abtragung durch Gletschereis'], ['Formen', 'von Gletschern geschaffene Landformen'], ['Sedimente', 'Ablagerungen durch Gletscher']], quelle: 'VL12, S. 9' },
-        { id: 'k12-33', typ: 'mc', frage: 'Was untersucht die **Glazialgeomorphologie**?', optionen: [{ t: 'die von Gletschern geschaffenen Landformen', r: true }, { t: 'die Gletscher selbst', warum: 'Das macht die Glaziologie.' }, { t: 'den Permafrost' }], quelle: 'VL12, S. 6' },
+        { id: 'k12-33', typ: 'mc', frage: 'Was untersucht die **Glazialgeomorphologie**?', optionen: [{ t: 'die von Gletschern geschaffenen Landformen', r: true }, { t: 'die Gletscher und ihr Eis selbst', warum: 'Das macht die Glaziologie.' }, { t: 'den Dauerfrostboden ohne Gletscher' }], quelle: 'VL12, S. 6' },
         { id: 'k12-02', typ: 'offen', wichtig: 3, frage: 'Definiere **Gletscher** und erkläre, wie Gletschereis entsteht.', antwort: 'Ein Gletscher ist eine Eismasse aus festem Niederschlag, die sich dem Gefälle folgend bewegt. Er entsteht, wo langfristig mehr Schnee fällt als durch Ablation verloren geht. Durch Schmelzen, Wiedergefrieren und Druck wird aus Neuschnee Altschnee, Firn und schließlich dichtes Gletschereis.', kernpunkte: ['Bewegte Eismasse aus Schnee', 'Mehr Niederschlag als Ablation', 'Neuschnee, Altschnee, Firn, Eis', 'Dichte nimmt zu, Luft wird verdrängt'], quelle: 'VL12, S. 10–13' },
       ] },
     { id: 'aufbau', titel: 'Nähr- und Zehrgebiet', figur: 'gletscher-aufbau',
@@ -6628,7 +7391,7 @@ Bei Würzburg verkarstet der **Muschelkalk**.`,
     { id: 'poljebildung', titel: 'Wie eine Polje entsteht', figur: 'polje-entstehung',
       text: `Der Boden aus **unlöslichen Resten** hält das Wasser oben. Darum wird die Polje breiter statt tiefer.`,
       fragen: [
-        { id: 'k16-14', typ: 'mc', frage: 'Woraus besteht der Boden einer Polje?', optionen: [{ t: 'aus unlöslichen Verwitterungsresten', r: true }, { t: 'aus reinem Kalk', warum: 'Der Kalk wurde ja gelöst und abgeführt.' }, { t: 'aus Kalksinter' }], quelle: 'VL16, S. 41' },
+        { id: 'k16-14', typ: 'mc', frage: 'Woraus besteht der Boden einer Polje?', optionen: [{ t: 'aus unlöslichen Verwitterungsresten', r: true }, { t: 'aus reinem, unverwittertem Kalk', warum: 'Der Kalk wurde ja gelöst und abgeführt.' }, { t: 'aus frisch ausgefälltem Kalksinter' }], quelle: 'VL16, S. 41' },
       ] },
     { id: 'tropen', titel: 'Tropischer Karst', figur: 'tropischer-karst',
       text: `Bei uns prägen **Hohlformen** den Karst, in den Tropen **Vollformen** (Kegel und Türme).`,
@@ -6679,7 +7442,7 @@ Dazwischen schwankt der **Karstwasserspiegel**.`,
 
 ==Silikatkarst== = Pseudokarst in **Granit und Sandstein**, am stärksten in den feuchten Tropen und Subtropen.`,
       fragen: [
-        { id: 'k16-24', typ: 'mc', frage: 'Was ist Silikatkarst?', optionen: [{ t: 'Lösungsformen in Granit oder Sandstein', r: true }, { t: 'Lösungsformen in Kalk', warum: 'Das ist der eigentliche Karst.' }, { t: 'Karst mit Kalksinter' }], quelle: 'VL16, S. 69' },
+        { id: 'k16-24', typ: 'mc', frage: 'Was ist Silikatkarst?', optionen: [{ t: 'Lösungsformen in Granit oder Sandstein', r: true }, { t: 'Lösungsformen in Kalk und Dolomit', warum: 'Das ist der eigentliche Karst.' }, { t: 'Karstformen mit viel Kalksinter' }], quelle: 'VL16, S. 69' },
       ] },
   ],
 });
@@ -6819,6 +7582,7 @@ const STUFEN = [
 const MODI = {
   heute: { name: 'Heute lernen', desc: 'Wiederholungen, die fällig sind, und neue Kernfragen' },
   mix: { name: 'Bunt gemischt', desc: 'Quer durch die Themen: Bilder, Wissen und offene Fragen im Wechsel' },
+  begriffe: { name: 'Fachbegriffe', desc: 'Vom Begriff zur Bedeutung und zurück' },
   blitz: { name: 'Blitzrunde', desc: 'Drei Minuten, nur antippen, nichts schreiben', sek: 180 },
   bild: { name: 'Abbildungen', desc: 'Beschriften und im Bild finden' },
   offen: { name: 'Erklären', desc: 'Offene Fragen wie in der Klausur' },
@@ -6833,6 +7597,7 @@ const DAUER = {
   endlos: { name: 'Endlos', text: 'bis Stopp', sek: Infinity },
 };
 const SEKUNDEN = { antippen: 10, wf: 14, ort: 15, mc: 22, luecke: 28, karte: 28, paare: 45, reihe: 45, beschriften: 50, zahl: 70, offen: 100 };
+const BEGRIFF_SEK = 14, BEGRIFF_NEU = 20;        // Fragen zu Fachbegriffen gehen schneller; so viele neue höchstens je Runde
 /* Drei Arten von Fragen; „Bunt gemischt“ wechselt in dieser Reihenfolge zwischen ihnen */
 const ARTEN = { antippen: 'bild', beschriften: 'bild', ort: 'bild', offen: 'offen', karte: 'offen' };
 const WECHSEL = ['wissen', 'bild', 'offen', 'bild', 'wissen', 'bild'];
@@ -6869,26 +7634,29 @@ const Lernlogik = {
 
   filter(modus, fragen) {
     switch (modus) {
+      case 'heute': case 'schwach': return fragen;                  // Wiederholen: auch Fachbegriffe
+      case 'begriffe': return fragen.filter((f) => f.begriff);
       case 'bild': return fragen.filter((f) => f.figur);
       case 'karte': return fragen.filter(Atlas.mitKarte);
-      case 'offen': return fragen.filter((f) => f.typ === 'offen' || f.typ === 'karte');
-      case 'blitz': return fragen.filter((f) => ['antippen', 'wf', 'mc', 'ort'].includes(f.typ));
-      default: return fragen;
+      case 'offen': return fragen.filter((f) => !f.begriff && (f.typ === 'offen' || f.typ === 'karte'));
+      case 'blitz': return fragen.filter((f) => !f.begriff && ['antippen', 'wf', 'mc', 'ort'].includes(f.typ));
+      default: return fragen.filter((f) => !f.begriff);
     }
   },
 
   /* ---------- Zeit ---------- */
-  sekunden(l) { return l.reduce((s, f) => s + (SEKUNDEN[f.typ] || 30), 0); },
+  dauer: (f) => (f.begriff ? BEGRIFF_SEK : SEKUNDEN[f.typ] || 30),
+  sekunden(l) { return l.reduce((s, f) => s + this.dauer(f), 0); },
   minuten(l) { return Math.max(1, Math.round(this.sekunden(l) / 60)); },
   /* So viele Fragen vom Anfang der Liste, wie in die Zeit passen */
-  nimm(l, sek) { const out = []; let t = 0; for (const f of l) { if (t >= sek) break; out.push(f); t += SEKUNDEN[f.typ] || 30; } return out; },
+  nimm(l, sek) { const out = []; let t = 0; for (const f of l) { if (t >= sek) break; out.push(f); t += this.dauer(f); } return out; },
   budget(modus) { return (MODI[modus] && MODI[modus].sek) || (DAUER[Store.data.set.dauer] || DAUER.mittel).sek; },
 
   /* ---------- Tagesplan ----------
      Kernfragen (von Hand geschrieben oder Beschriften) kommen zuerst; „Im Bild finden“ steckt im Beschriften schon mit drin
-     und folgt erst, wenn der Kern durch ist. neuProTag 0 = automatisch: Rest gleichmäßig auf die Tage bis kurz vor der Prüfung. */
+     und folgt erst, wenn der Kern durch ist. Fachbegriffe haben ihren eigenen Modus; hier kommen nur ihre Wiederholungen dazu. neuProTag 0 = automatisch: Rest gleichmäßig auf die Tage bis kurz vor der Prüfung. */
   kern: (f) => !f.auto || f.typ === 'beschriften',
-  neuPlan(fragen = Atlas.alle) { const n = this.neu(fragen), k = n.filter(this.kern); return k.length ? k : n; },
+  neuPlan(fragen = Atlas.alle) { const n = this.neu(fragen.filter((f) => !f.begriff)), k = n.filter(this.kern); return k.length ? k : n; },
   neuHeute(kern) { const h = U.dayNum(); return Atlas.alle.filter((f) => { const r = Store.rec(f.qid); return r && r.t0 && U.dayNum(r.t0 * 1000) === h && (!kern || this.kern(f)); }).length; },
   neuZiel() {
     const fest = Store.data.set.neuProTag; if (fest > 0) return fest;
@@ -6898,7 +7666,7 @@ const Lernlogik = {
   },
   neuFrei() { return Math.max(0, this.neuZiel() - this.neuHeute(true)); },
   /* Alles, was heute ansteht: { faellig, neu } */
-  heute(fragen = Atlas.alle) { return { faellig: this.faellig(fragen), neu: this.neuPlan(fragen).slice(0, this.neuFrei()) }; },
+  heute(fragen = Atlas.vorrat) { return { faellig: this.faellig(fragen), neu: this.neuPlan(fragen).slice(0, this.neuFrei()) }; },
 
   /* ---------- Runde zusammenstellen ----------
      fragen: Vorrat (Standard: alle), sek: Lernzeit. 'abschnitt' fragt den ganzen Abschnitt ab, 'kapitel' geht der Reihe nach,
@@ -6907,6 +7675,7 @@ const Lernlogik = {
     const V = this.filter(modus, fragen);
     if (modus === 'abschnitt') return V.slice().sort((a, b) => a.ord - b.ord);
     if (modus === 'schwach') return this.mischen(this.nimm(this.schwach(V), sek));
+    if (modus === 'begriffe') return this.begriffsrunde(V, sek, rnd);
     if (modus !== 'heute' && modus !== 'kapitel') return this.gemischt(V, sek, rnd);
     const H = modus === 'heute' ? this.heute(V) : { faellig: this.faellig(V), neu: this.neu(V) };
     let alt = this.nimm(H.faellig, H.neu.length ? sek * 0.6 : sek);
@@ -6926,10 +7695,20 @@ const Lernlogik = {
       const mit = K.filter((k) => k.l[art].length); if (!mit.length) continue;                 // diese Art ist aufgebraucht: nächste
       const frei = mit.filter((k) => k.id !== vor), k = (frei.length ? frei : mit).sort((a, b) => a.z - b.z)[0], l = k.l[art];
       let i = 0; l.forEach((f, j) => { if ((oft[f.abschnitt + f.kapitel] || 0) < (oft[l[i].abschnitt + l[i].kapitel] || 0)) i = j; });
-      const f = l.splice(i, 1)[0]; oft[f.abschnitt + f.kapitel] = (oft[f.abschnitt + f.kapitel] || 0) + 1; k.z += 1; t += SEKUNDEN[f.typ] || 30; rest--; out.push(f);
+      const f = l.splice(i, 1)[0]; oft[f.abschnitt + f.kapitel] = (oft[f.abschnitt + f.kapitel] || 0) + 1; k.z += 1; t += this.dauer(f); rest--; out.push(f);
     }
     return out;
   },
+  /* Fachbegriffe: erst Fälliges, dann neue (zuerst aus Abschnitten, die schon dran waren), sonst Bekanntes auffrischen.
+     Nach der Bedeutung wird erst gefragt, wenn der Begriff einmal erkannt wurde. */
+  begriffsrunde(V, sek, rnd = Math.random) {
+    const dran = {}, war = (f) => { const p = f.kapitel + '/' + f.abschnitt; return p in dran ? dran[p] : (dran[p] = this.stand(Atlas.ort(p).a.alle).gesehen > 0); }, erkannt = (f) => { const r = Store.rec('begriff:' + f.begriff + ':name'); return !!r && r.n > 0 && r.box > 0; };
+    const F = this.faellig(V), N = this.neu(V).filter((f) => f.typ !== 'karte' || erkannt(f)).map((f) => [war(f) ? 0 : 1, f]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, BEGRIFF_NEU);
+    let alt = this.nimm(F, N.length ? sek * 0.6 : sek); const neu = this.nimm(N, sek - this.sekunden(alt)); alt = this.nimm(F, sek - this.sekunden(neu));
+    const out = this.verzahnen(alt, neu); return out.length ? this.mischen(out) : this.nimm(U.shuffle(V.filter((f) => f.typ !== 'karte' || erkannt(f)), rnd), sek);
+  },
+  /* Höhenstufe eines Begriffs: Mittel seiner beiden Fragen, sobald eine beantwortet ist mindestens 1 */
+  begriffStufe(b) { const [x, y] = b.fragen.map((f) => this.stufe(f)); return x || y ? Math.max(1, Math.floor((x + y) / 2)) : 0; },
   verzahnen(alt, neu) {
     if (!neu.length || !alt.length) return alt.concat(neu);
     const out = alt.slice(), schritt = (alt.length + neu.length) / neu.length;
@@ -7788,13 +8567,14 @@ Object.assign(App, {
     const inseln = el('div', { class: 'inseln kartenrahmen' + (K.length > 8 ? ' eng' : ''), style: `aspect-ratio:1/${H.toFixed(3)}` }, [c].concat(K.map((k, i) => el('button', { class: 'insel', style: `left:${P[i].x * 100}%;top:${P[i].y / H * 100}%`, 'aria-label': `Kapitel ${i + 1}: ${k.titel}, ${U.fmtPct(st[i].hoehe)}`, onclick: () => this.oeffne(this.kapitel, k.id) }, [el('b', { text: k.titel }), el('small', { text: st[i].gesehen ? st[i].gesehen + '/' + st[i].n : 'unentdeckt' })]))));
 
     const Hn = Lernlogik.heute(), fae = Hn.faellig.length, neu = Hn.neu.length, W = Lernlogik.weiter(), tage = Lernlogik.tageBisPruefung(), [n, r] = Store.heute(), offen = Store.pruefungLaden();
+    const Bf = Lernlogik.faellig(Atlas.vokabeln).length;
     if (offen) inhalt.push(el('div', { class: 'card hinweis' }, [el('b', { text: offen.fertig ? 'Prüfung noch auswerten' : 'Angefangene Prüfung' }), el('button', { class: 'btn klein haupt', text: 'Fortsetzen', onclick: () => this.oeffne(offen.fertig ? this.pruefungAuswertung : this.pruefungLauf) })]));
     inhalt.push(el('div', { class: 'heute' }, [
       el('div', {}, [el('b', { class: 'gross', text: fae + neu ? U.plural(fae + neu, 'Frage', 'Fragen') + ' für heute' : 'Für heute geschafft' }),
         el('span', { class: 'muted', text: [fae + neu ? 'etwa ' + U.fmtDur(Lernlogik.minuten(Hn.faellig.concat(Hn.neu)) * 60000) : '', fae ? fae + ' fällig' : '', neu ? neu + ' neu' : '', n ? U.fmtPct(r / n) + ' gewusst bisher' : '', tage != null && tage >= 0 ? (tage ? 'Prüfung in ' + U.plural(tage, 'Tag', 'Tagen') : 'Prüfung heute') : ''].filter(Boolean).join(' · ') })]),
       el('button', { id: 'startHeute', class: 'btn haupt gross', text: fae + neu ? 'Lernen' : 'Mehr üben', onclick: () => this.starteRunde(fae + neu ? 'heute' : 'mix') }),
     ]));
-    inhalt.push(el('div', { class: 'schnell' }, [['blitz', '3 min'], ['mix', DAUER[Store.data.set.dauer].text]].map(([id, t]) => el('button', { id: 'schnell-' + id, class: 'btn', onclick: () => this.starteRunde(id) }, [el('span', { text: MODI[id].name }), el('small', { text: t })]))));
+    inhalt.push(el('div', { class: 'schnell' }, [['blitz', '3 min'], ['mix', DAUER[Store.data.set.dauer].text], ...(Atlas.vokabeln.length ? [['begriffe', Bf ? Bf + ' fällig' : Atlas.begriffListe.length + ' Wörter']] : [])].map(([id, t]) => el('button', { id: 'schnell-' + id, class: 'btn', onclick: () => this.starteRunde(id) }, [el('span', { text: MODI[id].name }), el('small', { text: t })]))));
     if (W) inhalt.push(el('div', { class: 'liste weiter' }, [el('button', { id: 'weiterImStoff', class: 'zeile', style: `--thema:var(--t-${W.k.farbe})`, onclick: () => { this.oeffne(this.kapitel, W.k.id); this.oeffne(this.abschnitt, W.k.id, W.a.id); } }, [Figur.klein(W.a), el('div', { class: 'zb' }, [el('div', { class: 'zm', text: 'Weiter im Stoff · ' + W.k.titel }), el('div', { class: 'zt', text: W.a.titel })]), el('span', { class: 'pf', html: ICON.pfeil })])]));
     inhalt.push(inseln);
     inhalt.push(el('div', { class: 'massstab', 'aria-hidden': 'true' }, STUFEN.map((s, i) => el('span', {}, [el('i', { style: `background:var(--h-${i})` }), s.name]))));
@@ -7823,6 +8603,7 @@ Object.assign(App, {
     if (k.alle.length) inhalt.push(el('div', { class: 'kapknoepfe' }, [
       offen ? el('button', { id: 'kapitelWeiter', class: 'btn haupt', text: begonnen ? 'Weiter lernen' : 'Beginnen', onclick: () => this.oeffne(this.abschnitt, id, offen.id) }) : null,
       el('button', { id: 'kapitelUeben', class: 'btn' + (offen ? '' : ' haupt'), text: 'Kapitel abfragen', onclick: () => this.starteRunde('kapitel', k.alle, k.titel) })]));
+    if (k.begriffe.length) inhalt.push(el('div', { class: 'liste' }, [el('button', { id: 'kapitelBegriffe', class: 'zeile', onclick: () => this.oeffne(this.lexikon, id) }, [el('div', { class: 'zb' }, [el('div', { class: 'zt', text: 'Fachbegriffe' }), this.hoehen(Lernlogik.stand(k.vokabeln))]), el('span', { class: 'zahlr', text: String(k.begriffe.length) }), el('span', { class: 'pf', html: ICON.pfeil })])]));
     for (const g of Atlas.gruppen(k)) inhalt.push(g.titel ? el('h2', { text: g.titel }) : null, el('div', { class: 'liste abschnitte' }, g.abschnitte.map((a) => {
       const S = a.kartenset && Atlas.sets[a.kartenset];
       return el('button', { class: 'zeile', onclick: () => this.oeffne(this.abschnitt, id, a.id) }, [Figur.klein(a), el('div', { class: 'zb' }, [el('div', { class: 'zt', text: a.titel }), el('div', { class: 'zm', text: (S ? U.plural(Atlas.setIds(S).length, 'Ort', 'Orte') + ' · ' : '') + U.plural(a.alle.length, 'Frage', 'Fragen') }), this.hoehen(Lernlogik.stand(a.alle))])]);
@@ -7842,7 +8623,8 @@ Object.assign(App, {
     const a = k.abschnitte[i], n = k.abschnitte[i + 1], g = Atlas.gruppen(k).find((x) => x.abschnitte.includes(a)), inhalt = [];
     if (a.figur) inhalt.push(Figur.schau(a.figur));
     if (a.kartenset) inhalt.push(this.kartensetSchau(Atlas.sets[a.kartenset]));
-    if (a.text) inhalt.push(el('div', { class: 'lesetext md', html: U.md(a.text) }));
+    if (a.text) inhalt.push(this.verlinke(el('div', { class: 'lesetext md', html: U.md(a.text) }), kid + '/' + aid));
+    if (a.begriffe.length) inhalt.push(this.begriffKlappe(k, a));
     const folien = this.folienGalerie(kid + '/' + aid); if (folien) inhalt.push(folien);
     const V = Atlas.verwandt(kid, aid);
     if (V.length) inhalt.push(el('div', { class: 'siehe' }, [el('div', { class: 'zm', text: 'Hängt zusammen mit' }), ...V.map((x) => el('button', { class: 'chip', style: `--thema:var(--t-${x.k.farbe})`, onclick: () => this.oeffne(this.abschnitt, x.k.id, x.a.id) }, [el('i', { text: String(x.k.nr) }), x.a.titel]))]));
@@ -7850,6 +8632,14 @@ Object.assign(App, {
     else inhalt.push(this.naechstesKapitel(k));
     return this.seite({ titel: a.titel, ueber: k.titel + (g && g.titel ? ' · ' + g.titel : '') + ' · ' + (i + 1) + '/' + k.abschnitte.length, zurueck: true, farbe: k.farbe, inhalt, ohneTabs: true,
       fuss: a.alle.length ? [el('button', { id: 'abfragen', class: 'btn haupt breit gross', text: 'Abfragen', onclick: () => this.starteRunde('abschnitt', a.alle, a.titel, { k, a }) })] : null });
+  },
+
+  /* Die Fachbegriffe eines Abschnitts zum Aufklappen, mit eigener kleiner Runde */
+  begriffKlappe(k, a) {
+    const V = a.begriffe.flatMap((b) => b.fragen);
+    return el('details', { class: 'klappe begriffe' }, [el('summary', {}, [el('span', { class: 'zb', text: 'Fachbegriffe' }), el('span', { class: 'zahlr', text: String(a.begriffe.length) })]),
+      el('dl', {}, a.begriffe.flatMap((b) => [el('dt', { text: b.name }), el('dd', { text: b.text + (b.auch.length ? ' (auch: ' + b.auch.join(', ') + ')' : '') })])),
+      el('button', { id: 'begriffeUeben', class: 'btn klein', text: 'Diese Begriffe üben', onclick: () => this.starteRunde('begriffe', V, 'Fachbegriffe: ' + a.titel) })]);
   },
 
   /* Kartenset zum Anschauen: alle Orte markiert, Antippen (Karte oder Liste) fliegt hin und zeigt den Namen */
@@ -7941,7 +8731,8 @@ Object.assign(App, {
     const treffer = el('div', { class: 'treffer' }), such = el('input', { type: 'search', placeholder: 'Ort oder Fachbegriff suchen', 'aria-label': 'Suchen', autocomplete: 'off', oninput: () => {
       const q = U.norm(such.value), l = []; if (q.length > 1) for (const art in GEO_LISTE) for (const o of WELT[GEO_LISTE[art]]) { const p = U.norm(o.n).indexOf(q); if (p >= 0) l.push([p, art, o]); }
       const s = []; if (q.length > 2) for (const K of Atlas.kapitelListe) for (const a of K.abschnitte) { const F = Atlas.figuren[a.figur], i = [a.titel, F && F.titel, ...((F && F.teile) || []).map((t) => t.name)].findIndex((x) => x && U.norm(x).includes(q)); if (i >= 0) s.push([i, K, a]); }
-      treffer.replaceChildren(...l.sort((a, b) => a[0] - b[0] || a[2].n.length - b[2].n.length).slice(0, 6).map(([, art, o]) => el('button', { class: 'chip', text: o.n, onclick: () => { such.value = ''; treffer.replaceChildren(); such.blur(); zeig(art, o, true); } })),
+      const b = q.length > 2 ? Atlas.begriffListe.map((x) => [this._treffer(x, q), x]).filter((x) => x[0] >= 0 && x[0] < 3).sort((x, y) => x[0] - y[0]) : [];
+      treffer.replaceChildren(...b.slice(0, 6).map(([, x]) => el('button', { class: 'chip fbchip', 'data-begriff': x.id, text: x.name, onclick: () => this.begriff(x) })), ...l.sort((a, b) => a[0] - b[0] || a[2].n.length - b[2].n.length).slice(0, 6).map(([, art, o]) => el('button', { class: 'chip', text: o.n, onclick: () => { such.value = ''; treffer.replaceChildren(); such.blur(); zeig(art, o, true); } })),
         ...s.sort((a, b) => a[0] - b[0]).slice(0, 6).map(([, K, a]) => el('button', { class: 'chip', style: `--thema:var(--t-${K.farbe})`, onclick: () => this.oeffne(this.abschnitt, K.id, a.id) }, [el('i', { text: String(K.nr) }), a.titel])));
     } });
     /* Galerie je Kapitel, in der Reihenfolge des Stoffs; gezeichnet wird erst beim Aufklappen */
@@ -7952,6 +8743,7 @@ Object.assign(App, {
     return this.seite({ titel: 'Atlas', klasse: 'atlas', inhalt: [
       el('div', { class: 'suche' }, [el('span', { html: ICON.suche }), such]), treffer, k.el, info,
       el('div', { class: 'kwahl' }, [this.wahl([['globus', 'Globus'], ['flach', 'Karte']], M.modus, (v) => setz('modus', v)), this.wahl([['physisch', 'Physisch'], ['politisch', 'Politisch']], M.stil, (v) => setz('stil', v)), this.wahl([[true, 'Namen'], [false, 'Stumm']], M.namen, (v) => setz('namen', v))]),
+      Atlas.begriffListe.length ? el('div', { class: 'liste' }, [this.zeile('Lexikon', U.plural(Atlas.begriffListe.length, 'Fachbegriff', 'Fachbegriffe') + ' von A bis Z', () => this.oeffne(this.lexikon))]) : null,
       el('h2', { text: 'Alle Abbildungen' }), ...galerie,
     ] });
   },
@@ -7960,12 +8752,61 @@ Object.assign(App, {
 //# sourceURL=js/seiten/atlas.js
 </script>
 <script>
+/* Lexikon: alle Fachbegriffe mit Suche, dazu die Erklärung zum Antippen in Texten und Auflösungen. */
+'use strict';
+
+Object.assign(App, {
+  _lex: { q: '' },
+  /* kap = nur dieses Kapitel, in der Reihenfolge des Stoffs; ohne: alle, von A bis Z */
+  lexikon(kap) {
+    const K = kap && Atlas.kapitelById[kap], L = K ? K.begriffe : Atlas.begriffListe.slice().sort((a, b) => a.name.localeCompare(b.name, 'de')), S = this._lex, liste = el('div', { class: 'lexikon' });
+    const zeichne = () => {
+      const q = U.norm(S.q), T = L.map((b) => [q ? this._treffer(b, q) : 0, b]).filter((x) => x[0] >= 0); if (q) T.sort((a, b) => a[0] - b[0]);
+      let kopf = null; const out = [];
+      for (const [, b] of T) {
+        const h = q ? null : K ? Atlas.ort(kap + '/' + b.abschnitt).a.titel : U.norm(b.name)[0].toUpperCase(); if (h !== kopf) out.push(el('h2', { text: h })); kopf = h;
+        out.push(el('button', { class: 'zeile begriff', 'data-begriff': b.id, style: `--thema:var(--t-${b.farbe})`, onclick: () => this.begriff(b) }, [el('div', { class: 'zb' }, [el('div', { class: 'zt', text: b.name }), el('div', { class: 'zm', text: b.text })]), el('i', { class: 'stufenpunkt', style: `background:var(--h-${Lernlogik.begriffStufe(b)})`, role: 'img', 'aria-label': STUFEN[Lernlogik.begriffStufe(b)].name })]));
+      }
+      liste.replaceChildren(...(out.length ? out : [el('p', { class: 'leer', text: 'Kein Begriff gefunden.' })]));
+    };
+    const such = el('input', { type: 'search', value: S.q, placeholder: 'Begriff oder Bedeutung suchen', 'aria-label': 'Fachbegriff suchen', autocomplete: 'off', oninput: () => { S.q = such.value; zeichne(); } }), V = K ? K.vokabeln : Atlas.vokabeln; zeichne();
+    return this.seite({ titel: K ? 'Fachbegriffe' : 'Lexikon', ueber: K ? K.titel : U.plural(L.length, 'Fachbegriff', 'Fachbegriffe'), zurueck: () => { S.q = ''; this.zurueck(); }, farbe: K && K.farbe, ohneTabs: true, inhalt: [
+      el('div', { class: 'suche' }, [el('span', { html: ICON.suche }), such]),
+      K ? null : el('div', { class: 'chips nummern' }, Atlas.kapitelListe.filter((k) => k.begriffe.length).map((k) => el('button', { class: 'chip', 'aria-label': k.titel, style: `--thema:var(--t-${k.farbe})`, onclick: () => { S.q = ''; this.oeffne(this.lexikon, k.id); } }, [el('i', { text: String(k.nr) })]))), liste],
+    fuss: V.length ? [el('button', { id: 'lexikonUeben', class: 'btn haupt breit gross', text: 'Fachbegriffe üben', onclick: () => this.starteRunde('begriffe', V, K && 'Fachbegriffe: ' + K.titel) })] : null });
+  },
+  /* Rang eines Begriffs bei der Suche: Name vor Synonym vor Bedeutung, −1 = kein Treffer */
+  _treffer(b, q) { const n = U.norm(b.name).indexOf(q); return n === 0 ? 0 : n > 0 ? 1 : b.auch.some((x) => U.norm(x).includes(q)) ? 2 : U.norm(b.text).includes(q) ? 3 : -1; },
+
+  /* Erklärung eines Begriffs als Dialog; hier = Abschnitt, in dem man gerade ist (dann ohne Sprung) */
+  async begriff(b, hier) {
+    const O = Atlas.ort(b.kapitel + '/' + b.abschnitt), da = hier === b.kapitel + '/' + b.abschnitt, z = (t, v) => (v ? `<br><small>${t}: ${U.esc(v)}</small>` : '');
+    const v = await this.dialog({ titel: b.name, text: U.esc(b.text) + z('Auch', b.auch.join(', ')) + z('Wortherkunft', b.wort) + z('Quelle', b.quelle) + (da ? '' : z('Abschnitt', b.nr + ' · ' + O.a.titel)), knoepfe: [da ? null : { text: 'Zum Abschnitt', wert: 'hin' }, { text: 'Schließen', wert: null, klasse: 'haupt' }].filter(Boolean) });
+    if (v === 'hin') this.oeffne(this.abschnitt, b.kapitel, b.abschnitt);
+  },
+  /* Fachbegriffe in einem fertigen Text antippbar machen. Jeder nur beim ersten Vorkommen; ohne = Begriff, der gerade gefragt ist */
+  verlinke(kasten, hier, ohne) {
+    const da = new Set([ohne]), W = document.createTreeWalker(kasten, NodeFilter.SHOW_TEXT), N = []; while (W.nextNode()) if (!W.currentNode.parentElement.closest('a, button, h3, h4')) N.push(W.currentNode);
+    for (const n of N) {
+      let t = n; const s = n.data; let ab = 0;
+      for (const { von, bis, b } of Atlas.begriffeIm(s)) {
+        if (da.has(b.id)) continue; da.add(b.id);
+        const m = t.splitText(von - ab); t = m.splitText(bis - von); ab = bis; const auf = () => this.begriff(b, hier);
+        const a = el('span', { class: 'fb', role: 'button', tabindex: '0', 'data-begriff': b.id, onclick: auf, onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); auf(); } } }); m.replaceWith(a); a.append(m);
+      }
+    }
+    return kasten;
+  },
+});
+//# sourceURL=js/seiten/lexikon.js
+</script>
+<script>
 /* Üben: Auswahl, Lernrunde (Frage → Prüfen → Auflösung → Weiter) und Ergebnis. */
 'use strict';
 
 Object.assign(App, {
   _kapWahl: null,                                 // im Reiter „Üben“ gewählte Kapitel (null = alle)
-  _vorrat() { const w = this._kapWahl; return w ? Atlas.alle.filter((f) => w.includes(f.kapitel)) : Atlas.alle; },
+  _vorrat() { const w = this._kapWahl; return w ? Atlas.vorrat.filter((f) => w.includes(f.kapitel)) : Atlas.vorrat; },
   _wahlText() { const w = this._kapWahl; if (!w) return 'Alle ' + Atlas.kapitelListe.length + ' Kapitel'; const T = Atlas.teileListe().find((t) => t.kapitel.length === w.length && t.kapitel.every((k) => w.includes(k.id))); return T ? T.titel : w.length > 3 ? w.length + ' Kapitel' : Atlas.kapitelListe.filter((k) => w.includes(k.id)).map((k) => k.titel).join(', '); },
   ueben() {
     const V = this._vorrat(), set = Store.data.set, P = Atlas.pruefungsform, M = Lernlogik.miniForm();
@@ -7974,13 +8815,15 @@ Object.assign(App, {
       el('h2', { text: 'Wie lange?' }),
       el('div', { class: 'zeitwahl', role: 'group' }, Object.entries(DAUER).map(([id, d]) => el('button', { id: 'dauer-' + id, class: set.dauer === id ? 'on' : '', 'aria-pressed': String(set.dauer === id), onclick: () => { set.dauer = id; Store.save(); this.neu(); } }, [el('b', { text: d.name }), el('small', { text: d.text })]))),
       el('h2', { text: 'Worüber?' }),
-      el('div', { class: 'liste' }, [el('button', { id: 'themen', class: 'zeile', onclick: () => this.oeffne(this.themen) }, [el('div', { class: 'zb' }, [el('div', { class: 'zt', text: this._wahlText() }), el('div', { class: 'zm', text: V.length + ' Fragen im Vorrat' })]), el('span', { class: 'pf', html: ICON.pfeil })])]),
+      el('div', { class: 'liste' }, [el('button', { id: 'themen', class: 'zeile', onclick: () => this.oeffne(this.themen) }, [el('div', { class: 'zb' }, [el('div', { class: 'zt', text: this._wahlText() }), el('div', { class: 'zm', text: [U.plural(V.filter((f) => !f.begriff).length, 'Frage', 'Fragen'), U.plural(V.filter((f) => f.begriff).length / 2, 'Fachbegriff', 'Fachbegriffe')].join(' · ') })]), el('span', { class: 'pf', html: ICON.pfeil })])]),
       el('h2', { text: 'Wie?' }),
       el('div', { class: 'liste' }, Object.entries(MODI).map(([id, m]) => {
-        if (m.min && Lernlogik.filter(id, Atlas.alle).length < m.min) return null;
-        const n = Lernlogik.plan(id, V).length, leer = { heute: 'Für heute ist hier alles geschafft', schwach: 'Noch keine Schwachstellen' }[id];
+        if (m.min && Lernlogik.filter(id, Atlas.vorrat).length < m.min) return null;
+        const n = Lernlogik.plan(id, V).length, leer = { heute: 'Für heute ist hier alles geschafft', schwach: 'Noch keine Schwachstellen', begriffe: 'Hier noch keine Fachbegriffe' }[id];
         return el('button', { class: 'zeile', id: 'modus-' + id, disabled: !n, onclick: () => this.starteRunde(id, V) }, [el('div', { class: 'zb' }, [el('div', { class: 'zt', text: m.name }), el('div', { class: 'zm', text: !n && leer || m.desc })]), el('span', { class: 'zahlr', html: n ? n + '<small>' + (n === 1 ? 'Frage' : 'Fragen') + '</small>' : '' })]);
       })),
+      Atlas.begriffListe.length ? el('h2', { text: 'Nachschlagen' }) : null,
+      Atlas.begriffListe.length ? el('div', { class: 'liste' }, [this.zeile('Lexikon', U.plural(Atlas.begriffListe.length, 'Fachbegriff', 'Fachbegriffe') + ' von A bis Z', () => this.oeffne(this.lexikon))]) : null,
       el('h2', { text: 'Ernstfall' }),
       el('div', { class: 'card' }, [el('b', { class: 'gross', text: P.titel }), el('p', { class: 'muted', text: form(P) }), el('button', { id: 'pruefungStart', class: 'btn haupt breit', text: 'Prüfung starten', onclick: () => this.pruefungStarten() }),
         el('p', { class: 'muted trenn', text: 'Zum Testen zwischendurch: ' + M.minuten + ' min, ' + M.teile.reduce((s, t) => s + t.anzahl, 0) + ' Aufgaben derselben Art' }), el('button', { id: 'miniStart', class: 'btn breit', text: 'Mini-Prüfung starten', onclick: () => this.pruefungStarten(true) })]),
@@ -7999,7 +8842,7 @@ Object.assign(App, {
   },
 
   /* modus: Schlüssel aus MODI oder 'kapitel'/'abschnitt'. ort = { k, a }: nach der Runde geht es mit dem nächsten Abschnitt weiter */
-  starteRunde(modus, fragen = Atlas.alle, titel, ort) {
+  starteRunde(modus, fragen = Atlas.vorrat, titel, ort) {
     const l = Lernlogik.plan(modus, fragen); if (!l.length) { this.toast('Hier ist gerade nichts zu üben'); return; }
     const r = new Runde(l, titel || MODI[modus].name); r.endlos = modus !== 'abschnitt' && Lernlogik.budget(modus) === Infinity;
     this.oeffne(this.runde, { r, a: null, loesung: false, merk: {}, ort });
@@ -8028,8 +8871,10 @@ Object.assign(App, {
     }
     const urteil = w && !selbst ? el('div', { class: 'urteil ' + Bewerter.ergebnis(w.s), role: 'status', text: { richtig: 'Richtig', teilweise: 'Teilweise richtig', falsch: w.leer ? 'So ist es richtig' : 'Leider falsch' }[Bewerter.ergebnis(w.s)] }) : null;
     return this.seite({ titel: r.titel, schliessen: zu, farbe: f.farbe, ohneTabs: true, klasse: 'lernen', aktionen: [el('span', { class: 'zaehler', text: r.endlos ? 'Frage ' + (r.i + 1) : (r.i + 1) + '/' + r.folge.length })],
-      inhalt: [r.endlos ? null : el('div', { class: 'fortschritt' }, [el('i', { style: `width:${r.i / r.folge.length * 100}%` })]), ...Fragen.kopf(f, R.loesung), urteil, Fragen.feld(f, o), R.loesung ? Fragen.loesung(f, R.a) : null, R.loesung && !R.ort ? el('button', { class: 'zeile nachlesen', onclick: () => this.oeffne(this.abschnitt, f.kapitel, f.abschnitt) }, [el('div', { class: 'zb' }, [el('div', { class: 'zm', text: 'Im Zusammenhang ansehen' }), el('div', { class: 'zt', text: Atlas.kapitelById[f.kapitel].abschnitte.find((a) => a.id === f.abschnitt).titel })]), el('span', { class: 'pf', html: ICON.pfeil })]) : null], fuss });
+      inhalt: [r.endlos ? null : el('div', { class: 'fortschritt' }, [el('i', { style: `width:${r.i / r.folge.length * 100}%` })]), ...Fragen.kopf(f, R.loesung), urteil, Fragen.feld(f, o), R.loesung ? this.verlinkt(Fragen.loesung(f, R.a), f) : null, R.loesung && !R.ort ? el('button', { class: 'zeile nachlesen', onclick: () => this.oeffne(this.abschnitt, f.kapitel, f.abschnitt) }, [el('div', { class: 'zb' }, [el('div', { class: 'zm', text: 'Im Zusammenhang ansehen' }), el('div', { class: 'zt', text: Atlas.kapitelById[f.kapitel].abschnitte.find((a) => a.id === f.abschnitt).titel })]), el('span', { class: 'pf', html: ICON.pfeil })]) : null], fuss });
   },
+
+  verlinkt(kasten, f) { return kasten && this.verlinke(kasten, f.kapitel + '/' + f.abschnitt, f.begriff); },
 
   rundeErgebnis(R) {
     const e = R.r.erste, g = e.filter((x) => x.s >= RICHTIG).length, nicht = e.filter((x) => x.s < RICHTIG).map((x) => x.f), fertig = () => this.zurueck();
@@ -8037,8 +8882,9 @@ Object.assign(App, {
     return this.seite({ titel: R.r.abgebrochen ? 'Zwischenstand' : 'Geschafft', ueber: R.r.titel, schliessen: fertig, ohneTabs: true, inhalt: [
       el('div', { class: 'ergebnis' }, [el('b', { text: g + ' von ' + e.length }), el('span', { text: 'beim ersten Versuch gewusst · ' + U.fmtDur(Date.now() - R.r.t0) }), el('div', { class: 'ergpunkte' }, e.map((x) => el('i', { class: Bewerter.ergebnis(x.s) })))]),
       n ? el('button', { id: 'naechster', class: 'zeile naechster', onclick: () => { this.stapel.pop(); this.ersetze(this.abschnitt, O.k.id, n.id); } }, [Figur.klein(n), el('div', { class: 'zb' }, [el('div', { class: 'zm', text: 'Weiter im Kapitel' }), el('div', { class: 'zt', text: n.titel })]), el('span', { class: 'pf', html: ICON.pfeil })]) : O ? this.naechstesKapitel(O.k, true) : null,
+      O && O.a.begriffe.length ? el('button', { id: 'rundeBegriffe', class: 'zeile naechster', onclick: () => { this.stapel.pop(); this.starteRunde('begriffe', O.a.begriffe.flatMap((b) => b.fragen), 'Fachbegriffe: ' + O.a.titel); } }, [el('div', { class: 'zb' }, [el('div', { class: 'zm', text: 'Dazu passend' }), el('div', { class: 'zt', text: U.plural(O.a.begriffe.length, 'Fachbegriff', 'Fachbegriffe') + ' aus diesem Abschnitt üben' })]), el('span', { class: 'pf', html: ICON.pfeil })]) : null,
       nicht.length ? el('h2', { text: 'Nochmal ansehen' }) : null,
-      nicht.length ? el('div', { class: 'liste' }, nicht.map((f) => { const k = Atlas.kapitelById[f.kapitel]; return this.zeile(U.short(f.frage || f.text, 80), k.titel + ' · ' + k.abschnitte.find((a) => a.id === f.abschnitt).titel, () => this.oeffne(this.abschnitt, f.kapitel, f.abschnitt)); })) : null,
+      nicht.length ? el('div', { class: 'liste' }, nicht.map((f) => { const k = Atlas.kapitelById[f.kapitel]; return this.zeile(f.begriff ? Atlas.begriffById[f.begriff].name : U.short(f.frage || f.text, 80), k.titel + ' · ' + k.abschnitte.find((a) => a.id === f.abschnitt).titel, () => this.oeffne(this.abschnitt, f.kapitel, f.abschnitt)); })) : null,
     ], fuss: [nicht.length ? el('button', { id: 'nochmal', class: 'btn', text: U.plural(nicht.length, 'Frage', 'Fragen') + ' nochmal', onclick: () => this.ersetze(this.runde, { r: new Runde(nicht, R.r.titel), a: null, loesung: false, merk: {}, ort: O }) }) : null, el('button', { id: 'fertig', class: 'btn haupt breit gross', text: 'Fertig', onclick: fertig })] });
   },
 });
@@ -8106,12 +8952,13 @@ Object.assign(App, {
     inhalt.push(el('div', { class: 'card' }, [el('b', { class: 'gross', text: S.gesehen + ' von ' + S.n + ' Fragen entdeckt' }), this.hoehen(S, true),
       el('div', { class: 'stufen' }, STUFEN.map((s, i) => el('div', {}, [el('i', { style: `background:var(--h-${i})` }), el('b', { text: String(S.z[i]) }), el('span', { html: s.name + '<small>' + s.desc + '</small>' })])))]));
     inhalt.push(el('h2', { text: 'Kapitel' }), el('div', { class: 'liste' }, Atlas.kapitelListe.map((k) => { const s = Lernlogik.stand(k.alle); return el('button', { class: 'zeile', style: `--thema:var(--t-${k.farbe})`, onclick: () => this.oeffne(this.kapitel, k.id) }, [el('div', { class: 'zb' }, [el('div', { class: 'zt', text: k.titel }), this.hoehen(s)]), el('span', { class: 'zahlr', text: U.fmtPct(s.hoehe) })]); })));
+    if (Atlas.vokabeln.length) { const s = Lernlogik.stand(Atlas.vokabeln); inhalt.push(el('h2', { text: 'Fachbegriffe' }), el('div', { class: 'liste' }, [el('button', { id: 'standBegriffe', class: 'zeile', onclick: () => this.oeffne(this.lexikon) }, [el('div', { class: 'zb' }, [el('div', { class: 'zt', text: Atlas.begriffListe.filter((b) => Lernlogik.begriffStufe(b)).length + ' von ' + Atlas.begriffListe.length + ' angefangen' }), this.hoehen(s)]), el('span', { class: 'zahlr', text: U.fmtPct(s.hoehe) })])])); }
     // Letzte fünf Wochen
     const wt = (new Date(heute * 864e5).getUTCDay() + 6) % 7, tage = Array.from({ length: 35 }, (_, i) => heute - wt - 28 + i);
     inhalt.push(el('h2', { text: 'Letzte fünf Wochen' }), el('div', { class: 'card' }, [el('div', { class: 'kalender' }, ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((x) => el('small', { text: x })).concat(tage.map((d) => { const n = (T[U.numToKey(d)] || [0])[0]; return el('i', { class: d === heute ? 'heute' : d > heute ? 'leer' : '', style: `background:color-mix(in srgb, var(--haupt) ${n >= 40 ? 100 : n >= 15 ? 62 : n ? 30 : 0}%, var(--linie))`, title: U.fmtDay(d) + ' ' + U.plural(n, 'Antwort', 'Antworten') }); }))), el('p', { class: 'muted small', text: 'Lernserie: ' + U.plural(Lernlogik.serie(), 'Tag', 'Tage') })]));
     // Trefferquote je Fragetyp
-    const typ = {}; for (const f of Atlas.alle) { const r = Store.rec(f.qid); if (r && r.n) { const x = typ[f.typ] || (typ[f.typ] = [0, 0]); x[0] += r.n; x[1] += r.r; } }
-    if (Object.keys(typ).length) inhalt.push(el('h2', { text: 'Trefferquote je Fragetyp' }), el('div', { class: 'card quoten' }, Object.entries(typ).map(([t, [n, r]]) => el('div', {}, [el('span', { text: TYPEN[t].name }), el('div', { class: 'balken' }, [el('i', { style: `width:${r / n * 100}%` })]), el('b', { text: U.fmtPct(r / n) })]))));
+    const typ = {}; for (const f of Atlas.vorrat) { const r = Store.rec(f.qid), t = f.begriff ? 'Fachbegriffe' : TYPEN[f.typ].name; if (r && r.n) { const x = typ[t] || (typ[t] = [0, 0]); x[0] += r.n; x[1] += r.r; } }
+    if (Object.keys(typ).length) inhalt.push(el('h2', { text: 'Trefferquote je Fragetyp' }), el('div', { class: 'card quoten' }, Object.entries(typ).map(([t, [n, r]]) => el('div', {}, [el('span', { text: t }), el('div', { class: 'balken' }, [el('i', { style: `width:${r / n * 100}%` })]), el('b', { text: U.fmtPct(r / n) })]))));
     if (Store.data.pruef.length) inhalt.push(el('h2', { text: 'Prüfungen' }), el('div', { class: 'liste' }, Store.data.pruef.slice(-8).reverse().map((p) => el('div', { class: 'zeile' }, [el('div', { class: 'zb' }, [el('div', { class: 'zt', text: (p.mini ? 'Mini: ' : '') + U.fmtNum(p.punkte) + ' von ' + U.fmtNum(p.von) + ' Punkten' }), el('div', { class: 'zm', text: U.fmtDay(U.dayNum(p.t * 1000), true) + ' · ' + U.fmtDur(p.ms) })]), el('span', { class: 'zahlr', text: U.fmtPct(p.punkte / p.von) })]))));
     return this.seite({ titel: 'Stand', aktionen: [this.zahnrad()], inhalt });
   },
