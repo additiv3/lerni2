@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Gebaut 31.12.2026, 11:42. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
+<!-- Gebaut 31.12.2026, 11:56. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
@@ -29,7 +29,7 @@
   --t-wasser: #1c6f93; --t-klima: #b5522c; --t-relief: #8a5b33; --t-boden: #6d5a2b; --t-leben: #3b7a45; --t-gestein: #6b5b78; --t-karte: #2b5f76; --t-mensch: #9b3f5c;
   --k-meer: #bcdde6; --k-land: #dfe3bd; --k-gebirge: #c79a68; --k-hochland: #e3c994; --k-tiefland: #b3d19c; --k-wueste: #f0dfa6; --k-eis: #f6f8f7; --k-fluss: #2f7fa6; --k-grenze: #8d8474; --k-kueste: #6c8d96; --k-netz: #96bfca; --k-ziel: #c8452c; --k-ok: #2f7d4f; --k-falsch: #b4432f; --k-tinte: #22323a; --k-halo: #fffdf6; --k-rand: #58727b;
   --k-p1: #f1dc9e; --k-p2: #e9bfa3; --k-p3: #c9d9a4; --k-p4: #d8c4dd; --k-p5: #f0d0b0; --k-p6: #bcd6c4; --k-p7: #ecc6c2;
-  --f-himmel: #dcebee; --f-wasser: #7fbcd1; --f-tief: #4f97b3; --f-land: #a9cb8f; --f-huegel: #cdbb86; --f-fels: #a99a8c; --f-schnee: #fbfcfb; --f-boden: #b98f61; --f-erde: #8d6a47; --f-glut: #e0762f; --f-eis: #cfe6ee; --f-weiss: #ffffff; --f-wolke: #aab9c0; --f-wald: #4d8450; --f-tinte: #2a3b42;
+  --f-himmel: #dcebee; --f-wasser: #7fbcd1; --f-tief: #4f97b3; --f-land: #a9cb8f; --f-huegel: #cdbb86; --f-fels: #a99a8c; --f-schnee: #fbfcfb; --f-boden: #b98f61; --f-erde: #8d6a47; --f-glut: #e0762f; --f-eis: #cfe6ee; --f-weiss: #ffffff; --f-dunkel: #36424a; --f-wolke: #aab9c0; --f-wald: #4d8450; --f-tinte: #2a3b42;
   --l-wasser: #1f6d92; --l-warm: #c4482a; --l-kalt: #2d5fa3; --l-tinte: #33464e; --l-gruen: #35733c;
   --schrift: "Avenir Next", "Segoe UI", system-ui, sans-serif; --schrift-titel: "Avenir Next Condensed", "Bahnschrift SemiCondensed", "Arial Narrow", var(--schrift); --schrift-wasser: "Iowan Old Style", Georgia, serif;
   --thema: var(--haupt); --r: 6px; color-scheme: light;
@@ -43,7 +43,7 @@
   --t-wasser: #69b6d8; --t-klima: #e98a63; --t-relief: #cf9b6a; --t-boden: #c0a765; --t-leben: #7fbf87; --t-gestein: #b3a0c4; --t-karte: #7db4cc; --t-mensch: #df86a2;
   --k-meer: #123448; --k-land: #3b4a3c; --k-gebirge: #7b5a3c; --k-hochland: #5f5138; --k-tiefland: #35583f; --k-wueste: #736538; --k-eis: #aebfc6; --k-fluss: #6db4d6; --k-grenze: #93917f; --k-kueste: #5f8492; --k-netz: #24506a; --k-ziel: #f0754f; --k-ok: #6fc98d; --k-falsch: #ec8f78; --k-tinte: #eef2ec; --k-halo: #12212a; --k-rand: #6f8b96;
   --k-p1: #6e6034; --k-p2: #6d4838; --k-p3: #4f6136; --k-p4: #5a4765; --k-p5: #73543a; --k-p6: #39604f; --k-p7: #6b434a;
-  --f-himmel: #1c3340; --f-wasser: #2c718c; --f-tief: #1d5068; --f-land: #44683f; --f-huegel: #6e6240; --f-fels: #5d554d; --f-schnee: #d5dfe2; --f-boden: #6d5236; --f-erde: #4f3b28; --f-glut: #e8894a; --f-eis: #87aebc; --f-weiss: #cfd9dc; --f-wolke: #71838b; --f-wald: #6ba26d; --f-tinte: #e2e9e6;
+  --f-himmel: #1c3340; --f-wasser: #2c718c; --f-tief: #1d5068; --f-land: #44683f; --f-huegel: #6e6240; --f-fels: #5d554d; --f-schnee: #d5dfe2; --f-boden: #6d5236; --f-erde: #4f3b28; --f-glut: #e8894a; --f-eis: #87aebc; --f-weiss: #cfd9dc; --f-dunkel: #11191e; --f-wolke: #71838b; --f-wald: #6ba26d; --f-tinte: #e2e9e6;
   --l-wasser: #7cc6e6; --l-warm: #ff9a75; --l-kalt: #8fb4ee; --l-tinte: #c3d0d3; --l-gruen: #8ad093;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -53,7 +53,7 @@
   --t-wasser: #69b6d8; --t-klima: #e98a63; --t-relief: #cf9b6a; --t-boden: #c0a765; --t-leben: #7fbf87; --t-gestein: #b3a0c4; --t-karte: #7db4cc; --t-mensch: #df86a2;
   --k-meer: #123448; --k-land: #3b4a3c; --k-gebirge: #7b5a3c; --k-hochland: #5f5138; --k-tiefland: #35583f; --k-wueste: #736538; --k-eis: #aebfc6; --k-fluss: #6db4d6; --k-grenze: #93917f; --k-kueste: #5f8492; --k-netz: #24506a; --k-ziel: #f0754f; --k-ok: #6fc98d; --k-falsch: #ec8f78; --k-tinte: #eef2ec; --k-halo: #12212a; --k-rand: #6f8b96;
   --k-p1: #6e6034; --k-p2: #6d4838; --k-p3: #4f6136; --k-p4: #5a4765; --k-p5: #73543a; --k-p6: #39604f; --k-p7: #6b434a;
-  --f-himmel: #1c3340; --f-wasser: #2c718c; --f-tief: #1d5068; --f-land: #44683f; --f-huegel: #6e6240; --f-fels: #5d554d; --f-schnee: #d5dfe2; --f-boden: #6d5236; --f-erde: #4f3b28; --f-glut: #e8894a; --f-eis: #87aebc; --f-weiss: #cfd9dc; --f-wolke: #71838b; --f-wald: #6ba26d; --f-tinte: #e2e9e6;
+  --f-himmel: #1c3340; --f-wasser: #2c718c; --f-tief: #1d5068; --f-land: #44683f; --f-huegel: #6e6240; --f-fels: #5d554d; --f-schnee: #d5dfe2; --f-boden: #6d5236; --f-erde: #4f3b28; --f-glut: #e8894a; --f-eis: #87aebc; --f-weiss: #cfd9dc; --f-dunkel: #11191e; --f-wolke: #71838b; --f-wald: #6ba26d; --f-tinte: #e2e9e6;
   --l-wasser: #7cc6e6; --l-warm: #ff9a75; --l-kalt: #8fb4ee; --l-tinte: #c3d0d3; --l-gruen: #8ad093;
 } }
 
@@ -143,10 +143,10 @@ input[type=date], input[type=search], textarea, .zahl { min-height: 46px; paddin
 .mini { flex: none; width: 104px; pointer-events: none; } .kugel { height: 72px; display: grid; place-items: center; border: 1px solid var(--k-rand); border-radius: 3px; background: var(--k-meer); color: var(--k-fluss); } .kugel svg { width: 40px; height: 40px; }
 .galerie { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .galerie button { border: 0; padding: 0; background: none; text-align: left; font-size: 14px; line-height: 1.25; } .galerie .mini { width: 100%; margin-bottom: 6px; }
 
-.f-himmel { fill: var(--f-himmel); } .f-wasser { fill: var(--f-wasser); } .f-tief { fill: var(--f-tief); } .f-land { fill: var(--f-land); } .f-huegel { fill: var(--f-huegel); } .f-fels { fill: var(--f-fels); } .f-schnee { fill: var(--f-schnee); } .f-boden { fill: var(--f-boden); } .f-erde { fill: var(--f-erde); } .f-glut { fill: var(--f-glut); } .f-eis { fill: var(--f-eis); } .f-weiss { fill: var(--f-weiss); } .f-wolke { fill: var(--f-wolke); } .f-wald { fill: var(--f-wald); } .f-tinte { fill: var(--f-tinte); }
-.l-wasser, .l-warm, .l-kalt, .l-tinte, .l-gruen, .l-fein { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .l-wasser { stroke: var(--l-wasser); } .l-warm { stroke: var(--l-warm); } .l-kalt { stroke: var(--l-kalt); } .l-tinte { stroke: var(--l-tinte); } .l-gruen { stroke: var(--l-gruen); } .l-fein { stroke: var(--k-grenze); stroke-width: .6; }
+.f-himmel { fill: var(--f-himmel); } .f-dunkel { fill: var(--f-dunkel); } .f-wasser { fill: var(--f-wasser); } .f-tief { fill: var(--f-tief); } .f-land { fill: var(--f-land); } .f-huegel { fill: var(--f-huegel); } .f-fels { fill: var(--f-fels); } .f-schnee { fill: var(--f-schnee); } .f-boden { fill: var(--f-boden); } .f-erde { fill: var(--f-erde); } .f-glut { fill: var(--f-glut); } .f-eis { fill: var(--f-eis); } .f-weiss { fill: var(--f-weiss); } .f-wolke { fill: var(--f-wolke); } .f-wald { fill: var(--f-wald); } .f-tinte { fill: var(--f-tinte); }
+.l-wasser, .l-warm, .l-kalt, .l-tinte, .l-gruen, .l-fein { fill: none; stroke-linecap: round; stroke-linejoin: round; } :is(.l-wasser, .l-warm, .l-kalt, .l-tinte, .l-gruen):not([stroke-width]) { stroke-width: 2; } .l-wasser { stroke: var(--l-wasser); } .l-warm { stroke: var(--l-warm); } .l-kalt { stroke: var(--l-kalt); } .l-tinte { stroke: var(--l-tinte); } .l-gruen { stroke: var(--l-gruen); } .l-fein { stroke: var(--k-grenze); } .l-fein:not([stroke-width]) { stroke-width: .6; }
 .m-wasser { fill: var(--l-wasser); } .m-warm { fill: var(--l-warm); } .m-kalt { fill: var(--l-kalt); } .m-tinte { fill: var(--l-tinte); } .m-gruen { fill: var(--l-gruen); }
-.pfeil { stroke-width: 3; } .rand { stroke: var(--l-tinte); stroke-width: .8; }
+.pfeil:not([stroke-width]) { stroke-width: 3; } .rand { stroke: var(--l-tinte); stroke-width: .8; }
 .t { font: 600 11px var(--schrift); fill: var(--f-tinte); } .t-klein { font-size: 10px; font-weight: 500; } .t-gross { font-size: 14px; } .t-wasser { fill: var(--l-wasser); } .t-warm { fill: var(--l-warm); }
 .abfrage .nur-schau { display: none; }
 .a-fliesst { stroke-dasharray: 9 6; animation: fliesst var(--d, 1.1s) linear infinite var(--v, 0s); } @keyframes fliesst { to { stroke-dashoffset: -15; } }
@@ -190,7 +190,7 @@ summary { display: flex; align-items: center; gap: 12px; min-height: 44px; curso
 <body>
   <noscript>Lerni 2 braucht JavaScript.</noscript>
 <script>const APP = {"name": "Lerni 2", "kurzname": "Lerni 2", "kuerzel": "lerni2", "farbe": "#14607a", "url": "https://additiv3.github.io/lerni2/"};
-const BUILD = {"id": "dfd6e8a-20261231114245", "stamp": "31.12.2026, 11:42", "commit": "dfd6e8a"};</script>
+const BUILD = {"id": "0f6f1ca-20261231115610", "stamp": "31.12.2026, 11:56", "commit": "0f6f1ca"};</script>
 <script>
 /* Hilfsfunktionen: DOM, Datum, Text, Zufall, toleranter Textvergleich.
    Läuft auch in Node (tools/check.js): beim Laden nichts am DOM anfassen. */
@@ -1647,6 +1647,21 @@ const Skizze = {
   steine(x, y, breite, hoehe, n = 12, r = [1.5, 3.5], klasse = 'f-fels') { const z = U.rng(U.hash([x, y, breite, hoehe, n].join())); let s = ''; for (let i = 0; i < n; i++) { const g = r[0] + z() * (r[1] - r[0]); s += `<ellipse cx="${(x + z() * breite).toFixed(1)}" cy="${(y + z() * hoehe).toFixed(1)}" rx="${g.toFixed(1)}" ry="${(g * (0.6 + z() * 0.3)).toFixed(1)}"/>`; } return `<g class="${klasse} rand" stroke-width=".5">${s}</g>`; },
   haus(x, y, g = 1) { return `<g transform="translate(${x} ${y}) scale(${g})"><path d="M-7 0v-9h14v9z" class="f-weiss rand"/><path d="M-9-9L0-16L9-9z" class="f-glut rand"/></g>`; },
   baum(x, y, g = 1) { return `<g transform="translate(${x} ${y}) scale(${g})"><path d="M0 0v-8" class="l-tinte" stroke-width="2"/><path d="M0-26l8 11h-4l6 8h-20l6-8h-4z" class="f-wald"/></g>`; },
+  /* Umrisskarte aus WELT: rahmen = [West, Süd, Ost, Nord] in Grad, länder = Kennungen (leer = alle).
+     Gibt { hoehe, land (SVG), xy(lon, lat), weg([[lon, lat], …]) } zurück; einfache Plattkarte, für Skizzen genau genug. */
+  karte(breite, rahmen = [-180, -64, 180, 80], laender = null, klasse = 'f-land') {
+    const [w, s, o, n] = rahmen, m = breite / (o - w), my = m / Math.cos((s + n) / 2 * Math.PI / 180) * (o - w > 200 ? 1.32 : 1), xy = (lon, lat) => [+((lon - w) * m).toFixed(1), +((n - lat) * my).toFixed(1)];
+    let d = '';
+    for (const l of WELT.laender) {
+      if (laender && !laender.includes(l.id)) continue;
+      for (const r of Geo.zuege(l)) {
+        let x0 = 1e9, y0 = 1e9, z = '', k = 0, drin = false, b = [1e9, 1e9, -1e9, -1e9];
+        for (let i = 0; i < r.length; i += 2) { const [x, y] = xy(r[i], r[i + 1]); if (x > -5 && x < breite + 5 && y > -5 && y < (n - s) * my + 5) drin = true; b = [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)]; if (Math.hypot(x - x0, y - y0) < 1.2) continue; z += (k++ ? 'L' : 'M') + x + ' ' + y; x0 = x; y0 = y; }
+        if (drin && k > 2 && Math.max(b[2] - b[0], b[3] - b[1]) > 1.5) d += z + 'z';
+      }
+    }
+    return { hoehe: Math.round((n - s) * my), land: `<path d="${d}" class="${klasse}"/>`, xy, weg: (p) => 'M' + p.map((q) => xy(q[0], q[1]).join(' ')).join('L') };
+  },
 };
 //# sourceURL=js/bild/skizze.js
 </script>
@@ -2317,6 +2332,1062 @@ Der CO₂-Gehalt lag vor 50 Mio. Jahren teils bei etwa 2000 ppm und sank bis ins
   ],
 });
 //# sourceURL=content/k03-erdgeschichte.js
+</script>
+<script>
+/* Kapitel 4: Plattentektonik (VL04). Seitenangaben = Seite der PDF-Datei. */
+'use strict';
+
+/* ---------- Weltkarten ---------- */
+const PT = Skizze.karte(360);
+const PT_RUECKEN = [
+  [[-8, 78], [-8, 71], [-17, 66], [-30, 58], [-35, 53], [-29, 45], [-29, 38], [-40, 30], [-46, 20], [-44, 12], [-33, 7], [-24, 0], [-13, -2], [-13, -20], [-14, -35], [-14, -45], [-2, -54], [14, -52], [32, -47], [50, -38], [70, -26], [67, -14], [67, 0], [57, 13], [44, 12], [39, 19], [35, 27]],
+  [[70, -26], [78, -38], [95, -45], [115, -50], [140, -53], [152, -60]],
+  [[-160, -60], [-135, -56], [-115, -50], [-112, -35], [-113, -22], [-107, -8], [-103, 3], [-105, 15], [-109, 24], [-114, 31]], [[-103, 3], [-92, 1], [-83, 3]], [[-112, -35], [-95, -38], [-77, -46]]];
+const PT_ZONEN = [
+  [[-106, 19], [-98, 15], [-88, 12], [-82, 6], [-79, 2], [-82, -6], [-76, -15], [-71, -20], [-73, -32], [-76, -46], [-75, -53]], [[-125, 41], [-129, 50]],
+  [[-146, 59], [-158, 55], [-170, 51], [-180, 50]], [[180, 50], [170, 52], [163, 55], [156, 49], [145, 42], [142, 34], [144, 26], [147, 16], [142, 11], [137, 8]], [[139, 34], [131, 30], [125, 23], [122, 18], [126, 10], [128, 2]],
+  [[-173, -16], [-175, -25], [-180, -36]], [[135, -2], [148, -4], [156, -8], [165, -12], [169, -20]], [[94, 18], [92, 8], [97, 0], [104, -7], [114, -11], [124, -11], [132, -7]],
+  [[94, 27], [84, 28], [74, 34], [66, 29], [64, 25], [56, 27], [46, 33], [40, 38], [31, 36], [24, 34], [18, 38], [13, 45], [7, 44], [4, 37], [-9, 36]]];
+const PT_STOERUNG = [[[-114, 31], [-119, 35], [-125, 41]], [[-129, 50], [-136, 57], [-146, 59]], [[35, 27], [36, 37]], [[-29, 38], [-9, 36]]];
+const ptLinien = (l, k, b = 1.8) => `<path d="${l.map(PT.weg).join('')}" class="${k}" stroke-width="${b}"/>`;
+const PLATTEN = [   // id, Name, Marke (lon, lat), Pfeil (von → nach), Text
+  ['nordamerika', 'Nordamerikanische Platte', [-98, 52], [[-70, 45], [-86, 41]], 'Reicht bis zum Mittelatlantischen Rücken. Sie enthält also auch viel Ozeanboden.'],
+  ['suedamerika', 'Südamerikanische Platte', [-50, -12], [[-28, -22], [-44, -22]], 'An ihrem Westrand taucht die Nazca-Platte ab: Anden und Peru-Chile-Graben.'],
+  ['pazifik', 'Pazifische Platte', [-150, 8], [[-128, -14], [-146, -4]], 'Größte Platte. Sie besteht fast nur aus Ozeanboden und wandert nach Nordwesten.'],
+  ['nazca', 'Nazca-Platte', [-92, -22], [[-104, -33], [-86, -33]], 'Rest der früheren Farallon-Platte, wie auch die Cocos-Platte.'],
+  ['afrika', 'Afrikanische Platte', [18, 2], [[4, -28], [14, -18]], 'Bewegt sich nach Norden auf Europa zu. Im Osten reißt sie entlang des Ostafrikanischen Rifts.'],
+  ['arabien', 'Arabische Platte', [50, 24], [[45, 14], [51, 22]], 'Trennt sich am Roten Meer von Afrika und schiebt nach Nordosten.'],
+  ['eurasien', 'Eurasische Platte', [82, 58], [[100, 48], [114, 45]], 'Europa und der größte Teil Asiens.'],
+  ['indoaustralien', 'Indisch-Australische Platte', [112, -30], [[84, -14], [90, 2]], 'Drückt nach Norden und faltet Himalaya und Tibet auf.'],
+  ['philippinen', 'Philippinische Platte', [134, 20], [[142, 12], [132, 17]], 'Kleine ozeanische Platte zwischen Tiefseegräben.'],
+  ['antarktis', 'Antarktische Platte', [66, -56], [[92, -56], [108, -58]], 'Umgibt den Kontinent Antarktika.'],
+];
+Atlas.figur('platten-welt', {
+  titel: 'Die großen Platten', breite: 360, hoehe: PT.hoehe, quelle: 'eigene, stark vereinfachte Karte nach VL04, S. 35 und 47; Küsten: Natural Earth',
+  svg: `${Skizze.spitzen()}<rect width="360" height="${PT.hoehe}" class="f-wasser" opacity=".55"/>${PT.land}${ptLinien(PT_RUECKEN, 'l-warm')}${ptLinien(PT_ZONEN, 'l-kalt', 2.4)}${ptLinien(PT_STOERUNG, 'l-tinte')}
+    ${PLATTEN.map(([id, , , p]) => `<g data-teil="${id}">${Skizze.pfeil(PT.weg(p), 'tinte', false)}</g>`).join('')}`,
+  teile: PLATTEN.map(([id, name, m, , text]) => ({ id, name, x: PT.xy(...m)[0], y: PT.xy(...m)[1], text })),
+});
+
+const HEISS = [['island', 'Island', -18, 65, 'Hot Spot **und** Mittelatlantischer Rücken zugleich.'], ['hawaii', 'Hawaii', -156, 20, 'Lehrbuchbeispiel: Eine lange Inselkette zeigt die Bewegung der Pazifischen Platte.'], ['yellowstone', 'Yellowstone', -110, 44, 'Hot Spot unter einem Kontinent.'],
+  ['galapagos', 'Galápagos', -90, -1, 'Hot Spot im östlichen Pazifik.'], ['kanaren', 'Kanaren', -17, 24, 'Hot Spot vor der Küste Westafrikas.'], ['reunion', 'Réunion', 55, -21, 'Die Vulkankette zieht sich nach Norden bis Indien.'], ['osterinsel', 'Osterinsel', -110, -30, 'Hot Spot im Südpazifik.'], ['afar', 'Afar', 42, 17, 'Hot Spot am Treffpunkt von Rotem Meer, Golf von Aden und Ostafrikanischem Rift.']];
+Atlas.figur('hotspots-welt', {
+  titel: 'Hot Spots der Erde (Auswahl)', breite: 360, hoehe: PT.hoehe, quelle: 'eigene Karte nach VL04, S. 95; Küsten: Natural Earth',
+  svg: `<rect width="360" height="${PT.hoehe}" class="f-wasser" opacity=".55"/>${PT.land}<g opacity=".45">${ptLinien(PT_RUECKEN.concat(PT_ZONEN, PT_STOERUNG), 'l-tinte', 1.2)}</g>
+    <path d="${PT.weg([[-156, 20], [-172, 28], [-180, 32]])}${PT.weg([[180, 32], [171, 36], [165, 50]])}${PT.weg([[55, -21], [60, -8], [72, 8], [74, 18]])}" class="l-warm" stroke-width="2" stroke-dasharray="4 3"/>
+    ${HEISS.map(([id, , lon, lat]) => `<g data-teil="${id}"><circle cx="${PT.xy(lon, lat)[0]}" cy="${PT.xy(lon, lat)[1]}" r="15" class="f-glut" opacity=".8"/></g>`).join('')}<circle cx="${PT.xy(7, 50)[0]}" cy="${PT.xy(7, 50)[1]}" r="4" class="f-glut rand"/><g class="nur-schau">${Skizze.text(PT.xy(7, 50)[0] + 7, PT.xy(7, 50)[1] + 4, 'Eifel', 't-klein', 'start')}</g>`,
+  teile: HEISS.map(([id, name, lon, lat, text]) => ({ id, name, x: PT.xy(lon, lat)[0], y: PT.xy(lon, lat)[1], text })),
+});
+
+/* ---------- Antrieb und Plattengrenzen ---------- */
+Atlas.figur('plattenantrieb', {
+  titel: 'Was die Platten antreibt', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL04, S. 43–45',
+  svg: `${Skizze.spitzen()}<rect width="360" height="90" class="f-himmel"/><rect y="74" width="360" height="176" class="f-glut" opacity=".5"/><path d="M0 60H280V86H0z" class="f-wasser"/>
+    <g data-teil="ruecken"><path d="M70 92L104 66L138 92z" class="f-fels rand"/><path d="M104 74V110" class="l-warm a-pulst" stroke-width="5"/></g>
+    <path d="M0 86H70L104 78L138 86H250L262 90L262 106H0z" class="f-tief"/><path d="M262 46L290 40L360 44V116H290L262 88z" class="f-huegel rand"/>
+    <g data-teil="konvektion">${Skizze.pfeil('M112 206C104 170 108 140 130 124C170 112 214 122 232 140', 'warm')}${Skizze.pfeil('M236 160C232 200 200 226 130 218', 'warm')}${Skizze.pfeil('M94 206C102 170 98 140 78 124C56 116 30 122 18 140', 'warm')}${Skizze.pfeil('M18 162C22 200 44 226 78 218', 'warm')}</g>
+    <g data-teil="ridge-push">${Skizze.pfeil('M128 66L166 72', 'tinte')}${Skizze.pfeil('M80 66L42 72', 'tinte')}</g>
+    <g data-teil="slab-pull"><path d="M236 86H258Q284 100 330 196L308 206Q272 124 236 106z" class="f-tief rand"/>${Skizze.pfeil('M282 126L306 178', 'kalt')}</g>`,
+  teile: [
+    { id: 'ruecken', name: 'Mittelozeanischer Rücken', x: 104, y: 44, text: 'Heißes Material steigt auf. Hier entsteht neue ozeanische Kruste.' },
+    { id: 'konvektion', name: 'Konvektion im Mantel', x: 168, y: 170, text: 'Heißes Material steigt auf, kühlt ab, bewegt sich zur Seite und sinkt wieder ab. Wie Wasser im Topf.' },
+    { id: 'ridge-push', name: 'Ridge Push', x: 178, y: 56, text: 'Der hohe Rücken **drückt** die Platten zur Seite.' },
+    { id: 'slab-pull', name: 'Slab Pull', x: 326, y: 160, text: 'Die kalte, schwere Platte taucht ab und **zieht** den Rest hinter sich her. Heute gilt das als wichtiger Mechanismus.' },
+  ],
+  schritte: [
+    { titel: 'Konvektion', text: 'Wärme aus dem Erdinneren hält den Mantel in Bewegung.', zeigt: ['konvektion', 'ruecken'] },
+    { titel: 'Drücken', text: 'Am Rücken schiebt **Ridge Push** die Platten auseinander.', zeigt: ['ridge-push'] },
+    { titel: 'Ziehen', text: 'An der Subduktionszone zieht **Slab Pull** die Platte in die Tiefe.', zeigt: ['slab-pull'] },
+  ],
+});
+
+const ptBlock = (x, kl = 'f-huegel') => `<path d="M${x} 80h44v34h-44z" class="${kl} rand"/><path d="M${x} 114h44v24h-44z" class="f-fels rand"/>`;
+Atlas.figur('plattengrenzen', {
+  titel: 'Drei Arten von Plattengrenzen', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL04, S. 48, 68, 82 und 91',
+  svg: `${Skizze.spitzen()}<rect width="360" height="200" class="f-himmel"/><rect y="138" width="360" height="62" class="f-glut" opacity=".55"/>
+    <g data-teil="divergenz">${ptBlock(8)}${ptBlock(66)}<path d="M52 138L59 92L66 138z" class="f-glut rand"/>${Skizze.pfeil('M44 66H14', 'warm')}${Skizze.pfeil('M74 66H104', 'warm')}</g>
+    <g data-teil="konvergenz"><path d="M126 86H160L214 160L200 170L152 110H126z" class="f-tief rand"/><path d="M170 74H232V138H206L166 84z" class="f-huegel rand"/><path d="M192 74l10-18l10 18z" class="f-glut rand"/>${Skizze.pfeil('M128 66H156', 'kalt')}${Skizze.pfeil('M232 62H214', 'kalt')}</g>
+    <g data-teil="transform"><path d="M250 100L272 78H350L328 100z" class="f-huegel rand"/><path d="M250 100H328V138H250z" class="f-fels rand"/><path d="M328 100L350 78V116L328 138z" class="f-boden rand"/><path d="M262 90H338" class="l-warm" stroke-width="2.5"/>${Skizze.pfeil('M280 70H312', 'tinte')}${Skizze.pfeil('M306 112H274', 'tinte')}</g>`,
+  teile: [
+    { id: 'divergenz', name: 'Divergenz: konstruktiv', x: 59, y: 172, text: 'Platten bewegen sich **voneinander weg**. Neue Kruste wird gebildet. Beispiel: Mittelatlantischer Rücken.' },
+    { id: 'konvergenz', name: 'Konvergenz: destruktiv', x: 176, y: 180, text: 'Platten bewegen sich **aufeinander zu**. Abtauchende, meist ozeanische Kruste wird im Mantel aufgenommen. Beispiel: Anden.' },
+    { id: 'transform', name: 'Transformstörung: konservativ', x: 290, y: 172, text: 'Platten gleiten **aneinander vorbei**. Kruste wird weder gebildet noch zerstört. Beispiel: San-Andreas-Störung.' },
+  ],
+});
+
+/* ---------- Ozeanboden ---------- */
+const CHRONE = [['Brunhes', 0, 0.7, 1], ['Matuyama', 0.7, 2.5, 0], ['Gauss', 2.5, 3.3, 1], ['Gilbert', 3.3, 5, 0]];
+Atlas.figur('ozeanboden', {
+  titel: 'Der Ozeanboden wächst', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL04, S. 51–55',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><rect y="40" width="360" height="110" class="f-wasser"/><rect y="150" width="360" height="80" class="f-glut" opacity=".55"/><g data-rolle="streifen"></g>
+    <path d="M168 150L180 92L192 150z" class="f-glut rand"/><path d="M180 206V160" class="l-warm a-pulst" stroke-width="5"/>${Skizze.pfeil('M150 78H100', 'tinte')}${Skizze.pfeil('M210 78H260', 'tinte')}
+    <rect x="16" y="196" width="14" height="12" class="f-tief rand"/><rect x="16" y="212" width="14" height="12" class="f-huegel rand"/>${Skizze.text(36, 206, 'normal magnetisiert', 't-klein', 'start')}${Skizze.text(36, 222, 'umgekehrt (invers)', 't-klein', 'start')}`,
+  regler: { name: 'Zeit', min: 0, max: 50, start: 50, male(svg, w) { const t = w / 10, vor = 5 - t; let s = '';
+    for (const [, a, b, normal] of CHRONE) { const von = Math.max(0, a - vor), bis = b - vor; if (bis <= 0) continue; for (const v of [-1, 1]) { const x1 = 180 + v * von * 34, x2 = 180 + v * bis * 34; s += `<path d="M${x1} ${94 + von * 3}L${x2} ${94 + bis * 3}V150H${x1}z" class="${normal ? 'f-tief' : 'f-huegel'} rand"/>`; } }
+    svg.querySelector('[data-rolle=streifen]').innerHTML = s; const c = CHRONE.find((k) => vor >= k[1] && vor < k[2]) || CHRONE[3]; return (vor ? 'vor ' + String(vor.toFixed(1)).replace('.', ',') + ' Mio. Jahren' : 'heute') + ' · Magnetfeld ' + (c[3] ? 'normal' : 'umgekehrt'); } },
+  schritte: [
+    { titel: 'Neue Kruste in der Mitte', text: 'Am Rücken dringt Magma auf und erstarrt. Die Platten rücken zur Seite, in der Mitte ist Platz für Neues.' },
+    { titel: 'Der Boden merkt sich das Magnetfeld', text: 'Das Erdmagnetfeld polt sich immer wieder um. Das erstarrende Gestein speichert die jeweilige Richtung.' },
+    { titel: 'Spiegelbildliche Streifen', text: 'Links und rechts entstehen gleiche Streifen. Je weiter weg vom Rücken, desto **älter** ist der Boden.' },
+  ],
+});
+
+/* ---------- Grabenbruch ---------- */
+Atlas.figur('grabenbruch', {
+  titel: 'Ein Kontinent reißt: der Grabenbruch', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL04, S. 57–62',
+  svg: `${Skizze.spitzen()}<rect width="360" height="250" class="f-himmel"/>
+    <g data-teil="asthenosphaere"><path d="M0 206Q90 200 130 160Q180 112 230 160Q270 200 360 206V250H0z" class="f-glut"/></g>
+    <g data-teil="mantel"><path d="M0 136Q110 134 150 118Q180 108 210 118Q250 134 360 136V206Q270 200 230 160Q180 112 130 160Q90 200 0 206z" class="f-fels rand"/></g>
+    <g data-teil="kruste"><path d="M0 84L70 72L124 56L142 90H218L236 56L290 72L360 84V136Q250 134 210 118Q180 108 150 118Q110 134 0 136z" class="f-huegel rand"/><path d="M100 64L122 124M260 64L238 124" class="l-tinte" stroke-width="1.2"/></g>
+    <g data-teil="graben"><path d="M142 90H218L210 116Q180 108 150 116z" class="f-boden rand"/><path d="M124 56L150 118M236 56L210 118" class="l-warm" stroke-width="2.6"/></g>
+    <g data-teil="schulter"><path d="M70 72L124 56L133 74L84 86z" class="f-land rand"/><path d="M290 72L236 56L227 74L276 86z" class="f-land rand"/></g>
+    <g data-teil="vulkan"><path d="M178 118V80" class="l-warm" stroke-width="4"/><path d="M160 90L174 66H184L198 90z" class="f-glut rand"/>${Skizze.wolke(182, 44, 0.5, 'f-wolke')}</g>
+    <g data-rolle="zug">${Skizze.pfeil('M60 108H22', 'tinte')}${Skizze.pfeil('M300 108H338', 'tinte')}</g>`,
+  teile: [
+    { id: 'graben', name: 'Eingesunkener Graben', x: 150, y: 106, text: 'Die gedehnte Kruste bricht. Die Mitte sinkt an Abschiebungen ab. Beispiel: Oberrheingraben.' },
+    { id: 'schulter', name: 'Grabenschulter', x: 104, y: 44, text: 'Die Ränder heben sich. Am Oberrhein sind das Vogesen und Schwarzwald.' },
+    { id: 'vulkan', name: 'Vulkanismus im Graben', x: 214, y: 40, text: 'Magma steigt an den Brüchen auf. Am Oberrhein: der Kaiserstuhl.' },
+    { id: 'kruste', name: 'Kontinentale Kruste', x: 58, y: 112, text: 'Sie wird gedehnt und dünner.' },
+    { id: 'mantel', name: 'Lithosphärischer Mantel', x: 62, y: 166, text: 'Auch er dünnt aus. Die Moho wölbt sich nach oben.' },
+    { id: 'asthenosphaere', name: 'Aufgewölbte Asthenosphäre', x: 180, y: 196, text: 'Heißes Mantelmaterial steigt auf. Drückt es von unten, ist der Graben **aktiv**. Wird nur auseinandergezogen, ist er **passiv**.' },
+  ],
+  schritte: [
+    { titel: 'Dehnung', text: 'Heißes Material wölbt sich auf, Kruste und Mantel werden dünner.', zeigt: ['asthenosphaere', 'mantel', 'kruste'] },
+    { titel: 'Einbruch', text: 'Die Kruste bricht. Der Graben sinkt ein, die Schultern heben sich.', zeigt: ['graben', 'schulter'] },
+    { titel: 'Magma', text: 'An den Brüchen kann Magma aufsteigen.', zeigt: ['vulkan'] },
+  ],
+});
+
+/* ---------- Subduktion ---------- */
+Atlas.figur('subduktion', {
+  titel: 'Aufbau einer Subduktionszone', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL04, S. 75',
+  svg: `${Skizze.spitzen()}<rect width="360" height="260" class="f-himmel"/><rect y="116" width="360" height="144" class="f-glut" opacity=".4"/><g data-teil="asthenosphaere"><path d="M0 116H360V260H0z" class="f-glut" opacity=".3"/></g><path d="M0 62H140V90H0zM258 66H330V84H258z" class="f-wasser"/>
+    <path d="M150 84L176 68L196 72L206 58L226 60L244 74L262 82L322 80L334 62H360V130H196z" class="f-huegel rand"/><path d="M168 104L196 112H360V150H230L204 136z" class="f-fels" opacity=".8"/>
+    <g data-teil="platte"><path d="M0 84H100Q132 86 156 106L292 260H262L140 130Q124 118 100 116H0z" class="f-fels rand"/><path d="M0 84H100Q132 86 156 106L292 260H284L150 110Q128 92 100 92H0z" class="f-tief"/>${Skizze.pfeil('M20 104H72', 'tinte')}</g>
+    <g data-teil="benioff"><path d="M160 106L294 257" class="l-warm" stroke-width="4" stroke-dasharray="3 7"/></g>
+    <g data-teil="rinne"><path d="M100 84Q132 82 146 92L156 74L148 62H100z" class="f-tief"/></g>
+    <g data-teil="keil"><path d="M136 90L156 72L178 70L170 108L158 108z" class="f-boden rand"/><path d="M146 92L162 74M154 100L170 74" class="l-tinte" stroke-width="1"/></g>
+    <g data-teil="bogen"><path d="M214 60V120M222 126C216 140 226 150 236 168" class="l-warm" stroke-width="3" stroke-dasharray="6 5"/><path d="M196 72L210 40H220L238 72z" class="f-glut rand"/>${Skizze.wolke(222, 22, 0.5, 'f-wolke')}</g>
+    <g data-teil="randbecken"><path d="M250 76Q262 90 294 90Q322 90 332 66H258z" class="f-wasser rand"/></g>`,
+  teile: [
+    { id: 'rinne', name: 'Tiefseerinne', x: 116, y: 60, text: 'Hier biegt die Platte ab. Die tiefsten Stellen der Meere, z. B. der Marianengraben.' },
+    { id: 'keil', name: 'Akkretionskeil', x: 164, y: 50, text: 'Sedimente werden von der abtauchenden Platte abgeschabt und zusammengeschoben.' },
+    { id: 'bogen', name: 'Magmatischer Bogen', x: 250, y: 46, text: 'Über der abtauchenden Platte steigt Magma auf: eine Reihe von Vulkanen.' },
+    { id: 'randbecken', name: 'Randbecken (Backarc)', x: 300, y: 80, text: 'Hinter dem Bogen kann die Kruste gedehnt werden. Beispiel: Japanisches Meer.' },
+    { id: 'platte', name: 'Abtauchende Platte', x: 44, y: 130, text: 'Ozeanische Lithosphäre ist dichter und taucht deshalb unter die andere Platte.' },
+    { id: 'benioff', name: 'Wadati-Benioff-Zone', x: 240, y: 212, text: 'Schräge Erdbebenzone entlang der abtauchenden Platte.' },
+    { id: 'asthenosphaere', name: 'Weiche Asthenosphäre', x: 100, y: 214, text: 'In sie taucht die Platte ein.' },
+  ],
+  schritte: [
+    { titel: 'Abtauchen', text: 'Die dichtere ozeanische Platte biegt ab. Es entsteht eine Tiefseerinne.', zeigt: ['platte', 'rinne'] },
+    { titel: 'Abschaben und Beben', text: 'Sedimente stauen sich im **Akkretionskeil**. In der **Wadati-Benioff-Zone** bebt es.', zeigt: ['keil', 'benioff'] },
+    { titel: 'Vulkane', text: 'Magma steigt auf: der **magmatische Bogen**. Dahinter öffnet sich manchmal ein Randbecken.', zeigt: ['bogen', 'randbecken'] },
+  ],
+});
+
+const KONV = [['Ozean gegen Ozean · Marianen', 'oo'], ['Ozean gegen Kontinent · Anden', 'ok'], ['Kontinent gegen Kontinent · Himalaya', 'kk']];
+Atlas.figur('konvergenz-arten', {
+  titel: 'Wer stößt mit wem zusammen?', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL04, S. 70–77',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><rect y="108" width="360" height="122" class="f-glut" opacity=".55"/>
+    <g data-rolle="oo"><rect y="66" width="360" height="24" class="f-wasser"/><path d="M0 96H360V130H0z" class="f-fels"/><path d="M0 88H196V98H0z" class="f-tief"/><path d="M360 88H214Q186 92 170 118L120 230H146L192 134Q202 124 220 122H360z" class="f-fels rand"/><path d="M360 88H214Q186 92 170 118L120 230H128L176 122Q192 98 216 98H360z" class="f-tief"/><path d="M116 88L136 54H146L166 88z" class="f-glut rand"/><path d="M141 92V140" class="l-warm" stroke-width="3" stroke-dasharray="6 5"/>${Skizze.pfeil('M330 78H280', 'tinte')}</g>
+    <g data-rolle="ok"><rect y="66" width="150" height="24" class="f-wasser"/><path d="M150 90L170 76L206 40L226 52L246 34L276 60L360 70V130H190z" class="f-huegel rand"/><path d="M190 128H360V148H214z" class="f-fels"/><path d="M0 88H120Q152 92 172 118L236 230H208L150 136Q138 124 114 122H0z" class="f-fels rand"/><path d="M0 88H120Q152 92 172 118L236 230H226L164 122Q148 98 116 98H0z" class="f-tief"/><path d="M212 58L224 28H234L246 58z" class="f-glut rand"/><path d="M229 60V150" class="l-warm" stroke-width="3" stroke-dasharray="6 5"/>${Skizze.pfeil('M30 78H80', 'tinte')}</g>
+    <g data-rolle="kk"><path d="M0 74H120L150 50L166 30L182 44L200 20L218 46L240 40L360 48V130H270L230 156L180 160L130 128H0z" class="f-huegel rand"/><path d="M0 128H130L180 160L230 156L270 130H360V160L240 190L170 190L110 156H0z" class="f-fels rand"/><path d="M132 96L196 140M156 66L220 122M186 50L246 104" class="l-tinte" stroke-width="1.6"/>${Skizze.pfeil('M24 100H84', 'tinte')}${Skizze.pfeil('M340 90H290', 'tinte')}</g>`,
+  regler: { name: 'Fall', min: 0, max: 2, start: 0, male(svg, w) { KONV.forEach(([, r], i) => { svg.querySelector('[data-rolle=' + r + ']').style.display = i === +w ? '' : 'none'; }); return KONV[w][0]; } },
+  schritte: [
+    { titel: 'Ozean gegen Ozean', text: 'Eine Platte taucht ab. Es entstehen Tiefseerinne und vulkanischer **Inselbogen auf ozeanischer Kruste** (ensimatisch), z. B. Marianen.' },
+    { titel: 'Ozean gegen Kontinent', text: 'Die dichtere ozeanische Platte taucht ab. Am Kontinentrand wächst ein **Vulkangebirge**, z. B. die Anden. Liegt der Bogen als Insel auf kontinentaler Kruste, heißt er **ensialisch**, z. B. Japan.' },
+    { titel: 'Kontinent gegen Kontinent', text: 'Beide sind zu leicht zum Abtauchen. Die Kruste wird gefaltet, übereinandergeschoben und **verdickt**: Himalaya und Hochland von Tibet.' },
+  ],
+});
+
+/* ---------- Gebirgsbildung ---------- */
+Atlas.figur('flysch-molasse', {
+  titel: 'Flysch und Molasse', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL04, S. 80',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M0 116L110 130L360 200V230H0z" class="f-fels rand"/>
+    <g data-teil="decken">${[0, 1, 2, 3].map((i) => `<path d="M${116 + i * 44} ${134 + i * 13}Q${150 + i * 44} ${92 - i * 14} ${196 + i * 44} ${72 - i * 12}L${Math.min(360, 236 + i * 44)} ${84 - i * 10}V${168 + i * 11}z" class="f-huegel rand"/>`).join('')}</g>
+    <g data-teil="flysch"><path d="M104 130Q150 106 176 116L236 152L214 160z" class="f-wald rand"/><path d="M250 158Q276 132 306 128L312 142L276 172z" class="f-wald rand"/></g>
+    <g data-teil="molasse"><path d="M0 92L96 96L142 104L112 130L0 116z" class="f-glut rand"/>${Skizze.steine(16, 98, 92, 18, 22)}</g>
+    <g data-teil="abtragung">${Skizze.pfeil('M222 48C186 50 160 66 142 90', 'wasser')}</g>${Skizze.pfeil('M20 160L74 172', 'tinte')}`,
+  teile: [
+    { id: 'decken', name: 'Überschobene Decken', x: 300, y: 82, text: 'Gesteinspakete werden bei der Kollision übereinandergeschoben.' },
+    { id: 'flysch', name: 'Flysch (synorogen)', x: 178, y: 134, text: 'Entsteht **während** der Gebirgsbildung und wird in sie einbezogen.' },
+    { id: 'molasse', name: 'Molasse (postorogen)', x: 60, y: 106, text: 'Abtragungsschutt in der Senke **vor** dem Gebirge. Nicht in die Gebirgsbildung einbezogen, kann aber verfaltet sein.' },
+    { id: 'abtragung', name: 'Abtragung', x: 172, y: 38, text: 'Flüsse tragen das Gebirge ab und schütten das Vorland auf.' },
+  ],
+  schritte: [
+    { titel: 'Kollision', text: 'Decken schieben sich übereinander.', zeigt: ['decken'] },
+    { titel: 'Flysch', text: 'Sedimente aus dem Meer vor dem wachsenden Gebirge werden mit eingeklemmt: **synorogen**.', zeigt: ['flysch'] },
+    { titel: 'Molasse', text: 'Der Schutt des fertigen Gebirges füllt die Senke davor: **postorogen**.', zeigt: ['abtragung', 'molasse'] },
+  ],
+});
+
+Atlas.figur('terran', {
+  titel: 'Ein Terran dockt an', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL04, S. 81',
+  svg: `${Skizze.spitzen()}<rect width="360" height="200" class="f-himmel"/><rect y="106" width="360" height="94" class="f-glut" opacity=".55"/><rect x="100" y="62" width="260" height="20" class="f-wasser"/>
+    <path d="M360 82H150Q126 86 112 110L66 200H92L132 124Q140 116 156 114H360z" class="f-fels rand"/><path d="M360 82H150Q126 86 112 110L66 200H74L118 112Q132 92 152 92H360z" class="f-tief"/>
+    <g data-rolle="terran"><path d="M-26 88Q-20 60 0 56Q20 60 26 88z" class="f-glut rand"/></g>
+    <path d="M0 56L70 58L112 78L108 110L98 126H0z" class="f-huegel rand"/><path data-rolle="naht" d="M112 78L104 116" class="l-warm" stroke-width="4"/>${Skizze.pfeil('M330 72H290', 'tinte')}`,
+  regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), x = Math.max(128, 300 - w * 2); q('terran').setAttribute('transform', `translate(${x} ${x < 150 ? -4 : 0})`); const fest = x <= 128; q('naht').style.display = fest ? '' : 'none'; return fest ? 'angeschweißt (akkretiert); rot: die Naht (Sutur)' : 'das Terran wandert mit der Platte'; } },
+});
+
+/* ---------- Transformstörung (Aufsicht) ---------- */
+Atlas.figur('transformstoerung', {
+  titel: 'Versetzter Rücken von oben', breite: 360, hoehe: 230, quelle: 'eigene Skizze (Aufsicht) nach VL04, S. 89–90',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-wasser"/><rect x="108" width="84" height="115" class="f-glut" opacity=".3"/><rect x="178" y="115" width="84" height="115" class="f-glut" opacity=".3"/>
+    <g data-teil="achse"><path d="M150 0V115M220 115V230" class="l-warm" stroke-width="8"/></g>
+    <g data-teil="bruchzone"><path d="M0 115H150M220 115H360" class="l-tinte" stroke-width="2.4" stroke-dasharray="7 6"/></g>
+    <g data-teil="stoerung"><path d="M150 115H220" class="l-tinte" stroke-width="6"/>${Skizze.pfeil('M166 98H206', 'tinte')}${Skizze.pfeil('M206 134H166', 'tinte')}</g>
+    ${Skizze.pfeil('M130 50H70', 'warm')}${Skizze.pfeil('M172 50H232', 'warm')}${Skizze.pfeil('M198 186H138', 'warm')}${Skizze.pfeil('M242 186H302', 'warm')}`,
+  teile: [
+    { id: 'achse', name: 'Riftachse', x: 150, y: 24, text: 'Hier entsteht neuer Ozeanboden. Der Rücken ist in Stücke versetzt.' },
+    { id: 'stoerung', name: 'Transformstörung', x: 186, y: 156, text: 'Zwischen den Rückenstücken laufen die Platten **gegeneinander**. Nur hier reiben sie.' },
+    { id: 'bruchzone', name: 'Bruchzone', x: 60, y: 115, text: 'Verlängerung nach außen: Beide Seiten bewegen sich in **dieselbe** Richtung.' },
+  ],
+});
+
+/* ---------- Hot Spot ---------- */
+Atlas.figur('hotspot', {
+  titel: 'Die Platte wandert, der Hot Spot bleibt', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL04, S. 95',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><rect y="66" width="360" height="44" class="f-wasser"/><rect y="136" width="360" height="94" class="f-glut" opacity=".45"/><path d="M286 230Q296 176 268 150Q282 138 300 138Q318 138 332 150Q304 176 314 230z" class="f-glut rand a-pulst"/>
+    <g data-rolle="inseln"></g><rect y="108" width="360" height="30" class="f-tief"/><path d="M300 140V96" class="l-warm" stroke-width="4"/>${Skizze.pfeil('M120 124H60', 'tinte')}`,
+  regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { let s = ''; for (let i = 0; i < 5; i++) { const alter = w - i * 22; if (alter < 0) continue; const x = 300 - alter * 2.6, wachs = Math.min(1, 0.35 + alter / 14), sink = Math.max(0, alter - 20) * 0.5, h = 66 * wachs - sink; s += `<path d="M${x - 40} 110L${x - 10} ${110 - h}H${x + 10}L${x + 40} 110z" class="${alter < 20 ? 'f-glut' : 'f-boden'} rand"/>`; }
+    svg.querySelector('[data-rolle=inseln]').innerHTML = s; const n = 1 + Math.floor(w / 22); return n === 1 ? 'Der erste Vulkan wächst' : n + ' Vulkane: links der älteste'; } },
+  schritte: [
+    { titel: 'Ein Vulkan wächst', text: 'Über einer ortsfesten heißen Stelle im Mantel entsteht ein Vulkan, mitten auf der Platte.' },
+    { titel: 'Er wird weggetragen', text: 'Die Platte wandert weiter. Der Vulkan verliert seinen Nachschub und erlischt, daneben wächst ein neuer.' },
+    { titel: 'Eine Kette', text: 'Je weiter vom Hot Spot entfernt, desto **älter** die Insel. Die Kette zeigt Richtung und Tempo der Platte.' },
+  ],
+});
+
+/* ---------- Wilson-Zyklus ---------- */
+const WILSON = [['1 Grabenbruchstadium · Oberrheingraben', 'M'], ['2 Riftstadium · Rotes Meer'], ['3 Ozeanisches Stadium · Atlantik'], ['4 Subduktionsstadium · Pazifik'], ['5 Subduktion im Endstadium · Mittelmeer'], ['6 Gebirgsbildung · Himalaya, Alpen'], ['7 Ruhephase, stabiler Kraton · Afrika']];
+/* je Stadium: Meer, linker und rechter Kontinent (Kruste), Mantel, Platte, Zusätze */
+const W_BILD = [
+  `<path d="M0 74H140L154 96H206L220 74H360V120Q220 118 180 104Q140 118 0 120z" class="f-huegel rand"/><path d="M0 120Q140 118 180 104Q220 118 360 120V160Q240 156 180 124Q120 156 0 160z" class="f-fels rand"/>`,
+  `<rect x="130" y="82" width="100" height="26" class="f-wasser"/><path d="M0 74H124L150 104H172V116L120 120H0z" class="f-huegel rand"/><path d="M360 74H236L210 104H188V116L240 120H360z" class="f-huegel rand"/><path d="M150 104H210L188 116H172z" class="f-tief"/><path d="M0 120H120L176 112V122Q120 156 0 160zM360 120H240L184 112V122Q240 156 360 160z" class="f-fels rand"/><path d="M174 160L180 104L186 160z" class="f-glut rand"/>`,
+  `<rect x="60" y="82" width="240" height="26" class="f-wasser"/><path d="M0 74H60L90 108V120H0zM360 74H300L270 108V120H360z" class="f-huegel rand"/><path d="M84 104H172L180 98L188 104H276V114H84z" class="f-tief"/><path d="M0 120H90L176 114V120Q130 156 0 160zM360 120H270L184 114V120Q230 156 360 160z" class="f-fels rand"/><path d="M174 160L180 98L186 160z" class="f-glut rand"/>`,
+  `<rect x="96" y="82" width="220" height="26" class="f-wasser"/><path d="M0 74L44 70L56 50L68 70L96 78L112 108L96 124H0z" class="f-huegel rand"/><path d="M360 74H316L290 108V120H360z" class="f-huegel rand"/><path d="M0 124H94L82 156H0z" class="f-fels"/><path d="M290 104H240L232 98L224 104H136Q116 108 104 128L44 220H70L122 146Q132 138 150 138L226 130L232 124L240 130L360 150V120H290z" class="f-fels rand"/><path d="M290 104H240L232 98L224 104H136Q116 108 104 128L44 220H54L112 132Q124 114 140 114H290z" class="f-tief"/><path d="M58 70V150" class="l-warm" stroke-width="3" stroke-dasharray="6 5"/><path d="M227 160L232 98L237 160z" class="f-glut rand"/>`,
+  `<rect x="128" y="82" width="90" height="26" class="f-wasser"/><path d="M0 74L60 68L74 44L88 68L128 78L146 108L128 124H0z" class="f-huegel rand"/><path d="M360 74H218L196 108V120H360z" class="f-huegel rand"/><path d="M0 124H126L112 156H0z" class="f-fels"/><path d="M200 106H164Q146 112 134 130L74 220H100L152 148Q162 140 180 140L360 154V120H200z" class="f-fels rand"/><path d="M200 106H164Q146 112 134 130L74 220H84L142 134Q154 116 168 116H200z" class="f-tief"/><path d="M76 68V150" class="l-warm" stroke-width="3" stroke-dasharray="6 5"/>`,
+  `<path d="M0 78H110L136 52L152 34L168 50L184 24L204 48L220 36L244 70L360 78V122H250L210 146H150L110 122H0z" class="f-huegel rand"/><path d="M0 122H110L150 146H210L250 122H360V160H240L200 176H150L110 160H0z" class="f-fels rand"/><path d="M120 92L176 138M146 60L210 126M180 44L238 104" class="l-tinte" stroke-width="1.6"/><path d="M96 200L122 184L112 220H78z" class="f-tief rand"/>`,
+  `<path d="M0 84Q180 76 360 84V126H0z" class="f-huegel rand"/><path d="M0 126H360V166H0z" class="f-fels rand"/><path d="M168 86L178 122M196 86L186 122" class="l-tinte" stroke-width="1.2"/>`,
+];
+const W_PFEIL = ['M120 60H84|M240 60H276', 'M120 60H84|M240 60H276', 'M130 66H94|M230 66H266', 'M180 66H140', 'M250 60H214', 'M60 60H96|M300 60H264', ''];
+Atlas.figur('wilson-zyklus', {
+  titel: 'Der Wilson-Zyklus', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL04, S. 100–111 (Meschede 2018)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><rect y="118" width="360" height="112" class="f-glut" opacity=".55"/>${W_BILD.map((s, i) => `<g data-rolle="w${i}">${s}${W_PFEIL[i].split('|').filter(Boolean).map((p) => Skizze.pfeil(p, 'tinte')).join('')}</g>`).join('')}`,
+  regler: { name: 'Stadium', min: 1, max: 7, start: 1, male(svg, w) { WILSON.forEach((_, i) => { svg.querySelector('[data-rolle=w' + i + ']').style.display = i === w - 1 ? '' : 'none'; }); return WILSON[w - 1][0]; } },
+  schritte: [
+    { titel: '1–3: Öffnen', text: '**Grabenbruch** (Oberrheingraben) → **Rift** mit erstem Ozeanboden (Rotes Meer) → **Ozean** (Atlantik).' },
+    { titel: '4–5: Schließen', text: '**Subduktion** (Pazifik) → **Endstadium**, der Ozean ist fast verschwunden (Mittelmeer).' },
+    { titel: '6–7: Gebirge und Ruhe', text: '**Gebirgsbildung** (Himalaya, Alpen) → das Gebirge wird abgetragen, es bleibt ein **stabiler Kraton** (Afrika). Dann kann der Zyklus neu beginnen.' },
+  ],
+});
+
+Atlas.kapitel({
+  id: 'k04', nr: 4, titel: 'Platten­tektonik', untertitel: 'VL 4', farbe: 'relief',
+  abschnitte: [
+    { id: 'idee', titel: 'Von Wegener zur Plattentektonik', figur: 'platten-welt',
+      text: `**Alfred Wegener** (1880–1930) stellte 1912 die *Theorie der Kontinentalverschiebung* auf. Seine Hinweise:
+
+- Küsten von Südamerika und Afrika passen zusammen
+- gleiche alte Gesteine auf beiden Seiten
+- gleiche Fossilien, z. B. das Süßwasserreptil *Mesosaurus*
+- gemeinsame Klimaspuren
+
+Er konnte aber nicht erklären, **was** die Kontinente bewegt. Erst in den 1960ern wurde daraus die ==Theorie der Plattentektonik==: Die Lithosphäre ist ein Mosaik aus Platten, die auf der Asthenosphäre „schwimmen“.
+
+Im Bild: orange = mittelozeanische Rücken, blau = Subduktion und Kollision, dunkel = Transformstörungen.`,
+      fragen: [
+        { id: 'k04-01', typ: 'offen', wichtig: 2, frage: 'Welche Belege hatte Wegener für die Kontinentalverschiebung und warum wurde seine Theorie zunächst nicht anerkannt?', antwort: 'Belege: passende Küstenlinien, übereinstimmende alte Gesteine, gleiche Fossilien (z. B. Mesosaurus nur in Südamerika und Afrika) und gemeinsame klimatische Befunde. Er konnte die Bewegung aber nicht ausreichend erklären. Erst in den 1960ern wurde die Theorie anerkannt.', kernpunkte: ['Passende Kontinente und Gesteine', 'Gleiche Fossilien, z. B. Mesosaurus', 'Klimatische Befunde', 'Kein erklärter Antrieb', 'Anerkennung erst in den 1960ern'], quelle: 'VL04, S. 36–38' },
+        { id: 'k04-02', typ: 'offen', wichtig: 3, frage: 'Beschreibe die Grundidee der **Plattentektonik**.', antwort: 'Die Lithosphäre (Kruste und oberster Mantel) ist in starre Platten zerlegt. Sie „schwimmen“ auf der plastischen Asthenosphäre. Angetrieben werden sie durch Konvektionsströme, heute gilt zusätzlich Slab Pull als wichtiger Mechanismus. An den Grenzen bewegen sie sich voneinander weg, aufeinander zu oder aneinander vorbei.', kernpunkte: ['Lithosphäre aus starren Platten', 'Auf plastischer Asthenosphäre', 'Antrieb: Konvektion und Slab Pull', 'Drei Arten von Grenzen'], quelle: 'VL04, S. 38, 40 und 48' },
+      ] },
+    { id: 'antrieb', titel: 'Was treibt die Platten an?', figur: 'plattenantrieb',
+      text: `Drei Kräfte wirken zusammen. Das Aufreißen des Ozeanbodens (*Sea-floor Spreading*) lieferte den Mechanismus, der Wegener gefehlt hatte.`,
+      fragen: [
+        { id: 'k04-03', typ: 'offen', wichtig: 3, frage: 'Erkläre die Antriebe der Plattenbewegung: Konvektion, Ridge Push und Slab Pull.', bildLoesung: 'plattenantrieb', antwort: 'Konvektion: Heißes Mantelmaterial steigt auf, bewegt sich seitlich, kühlt ab und sinkt. Ridge Push: Der hoch liegende mittelozeanische Rücken drückt die Platten auseinander. Slab Pull: Die abtauchende, kalte und dichte Platte zieht den Rest der Platte hinter sich her.', kernpunkte: ['Konvektion: Aufstieg, Abkühlung, Absinken', 'Ridge Push: Druck vom Rücken', 'Slab Pull: Zug der abtauchenden Platte'], quelle: 'VL04, S. 38 und 43–45' },
+        { id: 'k04-04', typ: 'mc', frage: 'Was bedeutet **Slab Pull**?', optionen: [{ t: 'Die abtauchende Platte zieht den Rest hinter sich her', r: true }, { t: 'Der Rücken drückt die Platten auseinander', warum: 'Das ist Ridge Push.' }, { t: 'Die Erddrehung zieht die Platten nach Westen' }, { t: 'Der Mond hebt die Platten an' }], quelle: 'VL04, S. 38 und 45' },
+      ] },
+    { id: 'grenzen', titel: 'Drei Arten von Plattengrenzen', figur: 'plattengrenzen',
+      text: `Platten können sich voneinander weg, aufeinander zu oder aneinander vorbei bewegen. Merke dir zu jeder Art das Wort für die Kruste: ==konstruktiv, destruktiv, konservativ==.`,
+      fragen: [
+        { id: 'k04-05', typ: 'offen', wichtig: 3, frage: 'Nenne die drei Arten von Plattengrenzen. Was passiert jeweils mit der Kruste? Je ein Beispiel.', bildLoesung: 'plattengrenzen', antwort: 'Divergenz (konstruktiv): Kruste wird neu gebildet, z. B. Mittelatlantischer Rücken. Konvergenz (destruktiv): Kruste taucht ab und wird im Mantel assimiliert, z. B. Anden. Transformstörung (konservativ): Platten gleiten aneinander vorbei, Kruste bleibt erhalten, z. B. San-Andreas-Störung.', kernpunkte: ['Divergenz, konstruktiv: neue Kruste', 'Konvergenz, destruktiv: Kruste taucht ab', 'Transformstörung, konservativ: Kruste bleibt', 'Je ein passendes Beispiel'], quelle: 'VL04, S. 48, 68, 82 und 91' },
+        { id: 'k04-06', typ: 'paare', frage: 'Ordne die Beispiele zu.', paare: [['Divergenz', 'Mittelatlantischer Rücken'], ['Konvergenz', 'Anden'], ['Transformstörung', 'San-Andreas-Störung']], quelle: 'VL04, S. 51, 72 und 84' },
+        { id: 'k04-07', typ: 'wf', wahr: false, frage: 'An Transformstörungen wird ständig neue Kruste gebildet.', erklaerung: 'Transformstörungen sind konservativ. Neue Kruste entsteht an divergierenden Grenzen.', quelle: 'VL04, S. 91' },
+      ] },
+    { id: 'ozeanboden', titel: 'Divergenz im Ozean', figur: 'ozeanboden',
+      text: `Am ==mittelozeanischen Rücken (MOR)== entsteht durch **Sea-floor Spreading** neue Lithosphäre. Der jüngste Meeresboden liegt in der Mitte.
+
+Island ragt als Stück des Mittelatlantischen Rückens über den Meeresspiegel.`,
+      fragen: [
+        { id: 'k04-08', typ: 'offen', wichtig: 2, frage: 'Wie beweist das **Magnetstreifenmuster** das Sea-floor Spreading?', antwort: 'Am Rücken erstarrt ständig neue Kruste und speichert die Richtung des Erdmagnetfelds. Da sich das Feld immer wieder umpolt, entstehen normal und invers magnetisierte Streifen. Sie liegen spiegelbildlich zu beiden Seiten des Rückens und werden nach außen älter.', kernpunkte: ['Neue Kruste speichert das Magnetfeld', 'Magnetfeld polt sich um', 'Streifen symmetrisch zum Rücken', 'Alter nimmt nach außen zu'], quelle: 'VL04, S. 53–54' },
+        { id: 'k04-09', typ: 'mc', frage: 'Wo liegt der jüngste Meeresboden?', optionen: [{ t: 'Im Zentrum der mittelozeanischen Rücken', r: true }, { t: 'An den Küsten der Kontinente', warum: 'Dort ist der Ozeanboden eines Meeres wie des Atlantiks am ältesten.' }, { t: 'In den Tiefseerinnen' }, { t: 'Überall ist er gleich alt' }], quelle: 'VL04, S. 52' },
+      ] },
+    { id: 'graben', titel: 'Divergenz im Kontinent', figur: 'grabenbruch',
+      text: `Reißt ein Kontinent, entsteht ein **Grabenbruch** (Rift) mit Grabensenken, Vulkanismus und Erdbeben.
+
+- **Oberrheingraben**: zwischen Vogesen und Schwarzwald
+- **Ostafrikanisches Rift**: der Graben zieht vom Afar-Dreieck nach Süden
+- **Rotes Meer**: weiter fortgeschritten, hier bildet sich schon ozeanische Kruste`,
+      fragen: [
+        { id: 'k04-10', typ: 'offen', wichtig: 3, frage: 'Skizziere und erkläre die Entstehung eines **kontinentalen Grabenbruchs**.', bildLoesung: 'grabenbruch', antwort: 'Die Asthenosphäre wölbt sich auf, Mantel und Kruste werden gedehnt und dünner. Die Kruste bricht, der mittlere Block sinkt als Graben ein, die Ränder heben sich als Grabenschultern. An den Brüchen kann Magma aufsteigen. Beispiel: Oberrheingraben.', kernpunkte: ['Aufwölbung der Asthenosphäre', 'Dehnung und Ausdünnung', 'Graben sinkt an Brüchen ein', 'Gehobene Grabenschultern', 'Vulkanismus'], quelle: 'VL04, S. 57–62' },
+        { id: 'k04-11', typ: 'offen', frage: 'Was unterscheidet einen **aktiven** von einem **passiven** Grabenbruch?', antwort: 'Beim aktiven Grabenbruch treibt aufsteigendes heißes Mantelmaterial die Dehnung an, mit Vulkanismus. Beim passiven Grabenbruch wird die Lithosphäre auseinandergezogen, die Aufwölbung des Mantels ist nur schwach.', kernpunkte: ['Aktiv: Mantelaufwölbung als Antrieb, Vulkanismus', 'Passiv: Dehnung von außen, geringe Aufwölbung'], quelle: 'VL04, S. 57 (Abbildung)' },
+        { id: 'k04-12', typ: 'ort', frage: 'Hier trennen sich Afrika und Arabien, ozeanische Kruste bildet sich neu. Zeige das **Rote Meer**.', ziel: { art: 'meer', id: 'rotes-meer' }, quelle: 'VL04, S. 65 und 103' },
+      ] },
+    { id: 'subduktion', titel: 'Subduktion', figur: 'subduktion',
+      text: `Treffen Platten zusammen, taucht die **dichtere** ab. Das ist immer eine ozeanische. Vom Ozean zum Land folgen: Tiefseerinne, Akkretionskeil, magmatischer Bogen, Randbecken.`,
+      fragen: [
+        { id: 'k04-13', typ: 'offen', wichtig: 3, frage: 'Skizziere eine **Subduktionszone** und beschrifte die wichtigsten Bestandteile.', bildLoesung: 'subduktion', antwort: 'Zu zeichnen: abtauchende ozeanische Platte, Tiefseerinne, Akkretionskeil, magmatischer Bogen mit aufsteigendem Magma, Randbecken und die Wadati-Benioff-Zone.', kernpunkte: ['Abtauchende ozeanische Platte', 'Tiefseerinne', 'Akkretionskeil', 'Magmatischer Bogen', 'Wadati-Benioff-Zone'], quelle: 'VL04, S. 75' },
+        { id: 'k04-14', typ: 'offen', frage: 'Warum taucht bei der Kollision von Ozean und Kontinent die ozeanische Kruste ab?', antwort: 'Die ozeanische Kruste hat eine höhere Dichte als die kontinentale Kruste. Deshalb subduziert sie unter die leichtere kontinentale Kruste.', kernpunkte: ['Ozeanische Kruste ist dichter', 'Sie taucht unter die leichtere kontinentale'], quelle: 'VL04, S. 72' },
+        { id: 'k04-15', typ: 'reihe', frage: 'Du fährst vom offenen Ozean in Richtung Kontinent. Was kommt nacheinander?', schritte: ['Tiefseeebene', 'Tiefseerinne', 'Akkretionskeil', 'Magmatischer Bogen', 'Randbecken'], quelle: 'VL04, S. 75' },
+      ] },
+    { id: 'konvergenz', titel: 'Drei Fälle von Konvergenz', figur: 'konvergenz-arten',
+      text: `Welches Relief entsteht, hängt davon ab, welche Krusten aufeinandertreffen.
+
+Die Begriffe *ensimatisch* (Sima: Silizium und Magnesium) und *ensialisch* (Sial: Silizium und Aluminium) sind veraltet, stehen aber noch in vielen Lehrbüchern.`,
+      fragen: [
+        { id: 'k04-16', typ: 'offen', wichtig: 3, frage: 'Vergleiche die drei Arten konvergenter Plattengrenzen und nenne je ein Beispiel.', bildLoesung: 'konvergenz-arten', antwort: 'Ozean–Ozean: Subduktion, Tiefseerinne und vulkanischer Inselbogen (Marianen). Ozean–Kontinent: ozeanische Platte taucht ab, Vulkangebirge am Kontinentrand (Anden). Kontinent–Kontinent: Faltung, Überschiebung und Krustenverdickung, Hochgebirge (Himalaya).', kernpunkte: ['Ozean–Ozean: Inselbogen, Marianen', 'Ozean–Kontinent: Vulkangebirge, Anden', 'Kontinent–Kontinent: Krustenverdickung, Himalaya'], quelle: 'VL04, S. 70–77' },
+        { id: 'k04-17', typ: 'paare', frage: 'Ordne zu.', paare: [['Ensimatischer Inselbogen', 'Marianen'], ['Ensialischer Inselbogen', 'Japan'], ['Aktiver Kontinentrand', 'Anden'], ['Kontinentkollision', 'Himalaya']], quelle: 'VL04, S. 71–77' },
+        { id: 'k04-18', typ: 'ort', frage: 'Hier stoßen Indien und Eurasien zusammen. Zeige den **Himalaya**.', ziel: { art: 'region', id: 'himalaya' }, quelle: 'VL04, S. 76–78' },
+      ] },
+    { id: 'orogenese', titel: 'Flysch und Molasse', figur: 'flysch-molasse',
+      text: `Bei der Kollision, z. B. in den Alpen, werden **Decken** übereinandergeschoben. Zwei Arten von Sediment erzählen, wann sie entstanden sind.`,
+      fragen: [
+        { id: 'k04-19', typ: 'offen', wichtig: 3, frage: 'Erkläre den Unterschied zwischen **Flysch** und **Molasse**.', bildLoesung: 'flysch-molasse', antwort: 'Flysch ist das synorogene Sediment: Es entsteht während der Gebirgsbildung und wird in sie einbezogen. Molasse ist das postorogene Sediment: Abtragungsschutt aus dem Gebirge, abgelagert in der Senke davor. Sie wurde nicht einbezogen, kann aber verfaltet sein.', kernpunkte: ['Flysch: synorogen', 'In die Gebirgsbildung einbezogen', 'Molasse: postorogen', 'Abtragungsschutt in der Vorlandsenke'], quelle: 'VL04, S. 80' },
+      ] },
+    { id: 'terran', titel: 'Terrane', figur: 'terran',
+      text: `Ein ==Terran== ist ein regionaler Krustenblock. Er steckt zunächst in der ozeanischen Kruste und wird bei der Subduktion an den Kontinent angeschweißt (**akkretiert**).
+
+So erklärt sich, warum in jungen Faltengebirgen viele **ältere** Gesteine vorkommen.`,
+      fragen: [
+        { id: 'k04-20', typ: 'offen', wichtig: 2, frage: 'Was ist ein **Terran** und welches Rätsel löst es?', antwort: 'Ein Terran ist ein regionaler Krustenblock, der durch Subduktion an einen Kontinent angelagert (akkretiert) wird. Dadurch kommen in einem jungen Faltengebirge am Kontinentrand viele ältere Gesteine vor, als eigentlich zu erwarten wäre.', kernpunkte: ['Regionaler Krustenblock', 'Durch Subduktion akkretiert', 'Erklärt ältere Gesteine in jungen Gebirgen'], quelle: 'VL04, S. 81' },
+      ] },
+    { id: 'transform', titel: 'Transformstörungen', figur: 'transformstoerung',
+      text: `Im **Ozean** versetzen Transformstörungen die mittelozeanischen Rücken. Auf dem **Kontinent** verursachen sie oft starke Erdbeben:
+
+- San-Andreas-Störung, Kalifornien
+- Nordanatolische und Ostanatolische Störung, Türkei (Doppelbeben am 6. Februar 2023)`,
+      fragen: [
+        { id: 'k04-21', typ: 'offen', frage: 'Was ist eine **Transformstörung**? Nenne je ein Vorkommen im Ozean und auf dem Kontinent.', antwort: 'An einer Transformstörung gleiten zwei Platten horizontal aneinander vorbei. Sie ist konservativ, Kruste wird weder gebildet noch zerstört. Im Ozean versetzt sie mittelozeanische Rücken, auf dem Kontinent z. B. die San-Andreas-Störung.', kernpunkte: ['Horizontales Aneinandervorbeigleiten', 'Konservativ', 'Ozean: versetzte Rücken', 'Kontinent: z. B. San-Andreas-Störung'], quelle: 'VL04, S. 83–91' },
+      ] },
+    { id: 'hotspot', titel: 'Hot Spots', figur: 'hotspot',
+      text: `Rund ==95 %== aller Vulkane liegen an Plattengrenzen, viele davon am „Ring of Fire“ um den Pazifik. Etwa ==5 %== liegen über **Hot Spots** (heißen Flecken), oft mitten auf einer Platte.`,
+      fragen: [
+        { id: 'k04-22', typ: 'offen', wichtig: 2, frage: 'Erkläre, wie eine Inselkette wie **Hawaii** entsteht.', bildLoesung: 'hotspot', antwort: 'Über einem ortsfesten Hot Spot steigt Magma auf und bildet einen Vulkan. Die Platte wandert weiter, der Vulkan erlischt und über dem Hot Spot entsteht ein neuer. So bildet sich eine Kette, deren Alter mit der Entfernung zunimmt. Sie zeigt die Bewegung der Platte.', kernpunkte: ['Ortsfester Hot Spot', 'Platte wandert darüber', 'Alte Vulkane erlöschen, neue entstehen', 'Kette zeigt die Plattenbewegung'], quelle: 'VL04, S. 95' },
+        { id: 'k04-23', typ: 'zahl', frage: 'Wie viel Prozent aller Vulkane liegen an Plattengrenzen?', loesung: 95, einheit: '%', quelle: 'VL04, S. 93' },
+      ] },
+    { id: 'hotspot-karte', titel: 'Wo liegen Hot Spots?', figur: 'hotspots-welt',
+      text: `Die gestrichelten Ketten zeigen, wohin die Platte über den Hot Spot gewandert ist. In Deutschland wird ein Hot Spot unter der **Eifel** vermutet.`,
+      fragen: [] },
+    { id: 'raender', titel: 'Aktive und passive Kontinentalränder',
+      text: `- **Aktiver Kontinentalrand**: Er fällt mit einer Plattengrenze (Subduktionszone) zusammen. Vulkane, Erdbeben, Gebirge. Beispiel: ==Westen Südamerikas==
+- **Passiver Kontinentalrand**: Er ist nur die Grenze zum ozeanischen Teil **derselben** Platte. Beispiel: ==Westen Afrikas==
+
+Cocos- und Nazca-Platte sind Reste der ehemaligen **Farallon-Platte**. Ihre Subduktion schuf die Rocky Mountains und die frühen Anden.`,
+      fragen: [
+        { id: 'k04-24', typ: 'offen', wichtig: 3, frage: 'Unterscheide **aktive** und **passive** Kontinentalränder und nenne je ein Beispiel.', antwort: 'Aktive Kontinentalränder fallen mit Plattenrändern an Subduktionszonen zusammen, mit vielen tektonischen, magmatischen und metamorphen Prozessen (Westen Südamerikas). Passive Kontinentalränder markieren nur die Grenze zum ozeanischen Anteil derselben Platte (Westen Afrikas).', kernpunkte: ['Aktiv: zugleich Plattenrand mit Subduktion', 'Passiv: Übergang innerhalb derselben Platte', 'Beispiel Westen Südamerikas', 'Beispiel Westen Afrikas'], quelle: 'VL04, S. 96–97' },
+        { id: 'k04-25', typ: 'ort', frage: 'Gebirge an einem aktiven Kontinentalrand: Zeige die **Anden**.', ziel: { art: 'region', id: 'anden' }, quelle: 'VL04, S. 73 und 97' },
+      ] },
+    { id: 'wilson', titel: 'Der Wilson-Zyklus', figur: 'wilson-zyklus',
+      text: `Ozeane öffnen und schließen sich in einem Kreislauf von ==200 bis 500 Mio. Jahren==. Er ist nach **J. Tuzo Wilson** (1908–1993) benannt.
+
+In etwa 250 Mio. Jahren könnte so der nächste Superkontinent entstehen: *Pangaea Ultima*.`,
+      fragen: [
+        { id: 'k04-26', typ: 'reihe', wichtig: 3, frage: 'Bringe die Stadien des **Wilson-Zyklus** in die richtige Reihenfolge.', schritte: ['Grabenbruchstadium', 'Riftstadium', 'Ozeanisches Stadium', 'Subduktionsstadium', 'Endstadium der Subduktion', 'Gebirgsbildung', 'Ruhephase'], quelle: 'VL04, S. 102–108' },
+        { id: 'k04-27', typ: 'offen', wichtig: 3, frage: 'Erkläre den **Wilson-Zyklus** mit heutigen Beispielen.', bildLoesung: 'wilson-zyklus', antwort: 'Ein Kontinent reißt auf (Oberrheingraben), ein schmales Meer entsteht (Rotes Meer), es wird zum Ozean (Atlantik). Dann setzt Subduktion ein (Pazifik), der Ozean schließt sich (Mittelmeer), die Kontinente kollidieren zu einem Gebirge (Himalaya, Alpen). Zuletzt folgt die Ruhephase als stabiler Kraton (Afrika).', kernpunkte: ['Graben und Rift: Oberrheingraben, Rotes Meer', 'Ozean: Atlantik', 'Subduktion: Pazifik, Mittelmeer', 'Gebirgsbildung: Himalaya oder Alpen', 'Ruhephase, stabiler Kraton'], quelle: 'VL04, S. 100–111' },
+        { id: 'k04-28', typ: 'paare', frage: 'Welches Beispiel gehört zu welchem Stadium?', paare: [['Grabenbruch', 'Oberrheingraben'], ['Rift mit Ozeanboden', 'Rotes Meer'], ['Ozeanisches Stadium', 'Atlantik'], ['Subduktion im Endstadium', 'Mittelmeer']], quelle: 'VL04, S. 100–106' },
+      ] },
+    { id: 'andere', titel: 'Plattentektonik auf anderen Welten',
+      text: `- **Erde**: ja
+- **Venus**: vielleicht, Hinweise auf frühere tektonische Aktivität
+- **Mars**: nein, zu klein und zu schnell abgekühlt, es fehlt die Wärmequelle (aber Vulkanismus)
+- **Mond**: nein
+- **Europa** (Jupitermond): vermutlich **Eistektonik**. Die Sonde *Europa Clipper* soll 2030 ankommen.`,
+      fragen: [
+        { id: 'k04-29', typ: 'mc', frage: 'Warum gibt es auf dem **Mars** keine Plattentektonik?', optionen: [{ t: 'Er ist zu klein und schneller abgekühlt', r: true }, { t: 'Er hat keine Vulkane', warum: 'Doch: Olympus Mons ist ein riesiger Schildvulkan.' }, { t: 'Er besteht nur aus Eis' }, { t: 'Er ist zu heiß' }], quelle: 'VL04, S. 115' },
+      ] },
+  ],
+});
+//# sourceURL=content/k04-plattentektonik.js
+</script>
+<script>
+/* Kapitel 5: Vulkanismus und Impaktkrater (VL05). Seitenangaben = Seite der PDF-Datei. */
+'use strict';
+
+Atlas.figur('vulkan-aufbau', {
+  titel: 'Der Grundaufbau eines Vulkans', breite: 360, hoehe: 270, quelle: 'eigene Skizze nach VL05, S. 29',
+  svg: `<rect width="360" height="270" class="f-himmel"/><path d="M0 146H360V270H0z" class="f-huegel"/><path d="M0 172H360M0 196H360" class="l-tinte" stroke-width=".8"/><rect y="236" width="360" height="34" class="f-fels"/>
+    <g data-teil="schichten"><path d="M40 146Q130 126 162 60H198Q230 126 320 146z" class="f-boden rand"/><path d="M58 142Q140 124 166 74M84 140Q148 126 170 92M302 142Q220 124 194 74M276 140Q212 126 190 92" class="l-tinte" stroke-width="2.4"/></g>
+    <g data-teil="kammer"><path d="M112 214Q130 184 180 186Q236 184 250 214Q232 236 180 234Q126 236 112 214z" class="f-glut rand a-pulst"/></g><path d="M180 262V236" class="l-warm" stroke-width="6"/>
+    <g data-teil="schlot"><path d="M172 190L175 64H185L188 190z" class="f-glut rand"/></g>
+    <g data-teil="nebenkrater"><path d="M182 160Q226 142 250 122" class="l-warm" stroke-width="5"/><path d="M236 130L246 112H258L270 134z" class="f-glut rand"/></g>
+    <g data-teil="krater"><path d="M160 62H200L190 76H170z" class="f-erde rand"/></g>
+    <g data-teil="gase">${Skizze.wolke(180, 30, 0.9, 'f-wolke')}<path d="M180 58V44" class="l-warm a-steigt" stroke-width="4"/></g>`,
+  teile: [
+    { id: 'kammer', name: 'Magmakammer', x: 144, y: 212, text: 'Magma aus der Asthenosphäre steigt durch die Lithosphäre auf und sammelt sich hier.' },
+    { id: 'schlot', name: 'Zentraler Förderschlot', x: 180, y: 158, text: 'Durch ihn entleert sich die Magmakammer nach oben.' },
+    { id: 'nebenkrater', name: 'Nebenkrater', x: 282, y: 104, text: 'Magma kann auch seitlich austreten.' },
+    { id: 'schichten', name: 'Lava- und Ascheschichten', x: 92, y: 128, text: 'Bei jedem Ausbruch kommt eine Schicht dazu.' },
+    { id: 'krater', name: 'Zentralkrater', x: 138, y: 60, text: 'Die Öffnung am Gipfel.' },
+    { id: 'gase', name: 'Gase und Asche', x: 226, y: 30, text: 'Gelöste Gase werden in die Atmosphäre freigesetzt.' },
+  ],
+  schritte: [
+    { titel: 'Magma sammelt sich', text: 'Aus der Asthenosphäre steigt Magma auf und bildet eine Magmakammer.', zeigt: ['kammer'] },
+    { titel: 'Aufstieg', text: 'Die Kammer entleert sich durch den zentralen Schlot oder einen Nebenkrater.', zeigt: ['schlot', 'krater', 'nebenkrater'] },
+    { titel: 'Der Berg wächst', text: 'Lava und Asche bauen den Vulkan auf, Gase entweichen.', zeigt: ['schichten', 'gase'] },
+  ],
+});
+
+const vfRahmen = (i) => `translate(${8 + (i % 3) * 118} ${26 + (i > 2) * 112})`;
+const VFORM = [
+  ['maar', 'Maar', '<path d="M0 58H34Q54 86 74 58H108V84H0z" class="f-huegel rand"/><path d="M40 64H68Q54 80 40 64z" class="f-wasser"/><path d="M22 58L32 53L36 60M86 58L76 53L72 60" class="f-erde rand"/>', 'Explosiv. **Hohlform** im anstehenden Gestein, durch Wasserdampf-Explosionen entstanden, oft mit See.'],
+  ['asche', 'Aschenvulkan', '<path d="M0 72H108V84H0z" class="f-huegel rand"/><path d="M14 72L44 40Q54 50 64 40L94 72z" class="f-erde rand"/><path d="M54 84V46" class="l-warm" stroke-width="3"/>', 'Explosiv. Hänge aus **Lapilli und Schlacken**.'],
+  ['strato', 'Stratovulkan', '<path d="M0 72H108V84H0z" class="f-huegel rand"/><path d="M12 72Q40 58 48 20H60Q68 58 96 72z" class="f-boden rand"/><path d="M22 70Q44 58 50 32M34 70Q48 60 51 46M86 70Q64 58 58 32M74 70Q60 60 57 46" class="l-tinte" stroke-width="1.8"/><path d="M54 84V20" class="l-warm" stroke-width="3"/>', 'Explosiv. Regelmäßiger, steiler Kegel aus **Wechsellagen** von Lava und Tephra. Ätna, Vesuv, Fuji.'],
+  ['tafel', 'Tafelvulkan', '<path d="M0 72H108V84H0z" class="f-huegel rand"/><path d="M6 72L14 52H94L102 72z" class="f-fels rand"/><path d="M10 62H98" class="l-tinte" stroke-width="1.4"/><path d="M42 84V54M54 84V54M66 84V54" class="l-warm" stroke-width="2.4"/>', 'Effusiv, aus **Spalten**. Ebene Lavadecken (Flutbasalte, Trappdecken), z. B. Dekkan in Indien.'],
+  ['schild', 'Schildvulkan', '<path d="M0 72H108V84H0z" class="f-huegel rand"/><path d="M2 72Q54 36 106 72z" class="f-fels rand"/><path d="M16 70Q54 46 92 70M30 70Q54 56 78 70" class="l-tinte" stroke-width="1.4"/><path d="M54 84V54" class="l-warm" stroke-width="3"/>', 'Effusiv. Sehr groß und flach, aus **dünnflüssiger** Lava. Mauna Loa auf Hawaii.'],
+  ['caldera', 'Caldera', '<path d="M0 84V72L30 44L36 66H72L78 44L108 72V84z" class="f-boden rand"/><path d="M36 60H72V66H36z" class="f-wasser"/><path d="M34 84Q54 72 74 84z" class="f-glut"/>', '**Einsturzform**: Das Dach einer teilweise entleerten Magmakammer bricht ein. Laacher See.'],
+];
+Atlas.figur('vulkanformen', {
+  titel: 'Sechs Vulkanformen', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL05, S. 34 (nach Ahnert 2015)',
+  svg: `<rect width="360" height="250" class="f-himmel"/>` + VFORM.map(([id, , s], i) => `<g data-teil="${id}" transform="${vfRahmen(i)}">${s}</g>`).join(''),
+  teile: VFORM.map(([id, name, , text], i) => ({ id, name, x: 24 + (i % 3) * 118, y: 34 + (i > 2) * 112, text })),
+  schritte: [
+    { titel: 'Explosivvulkane', text: 'Maar, Aschenvulkan, Stratovulkan: Es wird vor allem Asche und Gestein ausgeworfen.', zeigt: ['maar', 'asche', 'strato'] },
+    { titel: 'Effusivvulkane', text: 'Tafelvulkan und Schildvulkan: Dünnflüssige Lava fließt ruhig aus.', zeigt: ['tafel', 'schild'] },
+    { titel: 'Einsturz', text: 'Die Caldera entsteht nicht durch Aufschütten, sondern durch **Einbrechen**.', zeigt: ['caldera'] },
+  ],
+});
+
+Atlas.figur('lava-zaeh', {
+  titel: 'Zähe oder dünne Lava?', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL05, S. 32, 39 und 44',
+  svg: `<rect width="360" height="220" class="f-himmel"/><path data-rolle="berg" class="f-boden rand"/><path data-rolle="lava" class="l-warm" stroke-width="5"/><g data-rolle="wolke">${Skizze.wolke(180, 30, 1, 'f-wolke')}</g><rect y="180" width="360" height="40" class="f-huegel"/><path data-rolle="schlot" class="l-warm" stroke-width="6"/>`,
+  regler: { name: 'Zähigkeit (SiO₂-Gehalt)', min: 0, max: 100, start: 0, male(svg, w) { const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), h = 34 + w * 0.9, b = 176 - w * 1.0, g = 180 - h;
+    q('schlot').setAttribute('d', `M180 220V${g + 4}`); q('berg').setAttribute('d', `M${180 - b} 180Q${180 - b * 0.35} ${180 - h * 0.35} 174 ${g}H186Q${180 + b * 0.35} ${180 - h * 0.35} ${180 + b} 180z`); q('lava').setAttribute('d', `M182 ${g}Q${180 + b * 0.3} ${178 - h * 0.45} ${180 + b * (1 - w / 130)} ${180 - w * 0.25}`); q('lava').style.strokeWidth = 3 + w / 16; q('wolke').style.opacity = w < 40 ? 0 : (w - 40) / 60; q('wolke').setAttribute('transform', `translate(0 ${Math.max(0, 40 - w * 0.4)})`);
+    return w < 35 ? 'dünnflüssig → flacher Schildvulkan' : w < 65 ? 'mittel' : 'zäh, gasreich → steiler Stratovulkan'; } },
+});
+
+const MAAR = ['Magma steigt auf Spalten auf', 'Kontakt mit Grundwasser: Explosion', 'Heftiger Auswurf, ein Trichter entsteht', 'Ausbruch endet, Trümmer fallen zurück', 'Der Trichter füllt sich: Maarsee'];
+Atlas.figur('maar-entstehung', {
+  titel: 'Wie ein Maar entsteht', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL05, S. 37',
+  svg: `<rect width="360" height="260" class="f-himmel"/><path d="M0 100H360V260H0z" class="f-huegel"/><g data-rolle="wasserleiter"><path d="M0 170H360V196H0z" class="f-wasser"/><path d="M0 178Q45 172 90 178T180 178T270 178T360 178M0 188Q45 182 90 188T180 188T270 188T360 188" class="l-wasser a-fliesst"/></g>
+    <path data-rolle="trichter" d="M118 100L176 214H184L242 100z" class="f-boden rand"/><path data-rolle="see" d="M128 112H232L214 132Q180 142 146 132z" class="f-wasser rand"/><path data-rolle="wall" d="M84 100L112 88L122 102zM276 100L248 88L238 102z" class="f-erde rand"/>
+    <path data-rolle="magma" class="l-warm" stroke-width="8"/><g data-rolle="knall"><path d="M180 152l8 16l18-8l-8 18l16 8l-18 6l6 18l-16-8l-10 16l-4-18l-18 4l10-14l-14-12l18-2z" class="f-glut rand a-pulst"/></g>
+    <g data-rolle="auswurf">${Skizze.wolke(180, 34, 1.7, 'f-wolke')}<path d="M170 100Q164 70 146 52M180 100V46M190 100Q196 70 214 52" class="l-warm a-fliesst" stroke-width="4"/>${Skizze.steine(120, 46, 120, 40, 16, [2, 4])}</g>`,
+  regler: { name: 'Phase', min: 1, max: 5, start: 1, male(svg, w) { w = +w; const an = (r, b) => { svg.querySelector('[data-rolle=' + r + ']').style.display = b ? '' : 'none'; };
+    an('trichter', w >= 3); an('see', w === 5); an('wall', w >= 3); an('knall', w === 2); an('auswurf', w === 3); svg.querySelector('[data-rolle=magma]').setAttribute('d', w === 1 ? 'M180 260V216' : w === 5 ? 'M180 260V250' : w === 4 ? 'M180 260V222' : 'M180 260V200'); return MAAR[w - 1]; } },
+  schritte: [
+    { titel: 'Magma trifft Wasser', text: 'Aufsteigendes Magma erreicht das Grundwasser. Das Wasser verdampft schlagartig: **phreatomagmatische** Explosion.' },
+    { titel: 'Ein Trichter', text: 'Das Gestein zerbricht und wird ausgeworfen. Rund um den Trichter bleibt ein niedriger **Tephraring**.' },
+    { titel: 'Ein See', text: 'Der Trichter füllt sich mit Wasser, z. B. bei den Maaren der Eifel.' },
+  ],
+});
+
+const CALD = ['Volle Magmakammer', 'Großer Ausbruch: Die Kammer leert sich', 'Das Dach bricht ein', 'Die Caldera füllt sich mit Wasser'];
+Atlas.figur('caldera-entstehung', {
+  titel: 'Wie eine Caldera entsteht', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL05, S. 49–50',
+  svg: `<rect width="360" height="260" class="f-himmel"/><rect y="150" width="360" height="110" class="f-huegel"/>
+    <g data-rolle="berg"><path d="M30 150Q130 124 160 64H200Q230 124 330 150z" class="f-boden rand"/><path d="M180 196V64" class="l-warm" stroke-width="7"/></g>
+    <path data-rolle="kammer" d="M96 210Q110 178 180 178Q250 178 264 210Q250 240 180 240Q110 240 96 210z" class="f-glut rand"/>
+    <g data-rolle="einbruch"><path d="M30 150Q90 134 112 108L122 190H238L248 108Q270 134 330 150z" class="f-boden rand"/><path d="M112 106L124 206M248 106L236 206" class="l-warm" stroke-width="2.4"/><path d="M122 176L150 166L170 178L196 164L238 176V206Q180 214 122 206z" class="f-erde rand"/></g>
+    <path data-rolle="see" d="M117 142H243L239 176L196 164L170 178L150 166L122 176z" class="f-wasser rand"/><g data-rolle="wolke">${Skizze.wolke(180, 32, 1.8, 'f-wolke')}<path d="M180 64V44" class="l-warm a-steigt" stroke-width="8"/></g>`,
+  regler: { name: 'Phase', min: 1, max: 4, start: 1, male(svg, w) { w = +w; const an = (r, b) => { svg.querySelector('[data-rolle=' + r + ']').style.display = b ? '' : 'none'; }; an('berg', w < 3); an('wolke', w === 2); an('einbruch', w > 2); an('see', w === 4); const k = svg.querySelector('[data-rolle=kammer]'); k.style.opacity = w === 1 ? 1 : w === 2 ? 0.5 : 0.25; return CALD[w - 1]; } },
+});
+
+Atlas.figur('kuppen', {
+  titel: 'Quellkuppe und Staukuppe', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL05, S. 55–56 (Drachenfels und Wolkenburg)',
+  svg: `<rect width="360" height="240" class="f-himmel"/><path d="M0 196H360V240H0z" class="f-fels"/><path d="M0 214Q60 204 120 216T240 214T360 212" class="l-tinte" stroke-width="1"/>
+    <g data-teil="tephra"><path d="M0 134Q60 110 104 96L124 130L150 128Q190 60 262 62Q330 66 360 126V196H0z" class="f-land rand"/></g>
+    <g data-teil="stau"><path d="M74 240L84 120L72 78L88 88L96 58L110 78L124 54L134 82L148 74L138 122L142 240z" class="f-huegel rand"/><path d="M96 234L104 90M118 234L116 90" class="l-tinte" stroke-width="1"/></g>
+    <g data-teil="quell"><path d="M236 240L232 170Q206 146 218 118Q238 84 262 84Q288 84 306 118Q318 146 290 170L286 240z" class="f-eis rand"/><path d="M250 236L248 160Q234 130 262 106Q290 130 276 160L274 236" class="l-tinte" stroke-width="1"/></g>`,
+  teile: [
+    { id: 'stau', name: 'Staukuppe', x: 108, y: 38, text: 'Zähes Magma **durchbricht** die Oberfläche und staut sich über dem Schlot. Beispiel: Wolkenburg.' },
+    { id: 'quell', name: 'Quellkuppe', x: 262, y: 130, text: 'Das Magma bleibt **dicht unter** der Oberfläche stecken und wölbt sie auf. Heute durch Abtragung freigelegt. Beispiel: Drachenfels.' },
+    { id: 'tephra', name: 'Aufgewölbte Deckschichten', x: 186, y: 150, text: 'Tephra über der Kuppe. Sie wird später abgetragen.' },
+  ],
+});
+
+/* ---------- Karten ---------- */
+const VE = Skizze.karte(360, [-26, 34, 34, 68]);
+const VEU = [['island', 'Island', -18.5, 64.8, '**Divergenz**: Mittelatlantischer Rücken. Überwiegend effusiv: Schildvulkane und Spalteneruptionen.'], ['eifel', 'Eifel (Vulkanismus)', 7, 50.3, '**Intraplatten-Vulkanismus**. Jüngste Ausbrüche in Deutschland: Laacher See, Ulmener Maar.'],
+  ['massif', 'Zentralmassiv', 3, 45.4, '**Intraplatten-Vulkanismus** in Frankreich. Letzter Ausbruch vor etwa 5800 Jahren.'], ['italien', 'Süditalien', 15, 38.8, '**Subduktion**: Ätna (klassischer Stratovulkan), Stromboli, Vulcano, Vesuv.'], ['santorin', 'Santorin', 25.4, 36.4, '**Subduktion** in der Ägäis. Minoische Eruption um 1610 v. u. Z.']];
+Atlas.figur('vulkane-europa', {
+  titel: 'Aktive Vulkangebiete in Europa', breite: 360, hoehe: VE.hoehe, quelle: 'eigene Karte nach VL05, S. 58–67; Küsten: Natural Earth',
+  svg: `<rect width="360" height="${VE.hoehe}" class="f-wasser" opacity=".55"/>${VE.land}${VEU.map(([id, , lon, lat]) => { const [x, y] = VE.xy(lon, lat); return `<g data-teil="${id}"><circle cx="${x}" cy="${y}" r="15" class="f-glut" opacity=".85"/></g>`; }).join('')}`,
+  teile: VEU.map(([id, name, lon, lat, text]) => ({ id, name, x: VE.xy(lon, lat)[0], y: VE.xy(lon, lat)[1], text })),
+});
+
+const VD = Skizze.karte(300, [5.4, 47.2, 15.6, 52.2], ['DEU']), VDR = Skizze.karte(300, [5.4, 47.2, 15.6, 52.2], ['FRA', 'BEL', 'LUX', 'NLD', 'CHE', 'AUT', 'CZE', 'POL'], 'f-huegel');
+const VDE = [['eifelgebiet', 'Eifel', 6.95, 50.25, 6.4, 49.75, 'Jüngster Vulkanismus in Deutschland, seit ca. 650 000 Jahren. Über 400 Stellen, oft **monogenetisch** (jeder Vulkan bricht nur einmal aus).'], ['siebengebirge', 'Siebengebirge und Westerwald', 7.8, 50.65, 7.3, 51.3, 'Vor allem vor 28–24 Mio. Jahren. Drachenfels und Wolkenburg.'], ['vogelsberg', 'Vogelsberg', 9.2, 50.5, 8.75, 50.2, 'Größte zusammenhängende Vulkanstruktur Mitteleuropas, ca. 2500 km².'], ['rhoen', 'Rhön', 9.95, 50.5, 10.3, 50.9, 'Vor 28–11 Mio. Jahren. Wasserkuppe.'],
+  ['urach', 'Uracher Gebiet und Hegau', 9.2, 48.2, 9.75, 48.5, 'Vor 17–7 Mio. Jahren. Kegel und Maare, z. B. Hohenhewen.'], ['kaiserstuhl', 'Kaiserstuhl', 7.67, 48.1, 8.15, 47.65, 'Vor 19–16 Mio. Jahren. Ehemals großer Stratovulkan im Oberrheingraben.'], ['lausitz', 'Lausitz und Vogtland', 14.2, 50.75, 13.7, 50.55, 'Seit ca. 30 Mio. Jahren, am Egergraben. Das Vogtland ist das aktivste Erdbebengebiet Mitteleuropas.']];
+const vdXY = (lon, lat) => { const p = VD.xy(lon, lat); return [+(p[0] * 1.2).toFixed(1), +(p[1] * 1.2).toFixed(1)]; };
+Atlas.figur('vulkane-deutschland', {
+  titel: 'Junger Vulkanismus in Deutschland', breite: 360, hoehe: Math.round(VD.hoehe * 1.2), quelle: 'eigene Karte nach VL05, S. 70–80 (Meschede 2018); Grenzen: Natural Earth',
+  svg: `<rect width="360" height="${Math.round(VD.hoehe * 1.2)}" class="f-huegel"/><g transform="scale(1.2)">${VDR.land}${VD.land}</g>${VDE.map(([id, , lon, lat, l2, b2]) => { const [x, y] = vdXY(lon, lat), [u, v] = vdXY(l2, b2); return `<g data-teil="${id}"><path d="M${x} ${y}L${u} ${v}" class="l-tinte" stroke-width="1.4"/><path d="M${x - 12} ${y + 8}L${x - 4} ${y - 9}H${x + 4}L${x + 12} ${y + 8}z" class="f-glut rand"/></g>`; }).join('')}`,
+  teile: VDE.map(([id, name, , , l2, b2, text]) => ({ id, name, x: vdXY(l2, b2)[0], y: vdXY(l2, b2)[1], text })),
+});
+
+/* ---------- VEI ---------- */
+const VEI = [['Hawaiianisch', 0.1, 'unter 0,00001 km³', 'Kīlauea'], ['Hawaiianisch / Strombolianisch', 1, 'über 0,00001 km³', 'Stromboli'], ['Strombolianisch / Vulcanianisch', 5, 'über 0,001 km³', 'Ätna'], ['Vulcanianisch / Peléanisch', 15, 'über 0,01 km³', 'Vulcano 1888–1890'], ['Peléanisch / Subplinianisch', 25, 'über 0,1 km³', 'Eyjafjallajökull 2010'], ['Plinianisch', 32, 'über 1 km³', 'Vesuv 79, Mount St. Helens 1980'], ['Plinianisch / Ultraplinianisch', 36, 'über 10 km³', 'Laacher See, Pinatubo 1991'], ['Ultraplinianisch', 40, 'über 100 km³', 'Tambora 1815'], ['Ultraplinianisch', 44, 'über 1000 km³', 'Toba, Yellowstone']];
+Atlas.figur('vei', {
+  titel: 'Der Vulkanexplosivitätsindex (VEI)', breite: 360, hoehe: 260, quelle: 'eigene Darstellung nach VL05, S. 86; über 25 km Säulenhöhe nur schematisch',
+  svg: `<rect width="360" height="260" class="f-himmel"/><path d="M0 99H360" class="l-kalt" stroke-width="1.2" stroke-dasharray="5 5"/>${Skizze.text(8, 95, '25 km', 't-klein', 'start')}<path d="M0 214H360V260H0z" class="f-huegel"/><path d="M50 214L104 186H116L170 214z" class="f-boden rand"/>
+    <path data-rolle="saeule" class="f-wolke"/><circle data-rolle="kugel" cx="276" class="f-glut rand"/>${Skizze.text(276, 232, 'Tephra (Volumen)', 't-klein')}${Skizze.text(110, 232, 'Höhe der Säule', 't-klein')}<text data-rolle="zahl" x="24" y="40" class="t t-gross"></text>`,
+  regler: { name: 'VEI-Stufe', min: 0, max: 8, start: 4, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), [typ, h, v, bsp] = VEI[w], y = 186 - h * 3.5, b = 3 + w * 6; q('saeule').setAttribute('d', `M106 186L${108 - w} ${y + 8}Q${110 - b * 1.4} ${y + 8} ${110 - b} ${y}Q110 ${y - w * 3} ${110 + b} ${y}Q${110 + b * 1.4} ${y + 8} ${112 + w} ${y + 8}L114 186z`); const r = Math.max(1.2, 84 * Math.pow(10, (w - 8) / 3)); q('kugel').setAttribute('r', r); q('kugel').setAttribute('cy', 212 - r); q('zahl').textContent = 'VEI ' + w; return typ + ' · Tephra ' + v + ' · z. B. ' + bsp; } },
+});
+
+/* ---------- Gefahren ---------- */
+Atlas.figur('vulkangefahren', {
+  titel: 'Sechs vulkanische Gefahren', breite: 360, hoehe: 280, quelle: 'eigene Skizze nach VL05, S. 94–104',
+  svg: `${Skizze.spitzen()}<rect width="360" height="280" class="f-himmel"/><path d="M0 230Q110 210 150 104H186Q214 190 300 216H360V280H0z" class="f-boden"/><path d="M300 216H360V280H262Q290 240 300 216z" class="f-wasser"/>
+    <g data-teil="fern"><path d="M30 30H330" class="l-fein" stroke-width="8" stroke-dasharray="2 5"/>${Skizze.pfeil('M300 4L282 24L304 10', 'warm', false)}${Skizze.sonne(338, 14, 7)}</g>
+    <g data-teil="tephrafall">${Skizze.wolke(170, 62, 1.6, 'f-wolke')}${Skizze.wolke(250, 66, 1.3, 'f-wolke')}${Skizze.steine(214, 90, 96, 60, 20, [1, 2.4], 'f-tinte')}</g>
+    <g data-teil="glut"><path d="M150 106Q128 160 84 200Q58 196 46 212Q28 208 22 226L104 224Q140 180 162 108z" class="f-glut rand"/>${Skizze.pfeil('M134 152L96 204', 'tinte')}</g>
+    <g data-teil="lavastrom"><path d="M172 104Q176 150 184 186Q190 206 180 222" class="l-warm" stroke-width="9"/></g>
+    <g data-teil="lahar"><path d="M188 114Q210 176 250 204Q276 224 270 262" class="l-wasser" stroke-width="10"/><path d="M188 114Q210 176 250 204Q276 224 270 262" class="l-tinte a-fliesst" stroke-width="3"/></g>
+    <g data-teil="gas"><path d="M112 246Q130 270 152 246z" class="f-himmel rand"/><path d="M120 250Q132 262 144 250" class="l-gruen" stroke-width="5"/><path d="M132 246v-10" class="l-gruen a-steigt"/></g>${Skizze.haus(232, 246)}${Skizze.haus(246, 252)}`,
+  teile: [
+    { id: 'glut', name: 'Pyroklastischer Strom', x: 50, y: 180, text: 'Glutlawine aus Gas, Asche und Gestein: 200–700 °C, über 100 km/h. Reichweite bis über 10 km. Montagne Pelée 1902.' },
+    { id: 'lahar', name: 'Lahar', x: 286, y: 194, text: 'Schlamm- und Schuttstrom aus Tephra und Wasser. Folgt Flusstälern bis über 100 km. Nevado del Ruiz 1985.' },
+    { id: 'tephrafall', name: 'Tephrafall', x: 262, y: 110, text: 'Asche und Bims aus der Eruptionssäule. Größte Reichweite, bis über 1000 km. Eyjafjallajökull 2010.' },
+    { id: 'gas', name: 'Vulkanische Gase', x: 98, y: 256, text: 'CO₂ ist schwerer als Luft und sammelt sich in Senken: Erstickungsgefahr. Nyos-See 1986.' },
+    { id: 'lavastrom', name: 'Lavastrom', x: 192, y: 238, text: 'Zerstört Gebäude, ist aber meist langsam genug zur Flucht. Grindavík 2023/24.' },
+    { id: 'fern', name: 'Fernwirkung', x: 60, y: 30, text: 'Sulfat-Aerosole in der Stratosphäre kühlen das Klima weltweit, dazu Tsunamis. Tambora 1815.' },
+  ],
+  schritte: [
+    { titel: 'Am Hang', text: 'Glutlawinen und Lahare fordern viele Opfer. Lava zerstört vor allem Gebäude.', zeigt: ['glut', 'lahar', 'lavastrom'] },
+    { titel: 'In Senken', text: 'Unsichtbares CO₂ sammelt sich in Mulden, Kellern und Kraterseen.', zeigt: ['gas'] },
+    { titel: 'Weit weg', text: 'Asche fliegt Hunderte bis Tausende Kilometer. Schwefel in der Stratosphäre kühlt die ganze Erde.', zeigt: ['tephrafall', 'fern'] },
+  ],
+});
+
+Atlas.figur('laacher-see', {
+  titel: 'Der Ausbruch des Laacher Sees', breite: 360, hoehe: 260, quelle: 'eigene Skizze (Karte) nach VL05, S. 52 und 101',
+  svg: `${Skizze.spitzen()}<rect width="360" height="260" class="f-land"/><g data-teil="tephra"><path d="M34 128Q60 50 190 60Q320 66 350 130Q330 236 160 222Q40 210 34 128z" class="f-wolke" opacity=".75"/></g>
+    <path d="M118 0Q110 40 124 60Q150 88 196 96Q250 110 268 146Q284 184 322 260" class="l-wasser" stroke-width="7"/><path d="M360 184Q320 190 296 200M200 260Q240 236 306 222" class="l-wasser" stroke-width="4"/>
+    <g data-teil="stausee"><path d="M126 58Q160 74 200 78Q262 84 290 128Q316 180 330 236L306 236Q276 196 250 164Q200 146 168 124Q132 92 120 62z" class="f-wasser rand"/></g>
+    <g data-teil="strom"><path d="M84 124Q88 92 104 74L116 56M96 130Q122 148 150 136M88 140Q104 172 128 176" class="l-warm" stroke-width="9"/></g>
+    <g data-teil="damm"><path d="M102 66L128 44L136 56L112 76z" class="f-erde rand"/></g>
+    <g data-teil="krater"><circle cx="76" cy="132" r="17" class="f-glut rand"/><circle cx="76" cy="132" r="9" class="f-wasser rand"/></g><g class="nur-schau">${Skizze.text(150, 22, 'Rhein', 't-klein t-wasser', 'start')}${Skizze.text(322, 172, 'Koblenz', 't-klein')}</g>`,
+  teile: [
+    { id: 'krater', name: 'Laacher-See-Vulkan', x: 40, y: 132, text: 'Plinianische Eruption, VEI 6, die Säule war etwa 40 km hoch. Dauer: nur wenige Tage.' },
+    { id: 'strom', name: 'Glutlawinen', x: 128, y: 178, text: 'Sie rasten durch das Brohltal bis zum Rhein.' },
+    { id: 'damm', name: 'Brohl-Damm', x: 88, y: 42, text: 'Die Ablagerungen riegelten das Rheintal ab.' },
+    { id: 'stausee', name: 'Aufgestauter Rhein', x: 220, y: 120, text: 'Ein See, über 25 m tief und etwa halb so groß wie der Bodensee, für Wochen bis Monate.' },
+    { id: 'tephra', name: 'Tephradecke', x: 200, y: 200, text: 'Über 20 m dick am See, noch 1 m in 50 km Entfernung. Heute ein datierbarer Zeitmarker.' },
+  ],
+  schritte: [
+    { titel: 'Ausbruch', text: 'Der Vulkan bricht aus, Asche und Bims decken die Landschaft zu.', zeigt: ['krater', 'tephra'] },
+    { titel: 'Glutlawinen und Damm', text: 'Glutlawinen verstopfen das Rheintal.', zeigt: ['strom', 'damm'] },
+    { titel: 'Stausee', text: 'Der Rhein staut sich. Bims in den Seeablagerungen bei Koblenz und Neuwied beweist es.', zeigt: ['stausee'] },
+  ],
+});
+
+Atlas.figur('vulkan-klima', {
+  titel: 'Wie ein Vulkan das Klima kühlt', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL05, S. 104',
+  svg: `${Skizze.spitzen()}<rect width="360" height="250" class="f-himmel"/><rect width="360" height="96" class="f-eis"/><path d="M0 96H360" class="l-tinte" stroke-width="1" stroke-dasharray="4 5"/><rect y="210" width="360" height="40" class="f-land"/>${Skizze.text(8, 90, 'Stratosphäre', 't-klein', 'start')}${Skizze.text(8, 110, 'Troposphäre', 't-klein', 'start')}
+    <g data-teil="saeule"><path d="M56 210L88 168H102L134 210z" class="f-boden rand"/><path d="M92 168Q84 110 88 66H104Q106 110 98 168z" class="f-wolke"/>${Skizze.pfeil('M95 160V72', 'warm')}</g>
+    <g data-teil="aerosol">${Skizze.steine(70, 46, 280, 26, 60, [1.6, 3], 'f-huegel')}${Skizze.pfeil('M130 40H190', 'tinte')}</g>
+    <g data-teil="reflexion">${Skizze.sonne(330, 22, 10)}${Skizze.pfeil('M306 20L262 54', 'warm')}${Skizze.pfeil('M250 50L236 12', 'warm')}</g>
+    <g data-teil="kuehlung">${Skizze.pfeil('M246 74L224 200', 'kalt')}<path d="M196 222H250" class="l-kalt" stroke-width="5"/></g>`,
+  teile: [
+    { id: 'saeule', name: 'Hohe Eruptionssäule', x: 40, y: 150, text: 'Nur Ausbrüche, deren Säule die **Stratosphäre** erreicht, wirken global.' },
+    { id: 'aerosol', name: 'Sulfat-Aerosole', x: 160, y: 66, text: 'Aus SO₂ werden winzige Sulfat-Teilchen. Sie bleiben 1–3 Jahre in der Stratosphäre.' },
+    { id: 'reflexion', name: 'Reflektierte Sonnenstrahlung', x: 290, y: 62, text: 'Die Aerosole werfen einen Teil des Sonnenlichts zurück.' },
+    { id: 'kuehlung', name: 'Abkühlung am Boden', x: 256, y: 170, text: 'Etwa 0,5 °C nach dem Pinatubo. Nach dem Tambora folgte 1816 das „Jahr ohne Sommer“.' },
+  ],
+  schritte: [
+    { titel: 'Schwefel nach oben', text: 'Eine hohe Säule bringt SO₂ in die Stratosphäre.', zeigt: ['saeule'] },
+    { titel: 'Aerosole', text: 'SO₂ wird zu Sulfat-Aerosolen, der Wind verteilt sie weltweit.', zeigt: ['aerosol'] },
+    { titel: 'Weniger Sonne', text: 'Es kommt weniger Strahlung am Boden an: Abkühlung für 1–3 Jahre, aber kein dauerhafter Klimawandel.', zeigt: ['reflexion', 'kuehlung'] },
+  ],
+});
+
+const RIES = ['Einschlag vor 14,8 Mio. Jahren', 'Krater entsteht, Trümmer fliegen weit hinaus', 'Der Boden federt zurück: innerer Ring', 'Der Riessee füllt den Krater'];
+Atlas.figur('ries', {
+  titel: 'Das Nördlinger Ries', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL05, S. 108–110',
+  svg: `${Skizze.spitzen()}<rect width="360" height="240" class="f-himmel"/><path data-rolle="boden" class="f-huegel rand"/><path data-rolle="see" d="M70 134H290L276 160L238 168L226 154L212 172H148L134 154L122 168L84 160z" class="f-wasser rand"/>
+    <g data-rolle="riss"><path d="M100 176L120 230M140 186L150 236M180 190V238M220 186L210 236M260 176L240 230M160 200L172 230M200 200L190 230" class="l-warm" stroke-width="1.6"/></g>
+    <g data-rolle="truemmer">${Skizze.steine(4, 66, 80, 34, 16, [2, 5], 'f-glut')}${Skizze.steine(276, 66, 80, 34, 16, [2, 5], 'f-glut')}${Skizze.pfeil('M130 116Q100 60 50 58', 'warm')}${Skizze.pfeil('M230 116Q260 60 310 58', 'warm')}</g>
+    <g data-rolle="decke"><path d="M8 118Q40 104 66 116L60 124H8zM352 118Q320 104 294 116L300 124H352z" class="f-glut rand"/></g>
+    <g data-rolle="stein"><path d="M268 28L200 96" class="l-warm" stroke-width="10" stroke-linecap="round"/><circle cx="192" cy="102" r="13" class="f-erde rand"/></g>`,
+  regler: { name: 'Phase', min: 1, max: 4, start: 1, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), an = (r, b) => { q(r).style.display = b ? '' : 'none'; };
+    q('boden').setAttribute('d', w === 1 ? 'M0 124H360V240H0z' : w === 2 ? 'M0 124H48L66 112Q90 196 180 200Q270 196 294 112L312 124H360V240H0z' : 'M0 124H48L66 112L84 160L122 168L134 150L148 172H212L226 150L238 168L276 160L294 112L312 124H360V240H0z');
+    an('stein', w === 1); an('truemmer', w === 2); an('riss', w > 1); an('decke', w > 2); an('see', w === 4); return RIES[w - 1]; } },
+  schritte: [
+    { titel: 'Einschlag', text: 'Ein Asteroid von etwa 1,5 km Durchmesser trifft im Miozän auf Süddeutschland.' },
+    { titel: 'Krater', text: 'Der Krater misst heute 24 km. Die Landschaft wird im Umkreis von mehreren 100 km verwüstet, der Untergrund tief zerrüttet.' },
+    { titel: 'Zweiter Ring', text: 'Das Gestein federt zurück und bildet einen zweiten Ringwall.' },
+    { titel: 'Seen', text: 'Im Krater liegt rund 2 Mio. Jahre der salzige **Riessee**. Auswurfmassen stauen außerdem den **Rezat-Altmühl-See**.' },
+  ],
+});
+
+Atlas.kapitel({
+  id: 'k05', nr: 5, titel: 'Vulkanismus', untertitel: 'VL 5', farbe: 'mensch',
+  abschnitte: [
+    { id: 'aufbau', titel: 'Wie ist ein Vulkan aufgebaut?', figur: 'vulkan-aufbau',
+      text: `==Magma== heißt die Schmelze **unter** der Erde, ==Lava== die Schmelze **an der Oberfläche**. Ausgeworfenes Lockermaterial heißt **Tephra** (Asche, Lapilli, Bims).
+
+**95 %** aller Vulkane liegen an Plattengrenzen, **5 %** über Hot Spots.`,
+      fragen: [
+        { id: 'k05-01', typ: 'reihe', frage: 'Der Weg des Magmas: Bringe die Schritte in die richtige Reihenfolge.', schritte: ['Magma entsteht in der Asthenosphäre', 'Es steigt durch die Lithosphäre auf', 'Eine Magmakammer bildet sich', 'Die Kammer entleert sich durch den Schlot', 'Lava fließt an der Oberfläche aus'], quelle: 'VL05, S. 29' },
+        { id: 'k05-02', typ: 'paare', frage: 'Welcher Vulkanismus gehört zu welcher Lage?', paare: [['Hot Spot', 'Hawaii'], ['Mittelozeanischer Rücken', 'Island'], ['Subduktion Ozean–Ozean', 'Java, Indonesien'], ['Subduktion Ozean–Kontinent', 'Mount Rainier, USA']], quelle: 'VL05, S. 30' },
+      ] },
+    { id: 'formen', titel: 'Vulkanformen im Überblick', figur: 'vulkanformen',
+      text: `Die Vorlesung teilt ein in
+
+- **Vollformen**: Zentralvulkane (Schildvulkan, Stratovulkan, Staukuppe, Aufschüttungskegel) und Spaltenvulkane (Flut- und Plateaubasalte)
+- **Hohlformen**: Caldera und Maar
+- **Subvulkanismus**: Quellkuppen
+
+==Zentralvulkane== fördern aus **einem** Schlot. ==Spaltenvulkane== entstehen, wo die Kruste gedehnt wird, z. B. auf Island.`,
+      fragen: [
+        { id: 'k05-03', typ: 'offen', wichtig: 3, frage: 'Vergleiche **Schildvulkan** und **Stratovulkan** (Form, Material, Ausbruch, Beispiel).', antwort: 'Schildvulkan: flache Hänge, sehr große Ausdehnung, aufgebaut aus dünnflüssigen Lavaschichten, effusiv, z. B. Mauna Loa. Stratovulkan: regelmäßiger Kegel mit steilen Flanken, Wechsellagen aus Lava und Tephra, explosiv, z. B. Ätna, Vesuv oder Fuji.', kernpunkte: ['Schildvulkan: flach und weit', 'Dünnflüssige Lava, effusiv, Mauna Loa', 'Stratovulkan: steiler Kegel', 'Wechsellagen aus Lava und Tephra, explosiv, z. B. Vesuv'], quelle: 'VL05, S. 34, 39 und 44' },
+        { id: 'k05-04', typ: 'offen', wichtig: 2, frage: 'Skizziere einen **Stratovulkan** und erkläre seinen Aufbau.', bildLoesung: 'vulkan-aufbau', antwort: 'Regelmäßige Kegelform mit steilen Flanken, Magmakammer, zentraler Schlot, Krater, eventuell Nebenkrater. Die Flanken bestehen aus Wechsellagen von Lavaströmen und pyroklastischen Ablagerungen (Tephra).', kernpunkte: ['Kegelform, steile Flanken', 'Magmakammer und Schlot', 'Wechsellagen aus Lava und Tephra'], quelle: 'VL05, S. 29 und 39' },
+        { id: 'k05-05', typ: 'mc', frage: 'Welche Formen gehören zu den **Effusivvulkanen**?', optionen: [{ t: 'Schildvulkan', r: true }, { t: 'Tafelvulkan', r: true }, { t: 'Maar', warum: 'Ein Maar entsteht explosiv.' }, { t: 'Aschenvulkan', warum: 'Er stößt Asche und Schlacken explosiv aus.' }], quelle: 'VL05, S. 34' },
+        { id: 'k05-06', typ: 'offen', frage: 'Erkläre den Unterschied zwischen **Zentralvulkanen** und **Spaltenvulkanen**.', antwort: 'Zentralvulkane fördern Magma aus einem zentralen Schlot; ihre Form hängt von Viskosität (SiO₂-Gehalt) und Gasreichtum ab. Spaltenvulkane entstehen bei Dehnung der Erdkruste, die tiefe Spalten öffnet, meist an divergierenden Grenzen.', kernpunkte: ['Zentralvulkan: ein zentraler Schlot', 'Form abhängig von Viskosität und Gasgehalt', 'Spaltenvulkan: Dehnung öffnet Spalten', 'Vor allem an divergierenden Grenzen'], quelle: 'VL05, S. 32' },
+      ] },
+    { id: 'lava', titel: 'Zähigkeit macht die Form', figur: 'lava-zaeh',
+      text: `Die Form eines Zentralvulkans hängt ab von
+
+- der **Viskosität** (Zähigkeit), bestimmt durch den ==SiO₂-Gehalt==
+- dem **Gasreichtum** des Fördermaterials
+
+Zum Vergleich: Der Marsvulkan **Olympus Mons** ist ein Schildvulkan mit 624 km Durchmesser und 25 km Höhe. Der **Vogelsberg** ist kein einzelner Schildvulkan, sondern ein Feld vieler kleiner Vulkane und Lavaströme mit schildartiger Gesamtform.`,
+      fragen: [
+        { id: 'k05-07', typ: 'mc', frage: 'Wovon hängt die Form eines Zentralvulkans ab?', optionen: [{ t: 'Viskosität (SiO₂-Gehalt)', r: true }, { t: 'Gasreichtum des Materials', r: true }, { t: 'Entfernung zum Äquator' }, { t: 'Höhe des Meeresspiegels' }], quelle: 'VL05, S. 32' },
+        { id: 'k05-08', typ: 'wf', wahr: false, frage: 'Der Vogelsberg ist ein einzelner großer Schildvulkan.', erklaerung: 'Er ist ein Feld vieler kleiner Vulkane und Lavaströme. Nur die Gesamtform wirkt wie ein Schild.', quelle: 'VL05, S. 46' },
+      ] },
+    { id: 'maar', titel: 'Maare', figur: 'maar-entstehung',
+      text: `Ein ==Maar== ist eine rundliche Hohlform im anstehenden Gestein. Es entsteht durch **phreatomagmatischen** Vulkanismus: Magma trifft auf Wasser.
+
+Die **Grube Messel** (vor rund 48 Mio. Jahren, Eozän) war auch ein Maar.`,
+      fragen: [
+        { id: 'k05-09', typ: 'offen', wichtig: 3, frage: 'Erkläre die Entstehung eines **Maars**.', bildLoesung: 'maar-entstehung', antwort: 'Magma dringt auf Spalten nach oben und trifft auf Grundwasser. Der Kontakt führt zu heftigen Wasserdampfexplosionen (phreatomagmatisch). Das Gestein zerbricht und wird ausgeworfen, ein Trichter mit Tephraring entsteht. Danach fällt Material zurück und der Trichter füllt sich mit Wasser (Maarsee).', kernpunkte: ['Magma steigt auf Spalten auf', 'Kontakt mit Grundwasser', 'Phreatomagmatische Explosion', 'Auswurftrichter mit Tephraring', 'Maarsee'], quelle: 'VL05, S. 35 und 37' },
+        { id: 'k05-10', typ: 'mc', frage: 'Was bedeutet **phreatomagmatisch**?', optionen: [{ t: 'Explosion durch Kontakt von Magma und Wasser', r: true }, { t: 'Ruhiges Ausfließen dünner Lava', warum: 'Das ist effusiv.' }, { t: 'Einsturz einer leeren Magmakammer', warum: 'So entsteht eine Caldera.' }], quelle: 'VL05, S. 35 und 37' },
+      ] },
+    { id: 'caldera', titel: 'Calderen', figur: 'caldera-entstehung',
+      text: `Eine ==Caldera== ist eine runde, großräumige Einsturzform. Der **Laacher See** ist eine wassergefüllte Caldera, kein Maar.`,
+      fragen: [
+        { id: 'k05-11', typ: 'offen', wichtig: 3, frage: 'Was ist eine **Caldera**, wie entsteht sie und wie unterscheidet sie sich von einem **Maar**?', bildLoesung: 'caldera-entstehung', antwort: 'Eine Caldera ist eine runde, großräumige Hohlform. Sie entsteht, wenn das Dach einer teilweise entleerten Magmakammer einstürzt, z. B. Laacher See. Ein Maar entsteht dagegen durch eine phreatomagmatische Explosion im anstehenden Gestein.', kernpunkte: ['Runde, großräumige Hohlform', 'Einsturz des Magmakammerdachs', 'Beispiel Laacher See', 'Maar: Explosion durch Wasserkontakt'], quelle: 'VL05, S. 35 und 49–50' },
+      ] },
+    { id: 'kuppen', titel: 'Quell- und Staukuppen', figur: 'kuppen',
+      text: `==Subvulkanismus== spielt sich dicht unter der Erdoberfläche ab. Das Siebengebirge zeigt beide Formen nebeneinander.`,
+      fragen: [
+        { id: 'k05-12', typ: 'offen', frage: 'Unterscheide **Quellkuppe** und **Staukuppe** mit je einem Beispiel.', bildLoesung: 'kuppen', antwort: 'Quellkuppe: Magma bleibt dicht unter der Erdoberfläche stecken und wölbt die Deckschichten auf, z. B. Drachenfels. Staukuppe: Zähes Magma durchbricht die Oberfläche und staut sich über dem Schlot, z. B. Wolkenburg.', kernpunkte: ['Quellkuppe: unter der Oberfläche (subvulkanisch)', 'Beispiel Drachenfels', 'Staukuppe: durchbricht die Oberfläche', 'Beispiel Wolkenburg'], quelle: 'VL05, S. 55–56 (Abbildung)' },
+      ] },
+    { id: 'europa', titel: 'Vulkane in Europa', figur: 'vulkane-europa',
+      text: `In Europa kommen alle drei Ursachen vor: **Divergenz** (Island), **Subduktion** (Italien, Ägäis) und **Intraplatten-Vulkanismus** (Eifel, Zentralmassiv).`,
+      fragen: [
+        { id: 'k05-13', typ: 'offen', wichtig: 2, frage: 'Nenne die aktiven Vulkangebiete Europas und ordne sie der Plattentektonik zu.', bildLoesung: 'vulkane-europa', antwort: 'Island: Mittelatlantischer Rücken (Divergenz). Süditalien (Ätna, Vesuv, Stromboli, Vulcano) und Ägäis (Santorin): Subduktion. Eifel und Zentralmassiv: Intraplatten-Vulkanismus.', kernpunkte: ['Island: Divergenz', 'Italien und Ägäis: Subduktion', 'Eifel, Zentralmassiv: Intraplatten-Vulkanismus'], quelle: 'VL05, S. 58–67' },
+        { id: 'k05-14', typ: 'ort', frage: 'Hier liegen Mittelatlantischer Rücken und Hot Spot zusammen. Zeige **Island**.', ziel: { art: 'land', id: 'ISL' }, quelle: 'VL05, S. 60–61' },
+      ] },
+    { id: 'deutschland', titel: 'Junger Vulkanismus in Deutschland', figur: 'vulkane-deutschland',
+      text: `Seit rund 55 Mio. Jahren gab es in Deutschland viele Vulkangebiete, oft an Brüchen und Gräben. Am jüngsten ist die **Eifel**, unter der ein *Mantel-Plume* liegt.
+
+- Laacher See: vor rund 13 000 Jahren
+- Ulmener Maar: vor rund 11 000 Jahren`,
+      fragen: [
+        { id: 'k05-15', typ: 'offen', wichtig: 2, frage: 'Nenne vier Gebiete mit känozoischem Vulkanismus in Deutschland und je eine Besonderheit.', antwort: 'Eifel: jüngster Vulkanismus, viele monogenetische Vulkane und Maare. Vogelsberg: größte zusammenhängende Vulkanstruktur Mitteleuropas. Kaiserstuhl: ehemaliger Stratovulkan im Oberrheingraben. Siebengebirge/Westerwald: Drachenfels. Außerdem Rhön, Uracher Gebiet und Hegau, Lausitz und Vogtland.', kernpunkte: ['Eifel: am jüngsten', 'Vogelsberg: größte Struktur', 'Kaiserstuhl: Oberrheingraben', 'Ein weiteres Gebiet, z. B. Rhön'], quelle: 'VL05, S. 70–80' },
+        { id: 'k05-16', typ: 'mc', frage: 'Wo liegt das aktivste Erdbebengebiet Mitteleuropas?', optionen: [{ t: 'Im Vogtland', r: true }, { t: 'In der Rhön' }, { t: 'Im Vogelsberg' }, { t: 'Im Siebengebirge' }], quelle: 'VL05, S. 80' },
+        { id: 'k05-17', typ: 'karte', frage: 'Was bedeutet **monogenetischer** Vulkanismus?', antwort: 'Viele kleine Vulkane, die jeweils nur **einmal** ausbrechen. Typisch für die Eifel.', quelle: 'VL05, S. 68' },
+      ] },
+    { id: 'vei', titel: 'Wie stark ist ein Ausbruch?', figur: 'vei',
+      text: `Der ==VEI== (*Volcanic Explosivity Index*) reicht von 0 bis 8. Die Skala ist **logarithmisch**: Ab Stufe 2 steht jede Stufe für etwa die **10-fache** Menge ausgeworfener Tephra.`,
+      fragen: [
+        { id: 'k05-18', typ: 'offen', wichtig: 2, frage: 'Was misst der **VEI** und wie ist die Skala aufgebaut? Nenne zwei Beispiele.', antwort: 'Der Vulkanexplosivitätsindex misst die Stärke explosiver Ausbrüche auf einer logarithmischen Skala von 0 bis 8. Ab VEI 2 bedeutet jede Stufe etwa die zehnfache Tephramenge. Beispiele: Eyjafjallajökull 2010 (4), Laacher See oder Pinatubo (6), Tambora 1815 (7).', kernpunkte: ['Stärke explosiver Ausbrüche', 'Skala 0 bis 8, logarithmisch', 'Je Stufe etwa zehnfache Tephramenge', 'Zwei richtige Beispiele'], quelle: 'VL05, S. 85–86' },
+        { id: 'k05-19', typ: 'paare', frage: 'Ordne die VEI-Stufe zu.', paare: [['Eyjafjallajökull 2010', 'VEI 4'], ['Vesuv 79 n. Chr.', 'VEI 5'], ['Laacher See', 'VEI 6'], ['Tambora 1815', 'VEI 7'], ['Toba', 'VEI 8']], quelle: 'VL05, S. 86' },
+      ] },
+    { id: 'gefahren', titel: 'Vulkanische Gefahren', figur: 'vulkangefahren',
+      text: `Nicht die Lava, sondern ==Glutlawinen, Lahare und Asche== fordern die meisten Opfer.
+
+- **Glutlawinen** entstehen, wenn die Eruptionssäule zusammenbricht. Ihre Ablagerung heißt **Ignimbrit**.
+- **Lahare** brauchen keinen großen Ausbruch: In Armero (Kolumbien) starben 1985 rund 23 000 Menschen nach einer Eruption mit VEI 3.`,
+      fragen: [
+        { id: 'k05-20', typ: 'offen', wichtig: 3, frage: 'Nenne und erkläre drei vulkanische Naturgefahren mit Reichweite und Beispiel.', antwort: 'Pyroklastische Ströme: heiße Glutlawinen aus Gas und Tephra, über 100 km/h, bis über 10 km (Montagne Pelée 1902). Lahare: Schlammströme aus Tephra und Wasser, bis über 100 km (Nevado del Ruiz 1985). Tephrafall: Asche und Bims, bis über 1000 km (Eyjafjallajökull 2010).', kernpunkte: ['Drei Gefahren genannt', 'Jeweils erklärt', 'Reichweite', 'Je ein Beispiel'], quelle: 'VL05, S. 94–103' },
+        { id: 'k05-21', typ: 'offen', wichtig: 2, frage: 'Was ist ein **Lahar** und wodurch wird er ausgelöst?', antwort: 'Ein Lahar ist ein vulkanischer Schlamm- und Schuttstrom aus lockerer Tephra und Wasser, mit einer Konsistenz wie nasser Beton. Auslöser sind Schnee- und Gletscherschmelze, Starkregen auf frischer Asche oder der Durchbruch von Kraterseen. Er folgt Flusstälern, auch noch Jahre nach dem Ausbruch.', kernpunkte: ['Gemisch aus Tephra und Wasser', 'Schmelze von Schnee und Eis', 'Starkregen oder Kraterseedurchbruch', 'Folgt Tälern, auch Jahre später'], quelle: 'VL05, S. 98' },
+        { id: 'k05-22', typ: 'mc', frage: 'Welche vulkanische Gefahr reicht am weitesten, ohne global zu wirken?', optionen: [{ t: 'Tephrafall', r: true }, { t: 'Lavaströme', warum: 'Nur bis einige 10 km.' }, { t: 'Pyroklastische Ströme', warum: 'Bis über 10 km.' }, { t: 'Lahare', warum: 'Bis über 100 km.' }], quelle: 'VL05, S. 94 und 100' },
+        { id: 'k05-23', typ: 'wf', wahr: true, frage: 'CO₂ ist schwerer als Luft und sammelt sich in Mulden, Kellern und Kraterseen.', erklaerung: 'Am Nyos-See in Kamerun starben 1986 so etwa 1700 Menschen.', quelle: 'VL05, S. 102' },
+      ] },
+    { id: 'laacher-see', titel: 'Fallbeispiel Laacher See', figur: 'laacher-see',
+      text: `Der größte Ausbruch in Deutschland in jüngerer Zeit förderte rund 20 km³ Tephra (VEI 6).
+
+*Zum Alter nennen die Folien verschiedene Werte: 11 056 v. Chr., „vor ca. 13 000“ und „vor ca. 12 920 Jahren“. Sie meinen dasselbe Ereignis.*`,
+      fragen: [
+        { id: 'k05-24', typ: 'offen', wichtig: 2, frage: 'Beschreibe den Ausbruch des **Laacher-See-Vulkans** und seine Folgen für den Rhein.', bildLoesung: 'laacher-see', antwort: 'Plinianische Eruption (VEI 6) mit etwa 40 km hoher Säule. Glutlawinen strömten durch das Brohltal und riegelten das Rheintal ab (Brohl-Damm). Der Rhein staute sich zu einem über 25 m tiefen See, für Wochen bis Monate. Tephra bedeckte weite Teile Mitteleuropas.', kernpunkte: ['Plinianisch, VEI 6', 'Glutlawinen durch das Brohltal', 'Damm im Rheintal', 'Aufgestauter See, über 25 m tief', 'Weite Tephraverbreitung'], quelle: 'VL05, S. 52 und 101' },
+      ] },
+    { id: 'klima', titel: 'Vulkane und Klima', figur: 'vulkan-klima',
+      text: `Große Ausbrüche kühlen die Erde für ein bis drei Jahre. Entscheidend ist nicht die Asche, sondern der **Schwefel** in der Stratosphäre.`,
+      fragen: [
+        { id: 'k05-25', typ: 'offen', wichtig: 2, frage: 'Erkläre, wie ein Vulkanausbruch das Klima weltweit abkühlen kann.', bildLoesung: 'vulkan-klima', antwort: 'Erreicht die Eruptionssäule die Stratosphäre, gelangt SO₂ dorthin und wird zu Sulfat-Aerosolen. Diese reflektieren Sonnenstrahlung. Sie bleiben 1–3 Jahre, so lange kühlt die Erde ab, z. B. etwa 0,5 °C nach dem Pinatubo oder das Jahr ohne Sommer 1816 nach dem Tambora.', kernpunkte: ['Säule erreicht die Stratosphäre', 'SO₂ wird zu Sulfat-Aerosolen', 'Reflexion von Sonnenstrahlung', 'Abkühlung für 1–3 Jahre', 'Beispiel Tambora oder Pinatubo'], quelle: 'VL05, S. 104' },
+      ] },
+    { id: 'ries', titel: 'Kein Vulkan: das Nördlinger Ries', figur: 'ries',
+      text: `Bis in die 1960er hielt man das Ries für einen Vulkan. Es ist aber ein ==Impaktkrater==. Ganz in der Nähe liegt das kleinere **Steinheimer Becken**.`,
+      fragen: [
+        { id: 'k05-26', typ: 'offen', frage: 'Wie entstand das **Nördlinger Ries**?', bildLoesung: 'ries', antwort: 'Vor 14,8 Mio. Jahren (Miozän) schlug ein Asteroid von etwa 1,5 km Durchmesser ein. Es entstand ein Krater von heute 24 km Durchmesser mit tief zerstörtem Untergrund. Durch Zurückfedern bildete sich ein zweiter Ringwall. Danach füllte der Riessee den Krater für rund 2 Mio. Jahre.', kernpunkte: ['Asteroideneinschlag vor 14,8 Mio. Jahren', 'Krater von 24 km Durchmesser', 'Zweiter Ring durch Zurückfedern', 'Riessee'], quelle: 'VL05, S. 108–110' },
+        { id: 'k05-27', typ: 'zahl', frage: 'Wie groß ist der Durchmesser des Rieskraters heute?', loesung: 24, einheit: 'km', toleranz: 1, quelle: 'VL05, S. 108' },
+      ] },
+  ],
+});
+//# sourceURL=content/k05-vulkanismus.js
+</script>
+<script>
+/* Kapitel 6: Minerale und Gesteine (VL06). Seitenangaben = Seite der PDF-Datei. */
+'use strict';
+
+/* Kristallgemenge in einem Rechteck: g = Korngröße; klassen = Farben */
+const kristalle = (x, y, b, h, g, klassen, saat = 'k') => { const z = U.rng(U.hash(saat + g)); let s = ''; for (let j = 0; j * g < h; j++) for (let i = 0; i * g < b; i++) { const cx = x + i * g, cy = y + j * g, r = () => (z() - 0.5) * g * 0.5; const p = (px, py) => `${Math.min(x + b, Math.max(x, px)).toFixed(1)} ${Math.min(y + h, Math.max(y, py)).toFixed(1)}`; s += `<path d="M${p(cx + r(), cy + r())}L${p(cx + g + r(), cy + r())}L${p(cx + g + r(), cy + g + r())}L${p(cx + r(), cy + g + r())}z" class="${klassen[Math.floor(z() * klassen.length)]}${g > 6 ? ' rand' : ''}"/>`; } return s; };
+
+const GK = [['verwitterung', 'Verwitterung und Erosion', 180, 34, 'Gehobenes Gestein wird an der Oberfläche zerstört und abgetragen.'], ['sediment', 'Lockeres Sediment', 288, 78, 'Abgelagertes Material auf Kontinenten und Ozeanböden.'], ['sedimentit', 'Sedimentgestein', 312, 178, 'Durch **Versenkung und Diagenese** verfestigt.'],
+  ['metamorphit', 'Metamorphit', 250, 262, 'Durch **Temperatur und Druck** umgewandelt, ohne zu schmelzen.'], ['magma', 'Magma', 140, 274, 'Durch Aufschmelzung (**Anatexis**) entstanden.'], ['magmatit', 'Magmatit', 48, 168, 'Aus abgekühltem Magma erstarrt.']];
+const gkFeld = { verwitterung: '<path d="M158 46L176 22L188 36L198 26L212 46z" class="f-fels rand"/>', sediment: Skizze.steine(270, 62, 36, 32, 26, [1.4, 3.4], 'f-huegel'), sedimentit: '<path d="M292 162H332V194H292z" class="f-huegel rand"/><path d="M292 170H332M292 178H332M292 186H332" class="l-tinte" stroke-width="1"/>', metamorphit: '<path d="M230 246H270V278H230z" class="f-fels rand"/><path d="M230 254Q240 246 250 254T270 254M230 262Q240 254 250 262T270 262M230 270Q240 262 250 270T270 270" class="l-tinte" stroke-width="1.6"/>', magma: '<circle cx="140" cy="274" r="19" class="f-glut rand a-pulst"/>', magmatit: `<g transform="translate(28 150)">${kristalle(0, 0, 40, 34, 8, ['f-weiss', 'f-glut', 'f-dunkel', 'f-fels'], 'gk')}</g>` };
+Atlas.figur('gesteinskreislauf', {
+  titel: 'Der Gesteinskreislauf', breite: 360, hoehe: 310, quelle: 'eigene Skizze nach VL06, S. 66 (Dikau et al. 2019)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="310" class="f-himmel"/>${Skizze.pfeil('M218 40Q250 44 266 58', 'tinte')}${Skizze.pfeil('M298 100Q310 124 312 152', 'tinte')}${Skizze.pfeil('M310 202Q300 228 278 246', 'warm')}${Skizze.pfeil('M224 270Q196 280 168 278', 'warm')}${Skizze.pfeil('M116 268Q66 244 52 194', 'kalt')}${Skizze.pfeil('M50 144Q70 70 148 42', 'gruen')}${Skizze.pfeil('M74 184Q140 220 222 250', 'warm')}${Skizze.pfeil('M240 240Q190 150 182 56', 'gruen')}${Skizze.pfeil('M286 172Q220 140 196 56', 'gruen')}
+    ${GK.map(([id]) => `<g data-teil="${id}">${gkFeld[id]}</g>`).join('')}`,
+  teile: GK.map(([id, name, x, y, text]) => ({ id, name, x: x + (x > 180 ? 26 : x < 100 ? -22 : 0), y: y + (id === 'verwitterung' ? -14 : id === 'magma' ? 18 : id === 'metamorphit' ? 26 : -26), text })),
+  schritte: [
+    { titel: 'Abtragen und ablagern', text: 'Verwitterung zerlegt das Gestein. Das Material wird als Sediment abgelagert und verfestigt.', zeigt: ['verwitterung', 'sediment', 'sedimentit'] },
+    { titel: 'Umwandeln', text: 'Unter hohem Druck und hoher Temperatur entstehen **Metamorphite**, auch aus Magmatiten.', zeigt: ['metamorphit'] },
+    { titel: 'Schmelzen und erstarren', text: 'Schmilzt das Gestein, entsteht Magma. Kühlt es ab, wird daraus ein **Magmatit**.', zeigt: ['magma', 'magmatit'] },
+    { titel: 'Heben (grüne Pfeile)', text: 'Jedes Gestein kann gehoben werden und wieder verwittern. Es muss nicht den ganzen Kreis durchlaufen.', zeigt: ['verwitterung', 'sedimentit', 'metamorphit', 'magmatit'] },
+  ],
+});
+
+const tetra = (x, y, um) => `<path d="M${x} ${y + (um ? 9 : -9)}L${x + 9} ${y + (um ? -6 : 6)}H${x - 9}z" class="f-tief rand"/>`;
+const tKette = (x, y, n) => Array.from({ length: n }, (_, i) => tetra(x + i * 9, y, i % 2)).join('');
+const SIL = [['insel', 'Inselsilikat', 'Einzelne SiO₄-Tetraeder. Beispiel: **Olivin**.', tetra(20, 28) + tetra(54, 40, 1) + tetra(82, 22)], ['kette', 'Kettensilikat', 'Tetraeder in einer Kette. Beispiel: **Augit** (Pyroxen).', tKette(12, 32, 9)], ['band', 'Bandsilikat', 'Doppelkette. Beispiel: **Hornblende** (Amphibol).', tKette(12, 24, 9) + tKette(12, 40, 9)],
+  ['schicht', 'Schichtsilikat', 'Tetraeder in Schichten, dazwischen nur schwach gebundene Kationen: spaltet leicht. Beispiel: **Glimmer**.', `<path d="M4 12L30 2H100L74 12zM4 30L30 20H100L74 30zM4 48L30 38H100L74 48z" class="f-tief rand"/>`], ['geruest', 'Gerüstsilikat', 'Tetraeder nach allen Seiten verknüpft. Beispiele: **Quarz, Feldspäte**.', [0, 1, 2, 3].map((j) => tKette(16, 10 + j * 14, 8)).join('')]];
+Atlas.figur('silikate', {
+  titel: 'Fünf Bauformen der Silikate', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL06, S. 38–40',
+  svg: `<rect width="360" height="220" class="f-himmel"/>` + SIL.map(([id, , , s], i) => `<g data-teil="${id}" transform="translate(${i < 3 ? 12 + i * 118 : 70 + (i - 3) * 128} ${i < 3 ? 40 : 142})">${s}</g>`).join(''),
+  teile: SIL.map(([id, name, text], i) => ({ id, name, text, x: i < 3 ? 58 + i * 118 : 124 + (i - 3) * 128, y: i < 3 ? 22 : 126 })),
+});
+
+const MOHS = [['Talk', 'der weichste'], ['Gips', 'ritzbar mit dem Fingernagel'], ['Calcit', 'ritzbar mit einer Kupfermünze'], ['Fluorit', ''], ['Apatit', 'ritzbar mit dem Taschenmesser'], ['Feldspat', 'Prüfkörper Fensterglas'], ['Quarz', 'Prüfkörper Stahlfeile'], ['Topas', ''], ['Korund', ''], ['Diamant', 'der härteste']];
+Atlas.figur('mohs', {
+  titel: 'Die Mohs’sche Härteskala', breite: 360, hoehe: 200, quelle: 'eigene Darstellung nach VL06, S. 31',
+  svg: `<rect width="360" height="200" class="f-himmel"/>${MOHS.map((_, i) => `<rect data-rolle="b${i}" x="${14 + i * 34}" y="${160 - i * 12}" width="28" height="${20 + i * 12}" class="f-fels rand"/>${Skizze.text(28 + i * 34, 194, i + 1)}`).join('')}<path data-rolle="zeiger" d="M-8-14L8-14L0 0z" class="f-glut rand"/>`,
+  regler: { name: 'Härte', min: 1, max: 10, start: 7, male(svg, w) { w = +w; MOHS.forEach((_, i) => { svg.querySelector('[data-rolle=b' + i + ']').setAttribute('class', (i < w - 1 ? 'f-huegel' : i === w - 1 ? 'f-glut' : 'f-fels') + ' rand'); }); svg.querySelector('[data-rolle=zeiger]').setAttribute('transform', `translate(${28 + (w - 1) * 34} ${156 - (w - 1) * 12})`); const m = MOHS[w - 1]; return w + ' ' + m[0] + (m[1] ? ', ' + m[1] : '') + (w > 1 ? ' · ritzt 1 bis ' + (w - 1) : ''); } },
+});
+
+Atlas.figur('magmatite', {
+  titel: 'Wo Magmatite entstehen', breite: 360, hoehe: 280, quelle: 'eigene Skizze nach VL06, S. 73–74',
+  svg: `<rect width="360" height="280" class="f-himmel"/><g data-teil="nebengestein"><path d="M0 92H360V280H0z" class="f-huegel"/><path d="M0 122H360M0 152H360M0 182H360" class="l-tinte" stroke-width="1"/></g>
+    <g data-teil="pluton"><path d="M60 280Q70 222 130 216Q170 196 220 218Q300 218 310 280z" class="f-glut rand"/>${kristalle(140, 236, 96, 36, 12, ['f-weiss', 'f-glut', 'f-dunkel', 'f-fels'], 'pl')}</g>
+    <g data-teil="gang"><path d="M252 226L282 92" class="l-warm" stroke-width="9"/></g><g data-teil="lagergang"><path d="M64 166H176" class="l-warm" stroke-width="13"/><path d="M160 214L166 166" class="l-warm" stroke-width="7"/></g>
+    <path d="M118 216L112 60" class="l-warm" stroke-width="7"/><g data-teil="vulkanit"><path d="M44 92L98 52H126L180 92z" class="f-boden rand"/><path d="M122 54Q150 78 214 92" class="l-warm" stroke-width="7"/></g>`,
+  teile: [
+    { id: 'vulkanit', name: 'Vulkanit (Lava)', x: 152, y: 52, text: 'An der Oberfläche. **Schnelle** Abkühlung → kleine Kristalle oder Glas. Auch Ergussgestein oder Effusivgestein.' },
+    { id: 'pluton', name: 'Pluton (Tiefengestein)', x: 98, y: 252, text: 'In der Tiefe. **Langsame** Abkühlung → große Kristalle. Die größten Körper heißen **Batholithe** (mindestens 100 km²).' },
+    { id: 'gang', name: 'Gesteinsgang', x: 294, y: 136, text: 'Durchschlägt die Schichten **quer** (diskordant). Ganggesteine sind oft Porphyre: Kristalle in feinkörniger Matrix.' },
+    { id: 'lagergang', name: 'Lagergang (Sill)', x: 66, y: 142, text: 'Verläuft **parallel** zu den Schichten.' },
+    { id: 'nebengestein', name: 'Nebengestein', x: 218, y: 152, text: 'Das vorhandene Gestein, in das Magma eindringt.' },
+  ],
+  schritte: [
+    { titel: 'Intrusion', text: 'Magma dringt ins Nebengestein ein und erstarrt langsam: **Plutonite**.', zeigt: ['nebengestein', 'pluton'] },
+    { titel: 'Gänge', text: 'In Spalten beginnt die Kristallisation und wird abgebrochen: **Porphyre**.', zeigt: ['gang', 'lagergang'] },
+    { titel: 'Effusion', text: 'Magma tritt aus und erstarrt schnell: **Vulkanite**.', zeigt: ['vulkanit'] },
+  ],
+});
+
+const M4 = [['basalt', 'Basalt', 36, 34, 4, ['f-dunkel', 'f-dunkel', 'f-erde'], 'Basisch, an der Oberfläche erstarrt: dunkel und feinkörnig.'], ['gabbro', 'Gabbro', 200, 34, 17, ['f-dunkel', 'f-dunkel', 'f-erde', 'f-fels'], 'Basisch, in der Tiefe erstarrt: dunkel und grobkörnig.'], ['rhyolith', 'Rhyolith', 36, 144, 4, ['f-weiss', 'f-huegel', 'f-weiss'], 'Sauer, an der Oberfläche erstarrt: hell und feinkörnig.'], ['granit', 'Granit', 200, 144, 17, ['f-weiss', 'f-huegel', 'f-glut', 'f-weiss', 'f-dunkel'], 'Sauer, in der Tiefe erstarrt: hell und grobkörnig.']];
+Atlas.figur('vier-magmatite', {
+  titel: 'Vier Magmatite in einem Raster', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL06, S. 76',
+  svg: `<rect width="360" height="260" class="f-himmel"/>${M4.map(([id, , x, y, g, k]) => `<g data-teil="${id}">${kristalle(x, y, 136, 90, g, k, id)}<rect x="${x}" y="${y}" width="136" height="90" class="l-tinte" stroke-width="1.6"/></g>`).join('')}${Skizze.text(104, 24, 'schnell erstarrt (Oberfläche)')}${Skizze.text(268, 24, 'langsam erstarrt (Tiefe)')}<g transform="rotate(-90 18 80)">${Skizze.text(18, 84, 'basisch')}</g><g transform="rotate(-90 18 190)">${Skizze.text(18, 194, 'sauer')}</g>`,
+  teile: M4.map(([id, name, x, y, , , text]) => ({ id, name, x: x + 68, y: y + 45, text })),
+});
+
+Atlas.figur('sauer-basisch', {
+  titel: 'Saure und basische Schmelzen', breite: 360, hoehe: 210, quelle: 'eigene Darstellung nach VL06, S. 75 und 78–80; Zwischenwerte schematisch',
+  svg: `<rect width="360" height="210" class="f-himmel"/><g data-rolle="probe"></g><rect x="20" y="24" width="100" height="100" class="l-tinte" stroke-width="1.6"/>${['Dichte', 'Temperatur', 'Gasgehalt', 'Zähigkeit'].map((t, i) => Skizze.text(140, 38 + i * 28, t, 't-klein', 'start') + `<rect x="200" y="${28 + i * 28}" width="140" height="12" class="f-weiss rand"/><rect data-rolle="z${i}" x="200" y="${28 + i * 28}" width="10" height="12" class="${i === 1 ? 'f-glut' : 'f-tief'} rand"/>`).join('')}
+    <rect x="20" y="160" width="106.7" height="14" class="f-dunkel rand"/><rect x="126.7" y="160" width="115.6" height="14" class="f-fels rand"/><rect x="242.3" y="160" width="97.7" height="14" class="f-huegel rand"/>${Skizze.text(73, 190, 'basisch')}${Skizze.text(184, 190, 'intermediär')}${Skizze.text(291, 190, 'sauer')}<path data-rolle="zeiger" d="M-7-12H7L0 0z" class="f-glut rand"/>`,
+  regler: { name: 'SiO₂-Gehalt', min: 40, max: 76, start: 48, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), a = (w - 40) / 36; q('zeiger').setAttribute('transform', `translate(${20 + a * 320} 158)`);
+    q('probe').innerHTML = kristalle(20, 24, 100, 100, 10, w < 52 ? ['f-dunkel', 'f-dunkel', 'f-erde'] : w <= 65 ? ['f-dunkel', 'f-fels', 'f-weiss'] : ['f-weiss', 'f-huegel', 'f-weiss', 'f-glut'], 'sb'); [1 - a * 0.7, 1 - a * 0.7, 0.15 + a * 0.8, 0.1 + a * 0.9].forEach((v, i) => q('z' + i).setAttribute('width', 140 * v)); return w + ' % SiO₂ · ' + (w < 52 ? 'basisch: dunkel, dünnflüssig, effusiv' : w <= 65 ? 'intermediär' : 'sauer: hell, zähflüssig, explosiv'); } },
+});
+
+Atlas.figur('lavatypen', {
+  titel: 'Drei Lavatypen', breite: 360, hoehe: 190, quelle: 'eigene Skizze nach VL06, S. 81–83',
+  svg: `<rect width="360" height="190" class="f-himmel"/><rect x="242" width="118" height="190" class="f-wasser"/>
+    <g data-teil="aa"><path d="M4 150L10 118L18 128L26 104L34 122L42 98L52 120L60 106L70 124L78 100L88 122L96 110L104 130L112 120V150z" class="f-dunkel rand"/><path d="M8 144H108" class="l-warm" stroke-width="4"/></g>
+    <g data-teil="pahoehoe"><path d="M124 150V124Q134 108 150 118Q164 104 180 116Q196 106 210 118Q226 112 236 126V150z" class="f-fels rand"/><path d="M128 130Q140 116 152 128T178 126T206 128T232 132M128 140Q144 128 158 138T186 136T214 138T234 142" class="l-tinte" stroke-width="2"/></g>
+    <g data-teil="pillow">${[[262, 136], [290, 140], [320, 136], [346, 142], [276, 114], [306, 116], [336, 114], [292, 94]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="17" ry="12" class="f-fels rand"/><path d="M${x - 10} ${y - 3}Q${x} ${y - 10} ${x + 10} ${y - 3}" class="l-tinte" stroke-width="1"/>`).join('')}</g><path d="M0 150H360V190H0z" class="f-boden"/>`,
+  teile: [
+    { id: 'aa', name: 'Aa-Lava (Brockenlava)', x: 58, y: 72, text: 'Rau, gezackt und brüchig, wie ein frisch gepflügter Acker.' },
+    { id: 'pahoehoe', name: 'Pahoehoe-Lava (Stricklava)', x: 180, y: 84, text: 'Basaltisch, geringe Viskosität, weite und dünne Ströme mit Wülsten wie Stricke.' },
+    { id: 'pillow', name: 'Pillowlava (Kissenlava)', x: 330, y: 74, text: 'Entsteht **unter Wasser**. Rundliche Kissen von 0,5 bis 1 m Durchmesser.' },
+  ],
+});
+
+Atlas.figur('sediment-weg', {
+  titel: 'Vom Berg zum Sedimentgestein', breite: 360, hoehe: 270, quelle: 'eigene Skizze nach VL06, S. 94',
+  svg: `${Skizze.spitzen()}<rect width="360" height="270" class="f-himmel"/><path d="M0 60L34 34L62 58L96 96L150 118L214 130L240 170L300 196H360V270H0z" class="f-fels"/><path d="M214 130H360V200H300L240 170z" class="f-wasser"/>
+    <g data-teil="verwitterung"><path d="M8 54L34 34L58 54" class="l-warm" stroke-width="3"/><path d="M26 42L30 58M40 40L38 60M18 50L22 64" class="l-tinte" stroke-width="1.6"/></g>
+    <g data-teil="erosion">${Skizze.steine(52, 52, 30, 26, 10, [2, 4.5])}${Skizze.pfeil('M56 38L88 70', 'tinte')}</g>
+    <g data-teil="transport"><path d="M88 88Q120 104 150 114T214 128" class="l-wasser a-fliesst" stroke-width="6"/></g>
+    <g data-teil="sedimentation"><path d="M214 130L240 170L300 196H360V184H304L248 158z" class="f-huegel rand"/>${Skizze.pfeil('M286 146V176', 'tinte')}</g>
+    <g data-teil="versenkung"><path d="M232 172L298 206H360V222H292L226 184z" class="f-boden rand"/>${Skizze.pfeil('M330 208V236', 'tinte')}</g>
+    <g data-teil="diagenese"><path d="M222 190L290 228H360V254H282L214 206z" class="f-erde rand"/><path d="M286 236H360M284 246H360" class="l-tinte" stroke-width="1"/></g>`,
+  teile: [
+    { id: 'verwitterung', name: 'Verwitterung', x: 18, y: 86, text: 'Physikalische Verwitterung zerkleinert, chemische löst Gestein.' },
+    { id: 'erosion', name: 'Erosion', x: 98, y: 52, text: 'Die Bruchstücke werden abtransportiert.' },
+    { id: 'transport', name: 'Transport', x: 152, y: 92, text: 'Fließendes Wasser, Wind und Gletscher tragen das Material weiter.' },
+    { id: 'sedimentation', name: 'Sedimentation', x: 258, y: 142, text: 'Nimmt die Transportkraft ab, wird abgelagert: an Land und im Wasser.' },
+    { id: 'versenkung', name: 'Versenkung', x: 312, y: 176, text: 'Jüngere Schichten drücken die älteren in die Tiefe.' },
+    { id: 'diagenese', name: 'Diagenese', x: 250, y: 226, text: 'Druck, Temperatur und chemische Reaktionen machen aus lockerem Sediment festes Gestein.' },
+  ],
+  schritte: [
+    { titel: 'Zerlegen', text: 'Verwitterung und Erosion liefern das Material.', zeigt: ['verwitterung', 'erosion'] },
+    { titel: 'Bewegen und ablagern', text: 'Transport und Sedimentation.', zeigt: ['transport', 'sedimentation'] },
+    { titel: 'Verfestigen', text: 'Versenkung und Diagenese machen daraus ein Sedimentgestein.', zeigt: ['versenkung', 'diagenese'] },
+  ],
+});
+
+Atlas.figur('rundung', {
+  titel: 'Je weiter der Weg, desto runder', breite: 360, hoehe: 170, quelle: 'eigene Skizze nach VL06, S. 101',
+  svg: `<rect width="360" height="170" class="f-himmel"/><path d="M0 34Q90 26 180 36T360 32V170H0z" class="f-wasser"/><path d="M0 46Q90 38 180 48T360 44M0 60Q90 52 180 62T360 58" class="l-wasser a-fliesst"/><path d="M0 140Q180 132 360 142V170H0z" class="f-boden"/><path data-rolle="stein" class="f-fels rand"/>`,
+  regler: { name: 'Transportweg', min: 0, max: 100, start: 0, male(svg, w) { const a = w / 100, z = U.rng(7), n = 14, R = 40 - a * 18, p = []; for (let i = 0; i < n; i++) { const r = R * (1 + (z() - 0.5) * 0.75 * (1 - a) * (1 - a * 0.5)), t = i / n * 2 * Math.PI; p.push([60 + a * 240 + r * 1.15 * Math.cos(t), 136 - R + r * Math.sin(t)]); }
+    const m = (u, v) => [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2], f = (q) => q.map((c) => c.toFixed(1)).join(' '); svg.querySelector('[data-rolle=stein]').setAttribute('d', a < 0.3 ? 'M' + p.map(f).join('L') + 'z' : 'M' + f(m(p[n - 1], p[0])) + p.map((q, i) => 'Q' + f(q) + ' ' + f(m(q, p[(i + 1) % n]))).join('') + 'z'); return w < 30 ? 'kurzer Weg: groß, kantig' : w < 75 ? 'mittlerer Weg: Kanten gerundet' : 'langer Weg: klein, gut gerundet'; } },
+});
+
+const KORN = [['Ton', 0.002, 'Tonstein (Pelit)', 'f-boden'], ['Schluff (Silt)', 0.063, 'Schluffstein (Pelit)', 'f-huegel'], ['Sand', 2, 'Sandstein (Psammit)', 'f-glut'], ['Kies', 63, 'Konglomerat oder Brekzie (Psephit)', 'f-fels'], ['Steine und Blöcke', 1e9, 'Konglomerat oder Brekzie (Psephit)', 'f-dunkel']];
+Atlas.figur('korngroessen', {
+  titel: 'Korngrößen der klastischen Sedimente', breite: 360, hoehe: 210, quelle: 'eigene Darstellung nach VL06, S. 108 (DIN EN ISO 14688)',
+  svg: `<rect width="360" height="210" class="f-himmel"/>${[[-4, -2.7, 'f-boden'], [-2.7, -1.2, 'f-huegel'], [-1.2, 0.3, 'f-glut'], [0.3, 1.8, 'f-fels'], [1.8, 2.6, 'f-dunkel']].map(([a, b, k]) => `<rect x="${16 + (a + 4) * 50}" y="150" width="${(b - a) * 50}" height="18" class="${k} rand"/>`).join('')}${[[-2.7, '2 µm'], [-1.2, '63 µm'], [0.3, '2 mm'], [1.8, '63 mm']].map(([a, t]) => `<path d="M${16 + (a + 4) * 50} 146V174" class="l-tinte" stroke-width="1.6"/>` + Skizze.text(16 + (a + 4) * 50, 188, t, 't-klein')).join('')}<g data-rolle="koerner"></g><path data-rolle="zeiger" d="M-7-11H7L0 0z" class="f-glut rand"/>`,
+  regler: { name: 'Korngröße', min: -39, max: 25, start: 0, male(svg, w) { const l = w / 10, mm = Math.pow(10, l), k = KORN.find((x) => mm < x[1]); svg.querySelector('[data-rolle=zeiger]').setAttribute('transform', `translate(${16 + (l + 4) * 50} 148)`); const g = 3 + (l + 4) * 7; svg.querySelector('[data-rolle=koerner]').innerHTML = Skizze.steine(40, 24, 280, 88, Math.round(2600 / (g * g) + 3), [g * 0.42, g * 0.6], k[3]); const t = mm < 0.1 ? (mm * 1000).toPrecision(2) * 1 + ' µm' : mm.toPrecision(2) * 1 + ' mm'; return t.replace('.', ',') + ' · ' + k[0] + ' → ' + k[2]; } },
+  schritte: [
+    { titel: 'Die Grenzen', text: 'Ton **2 µm** Schluff **63 µm** Sand **2 mm** Kies **63 mm** Steine und Blöcke.' },
+    { titel: 'Feinere Unterteilung', text: 'Jede Klasse wird in fein, mittel und grob geteilt. Die Grenzen folgen immer dem Muster **2 – 6,3 – 20 – 63**.' },
+    { titel: 'Eckig oder rund?', text: 'Verfestigter, **gerundeter** Kies heißt **Konglomerat**, **eckiger** heißt **Brekzie**.' },
+  ],
+});
+
+Atlas.figur('diagenese', {
+  titel: 'Diagenese: aus locker wird fest', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL06, S. 107',
+  svg: `${Skizze.spitzen()}<rect width="360" height="200" class="f-himmel"/><rect data-rolle="kasten" x="70" width="220" class="f-wasser rand"/><g data-rolle="koerner"></g><g>${Skizze.pfeil('M120 8V34', 'tinte')}${Skizze.pfeil('M180 8V34', 'tinte')}${Skizze.pfeil('M240 8V34', 'tinte')}</g><g data-rolle="wasser">${Skizze.pfeil('M62 120H24', 'wasser')}${Skizze.pfeil('M298 120H336', 'wasser')}</g>`,
+  regler: { name: 'Versenkung', min: 0, max: 100, start: 0, male(svg, w) { const a = w / 100, q = (r) => svg.querySelector('[data-rolle=' + r + ']'), h = 140 - a * 62, y = 190 - h, z = U.rng(3); q('kasten').setAttribute('y', y); q('kasten').setAttribute('height', h); q('kasten').setAttribute('class', (w > 70 ? 'f-huegel' : 'f-wasser') + ' rand'); let s = ''; for (let j = 0; j < 5; j++) for (let i = 0; i < 9; i++) { const dx = (z() - 0.5) * 5; s += `<ellipse cx="${(84 + i * 24.2 + dx * (1 - a)).toFixed(1)}" cy="${(y + (j + 0.5) * h / 5).toFixed(1)}" rx="${(8.5 + a * 3.6).toFixed(1)}" ry="${(8.5 - a * 1).toFixed(1)}" class="f-boden rand"/>`; } q('koerner').innerHTML = s; q('wasser').style.opacity = w < 70 ? 0.3 + a : 0; return w < 35 ? 'lockeres Sediment, 50–60 % Wasser' : w <= 70 ? 'Kompaktion: Porenwasser wird ausgepresst' : 'Zementation: 10–20 % Wasser, fest (Lithifizierung)'; } },
+});
+
+Atlas.figur('salinarzyklus', {
+  titel: 'Wie Salz entsteht', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL06, S. 133–134 (Barrentheorie nach Ochsenius)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="250" class="f-himmel"/>${Skizze.sonne(300, 30, 13)}<path d="M0 90H76V160H0zM92 90H330Q300 170 210 176Q130 170 92 90z" class="f-wasser"/>
+    <path d="M0 160L40 150L78 98L92 94Q130 190 210 196Q300 190 336 82L360 76V250H0z" class="f-huegel rand"/>
+    <g data-teil="kalisalz"><path d="M150 152Q210 166 276 150Q246 176 210 177Q176 176 150 152z" class="f-glut rand"/></g><g data-teil="steinsalz"><path d="M136 146L150 152Q176 176 210 177Q246 176 276 150L292 144Q258 188 210 189Q164 188 136 146z" class="f-weiss rand"/></g><g data-teil="gips"><path d="M122 138L136 146Q164 188 210 189Q258 188 292 144L306 136Q268 200 210 202Q154 200 122 138z" class="f-eis rand"/></g><g data-teil="karbonat"><path d="M110 128L122 138Q154 200 210 202Q268 200 306 136L318 126Q282 214 210 216Q144 212 110 128z" class="f-fels rand"/></g>
+    <g data-teil="barre"><path d="M56 134L78 98L92 94L108 128L96 150H60z" class="f-boden rand"/></g><g data-teil="zustrom">${Skizze.pfeil('M20 84Q70 74 124 104', 'wasser')}</g><g data-teil="verdunstung">${Skizze.pfeil('M170 82V44', 'warm')}${Skizze.pfeil('M210 82V44', 'warm')}${Skizze.pfeil('M250 82V44', 'warm')}</g>`,
+  teile: [
+    { id: 'barre', name: 'Barre', x: 74, y: 172, text: 'Eine Schwelle trennt das Becken fast vom offenen Meer.' },
+    { id: 'zustrom', name: 'Zustrom von Salzwasser', x: 52, y: 58, text: 'Über die Barre fließt immer wieder etwas Meerwasser nach.' },
+    { id: 'verdunstung', name: 'Starke Verdunstung', x: 210, y: 28, text: 'Im warmen, trockenen Klima verdunstet mehr Wasser, als zufließt. Die Lösung wird immer salziger.' },
+    { id: 'karbonat', name: 'Karbonat (zuerst)', x: 158, y: 222, text: 'Am schlechtesten löslich, fällt zuerst aus.' },
+    { id: 'gips', name: 'Anhydrit und Gips', x: 292, y: 162, text: 'Kalziumsulfat, ohne (Anhydrit) oder mit Wasser (Gips).' },
+    { id: 'steinsalz', name: 'Steinsalz', x: 148, y: 158, text: 'Kochsalz, NaCl.' },
+    { id: 'kalisalz', name: 'Kalisalz (zuletzt)', x: 214, y: 156, text: 'Sehr gut löslich, fällt erst ganz am Ende aus.' },
+  ],
+  schritte: [
+    { titel: 'Ein Becken mit Barre', text: 'Das Becken ist fast vom Meer abgeschnitten.', zeigt: ['barre', 'zustrom'] },
+    { titel: 'Eindampfen', text: 'Wasser verdunstet, das Salz bleibt zurück.', zeigt: ['verdunstung'] },
+    { titel: 'Ausfällen nach Löslichkeit', text: 'Schlecht lösliche Stoffe zuerst: **Karbonat → Anhydrit/Gips → Steinsalz → Kalisalz**.', zeigt: ['karbonat', 'gips', 'steinsalz', 'kalisalz'] },
+  ],
+});
+
+const MESS = ['Mittelmeer mit Verbindung zum Atlantik', 'Zustrom wird eingeschränkt: Salz fällt aus', 'Abgeschnitten: Der Meeresspiegel sinkt stark', 'Zancläische Megaflut vor 5,33 Mio. Jahren'];
+Atlas.figur('messinische-krise', {
+  titel: 'Als das Mittelmeer fast austrocknete', breite: 360, hoehe: 210, quelle: 'eigene Skizze nach VL06, S. 142–143',
+  svg: `${Skizze.spitzen()}<rect width="360" height="210" class="f-himmel"/><rect y="60" width="70" height="120" class="f-wasser"/><path data-rolle="meer" class="f-wasser"/><path d="M0 170L36 160L62 66L84 66L104 164H186L204 104L222 164H318L346 50H360V210H0z" class="f-huegel rand"/><path data-rolle="salz1" d="M222 164H318L322 148H217z" class="f-boden rand"/><path data-rolle="salz2" d="M104 164H186L190 154H102zM217 148H322L325 138H214z" class="f-weiss rand"/><path data-rolle="riegel" d="M58 78L66 44H80L88 78z" class="f-fels rand"/>
+    <g data-rolle="ein">${Skizze.pfeil('M20 52H100', 'wasser')}</g><g data-rolle="flut"><path d="M66 64Q92 70 108 150" class="l-wasser a-fliesst" stroke-width="10"/></g><g data-rolle="dunst">${Skizze.pfeil('M150 120V84', 'warm')}${Skizze.pfeil('M270 120V84', 'warm')}</g><g class="nur-schau">${Skizze.text(74, 38, 'Gibraltar', 't-klein')}${Skizze.text(204, 98, 'Sizilien', 't-klein')}</g>`,
+  regler: { name: 'Phase', min: 1, max: 4, start: 1, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), an = (r, b) => { q(r).style.display = b ? '' : 'none'; }, y = [60, 66, 134, 110][w - 1]; q('meer').setAttribute('d', `M66 ${y}H345V180H66z`); an('salz1', w > 1); an('salz2', w > 2); an('riegel', w === 3); an('ein', w < 3); q('ein').style.opacity = w === 2 ? 0.35 : 1; an('flut', w === 4); an('dunst', w === 2 || w === 3); return MESS[w - 1]; } },
+});
+
+Atlas.figur('metamorphose-arten', {
+  titel: 'Wo Gestein umgewandelt wird', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL06, S. 153–155',
+  svg: `${Skizze.spitzen()}<rect width="360" height="260" class="f-himmel"/><path d="M0 150H250V100H360V260H0z" class="f-glut" opacity=".5"/><path d="M0 80L54 74L84 44L112 60L138 34L168 66L228 76L300 78V160H0z" class="f-huegel rand"/><path d="M360 84H316Q288 90 276 112L212 250H240L300 130Q312 116 330 114H360z" class="f-tief rand"/><rect x="300" y="72" width="60" height="14" class="f-wasser"/>
+    <g data-teil="regional"><path d="M74 152Q84 96 94 152T114 152T134 152T154 152L160 130Q150 88 138 118T118 118T98 118T76 126z" class="f-land rand"/><path d="M72 132Q84 92 96 130T120 130T144 130T164 130M72 146Q84 106 96 144T120 144T144 144T164 144" class="l-tinte" stroke-width="1.6"/></g>
+    <g data-teil="kontakt"><path d="M4 160Q2 104 30 102Q58 104 54 160z" class="f-boden rand"/><path d="M12 160Q12 116 30 114Q48 116 46 160z" class="f-glut rand"/><path d="M30 132V110M22 142L8 134M38 142L52 134" class="l-warm" stroke-width="2.4"/></g>
+    <g data-teil="hochdruck"><path d="M262 142L282 152L246 230L222 222z" class="f-eis rand"/>${Skizze.pfeil('M280 126L240 214', 'kalt')}</g>`,
+  teile: [
+    { id: 'regional', name: 'Regionalmetamorphose', x: 118, y: 176, text: 'Tief in der Kruste unter Gebirgen: **Druck und Temperatur** steigen in großen Gebieten.' },
+    { id: 'kontakt', name: 'Kontaktmetamorphose', x: 30, y: 182, text: 'Rund um eine Magmenintrusion: **nur die Temperatur** steigt, in einer schmalen Zone.' },
+    { id: 'hochdruck', name: 'Hochdruckmetamorphose', x: 200, y: 196, text: 'In Subduktionszonen: Gestein wird schnell versenkt. **Sehr hoher Druck, vergleichsweise niedrige Temperatur**.' },
+  ],
+  schritte: [
+    { titel: 'Hitze', text: 'Am Rand einer Intrusion wird das Gestein „gebacken“.', zeigt: ['kontakt'] },
+    { titel: 'Hitze und Druck', text: 'Unter Gebirgen wirken beide auf große Gebiete.', zeigt: ['regional'] },
+    { titel: 'Druck', text: 'Die abtauchende Platte ist noch kalt, der Druck aber schon hoch.', zeigt: ['hochdruck'] },
+  ],
+});
+
+Atlas.figur('pt-diagramm', {
+  titel: 'Druck und Temperatur', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL06, S. 152 und 156',
+  svg: `${Skizze.spitzen()}<rect width="360" height="260" class="f-himmel"/><path d="M50 40H344M50 40V244" class="l-tinte"/>${Skizze.text(200, 24, 'Temperatur nimmt zu →')}<g transform="rotate(90 26 140)">${Skizze.text(26, 144, 'Druck und Tiefe nehmen zu →')}</g><circle cx="58" cy="48" r="16" class="f-huegel" opacity=".8"/>
+    <g data-teil="kontaktpfad"><path d="M66 50Q180 58 326 76" class="l-warm" stroke-width="16" opacity=".5"/>${Skizze.pfeil('M66 50Q180 58 326 76', 'warm')}</g><g data-teil="regionalpfad"><path d="M64 56Q160 110 262 226" class="l-gruen" stroke-width="16" opacity=".5"/>${Skizze.pfeil('M64 56Q160 110 262 226', 'gruen')}</g><g data-teil="hochdruckpfad"><path d="M58 60Q74 140 104 232" class="l-kalt" stroke-width="16" opacity=".5"/>${Skizze.pfeil('M58 60Q74 140 104 232', 'kalt')}</g>`,
+  teile: [
+    { id: 'kontaktpfad', name: 'Hochtemperatur, Niedrigdruck', x: 250, y: 100, text: 'Kontaktmetamorphose, verbunden mit Vulkanismus und Plutonismus. Beispiel: Hornfels.' },
+    { id: 'regionalpfad', name: 'Normaler geothermischer Gradient', x: 204, y: 190, text: 'Etwa 30 °C pro km. Kontinentale Kruste außerhalb von Plattengrenzen.' },
+    { id: 'hochdruckpfad', name: 'Hochdruck, Niedrigtemperatur', x: 124, y: 158, text: 'Rasch versenkte Bereiche an Subduktionszonen. Beispiel: Glaukophanschiefer.' },
+  ],
+});
+
+const MGRAD = [['Tonschiefer', 'niedriggradig, sehr fein geschiefert'], ['Phyllit', 'niedriggradig, geschiefert'], ['Kristalliner Schiefer', 'mittelgradig, reich an Glimmer'], ['Gneis', 'hochgradig, gebändert'], ['Migmatit', 'höchster Grad, teilweise aufgeschmolzen']];
+Atlas.figur('metamorphosegrad', {
+  titel: 'Vom Tonschiefer zum Migmatit', breite: 360, hoehe: 190, quelle: 'eigene Skizze nach VL06, S. 158',
+  svg: `<rect width="360" height="190" class="f-himmel"/><rect x="80" y="20" width="200" height="120" class="f-fels rand"/><g data-rolle="band"></g><rect x="30" y="160" width="300" height="10" class="f-weiss rand"/><rect data-rolle="balken" x="30" y="160" height="10" class="f-glut"/>`,
+  regler: { name: 'Metamorphosegrad', min: 1, max: 5, start: 1, male(svg, w) { w = +w; const d = [5, 8, 14, 22, 28][w - 1], a = [0, 1, 4, 8, 14][w - 1]; let s = ''; for (let y = 20 + d; y < 138 - a; y += d) { let p = `M80 ${y}`; for (let i = 0; i < 5; i++) p += `Q${90 + i * 40} ${y - a} ${100 + i * 40} ${y}T${120 + i * 40} ${y}`; s += `<path d="${p}" class="${w === 5 && (Math.round(y / d)) % 2 ? 'l-warm' : 'l-tinte'}" stroke-width="${0.8 + w * 1.1}"/>`; } svg.querySelector('[data-rolle=band]').innerHTML = s; svg.querySelector('[data-rolle=balken]').setAttribute('width', w * 60); return MGRAD[w - 1].join(' · '); } },
+});
+
+Atlas.kapitel({
+  id: 'k06', nr: 6, titel: 'Gesteine', untertitel: 'VL 6', farbe: 'gestein',
+  abschnitte: [
+    { id: 'kreislauf', titel: 'Der Gesteinskreislauf', figur: 'gesteinskreislauf',
+      text: `Gesteine werden nach ihrer **Entstehung** in drei Gruppen geteilt:
+
+- ==Magmatite==: aus schmelzflüssigem Magma
+- ==Sedimentite==: aus abgelagertem Verwitterungsmaterial
+- ==Metamorphite==: aus Magmatiten und Sedimenten umgewandelt
+
+Das Gestein bestimmt mit, welche **Oberflächenformen** entstehen.`,
+      fragen: [
+        { id: 'k06-01', typ: 'offen', wichtig: 3, frage: 'Skizziere und erkläre den **Gesteinskreislauf**.', bildLoesung: 'gesteinskreislauf', antwort: 'Magma kühlt zu Magmatiten ab. Nach Hebung werden Gesteine verwittert und erodiert, das Material wird als Sediment abgelagert. Versenkung und Diagenese machen daraus Sedimentgestein. Temperatur und Druck wandeln es in Metamorphite um. Durch Aufschmelzung (Anatexis) entsteht wieder Magma. Alle Gesteine können gehoben und erneut verwittert werden.', kernpunkte: ['Magma erstarrt zu Magmatit', 'Verwitterung, Erosion, Ablagerung', 'Diagenese zu Sedimentgestein', 'Metamorphose durch Druck und Temperatur', 'Aufschmelzung und Hebung'], quelle: 'VL06, S. 65–70' },
+        { id: 'k06-02', typ: 'paare', frage: 'Ordne den Vorgang der Gesteinsgruppe zu.', paare: [['Magmatit', 'Erstarrung einer Schmelze'], ['Sedimentit', 'Ablagerung und Diagenese'], ['Metamorphit', 'Umwandlung durch Druck und Temperatur']], quelle: 'VL06, S. 69–70' },
+      ] },
+    { id: 'minerale', titel: 'Kristall, Mineral, Gestein', figur: 'mohs',
+      text: `- **Kristall**: von ebenen Flächen begrenzt, Bausteine geometrisch regelmäßig angeordnet
+- **Mineral**: ==homogener, natürlich vorkommender, kristalliner, im Allgemeinen anorganischer Festkörper bestimmter chemischer Zusammensetzung==
+- **Gestein**: natürlich vorkommendes Gemenge aus Mineralaggregaten
+
+98 % der Erdkruste bestehen aus nur acht Elementen, vor allem **Sauerstoff** (46,6 %) und **Silizium** (27,7 %).
+
+Minerale unterscheidet man an Glanz, Farbe, Spaltbarkeit und vor allem an der **Härte**.`,
+      fragen: [
+        { id: 'k06-03', typ: 'offen', wichtig: 3, frage: 'Definiere den Begriff **Mineral**.', antwort: 'Ein Mineral ist ein homogener, natürlich vorkommender, kristalliner, im Allgemeinen anorganischer Festkörper bestimmter chemischer Zusammensetzung.', kernpunkte: ['Homogen', 'Natürlich vorkommend', 'Kristalliner Festkörper', 'Im Allgemeinen anorganisch', 'Bestimmte chemische Zusammensetzung'], quelle: 'VL06, S. 26 und 29' },
+        { id: 'k06-04', typ: 'offen', wichtig: 2, frage: 'Worin unterscheiden sich **Mineral** und **Gestein**? Woran erkennt man verschiedene Gesteine?', antwort: 'Ein Mineral ist homogen und hat eine bestimmte chemische Zusammensetzung. Ein Gestein ist ein natürliches Gemenge aus Mineralen, das einen größeren Raum einnimmt. Gesteine unterscheiden sich in Mineralbestand, chemischer Zusammensetzung, physikalischen Eigenschaften und Gefüge.', kernpunkte: ['Mineral: homogen', 'Gestein: Gemenge aus Mineralen', 'Unterschiede: Mineralbestand und Chemie', 'Gefüge und physikalische Eigenschaften'], quelle: 'VL06, S. 26 und 33–34' },
+        { id: 'k06-05', typ: 'reihe', frage: 'Ordne nach der **Mohs’schen Härte**, das weichste zuerst.', schritte: ['Talk', 'Gips', 'Calcit', 'Feldspat', 'Quarz', 'Diamant'], quelle: 'VL06, S. 31' },
+        { id: 'k06-06', typ: 'luecke', text: 'Das häufigste Element der Erdkruste ist [[Sauerstoff]], das zweithäufigste [[Silizium|Silicium]].', quelle: 'VL06, S. 27' },
+        { id: 'k06-07', typ: 'karte', frage: 'Was bedeutet **Gefüge** eines Gesteins?', antwort: 'Gefüge = **Struktur** (Größe, Form und Rundung der Bestandteile) + **Textur** (räumliche Anordnung und Verbindung, z. B. Schichtung).', quelle: 'VL06, S. 35' },
+      ] },
+    { id: 'klassen', titel: 'Mineralklassen und Silikate', figur: 'silikate',
+      text: `Silikate machen etwa ==90 %== der gesteinsbildenden Minerale aus. Ihr Grundbaustein ist der SiO₄-Tetraeder.
+
+Weitere Klassen mit Beispiel:
+
+- **Carbonate** (5 %): Calcit CaCO₃, Dolomit. Test: Salzsäure braust auf.
+- **Oxide**: Hämatit Fe₂O₃
+- **Sulfide**: Pyrit FeS₂
+- **Sulfate**: Gips, Anhydrit CaSO₄
+- **Halogenide**: Steinsalz (Halit) NaCl`,
+      fragen: [
+        { id: 'k06-08', typ: 'paare', wichtig: 2, frage: 'Ordne das Mineral seiner Klasse zu.', paare: [['Quarz', 'Silikat'], ['Calcit', 'Carbonat'], ['Hämatit', 'Oxid'], ['Pyrit', 'Sulfid'], ['Gips', 'Sulfat'], ['Halit', 'Halogenid']], quelle: 'VL06, S. 36–60' },
+        { id: 'k06-09', typ: 'paare', frage: 'Ordne das Mineral der Silikatstruktur zu.', paare: [['Olivin', 'Inselsilikat'], ['Augit', 'Kettensilikat'], ['Hornblende', 'Bandsilikat'], ['Glimmer', 'Schichtsilikat'], ['Quarz', 'Gerüstsilikat']], quelle: 'VL06, S. 38' },
+        { id: 'k06-10', typ: 'offen', frage: 'Wie weist man **Kalk** im Gelände nach?', antwort: 'Mit dem Säuretest: Verdünnte Salzsäure (HCl) reagiert mit Carbonaten wie Calcit und Dolomit unter Bildung von CO₂, es braust auf.', kernpunkte: ['Salzsäure (HCl)', 'Reaktion mit Carbonat', 'CO₂ entsteht, es braust'], quelle: 'VL06, S. 46' },
+        { id: 'k06-11', typ: 'offen', frage: 'Warum lässt sich **Glimmer** so leicht spalten?', antwort: 'Glimmer ist ein Schichtsilikat. Zwischen den Tetraederschichten liegen Kationen, die nur schwach an die Schichten gebunden sind. Dort entstehen Spaltflächen.', kernpunkte: ['Schichtsilikat', 'Kationen zwischen den Schichten', 'Nur schwache Bindung'], quelle: 'VL06, S. 42' },
+      ] },
+    { id: 'magmatite', titel: 'Magmatite: in der Tiefe oder oben?', figur: 'magmatite',
+      text: `Merksatz: ==Je langsamer die Abkühlung, desto größer die Kristalle.==
+
+- **Plutonite** (Tiefen-, Intrusivgesteine): langsam, große Kristalle
+- **Vulkanite** (Erguss-, Effusivgesteine): schnell, kleine Kristalle oder Glas
+- **Porphyre** (Ganggesteine): Kristalle in feinkörniger Matrix`,
+      fragen: [
+        { id: 'k06-12', typ: 'offen', wichtig: 3, frage: 'Unterscheide **Plutonite** und **Vulkanite** (Entstehungsort, Abkühlung, Kristalle, Beispiel).', antwort: 'Plutonite erstarren als Intrusion in der Tiefe, kühlen langsam ab und haben große Kristalle, z. B. Granit oder Gabbro. Vulkanite erstarren an der Erdoberfläche, kühlen schnell ab und haben kleine Kristalle oder Glas, z. B. Basalt oder Rhyolith.', kernpunkte: ['Plutonit: in der Tiefe, langsam', 'Große Kristalle, z. B. Granit', 'Vulkanit: an der Oberfläche, schnell', 'Kleine Kristalle oder Glas, z. B. Basalt'], quelle: 'VL06, S. 72–73 und 84' },
+        { id: 'k06-13', typ: 'mc', frage: 'Ein Gestein hat gut sichtbare, große Kristalle. Was folgt daraus?', optionen: [{ t: 'Es ist langsam in der Tiefe abgekühlt', r: true }, { t: 'Es ist schnell an der Oberfläche erstarrt', warum: 'Dann blieben die Kristalle klein.' }, { t: 'Es ist im Meer abgelagert worden' }], quelle: 'VL06, S. 84' },
+      ] },
+    { id: 'vier', titel: 'Basalt, Gabbro, Rhyolith, Granit', figur: 'vier-magmatite',
+      text: `Zwei Fragen genügen, um die vier wichtigsten Magmatite zu ordnen: **Wie viel SiO₂?** (hell oder dunkel) und **Wo erstarrt?** (grob oder fein).
+
+Weitere vulkanische Gesteine: **Tuff** (verfestigte Asche), **Bimsstein** (poröses Glas), **Obsidian** (Glas ohne Hohlräume).`,
+      fragen: [
+        { id: 'k06-14', typ: 'paare', wichtig: 2, frage: 'Ordne zu.', paare: [['Basalt', 'basisch, feinkörnig'], ['Gabbro', 'basisch, grobkörnig'], ['Rhyolith', 'sauer, feinkörnig'], ['Granit', 'sauer, grobkörnig']], quelle: 'VL06, S. 76' },
+        { id: 'k06-15', typ: 'paare', frage: 'Welche Beschreibung passt?', paare: [['Tuff', 'verfestigte Asche'], ['Bimsstein', 'poröses vulkanisches Glas'], ['Obsidian', 'Glas ohne Hohlräume']], quelle: 'VL06, S. 88' },
+      ] },
+    { id: 'sauer', titel: 'Sauer oder basisch?', figur: 'sauer-basisch',
+      text: `Magmatite teilt man nach ihrem **SiO₂-Gehalt** ein:
+
+- sauer: über **65 %**
+- intermediär: **52–65 %**
+- basisch: unter **52 %**
+
+Beim Abkühlen kristallisieren die Minerale nacheinander aus (*magmatische Differentiation*, Bowen-Reihe): zuerst **Olivin**, dann Pyroxen, Amphibol, Biotit, zuletzt Quarz. Die Restschmelze wird dabei immer SiO₂-reicher.`,
+      fragen: [
+        { id: 'k06-16', typ: 'offen', wichtig: 3, frage: 'Vergleiche **saure** und **basische** Schmelzen (SiO₂, Farbe, Temperatur, Gas, Fließverhalten, Ausbruch).', antwort: 'Sauer: über 65 % SiO₂, helle Gesteine, Dichte um 2,7 g/cm³, rund 800 °C und niedriger, gasreich, zähplastisch, meist explosiv. Basisch: unter 52 % SiO₂, dunkle Gesteine, Dichte über 2,9 g/cm³, über 1100 °C, gasarm, gut fließfähig, meist effusiv.', kernpunkte: ['Sauer über 65 %, basisch unter 52 % SiO₂', 'Sauer hell, basisch dunkel', 'Basisch heißer (über 1100 °C)', 'Sauer gasreich und zäh: explosiv', 'Basisch gasarm und dünnflüssig: effusiv'], quelle: 'VL06, S. 78–80' },
+        { id: 'k06-17', typ: 'reihe', frage: 'In welcher Reihenfolge kristallisieren die Minerale beim Abkühlen (Bowen-Reihe)?', schritte: ['Olivin', 'Pyroxen', 'Amphibol', 'Biotit', 'Quarz'], quelle: 'VL06, S. 77 (Abbildung)' },
+      ] },
+    { id: 'lava', titel: 'Lavatypen', figur: 'lavatypen',
+      text: `Schon die Oberfläche verrät, wie die Lava geflossen ist. **Basaltsäulen** entstehen durch das Abkühlen und Schrumpfen.`,
+      fragen: [
+        { id: 'k06-18', typ: 'mc', frage: 'Du findest an Land ein Gestein aus rundlichen „Kissen“. Was sagt das über seine Entstehung?', optionen: [{ t: 'Die Lava ist unter Wasser ausgeflossen', r: true }, { t: 'Die Lava war besonders zäh' }, { t: 'Es ist ein Flussgeröll' }, { t: 'Es entstand durch Kontaktmetamorphose' }], quelle: 'VL06, S. 83' },
+      ] },
+    { id: 'sedimente', titel: 'Der Weg zum Sedimentgestein', figur: 'sediment-weg',
+      text: `Drei Arten von Sedimenten:
+
+- **klastisch**: Bruchstücke von Gestein
+- **chemisch**: aus dem Wasser ausgefällt
+- **biogen**: von Lebewesen, z. B. Muschelschalen, Korallen, auch Torf und Kohle
+
+75 % der Sedimentgesteine an der Oberfläche sind Silt- und Tonsteine.`,
+      fragen: [
+        { id: 'k06-19', typ: 'reihe', wichtig: 2, frage: 'Vom Fels zum Sedimentgestein: Ordne die Schritte.', schritte: ['Verwitterung', 'Erosion', 'Transport', 'Sedimentation', 'Versenkung', 'Diagenese'], quelle: 'VL06, S. 94' },
+        { id: 'k06-20', typ: 'offen', wichtig: 2, frage: 'Nenne die drei Gruppen der Sedimentite mit Entstehung und Beispiel.', antwort: 'Klastische Sedimente: verfestigte Gesteinsbruchstücke, z. B. Sandstein. Chemische Sedimente: aus Wasser ausgefällte gelöste Stoffe, z. B. Gips oder Steinsalz. Biogene Sedimente: durch Organismen entstanden, z. B. aus Muschelschalen oder Korallen, auch Kohle.', kernpunkte: ['Klastisch: Bruchstücke, z. B. Sandstein', 'Chemisch: Ausfällung, z. B. Steinsalz', 'Biogen: Organismen, z. B. Korallen'], quelle: 'VL06, S. 94 und 148' },
+      ] },
+    { id: 'rundung', titel: 'Was ein Stein über seinen Weg verrät', figur: 'rundung',
+      text: `Beim Transport stoßen die Steine aneinander. Kanten brechen ab, die Stücke werden kleiner und runder.`,
+      fragen: [
+        { id: 'k06-21', typ: 'offen', frage: 'Was kannst du aus der **Rundung** eines Gerölls ablesen?', antwort: 'Die Länge des Transportwegs. Nach kurzem Weg sind die Stücke größer und kantig, nach langem Weg kleiner und gut gerundet.', kernpunkte: ['Hinweis auf den Transportweg', 'Kurz: groß und kantig', 'Lang: klein und gerundet'], quelle: 'VL06, S. 101' },
+      ] },
+    { id: 'korn', titel: 'Korngrößen', figur: 'korngroessen',
+      text: `Klastische Sedimente ordnet man nach der **Korngröße**. Diese Grenzen solltest du auswendig können: ==2 µm, 63 µm, 2 mm, 63 mm==.
+
+Fachwörter für die Gesteine: **Pelite** (Ton, Schluff), **Psammite** (Sand), **Psephite** (Kies und gröber).
+
+Sandsteine: **Arkose** (über 25 % Feldspat), **Quarzsandstein** (fast nur Quarz), **Grauwacke** (viel Tonmatrix).`,
+      fragen: [
+        { id: 'k06-22', typ: 'reihe', wichtig: 3, frage: 'Ordne nach der Korngröße, das Feinste zuerst.', schritte: ['Ton', 'Schluff', 'Sand', 'Kies', 'Steine und Blöcke'], quelle: 'VL06, S. 108' },
+        { id: 'k06-23', typ: 'offen', wichtig: 3, frage: 'Nenne die Korngrößenklassen der klastischen Sedimente mit ihren Grenzwerten.', antwort: 'Ton: unter 2 µm. Schluff (Silt): 2 bis 63 µm. Sand: 63 µm bis 2 mm. Kies: 2 bis 63 mm. Steine und Blöcke: über 63 mm.', kernpunkte: ['Ton unter 2 µm', 'Schluff 2–63 µm', 'Sand 63 µm–2 mm', 'Kies 2–63 mm', 'Steine und Blöcke über 63 mm'], quelle: 'VL06, S. 108' },
+        { id: 'k06-24', typ: 'zahl', frage: 'Bei welcher Korngröße liegt die Grenze zwischen Sand und Kies?', loesung: 2, einheit: 'mm', quelle: 'VL06, S. 108' },
+        { id: 'k06-25', typ: 'mc', frage: 'Was ist eine **Brekzie**?', optionen: [{ t: 'Verfestigtes grobes Material mit eckigen Bruchstücken', r: true }, { t: 'Verfestigter gerundeter Kies', warum: 'Das ist ein Konglomerat.' }, { t: 'Lockerer eckiger Schutt', warum: 'Eine Brekzie ist verfestigt.' }, { t: 'Ein Sandstein mit viel Feldspat', warum: 'Das ist eine Arkose.' }], quelle: 'VL06, S. 112' },
+      ] },
+    { id: 'diagenese', titel: 'Diagenese', figur: 'diagenese',
+      text: `==Diagenese== fasst alle chemischen und physikalischen Vorgänge zusammen, die ein Lockersediment in festes Gestein verwandeln. Zwei Schritte: **Kompaktion** und **Zementation**.`,
+      fragen: [
+        { id: 'k06-26', typ: 'offen', wichtig: 2, frage: 'Erkläre die **Diagenese**.', bildLoesung: 'diagenese', antwort: 'Durch jüngere Ablagerungen wird Sediment versenkt. Der Druck presst es zusammen (Kompaktion) und treibt das Porenwasser aus (von 50–60 % auf 10–20 %). Aus Lösungen ausgefällte Minerale verkitten die Körner (Zementation). So wird aus lockerem Sediment ein Festgestein.', kernpunkte: ['Versenkung unter jüngere Schichten', 'Kompaktion, Porenwasser entweicht', 'Zementation durch ausgefällte Minerale', 'Lockersediment wird Festgestein'], quelle: 'VL06, S. 107 (Abbildung)' },
+      ] },
+    { id: 'salz', titel: 'Chemische Sedimente: Salz', figur: 'salinarzyklus',
+      text: `**Evaporite** (Eindampfungsgesteine) entstehen, wenn Wasser verdunstet. Aus einer 1000 m hohen Wassersäule bleiben höchstens 16 m Salz, deshalb muss immer wieder Meerwasser nachfließen.
+
+Bei Würzburg wird Gips und Anhydrit aus dem **Mittleren Muschelkalk** abgebaut.`,
+      fragen: [
+        { id: 'k06-27', typ: 'offen', wichtig: 3, frage: 'Erkläre die Entstehung von **Evaporiten** und nenne die Reihenfolge der Ausfällung.', bildLoesung: 'salinarzyklus', antwort: 'In einem Becken, das durch eine Barre fast vom Meer getrennt ist, verdunstet mehr Wasser, als nachfließt. Der Salzgehalt steigt, die Stoffe fallen nach ihrer Löslichkeit aus: zuerst Karbonat, dann Anhydrit und Gips, Steinsalz, Kalisalz. Man nennt die Abfolge Salinarzyklus.', kernpunkte: ['Durch eine Barre abgetrenntes Becken', 'Starke Verdunstung', 'Ausfällung nach Löslichkeit', 'Karbonat, Anhydrit/Gips, Steinsalz, Kalisalz'], quelle: 'VL06, S. 133–134' },
+        { id: 'k06-28', typ: 'mc', frage: 'Wodurch unterscheiden sich **Gips** und **Anhydrit**?', optionen: [{ t: 'Gips enthält Wasser, Anhydrit nicht', r: true }, { t: 'Gips ist ein Carbonat, Anhydrit ein Sulfat', warum: 'Beide sind Sulfate.' }, { t: 'Gips ist vulkanisch entstanden' }], quelle: 'VL06, S. 137' },
+      ] },
+    { id: 'messinisch', titel: 'Die Messinische Salinitätskrise', figur: 'messinische-krise',
+      text: `Vor etwa **6 Mio. Jahren** verlor das Mittelmeer den Anschluss an den Atlantik und trocknete weitgehend aus. Bis in den Raum Würzburg wurde das Klima trockener und kühler.
+
+Dann brach der Atlantik ein: Der Wasserspiegel stieg um etwa 10 m **pro Tag**.`,
+      fragen: [
+        { id: 'k06-29', typ: 'offen', frage: 'Was geschah bei der **Messinischen Salinitätskrise**?', bildLoesung: 'messinische-krise', antwort: 'Vor etwa 6 Mio. Jahren wurde die Verbindung zwischen Atlantik und Mittelmeer eingeschränkt und schließlich unterbrochen. Das Wasser verdunstete, mächtige Salzschichten lagerten sich ab. Vor 5,33 Mio. Jahren füllte die Zancläische Megaflut das Becken wieder.', kernpunkte: ['Verbindung zum Atlantik unterbrochen', 'Verdunstung und Salzablagerung', 'Vor rund 6 Mio. Jahren', 'Megaflut füllt das Becken wieder'], quelle: 'VL06, S. 141–144' },
+      ] },
+    { id: 'metamorphose', titel: 'Metamorphose', figur: 'metamorphose-arten',
+      text: `==Metamorphose== = Umwandlung eines Gesteins in Mineralbestand, Gefüge und chemischer Zusammensetzung. Die Faktoren sind **Temperatur und Druck**.
+
+Aus … wird:
+
+- Tonstein → **Schiefer**
+- Granit → **Gneis**
+- Sandstein → **Quarzit**
+- Kalkstein → **Marmor**`,
+      fragen: [
+        { id: 'k06-30', typ: 'offen', wichtig: 3, frage: 'Nenne und erkläre drei Arten der **Metamorphose**.', bildLoesung: 'metamorphose-arten', antwort: 'Regionalmetamorphose: tief in der Kruste, Temperatur und Druck nehmen in großen Gebieten zu, z. B. bei der Gebirgsbildung. Kontaktmetamorphose: in der Umgebung einer Magmenintrusion, nur Temperaturzunahme. Hochdruckmetamorphose: an Subduktionszonen, hoher Druck bei vergleichsweise niedriger Temperatur.', kernpunkte: ['Regional: Druck und Temperatur, große Gebiete', 'Kontakt: nur Temperatur, an Intrusionen', 'Hochdruck: Subduktionszonen'], quelle: 'VL06, S. 153–155' },
+        { id: 'k06-31', typ: 'paare', wichtig: 2, frage: 'Welcher Metamorphit entsteht aus welchem Gestein?', paare: [['Tonstein', 'Schiefer'], ['Granit', 'Gneis'], ['Sandstein', 'Quarzit'], ['Kalkstein', 'Marmor']], quelle: 'VL06, S. 151' },
+      ] },
+    { id: 'pt', titel: 'Druck-Temperatur-Diagramm', figur: 'pt-diagramm',
+      text: `Welches Gestein entsteht, hängt vom Weg durch das Diagramm ab. Der **geothermische Gradient** sagt, wie stark die Temperatur mit der Tiefe zunimmt.`,
+      fragen: [
+        { id: 'k06-32', typ: 'mc', frage: 'Welche Bedingungen herrschen bei der Metamorphose an **Subduktionszonen**?', optionen: [{ t: 'Hoher Druck, vergleichsweise niedrige Temperatur', r: true }, { t: 'Niedriger Druck, hohe Temperatur', warum: 'Das ist die Kontaktmetamorphose.' }, { t: 'Niedriger Druck, niedrige Temperatur', warum: 'Dabei entsteht höchstens Diagenese.' }], quelle: 'VL06, S. 153 und 156' },
+      ] },
+    { id: 'grad', titel: 'Der Metamorphosegrad', figur: 'metamorphosegrad',
+      text: `Mit dem Metamorphosegrad nehmen **Kristallgröße** und **Abstand der Schieferungsflächen** zu.`,
+      fragen: [
+        { id: 'k06-33', typ: 'reihe', frage: 'Ordne nach steigendem Metamorphosegrad.', schritte: ['Tonschiefer', 'Phyllit', 'Kristalliner Schiefer', 'Gneis', 'Migmatit'], quelle: 'VL06, S. 158 (Abbildung)' },
+      ] },
+  ],
+});
+//# sourceURL=content/k06-gesteine.js
 </script>
 <script>
 /* Klausur WS 26/27: 45 min, 75 % Geomorphologie (offene Fragen), 25 % Boden (Single Choice).

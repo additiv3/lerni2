@@ -67,7 +67,7 @@
       const box = $('.bildfeld').getBoundingClientRect(); ok(Math.abs(box.width / box.height - F.breite / F.hoehe) < 0.03, id + ': Seitenverhältnis');
       for (let i = 0; i < (F.schritte || []).length; i++) { klick($('.schritte .btn')); ok(txt($('.bildtext')).includes(text(F.schritte[i].titel || '')), id + ': Schritt ' + (i + 1)); }
       if (F.teile) { klick($('.legende button')); ok(txt($('.bildtext')).startsWith(F.teile[0].name) && $$('.marke.an').length === 1, id + ': Teil antippen'); }
-      if (F.regler) { const v = txt($('.regler output')); tipp($('.regler input'), String(F.regler.max)); ok(txt($('.regler output')) !== v, id + ': Regler wirkt'); } }
+      if (F.regler) { const v = txt($('.regler output')); tipp($('.regler input'), String(F.regler.start === F.regler.max ? F.regler.min : F.regler.max)); ok(txt($('.regler output')) !== v, id + ': Regler wirkt'); } }
   });
 
   /* ---------- Weltkarte ---------- */
