@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Gebaut 31.12.2026, 11:56. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
+<!-- Gebaut 31.12.2026, 12:05. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
@@ -190,7 +190,7 @@ summary { display: flex; align-items: center; gap: 12px; min-height: 44px; curso
 <body>
   <noscript>Lerni 2 braucht JavaScript.</noscript>
 <script>const APP = {"name": "Lerni 2", "kurzname": "Lerni 2", "kuerzel": "lerni2", "farbe": "#14607a", "url": "https://additiv3.github.io/lerni2/"};
-const BUILD = {"id": "0f6f1ca-20261231115610", "stamp": "31.12.2026, 11:56", "commit": "0f6f1ca"};</script>
+const BUILD = {"id": "de7e562-20261231120559", "stamp": "31.12.2026, 12:05", "commit": "de7e562"};</script>
 <script>
 /* Hilfsfunktionen: DOM, Datum, Text, Zufall, toleranter Textvergleich.
    Läuft auch in Node (tools/check.js): beim Laden nichts am DOM anfassen. */
@@ -3388,6 +3388,717 @@ Aus … wird:
   ],
 });
 //# sourceURL=content/k06-gesteine.js
+</script>
+<script>
+/* Kapitel 7: Gravitative Massenbewegungen (VL07). Seitenangaben = Seite der PDF-Datei. */
+'use strict';
+
+const GM_ROT = (w) => w * Math.PI / 180;
+Atlas.figur('hang-kraefte', {
+  titel: 'Kräfte am Hang', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL07, S. 17–20; Schwellenwert als Beispiel gewählt',
+  svg: `${Skizze.spitzen()}<rect width="360" height="260" class="f-himmel"/><path data-rolle="hang" class="f-huegel rand"/><g data-rolle="kraefte"></g><g data-rolle="block"><rect x="-22" y="-26" width="44" height="26" class="f-fels rand"/></g>
+    ${Skizze.text(250, 26, 'Scherspannung τ', 't-klein', 'start')}<rect x="250" y="32" width="100" height="10" class="f-weiss rand"/><rect data-rolle="tau" x="250" y="32" height="10" class="f-glut rand"/>${Skizze.text(250, 58, 'Normalspannung σ', 't-klein', 'start')}<rect x="250" y="64" width="100" height="10" class="f-weiss rand"/><rect data-rolle="sigma" x="250" y="64" height="10" class="f-tief rand"/>`,
+  regler: { name: 'Hangneigung α', min: 5, max: 60, start: 20, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), a = GM_ROT(w), L = Math.min(215, 130 / Math.tan(a)), x0 = 40, y0 = 184, x1 = x0 + L, y1 = y0 - L * Math.tan(a), rutscht = w > 35, k = rutscht ? 0.3 : 0.55, bx = x0 + (x1 - x0) * k, by = y0 + (y1 - y0) * k;
+    q('hang').setAttribute('d', `M${x0} ${y0}L${x1} ${y1}V${y0}z`); q('block').setAttribute('transform', `translate(${bx} ${by}) rotate(${-w})`); const mx = bx - 13 * Math.sin(a), my = by - 13 * Math.cos(a), G = 76, T = G * Math.sin(a), N = G * Math.cos(a), tx = mx - T * Math.cos(a), ty = my + T * Math.sin(a), nx = mx + N * Math.sin(a), ny = my + N * Math.cos(a);
+    q('kraefte').innerHTML = Skizze.pfeil(`M${mx} ${my}V${my + G}`, 'tinte', false) + Skizze.pfeil(`M${mx} ${my}L${tx} ${ty}`, 'warm', false) + Skizze.pfeil(`M${mx} ${my}L${nx} ${ny}`, 'kalt', false) + `<path d="M${tx} ${ty}L${mx} ${my + G}L${nx} ${ny}" class="l-tinte" stroke-width="1" stroke-dasharray="4 4"/>` + Skizze.text(tx - 8, ty + 4, 'τ', 't-gross') + Skizze.text(nx + 10, ny + 4, 'σ', 't-gross') + Skizze.text(mx + 10, my + G - 6, 'g', 't-gross');
+    q('tau').setAttribute('width', 100 * Math.sin(a)); q('sigma').setAttribute('width', 100 * Math.cos(a)); return w + '° · ' + (rutscht ? 'Scherspannung größer als Scherfestigkeit: Der Block rutscht' : 'Scherfestigkeit hält den Block'); } },
+  schritte: [
+    { titel: 'Die Schwerkraft zerlegen', text: 'Die Schwerkraft **g** wirkt senkrecht nach unten. Am Hang teilt man sie in zwei Teile.' },
+    { titel: 'Scherspannung τ', text: 'Wirkt **hangparallel** abwärts und treibt an: τ = m · g · sin α. Sie wächst mit der Neigung.' },
+    { titel: 'Normalspannung σ', text: 'Wirkt **senkrecht zum Hang** und drückt den Block an: σ = m · g · cos α. Sie sinkt mit der Neigung.' },
+    { titel: 'Wann bewegt sich etwas?', text: 'Sobald die ==Scherspannung größer ist als die Scherfestigkeit==.' },
+  ],
+});
+
+const BOESCH = [['fein', 'Feiner Sand', 35, 68, 'Etwa 35°. Fein und gut gerundet: flache Böschung.', 'f-huegel', [0.8, 1.6]], ['grob', 'Grober Sand', 40, 184, 'Etwa 40°.', 'f-boden', [1.6, 2.8]], ['kantig', 'Ungerundetes Material', 45, 298, 'Etwa 45°. Die Kanten verhaken sich: steile Böschung.', 'f-fels', [3, 5]]];
+Atlas.figur('boeschungswinkel', {
+  titel: 'Der natürliche Böschungswinkel', breite: 360, hoehe: 170, quelle: 'eigene Skizze nach VL07, S. 21',
+  svg: `<rect width="360" height="170" class="f-himmel"/><rect y="140" width="360" height="30" class="f-erde"/>${BOESCH.map(([id, , w, x, , k, r]) => { const h = 50 * Math.tan(GM_ROT(w)); return `<g data-teil="${id}"><path d="M${x - 50} 140L${x} ${140 - h}L${x + 50} 140z" class="${k} rand"/>${Skizze.steine(x - 24, 140 - h * 0.42, 48, h * 0.4, id === 'kantig' ? 9 : 22, r, 'f-weiss')}<path d="M${x + 28} 140A22 22 0 0 1 ${x + 50 - 22 * Math.cos(GM_ROT(w))} ${140 - 22 * Math.sin(GM_ROT(w))}" class="l-warm" stroke-width="2.4"/></g>${Skizze.text(x, 158, w + '°')}`; }).join('')}`,
+  teile: BOESCH.map(([id, name, w, x, text]) => ({ id, name, x, y: 140 - 50 * Math.tan(GM_ROT(w)) - 24, text })),
+});
+
+Atlas.figur('porenwasser', {
+  titel: 'Warum eine Sandburg hält', breite: 360, hoehe: 210, quelle: 'eigene Skizze nach VL07, S. 28',
+  svg: `<rect width="360" height="210" class="f-himmel"/><rect y="180" width="190" height="30" class="f-erde"/><path data-rolle="sand" class="f-huegel rand"/><rect data-rolle="wasser" x="210" y="36" width="130" height="130" class="f-wasser"/><g data-rolle="koerner"></g><rect x="210" y="36" width="130" height="130" class="l-tinte" stroke-width="1.6"/>${Skizze.text(275, 184, 'stark vergrößert', 't-klein')}`,
+  regler: { name: 'Wassergehalt', min: 0, max: 100, start: 40, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), f = w < 20 ? 0 : w <= 75 ? 1 : 2; q('sand').setAttribute('d', ['M30 180L96 126L162 180z', 'M40 180V120H50V108H60V120H72V84H82V72H92V84H102V72H112V84H122V120H134V108H144V120H154V180z', 'M12 180Q40 160 96 160Q150 160 180 180z'][f]); q('wasser').style.opacity = f === 2 ? 1 : 0; let s = '', b = '';
+    const r = f === 2 ? 12.5 : 15.5, d = 32.5; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const x = 226 + i * d, y = 52 + j * d; s += `<circle cx="${x}" cy="${y}" r="${r}" class="f-boden rand"/>`; if (f === 1) { if (i < 3) b += `<path d="M${x + d / 2} ${y - 7}V${y + 7}" class="l-wasser" stroke-width="${2 + w / 12}"/>`; if (j < 3) b += `<path d="M${x - 7} ${y + d / 2}H${x + 7}" class="l-wasser" stroke-width="${2 + w / 12}"/>`; } } q('koerner').innerHTML = b + s; return ['trocken: nur die Reibung hält die Körner', 'feucht: Oberflächenspannung hält zusammen (negativer Porenwasserdruck)', 'gesättigt: Wasser trennt die Körner (positiver Porenwasserdruck)'][f]; } },
+});
+
+Atlas.figur('ausloeser', {
+  titel: 'Vier typische Auslöser', breite: 360, hoehe: 290, quelle: 'eigene Skizze nach VL07, S. 30–45',
+  svg: `${Skizze.spitzen()}<rect width="360" height="290" class="f-himmel"/>
+    <g data-teil="druckentlastung"><path d="M8 20L30 60Q50 120 90 122Q130 120 148 60L172 20V138H8z" class="f-fels rand"/><path d="M42 90Q60 118 90 118Q120 118 138 90" class="l-kalt" stroke-width="2" stroke-dasharray="5 4"/>${Skizze.pfeil('M34 68L62 72', 'warm')}${Skizze.pfeil('M146 68L118 72', 'warm')}${Skizze.steine(40, 84, 14, 18, 4, [2.5, 4.5])}</g>
+    <g data-teil="widerlager"><rect x="188" y="104" width="70" height="34" class="f-wasser"/><path d="M352 30H284L276 52L280 96Q262 106 256 138H352z" class="f-huegel rand"/>${Skizze.steine(244, 112, 26, 22, 8, [3, 5.5])}${Skizze.pfeil('M200 96Q230 90 262 104', 'wasser')}</g>
+    <g data-teil="permafrost"><path d="M8 282L50 200L90 168L130 200L172 282z" class="f-fels rand"/><path d="M62 196L90 172L118 196L104 206L90 194L76 208z" class="f-eis rand"/><path d="M112 186L100 214L118 226L106 250" class="l-tinte" stroke-width="2.4"/><path d="M106 208L104 226M116 230L110 246" class="l-wasser" stroke-width="3"/>${Skizze.sonne(152, 172, 8)}${Skizze.steine(128, 226, 30, 40, 8, [2.5, 5])}</g>
+    <g data-teil="gleitschicht"><path d="M188 282V246L352 206V282z" class="f-fels rand"/><path d="M188 246L352 206V192L188 232z" class="f-tief rand"/><path d="M196 230L352 192V170L240 196z" class="f-huegel rand"/><path d="M270 168V196M310 160V186" class="l-wasser a-fliesst" stroke-width="3"/>${Skizze.pfeil('M262 176L214 190', 'warm')}</g>`,
+  teile: [
+    { id: 'druckentlastung', name: 'Druckentlastung', x: 90, y: 92, text: 'Ein Gletscher stützte die Talwände. Schmilzt er ab, fehlt der Gegendruck.' },
+    { id: 'widerlager', name: 'Entfernung des Widerlagers', x: 320, y: 78, text: 'Fluss oder Brandung unterschneiden den Hangfuß, der Hang verliert seine Stütze.' },
+    { id: 'permafrost', name: 'Tauender Permafrost', x: 66, y: 246, text: 'Eis hält Klüfte im Fels zusammen. Taut es durch den Klimawandel, wird der Fels locker.' },
+    { id: 'gleitschicht', name: 'Gleitfähige Schicht', x: 318, y: 238, text: 'Wasser sickert durch durchlässiges Gestein und staut sich auf Ton. Der durchfeuchtete Ton wird zur Rutschbahn.' },
+  ],
+});
+
+Atlas.figur('disposition', {
+  titel: 'Vom stabilen Hang zur Bewegung', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL07, S. 46–48 (Dikau et al. 2019)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/>${[['stabil', 18, 'f-land'], ['instabil', 134, 'f-huegel'], ['aktiv instabil', 250, 'f-glut']].map(([t, x, k]) => `<rect x="${x}" y="100" width="92" height="32" rx="6" class="${k} rand"/>${Skizze.text(x + 46, 120, t)}`).join('')}${Skizze.pfeil('M112 116H130', 'tinte')}${Skizze.pfeil('M228 116H246', 'tinte')}
+    <g data-teil="disposition"><rect x="70" y="20" width="104" height="44" rx="6" class="f-boden rand"/>${Skizze.pfeil('M122 66V108', 'tinte')}<path d="M92 50L104 32L112 44L122 30L134 50L148 36" class="l-tinte" stroke-width="2"/></g>
+    <g data-teil="ausloeser"><rect x="244" y="20" width="104" height="44" rx="6" class="f-wasser rand"/>${Skizze.pfeil('M296 66V96', 'tinte')}${Skizze.regen(256, 28, 80, 16, 6)}</g>
+    <g data-teil="kontrolle"><rect x="244" y="168" width="104" height="44" rx="6" class="f-land rand"/>${Skizze.pfeil('M296 166V136', 'tinte')}${[262, 278, 314, 330].map((x) => Skizze.baum(x, 206, 0.9)).join('')}</g>`,
+  teile: [
+    { id: 'disposition', name: 'Dispositive Faktoren', x: 46, y: 40, text: 'Bereiten vor: Verwitterung, Tongehalt, Klüftung, Entwaldung, Klimaänderung.' },
+    { id: 'ausloeser', name: 'Auslösende Faktoren', x: 220, y: 40, text: 'Geben den Anstoß: Extremniederschlag, Erdbeben, plötzliche Auflast, Hangunterschneidung.' },
+    { id: 'kontrolle', name: 'Kontrollierende Faktoren', x: 220, y: 190, text: 'Steuern den Ablauf: Hangneigung, Hangkrümmung, Bewaldung, Gerinneverbau.' },
+  ],
+  schritte: [
+    { titel: 'Vorbereitung', text: 'Über lange Zeit wird der Hang anfälliger: aus stabil wird **instabil**.', zeigt: ['disposition'] },
+    { titel: 'Anstoß', text: 'Ein Ereignis setzt die Bewegung in Gang: **aktiv instabil**.', zeigt: ['ausloeser'] },
+    { titel: 'Ablauf', text: 'Wie schnell und wie weit es geht, hängt vom Gelände ab.', zeigt: ['kontrolle'] },
+  ],
+});
+
+Atlas.figur('moessingen', {
+  titel: 'Bergrutsch am Hirschkopf bei Mössingen', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL07, S. 42–45',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M0 206L110 172L360 172V230H0z" class="f-fels"/>
+    <g data-teil="ton"><path d="M110 172L172 136H360V172z" class="f-tief rand"/></g><g data-teil="kalk"><path d="M206 136L226 62H360V136z" class="f-huegel rand"/><path d="M252 62V136M284 62V136M316 62V136M216 100H360" class="l-tinte" stroke-width="1.2"/></g>
+    <g data-teil="wasser">${Skizze.wolke(290, 24, 0.7, 'f-wolke')}${Skizze.regen(262, 34, 66, 20, 6)}<path d="M252 66V134M284 66V134M316 66V134" class="l-wasser a-fliesst" stroke-width="3.4"/><path d="M330 138H214" class="l-wasser a-fliesst" stroke-width="4"/></g>
+    <g data-teil="rutschmasse"><path d="M206 136Q196 164 130 176L60 194L74 178L112 160L140 128L168 134L180 102L200 108z" class="f-boden rand"/><path d="M138 132L156 158M172 118L184 142" class="l-tinte" stroke-width="1.6"/>${Skizze.pfeil('M178 86L112 142', 'warm')}</g>`,
+  teile: [
+    { id: 'kalk', name: 'Geklüftete Kalke', x: 338, y: 84, text: 'Durchlässig. Regenwasser sickert schnell durch die Klüfte.' },
+    { id: 'ton', name: 'Ornatenton', x: 330, y: 156, text: 'Wasserstauend. Vom Wasser aufgeweicht wirkt er als **Gleitschicht**.' },
+    { id: 'wasser', name: 'Starke Niederschläge', x: 240, y: 36, text: 'Der Auslöser im Frühjahr 1983.' },
+    { id: 'rutschmasse', name: 'Rutschmasse', x: 82, y: 150, text: 'Rund 5–6 Mio. m³ auf mehr als 50 Hektar, am 12. April 1983.' },
+  ],
+  schritte: [
+    { titel: 'Hart über weich', text: 'An der Schichtstufe liegen durchlässige Kalke auf Ton.', zeigt: ['kalk', 'ton'] },
+    { titel: 'Wasser sickert ein', text: 'Es macht die Kalke schwer (**Scherspannung steigt**) und den Ton weich (**Scherfestigkeit sinkt**).', zeigt: ['wasser', 'kalk', 'ton'] },
+    { titel: 'Der Hang rutscht', text: 'Die Masse gleitet auf dem Ton ab. Seit 1988 ist die Fläche Naturschutzgebiet.', zeigt: ['rutschmasse'] },
+  ],
+});
+
+Atlas.figur('blatten', {
+  titel: 'Prozesskette in Blatten, Mai 2025', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL07, S. 38–39',
+  svg: `${Skizze.spitzen()}<rect width="360" height="240" class="f-himmel"/><path d="M0 28L36 14L70 52L96 86L150 112L236 184L300 206L360 176V240H0z" class="f-fels rand"/>
+    <g data-teil="felswand"><path d="M36 14L70 52L58 60L32 32z" class="f-boden rand"/><path d="M42 28L58 48M36 36L48 50" class="l-tinte" stroke-width="1.6"/></g><g data-teil="gletscher"><path d="M88 76L150 112L190 146L180 134L156 98L104 70z" class="f-eis rand"/></g>
+    <g data-teil="schutt">${Skizze.steine(92, 60, 52, 24, 20, [3, 6], 'f-boden')}${Skizze.pfeil('M66 44L92 62', 'warm')}</g>
+    <g data-teil="lawine"><path d="M176 132Q214 150 250 176Q290 186 316 196L300 210L236 188z" class="f-weiss rand"/>${Skizze.steine(196, 146, 90, 48, 20, [2.5, 5], 'f-boden')}${Skizze.pfeil('M196 124L250 158', 'warm')}</g><g data-teil="see"><path d="M306 186H356L360 176V200L330 212L300 206z" class="f-wasser rand"/></g><g data-teil="dorf">${Skizze.haus(262, 190)}${Skizze.haus(284, 198)}</g>`,
+  teile: [
+    { id: 'felswand', name: 'Kleines Nesthorn', x: 76, y: 24, text: 'Erwärmung und tauender Permafrost machen den Fels instabil.' },
+    { id: 'schutt', name: 'Felsstürze', x: 130, y: 44, text: 'Millionen Kubikmeter Schutt fallen auf den Gletscher: **Auflast**.' },
+    { id: 'gletscher', name: 'Birchgletscher', x: 104, y: 124, text: 'Durch die Auflast bewegt er sich schneller, Schmelzwasser an der Basis macht ihn rutschig.' },
+    { id: 'lawine', name: 'Fels-Eis-Lawine', x: 232, y: 124, text: 'Am 28. Mai bricht der Gletscher ab: rund 10 Mio. m³.' },
+    { id: 'dorf', name: 'Dorf Blatten', x: 262, y: 222, text: '90 % zerstört. Alle 300 Einwohner waren neun Tage vorher evakuiert.' },
+    { id: 'see', name: 'Aufgestaute Lonza', x: 334, y: 156, text: 'Die Masse staut den Fluss auf.' },
+  ],
+  schritte: [
+    { titel: 'Fels wird locker', text: 'Der Permafrost taut.', zeigt: ['felswand'] },
+    { titel: 'Schutt auf dem Eis', text: 'Felsstürze belasten den Gletscher.', zeigt: ['schutt', 'gletscher'] },
+    { titel: 'Kollaps', text: 'Gletscher und Schutt stürzen gemeinsam ins Tal.', zeigt: ['lawine', 'dorf'] },
+    { titel: 'Folge', text: 'Der Fluss wird aufgestaut. Aus einer Massenbewegung entsteht die nächste Gefahr.', zeigt: ['see'] },
+  ],
+});
+
+const GMK = [['fallen', 'Fallen (fall)', 'Material stürzt frei fallend, springend oder rollend ab, fast ohne Scherbewegung.', '<path d="M4 88V14H44L40 60L48 88z" class="f-fels rand"/>' + Skizze.steine(52, 70, 40, 18, 7, [3.5, 6]) + '<rect x="50" y="30" width="13" height="12" class="f-boden rand"/>' + Skizze.pfeil('M58 46Q64 56 66 68', 'warm')],
+  ['kippen', 'Kippen (topple)', 'Vorwärtsdrehung um einen Punkt unterhalb des Schwerpunkts.', '<path d="M4 88V20H40V72H62V88z" class="f-fels rand"/><path d="M42 72L58 24L74 28L60 76z" class="f-boden rand"/>' + Skizze.pfeil('M66 16Q86 24 92 46', 'warm')],
+  ['gleiten', 'Gleiten (slide)', 'Material bewegt sich auf einer Gleitfläche oder dünnen Scherzone.', '<path d="M4 88V14H30Q34 66 100 82V88z" class="f-fels rand"/><path d="M30 26H50L84 76Q42 66 30 26z" class="f-boden rand"/>' + Skizze.pfeil('M52 24L84 60', 'warm')],
+  ['driften', 'Driften (spread)', 'Seitliche Bewegung fester Decken auf weicherem Untergrund, in den sie einsinken.', '<rect x="4" y="62" width="100" height="26" class="f-huegel rand"/><path d="M4 36H30V64H4zM36 40H56V68H36zM64 42L82 46L78 70L60 66z" class="f-boden rand"/>' + Skizze.pfeil('M40 26H88', 'warm')],
+  ['fliessen', 'Fließen (flow)', 'Durchgehende Verformung wie bei einer zähen Flüssigkeit.', '<path d="M4 88V16Q40 30 62 64T104 82V88z" class="f-fels rand"/><path d="M12 20Q44 30 64 60T104 74V82Q80 82 60 68T12 24z" class="f-boden rand"/>' + Skizze.pfeil('M36 22Q60 34 80 58', 'warm')],
+  ['komplex', 'Hybrid-komplex', 'Mehrere Prozesse wirken zusammen oder folgen aufeinander, z. B. Sturz, dann Strom.', '<path d="M4 88V14H34V56Q60 78 104 80V88z" class="f-fels rand"/><rect x="38" y="24" width="12" height="11" class="f-boden rand"/>' + Skizze.steine(38, 48, 16, 12, 4, [3, 5], 'f-boden') + '<path d="M50 62Q76 72 104 74V80Q70 80 48 66z" class="f-boden rand"/>' + Skizze.pfeil('M56 34Q58 56 90 64', 'warm')]];
+Atlas.figur('sechs-klassen', {
+  titel: 'Sechs Klassen der Massenbewegungen', breite: 360, hoehe: 280, quelle: 'eigene Skizze nach VL07, S. 49–51 (Dikau et al. 2019, Hungr et al. 2014)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="280" class="f-himmel"/>${GMK.map(([id, , , s], i) => `<g data-teil="${id}" transform="translate(${8 + (i % 3) * 118} ${36 + Math.floor(i / 3) * 136})">${s}</g>`).join('')}`,
+  teile: GMK.map(([id, name, text], i) => ({ id, name, text, x: 26 + (i % 3) * 118, y: 22 + Math.floor(i / 3) * 136 })),
+});
+
+const STURZ = [['Steinschlag', 'unter 10 m³, einzelne Steine unter 50 cm'], ['Blocksturz', '10–100 m³, wenige große Blöcke über 50 cm'], ['Großer Blocksturz', 'über 100 m³, zahlreiche große Blöcke'], ['Felssturz', '10.000 bis 1 Mio. m³, zusammenhängende Gesteinsmasse'], ['Bergsturz', 'über 1 Mio. m³, mehrere Prozesse zusammen']];
+Atlas.figur('sturz-groesse', {
+  titel: 'Vom Steinschlag zum Bergsturz', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL07, S. 59; Größen nicht maßstäblich',
+  svg: `<rect width="360" height="220" class="f-himmel"/><path data-rolle="wand" class="f-fels rand"/><path d="M0 200H360V220H0z" class="f-boden"/><path data-rolle="halde" class="f-huegel rand"/><g data-rolle="bloecke"></g>${Skizze.haus(330, 200)}`,
+  regler: { name: 'Sturzmasse', min: 1, max: 5, start: 1, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), b = [2, 8, 18, 44, 90][w - 1], h = [8, 16, 28, 62, 100][w - 1], l = [30, 50, 74, 124, 196][w - 1]; q('wand').setAttribute('d', `M0 30L${110 - b * 0.4} 26L${112 - b} ${40 + h}L122 ${60 + h}L118 200H0z`); q('halde').setAttribute('d', `M112 ${200 - h * 0.8}Q${112 + l * 0.4} ${200 - h * 0.3} ${116 + l} 200H112z`); q('bloecke').innerHTML = Skizze.steine(118, 200 - h * 0.4, l * 0.9, h * 0.36, [5, 6, 12, 26, 60][w - 1], [[1.5, 3], [4, 6], [4, 7], [4, 9], [3, 9]][w - 1]); return STURZ[w - 1].join(': '); } },
+});
+
+Atlas.figur('sturzhalde', {
+  titel: 'Fallprozess an einer Steilwand', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL07, S. 61 und 64',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M0 34H128L134 96L124 200H360V230H0z" class="f-fels rand"/><path d="M0 74H130M0 116H130M0 158H126" class="l-tinte" stroke-width="1"/>
+    <g data-teil="anriss"><path d="M96 34H128L134 96L112 84z" class="f-himmel rand"/><path d="M96 34L112 84L134 96" class="l-warm" stroke-width="3.4"/></g><g data-teil="kluefte"><path d="M34 34V110M66 34V130" class="l-tinte" stroke-width="3"/></g>
+    <g data-teil="halde"><path d="M126 120L286 200L124 200z" class="f-huegel rand"/>${Skizze.steine(134, 140, 30, 24, 12, [1.6, 3])}${Skizze.steine(150, 170, 80, 26, 18, [2.4, 4.4])}</g><g data-teil="bloecke">${Skizze.steine(254, 184, 74, 18, 8, [6, 10])}</g>${Skizze.pfeil('M154 60Q176 90 182 128', 'warm')}`,
+  teile: [
+    { id: 'anriss', name: 'Anriss', x: 152, y: 42, text: 'Hier hat sich das Gestein aus der Wand gelöst.' },
+    { id: 'kluefte', name: 'Klüfte', x: 50, y: 142, text: 'Risse im Fels. An ihnen wird der nächste Block abbrechen.' },
+    { id: 'halde', name: 'Sturzhalde', x: 204, y: 140, text: 'Kegel oder Halde aus Trümmern am Wandfuß.' },
+    { id: 'bloecke', name: 'Große Blöcke', x: 306, y: 160, text: 'Kommen am **weitesten**, weil sie mehr kinetische Energie haben.' },
+  ],
+});
+
+Atlas.figur('rotationsrutschung', {
+  titel: 'Aufbau einer Rotationsrutschung', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL07, S. 74 (Dikau et al. 2019)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="250" class="f-himmel"/><path d="M360 40H262L252 60Q236 172 116 200L20 214V250H360z" class="f-huegel rand"/>
+    <g data-teil="scherflaeche"><path d="M252 60Q236 172 116 200" class="l-warm" stroke-width="5"/></g><g data-teil="masse"><path d="M250 74L214 90L196 126L172 132L156 158L132 164L116 200Q230 172 250 74z" class="f-boden rand"/><path d="M214 90Q206 140 176 182M172 132Q168 162 146 192" class="l-tinte" stroke-width="1.4"/>${Skizze.pfeil('M232 104Q220 146 184 166', 'tinte')}</g>
+    <g data-teil="kopf"><path d="M250 74L214 90L210 98L246 92z" class="f-land rand"/></g><g data-teil="stauwasser"><path d="M250 74L228 84Q238 88 249 86z" class="f-wasser rand"/></g><g data-teil="scheitel"><path d="M262 40H330" class="l-gruen" stroke-width="6"/></g><g data-teil="boeschung"><path d="M262 40L252 60L250 74" class="l-tinte" stroke-width="6"/></g><g data-teil="fuss"><path d="M132 164Q90 178 34 212L116 200z" class="f-boden rand"/><path d="M60 200Q80 190 108 188M84 202Q100 196 116 196" class="l-tinte" stroke-width="1.2"/></g>`,
+  teile: [
+    { id: 'scheitel', name: 'Rutschungsscheitel', x: 306, y: 20, text: 'Oberkante des Abrisses, hier ist der Hang noch unbewegt.' },
+    { id: 'boeschung', name: 'Rutschungsböschung', x: 284, y: 74, text: 'Die steile Abrisswand.' },
+    { id: 'stauwasser', name: 'Stauwasser', x: 238, y: 48, text: 'Der Kopf ist nach hinten gekippt, dort sammelt sich Wasser.' },
+    { id: 'kopf', name: 'Rutschungskopf', x: 198, y: 78, text: 'Der oberste Teil der Rutschmasse.' },
+    { id: 'scherflaeche', name: 'Scherfläche', x: 252, y: 152, text: 'Die gebogene Gleitfläche. Darauf dreht sich die Masse.' },
+    { id: 'masse', name: 'Rutschmasse', x: 146, y: 136, text: 'Meist Lockergestein, in Schollen zerlegt.' },
+    { id: 'fuss', name: 'Rutschungsfuß', x: 60, y: 174, text: 'Hier geht das Gleiten oft in Fließen über.' },
+  ],
+});
+
+Atlas.figur('bodenkriechen', {
+  titel: 'Woran du Bodenkriechen erkennst', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL07, S. 84',
+  svg: `${Skizze.spitzen()}<rect width="360" height="240" class="f-himmel"/><path d="M0 70L360 190V240H0z" class="f-fels"/><path d="M0 70L360 190V212L0 92z" class="f-boden"/>
+    <g data-teil="saebelwuchs">${[[84, 98], [116, 109]].map(([x, y]) => `<path d="M${x} ${y}Q${x + 18} ${y - 14} ${x + 14} ${y - 44}" class="l-tinte" stroke-width="5"/><ellipse cx="${x + 14}" cy="${y - 52}" rx="15" ry="17" class="f-wald"/>`).join('')}</g>
+    <g data-teil="mast"><path d="M186 134L214 72M200 82L222 94" class="l-tinte" stroke-width="4"/></g><g data-teil="haus"><path d="M250 152V122H290V166z" class="f-weiss rand"/><path d="M244 124L270 102L296 124z" class="f-glut rand"/><path d="M262 124L268 138L260 150M280 126L276 144" class="l-warm" stroke-width="2.4"/></g>
+    <g data-teil="schichtkoepfe">${[30, 50, 70, 90, 110, 130, 150].map((x) => `<path d="M${x} 240L${x} ${96 + x / 3 + 20}Q${x + 2} ${90 + x / 3} ${x + 20} ${82 + x / 3 + 8}" class="l-tinte" stroke-width="3.4"/>`).join('')}</g>
+    <g data-teil="geschwindigkeit">${Skizze.pfeil('M318 170L352 181', 'warm', false)}${Skizze.pfeil('M318 179L338 186', 'warm', false)}${Skizze.pfeil('M318 188L328 192', 'warm', false)}</g>`,
+  teile: [
+    { id: 'saebelwuchs', name: 'Säbelwuchs', x: 64, y: 52, text: 'Bäume werden schräg gedrückt und wachsen wieder senkrecht nach oben: gebogene Stämme.' },
+    { id: 'mast', name: 'Schiefe Masten', x: 186, y: 86, text: 'Masten und Zäune neigen sich hangabwärts.' },
+    { id: 'haus', name: 'Risse in Gebäuden', x: 270, y: 82, text: 'Fundamente bekommen Risse, Straßen reißen auf.' },
+    { id: 'schichtkoepfe', name: 'Umgebogene Schichtköpfe', x: 172, y: 206, text: 'Steil stehende Schichten biegen oben hangabwärts um.' },
+    { id: 'geschwindigkeit', name: 'Geschwindigkeit', x: 334, y: 146, text: 'Oben am schnellsten, nach unten immer langsamer. Nur 1–10 mm pro Jahr.' },
+  ],
+});
+
+Atlas.figur('versatzdenudation', {
+  titel: 'Versatzdenudation: im Zickzack bergab', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL07, S. 85 (Zepp 2002)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="250" class="f-himmel"/><path d="M0 70L360 232V250H0z" class="f-boden rand"/><path data-rolle="frost" d="M0 14L360 176V232L0 70z" class="f-eis"/><path d="M0 14L360 176" class="l-kalt" stroke-width="2" stroke-dasharray="6 5"/><path data-rolle="spur" class="l-warm" stroke-width="3"/><circle data-rolle="korn" r="8" class="f-fels rand"/>`,
+  regler: { name: 'Frostwechsel', min: 0, max: 10, schritt: 1, start: 3, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), m = 0.45, H = 56 / (1 + m * m), dx = H * m, dy = -H; let x = 46, y = 70 + x * m, s = `M${x} ${y}`; for (let i = 1; i <= w; i++) { if (i % 2) { x += dx; y += dy; } else y = 70 + x * m; s += `L${x.toFixed(1)} ${y.toFixed(1)}`; } q('spur').setAttribute('d', s); q('korn').setAttribute('cx', x); q('korn').setAttribute('cy', y - 6); q('frost').style.opacity = w % 2 ? 0.85 : 0; return w === 0 ? 'Ausgangslage' : w % 2 ? 'Gefrieren oder Quellen: Das Korn hebt sich senkrecht zum Hang' : 'Tauen oder Austrocknen: Das Korn sinkt senkrecht nach unten'; } },
+});
+
+const DRE = [['sturz', 'Bergsturz, Felssturz, Steinschlag', 108, 206, 'Bewegungsart **Stürzen**: trocken und schnell.'], ['rutschung', 'Rutschung', 138, 152, 'Bewegungsart **Gleiten**.'], ['fliessung', 'Fließung', 162, 108, 'Zwischen Gleiten und Fließen, schon recht nass.'], ['mure', 'Mure', 180, 64, 'Bewegungsart **Fließen**: nass und schnell.'], ['solifluktion', 'Gelifluktion und Solifluktion', 212, 142, 'Langsames Bodenfließen in kalten Gebieten (→ Periglazial).'], ['kriechen', 'Bodenkriechen', 250, 206, 'Bewegungsart **Versatz**: sehr langsam.']];
+Atlas.figur('dreieck', {
+  titel: 'Stürzen, Fließen, Versatz', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL07, S. 49 (Baumhauer 2012)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="260" class="f-himmel"/><path d="M180 26L62 228H298z" class="f-huegel rand"/>${DRE.map(([id, , x, y]) => `<circle data-teil="${id}" cx="${x}" cy="${y}" r="19" class="f-boden rand"/>`).join('')}${Skizze.text(180, 18, 'Fließen')}${Skizze.text(40, 246, 'Stürzen')}${Skizze.text(320, 246, 'Versatz')}${Skizze.pfeil('M60 188L140 50', 'wasser')}<g transform="rotate(-60 84 112)">${Skizze.text(84, 112, 'nasser', 't-klein')}</g>${Skizze.pfeil('M250 246H110', 'warm')}${Skizze.text(180, 242, 'schneller', 't-klein')}`,
+  teile: DRE.map(([id, name, x, y, text]) => ({ id, name, x, y, text })),
+});
+
+Atlas.figur('mure', {
+  titel: 'Aufbau eines Murgangs', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL07, S. 91–92',
+  svg: `${Skizze.spitzen()}<rect width="360" height="260" class="f-land"/><path d="M0 0H360L300 40Q220 96 206 150H154Q140 96 60 40z" class="f-huegel rand"/>
+    <g data-teil="anriss"><path d="M112 12Q180-10 248 12Q214 52 194 78H166Q146 52 112 12z" class="f-fels rand"/><path d="M134 16L168 60M180 10V64M226 16L192 60" class="l-tinte" stroke-width="1.4"/></g>
+    <g data-teil="rinne"><path d="M166 78H194Q200 130 192 176H168Q160 130 166 78z" class="f-boden rand"/><path d="M180 82Q184 130 180 174" class="l-wasser a-fliesst" stroke-width="5"/></g><g data-teil="levees">${Skizze.steine(142, 86, 18, 88, 18, [3, 6])}${Skizze.steine(200, 86, 18, 88, 18, [3, 6])}</g>
+    <g data-teil="kegel"><path d="M168 176H192Q250 212 272 252H88Q110 212 168 176z" class="f-boden rand"/>${Skizze.steine(116, 214, 128, 34, 26, [3, 7])}</g>${Skizze.haus(310, 240, 1.2)}${Skizze.haus(40, 246, 1.2)}`,
+  teile: [
+    { id: 'anriss', name: 'Anrissgebiet', x: 256, y: 44, text: 'Steiles, schuttreiches Gebiet. Starkregen sättigt das Material mit Wasser.' },
+    { id: 'rinne', name: 'Gerinne', x: 180, y: 128, text: 'Der Brei aus Wasser, feinem Material und Blöcken schießt durch die Rinne.' },
+    { id: 'levees', name: 'Levees', x: 236, y: 132, text: 'Wälle aus groben Blöcken an beiden Seiten der Rinne.' },
+    { id: 'kegel', name: 'Ablagerungsbereich', x: 284, y: 202, text: 'Wo es flacher wird, bleibt alles unsortiert liegen.' },
+  ],
+});
+
+Atlas.figur('submarin', {
+  titel: 'Rutschungen unter Wasser', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL07, S. 94–95 und 107',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><rect y="34" width="360" height="186" class="f-wasser"/><path d="M0 50L70 58L150 124L230 170L360 182V220H0z" class="f-huegel rand"/>
+    <g data-teil="hangsediment"><path d="M0 50L70 58L96 80L84 92L0 74z" class="f-boden rand"/></g><g data-teil="gashydrat">${[[40, 74], [54, 78], [68, 84], [26, 72]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5" class="f-weiss rand"/>`).join('')}<path d="M52 56V38" class="l-kalt a-steigt" stroke-width="3" stroke-dasharray="2 5"/></g><g data-teil="rutschung"><path d="M100 82L150 118L142 136L94 98z" class="f-boden rand"/>${Skizze.pfeil('M112 72L154 102', 'warm')}</g>
+    <g data-teil="truebestrom"><path d="M160 126Q176 104 196 122Q214 112 228 134Q244 128 252 150L250 172L230 170L162 134z" class="f-erde rand" opacity=".8"/>${Skizze.pfeil('M206 104Q240 116 268 146', 'warm')}</g><g data-teil="turbidite"><path d="M256 174L360 182V200L256 190z" class="f-erde rand"/><path d="M256 180L360 188M256 185L360 194" class="l-tinte" stroke-width="1"/></g>`,
+  teile: [
+    { id: 'hangsediment', name: 'Schnell abgelagertes Sediment', x: 26, y: 106, text: 'Vor Flussdeltas oder Gletschern. Das Wasser kann nicht entweichen: hoher Porenwasserdruck.' },
+    { id: 'gashydrat', name: 'Gashydrate', x: 74, y: 30, text: 'Lösen sie sich auf, entstehen Gasblasen, das Sediment verliert Halt.' },
+    { id: 'rutschung', name: 'Submarine Rutschung', x: 122, y: 146, text: 'Gleitet auf Ton- oder Aschelagen. Auslöser: Erdbeben, Vulkanismus, Stürme, Gashydrate.' },
+    { id: 'truebestrom', name: 'Trübestrom', x: 194, y: 80, text: 'Aus der Rutschung wird ein dichter Strom aus Wasser und Sediment.' },
+    { id: 'turbidite', name: 'Turbidite', x: 318, y: 156, text: 'Die Ablagerungen des Trübestroms in der Tiefsee.' },
+  ],
+});
+
+Atlas.figur('tsunami', {
+  titel: 'Ein Tsunami erreicht die Küste', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL07, S. 97–99; Wellenhöhe stark überhöht',
+  svg: `<rect width="360" height="220" class="f-himmel"/><path data-rolle="welle" class="f-wasser"/><path d="M0 200H120L300 104L360 92V220H0z" class="f-huegel rand"/>${Skizze.haus(344, 95)}${Skizze.baum(324, 100, 0.8)}<path data-rolle="tiefe" class="l-tinte" stroke-width="1.6" stroke-dasharray="4 4"/>`,
+  regler: { name: 'Weg zur Küste', min: 0, max: 100, start: 10, male(svg, w) { w = +w; const a = w / 100, x0 = 50 + a * 226, h = 3 + Math.pow(a, 2.2) * 44, b = 90 - a * 72; let d = 'M0 220V100'; for (let x = 0; x <= 360; x += 6) { const u = (x - x0) / b; d += `L${x} ${(100 - h * Math.exp(-u * u)).toFixed(1)}`; } svg.querySelector('[data-rolle=welle]').setAttribute('d', d + 'V220z'); const g = x0 < 120 ? 200 : 200 - (x0 - 120) * 96 / 180; svg.querySelector('[data-rolle=tiefe]').setAttribute('d', `M${x0} ${100 - h}V${g}`); return a < 0.35 ? 'Offenes Meer: sehr lang, niedrig, 600–800 km/h schnell' : a < 0.75 ? 'Flacheres Wasser: Die Welle wird langsamer und kürzer' : 'Küste: Die Welle türmt sich viele Meter hoch auf'; } },
+});
+
+const NORDATL = Skizze.karte(360, [-26, 49, 20, 71]);
+const nPunkt = (o, a) => { const [x, y] = NORDATL.xy(o, a); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" class="f-glut rand"/>`; };
+const nMarke = (o, a) => { const [x, y] = NORDATL.xy(o, a); return { x: Math.round(x), y: Math.round(y) }; };
+Atlas.figur('storegga', {
+  titel: 'Die Storegga-Rutschung', breite: 360, hoehe: NORDATL.hoehe, quelle: 'eigene Karte nach VL07, S. 104–108; Grenzen vereinfacht. Umrisse: Natural Earth',
+  svg: `<rect width="360" height="${NORDATL.hoehe}" class="f-wasser"/>${NORDATL.land}<g data-teil="storegga"><path d="${NORDATL.weg([[4.5, 62.6], [2, 64], [-1, 66.5], [-3, 67.8], [0.5, 67.6], [3, 65.5], [6, 64]])}z" class="f-huegel rand"/></g><g data-teil="shetland">${nPunkt(-1.3, 60.4)}</g><g data-teil="norwegen">${nPunkt(5.5, 61.2)}${nPunkt(7.4, 63)}${nPunkt(5.2, 59.8)}</g><g data-teil="schottland">${nPunkt(-2.2, 57)}${nPunkt(-3.2, 58.4)}${nPunkt(-1.9, 55.6)}</g><g data-teil="deutschebucht">${nPunkt(8.8, 54.3)}</g>`,
+  teile: [
+    { id: 'storegga', name: 'Rutschungsgebiet', ...nMarke(-5.5, 65.6), text: 'Vor etwa 8.150 Jahren rutschte hier ein riesiger Teil des Kontinentalhangs vor Norwegen ab.' },
+    { id: 'shetland', name: 'Shetland-Inseln', ...nMarke(-5, 60.9), text: 'Die Wellen waren hier vermutlich 20 m hoch.' },
+    { id: 'norwegen', name: 'Norwegische Küste', ...nMarke(10.2, 61.6), text: 'Tsunamiablagerungen an vielen Stellen der Küste.' },
+    { id: 'schottland', name: 'Schottland', ...nMarke(-5.8, 57), text: 'Auch hier liegen Ablagerungen des Tsunamis.' },
+    { id: 'deutschebucht', name: 'Deutsche Bucht', ...nMarke(12.6, 53.6), text: 'Das Wasser drang mehrere Kilometer landeinwärts, gemessen an der damaligen Küste.' },
+  ],
+});
+
+Atlas.kapitel({
+  id: 'k07', nr: 7, titel: 'Massen­bewegungen', untertitel: 'VL 7', farbe: 'relief',
+  abschnitte: [
+    { id: 'begriff', titel: 'Bewegung ohne Transportmittel', figur: 'sechs-klassen',
+      text: `==Gravitative Massenbewegungen== sind hangabwärts gerichtete Verlagerungen von Fest- oder Lockergestein **unter Wirkung der Schwerkraft**.
+
+Sie brauchen kein Transportmedium. Wasser verändert zwar Festigkeit und Fließverhalten, **transportiert aber nicht**.
+
+- **Denudation**: flächenhafte Abtragung
+- **Erosion**: linienhafte Abtragung, z. B. durch Flüsse`,
+      fragen: [
+        { id: 'k07-01', typ: 'offen', wichtig: 3, frage: 'Definiere **gravitative Massenbewegung**. Welche Rolle spielt Wasser?', antwort: 'Bruchlose oder bruchhafte, hangabwärts gerichtete Verlagerung von Fest- und/oder Lockergestein unter Wirkung der Schwerkraft. Ein Transportmedium ist nicht nötig. Wasser verändert Festigkeit und Fließverhalten, transportiert das Material aber nicht.', kernpunkte: ['Hangabwärts gerichtete Verlagerung', 'Fest- und/oder Lockergestein', 'Durch die Schwerkraft', 'Kein Transportmedium, Wasser verändert nur die Festigkeit'], quelle: 'VL07, S. 14' },
+        { id: 'k07-02', typ: 'offen', wichtig: 2, frage: 'Unterscheide **Denudation** und **Erosion**.', antwort: 'Denudation ist die flächenhafte Abtragung. Erosion ist die linienhafte Abtragung entlang von Bahnen, z. B. durch Flüsse.', kernpunkte: ['Denudation: flächenhaft', 'Erosion: linienhaft, z. B. Flüsse'], quelle: 'VL07, S. 13' },
+        { id: 'k07-03', typ: 'offen', wichtig: 3, frage: 'Nenne die sechs Klassen der gravitativen Massenbewegungen und beschreibe sie kurz.', antwort: 'Fallen: freier Fall, Springen oder Rollen. Kippen: Vorwärtsdrehung um einen Punkt unter dem Schwerpunkt. Gleiten: Bewegung auf einer Gleitfläche. Driften: seitliche Bewegung fester Decken auf weicherem Material. Fließen: Verformung wie eine zähe Flüssigkeit. Hybrid-komplex: mehrere Prozesse kombiniert oder nacheinander.', kernpunkte: ['Fallen und Kippen', 'Gleiten auf Gleitflächen', 'Driften auf weicher Schicht', 'Fließen wie eine zähe Flüssigkeit', 'Hybrid-komplex: Kombination'], quelle: 'VL07, S. 51' },
+      ] },
+    { id: 'kraefte', titel: 'Scherspannung und Scherfestigkeit', figur: 'hang-kraefte',
+      text: `Der wichtigste Satz des Kapitels: ==Bewegung beginnt, wenn die Scherspannung größer ist als die Scherfestigkeit.==
+
+Die **Scherfestigkeit** ist der Widerstand des Materials. Sie hängt ab von
+
+- innerer Reibung
+- Normalspannung
+- Kohäsion (Zusammenhalt der Teilchen)
+
+Gesenkt wird sie durch **Verwitterung, Porenwasser** sowie **Formveränderungen und Brüche**.`,
+      fragen: [
+        { id: 'k07-04', typ: 'offen', wichtig: 3, frage: 'Skizziere die Kräfte, die an einem Hang auf einen Block wirken, und erkläre, wann er sich bewegt.', bildLoesung: 'hang-kraefte', antwort: 'Die Schwerkraft g wirkt senkrecht nach unten. Sie zerlegt sich in die hangparallele Scherspannung τ = m·g·sin α und die senkrecht zum Hang wirkende Normalspannung σ = m·g·cos α. Mit der Hangneigung steigt τ, σ sinkt. Der Block bewegt sich, wenn die Scherspannung die Scherfestigkeit überschreitet.', kernpunkte: ['Schwerkraft senkrecht nach unten', 'Scherspannung τ hangparallel (sin α)', 'Normalspannung σ senkrecht zum Hang (cos α)', 'Bewegung bei Scherspannung > Scherfestigkeit'], quelle: 'VL07, S. 17 und 19' },
+        { id: 'k07-05', typ: 'offen', wichtig: 3, frage: 'Wovon hängt die **Scherfestigkeit** ab und was setzt sie herab?', antwort: 'Sie hängt ab von innerer Reibung, effektiver Normalspannung und Kohäsion. Herabgesetzt wird sie durch Verwitterung, Porenwasser sowie Formveränderungen und Brüche.', kernpunkte: ['Innere Reibung', 'Normalspannung', 'Kohäsion', 'Gesenkt durch Verwitterung und Porenwasser', 'Gesenkt durch Verformung und Brüche'], quelle: 'VL07, S. 19' },
+        { id: 'k07-06', typ: 'mc', frage: 'Was passiert, wenn ein Hang steiler wird?', optionen: [{ t: 'Die Scherspannung steigt, die Normalspannung sinkt', r: true }, { t: 'Beide steigen', warum: 'σ = m·g·cos α wird mit der Neigung kleiner.' }, { t: 'Beide sinken' }, { t: 'Die Schwerkraft nimmt zu', warum: 'g bleibt gleich, nur die Aufteilung ändert sich.' }], quelle: 'VL07, S. 17' },
+      ] },
+    { id: 'boeschung', titel: 'Wie steil kann ein Haufen sein?', figur: 'boeschungswinkel',
+      text: `Der **natürliche Böschungswinkel** hängt ab von **Korngröße, Rundungsgrad** und **Wassergehalt**.`,
+      fragen: [
+        { id: 'k07-07', typ: 'offen', frage: 'Wovon hängt der maximale **Böschungswinkel** ab?', antwort: 'Von Korngröße, Rundungsgrad und Wassergehalt. Feiner, gerundeter Sand bildet flachere Böschungen (etwa 35°), ungerundetes Material steilere (etwa 45°). Etwas Feuchtigkeit erhöht den Zusammenhalt, Wassersättigung hebt ihn auf.', kernpunkte: ['Korngröße', 'Rundungsgrad: kantig ist steiler', 'Wassergehalt'], quelle: 'VL07, S. 21–28' },
+      ] },
+    { id: 'wasser', titel: 'Wasser: Kleber oder Schmiermittel?', figur: 'porenwasser',
+      text: `- **Teilweise gefüllte Poren**: Die Oberflächenspannung des Wassers hält die Körner zusammen (*negativer Porenwasserdruck*).
+- **Ganz gefüllte Poren**: Das Wasser drückt die Körner auseinander, die Reibung sinkt (*positiver Porenwasserdruck*).
+
+Deshalb folgen viele Rutschungen auf Starkregen oder Schneeschmelze.`,
+      fragen: [
+        { id: 'k07-08', typ: 'offen', wichtig: 3, frage: 'Erkläre, warum feuchter Sand stabil ist, wassergesättigter aber nicht.', bildLoesung: 'porenwasser', antwort: 'Bei feuchtem Sand sind die Poren nur teilweise gefüllt. Die Oberflächenspannung hält die Körner zusammen (negativer Porenwasserdruck). Sind alle Poren gefüllt, trennt das Wasser die Körner und senkt den Reibungswiderstand (positiver Porenwasserdruck).', kernpunkte: ['Feucht: Poren teilweise gefüllt', 'Oberflächenspannung hält zusammen', 'Gesättigt: Poren ganz gefüllt', 'Reibung sinkt, Material fließt'], quelle: 'VL07, S. 28' },
+      ] },
+    { id: 'ausloeser', titel: 'Was löst eine Bewegung aus?', figur: 'ausloeser',
+      text: `Zu den vier Auslösern im Bild kommt die **Thixotropie**: Manche Tone verflüssigen sich bei Erschütterung (*Quickton*), etwa 1964 beim Erdbeben in Alaska.
+
+Typisch ist, dass Hänge **mehrfach** versagen, mit langen Ruhezeiten dazwischen.`,
+      fragen: [
+        { id: 'k07-09', typ: 'offen', wichtig: 3, frage: 'Nenne auslösende Faktoren für gravitative Massenbewegungen und gib je ein Beispiel.', antwort: 'Druckentlastung, z. B. nach dem Abschmelzen eines Gletschers. Entfernung von Widerlagern, z. B. durch Fluss oder Brandung. Klimawandel, z. B. tauender Permafrost. Gleitfähige, durchfeuchtete Schichten unter durchlässigem Gestein, z. B. Ton unter Kalk. Thixotropie, die Verflüssigung bei Erschütterung.', kernpunkte: ['Druckentlastung (Eisrückzug)', 'Entfernung von Widerlagern', 'Klimawandel, tauender Permafrost', 'Gleitfähige durchfeuchtete Schicht', 'Thixotropie'], quelle: 'VL07, S. 30' },
+      ] },
+    { id: 'disposition', titel: 'Vorbereitung, Anstoß, Ablauf', figur: 'disposition',
+      text: `Kein Hang rutscht aus nur einem Grund. Man unterscheidet Faktoren, die ihn **vorbereiten**, solche, die die Bewegung **auslösen**, und solche, die ihren Ablauf **kontrollieren**.`,
+      fragen: [
+        { id: 'k07-10', typ: 'paare', wichtig: 2, frage: 'Ordne den Faktor seiner Rolle zu.', paare: [['Verwitterung', 'dispositiv'], ['Extremniederschlag', 'auslösend'], ['Hangneigung', 'kontrollierend']], quelle: 'VL07, S. 48' },
+        { id: 'k07-11', typ: 'offen', frage: 'Unterscheide **dispositive** und **auslösende** Faktoren.', antwort: 'Dispositive Faktoren bereiten eine Bewegung über längere Zeit vor, der Hang wird instabil: z. B. Verwitterung, Klüftung, Entwaldung. Auslösende Faktoren geben den Anstoß: z. B. Extremniederschlag, Erdbeben, Hangunterschneidung.', kernpunkte: ['Dispositiv: Vorbereitung', 'Beispiel: Verwitterung, Entwaldung', 'Auslösend: Anstoß', 'Beispiel: Starkregen, Erdbeben'], quelle: 'VL07, S. 46–47' },
+      ] },
+    { id: 'moessingen', titel: 'Beispiel: Mössingen 1983', figur: 'moessingen',
+      text: `Der Bergrutsch am **Hirschkopf** auf der Schwäbischen Alb zeigt den Klassiker: ==durchlässiges Gestein über Ton==.
+
+Auch am **Kalbenstein** bei Karlstadt rutschte 1784 geklüfteter Muschelkalk auf wasserstauendem Ton ab.`,
+      fragen: [
+        { id: 'k07-12', typ: 'offen', wichtig: 3, frage: 'Erkläre den Bergrutsch von **Mössingen** (1983) mit Scherspannung und Scherfestigkeit.', bildLoesung: 'moessingen', antwort: 'Starke Niederschläge sickerten durch die geklüfteten Kalke. Das Gewicht der wassergesättigten Kalke erhöhte die Scherspannung. Das Wasser weichte den darunterliegenden Ornatenton auf, die Scherfestigkeit sank. Als die Scherspannung größer wurde, glitt die Masse auf dem Ton ab.', kernpunkte: ['Starke Niederschläge', 'Durchlässige Kalke über Ton', 'Wassergewicht erhöht die Scherspannung', 'Aufgeweichter Ton senkt die Scherfestigkeit'], quelle: 'VL07, S. 42–43' },
+      ] },
+    { id: 'blatten', titel: 'Beispiel: Blatten 2025', figur: 'blatten',
+      text: `Eine **Prozesskaskade**: Ein Ereignis löst das nächste aus.
+
+Weitere Beispiele aus den Alpen:
+
+- **Brienz/Brinzauls**: Das ganze Dorf rutscht. Ein Entwässerungsstollen soll den Porenwasserdruck senken.
+- **Hochvogel**: Eine über 2 m breite Spalte teilt den Gipfel.`,
+      fragen: [
+        { id: 'k07-13', typ: 'reihe', frage: 'Ordne die Prozesskette von **Blatten** (2025).', schritte: ['Permafrost taut, Fels wird instabil', 'Felsstürze auf den Gletscher', 'Gletscher bewegt sich schneller', 'Fels-Eis-Lawine zerstört das Dorf', 'Der Fluss wird aufgestaut'], quelle: 'VL07, S. 38' },
+        { id: 'k07-14', typ: 'mc', frage: 'Warum hilft in **Brienz/Brinzauls** ein Entwässerungsstollen?', optionen: [{ t: 'Er senkt den Porenwasserdruck und erhöht so die Scherfestigkeit', r: true }, { t: 'Er leitet den Schuttstrom am Dorf vorbei' }, { t: 'Er macht den Hang flacher' }, { t: 'Er verhindert das Tauen des Permafrosts' }], quelle: 'VL07, S. 40' },
+      ] },
+    { id: 'fallen', titel: 'Fallen: von klein bis riesig', figur: 'sturz-groesse',
+      text: `Fallprozesse unterscheidet man nach der **Größe der Sturzmasse**. Wichtige Grenze: ==Bergsturz ab 1 Mio. m³==.
+
+Beispiel: Beim **Bergsturz am Eibsee** (vor 3.750 Jahren) stürzten rund 200 Mio. m³ von der Zugspitze.`,
+      fragen: [
+        { id: 'k07-15', typ: 'reihe', wichtig: 2, frage: 'Ordne die Fallprozesse nach ihrer Größe, der kleinste zuerst.', schritte: ['Steinschlag', 'Blocksturz', 'Großer Blocksturz', 'Felssturz', 'Bergsturz'], quelle: 'VL07, S. 59' },
+        { id: 'k07-16', typ: 'zahl', frage: 'Ab wie vielen Millionen Kubikmetern spricht man von einem **Bergsturz**?', loesung: 1, einheit: 'Mio. m³', quelle: 'VL07, S. 59' },
+      ] },
+    { id: 'halde', titel: 'Fallen: Wand und Halde', figur: 'sturzhalde',
+      text: `Am Fuß der Wand sammelt sich das Material als **Sturzhalde** oder **Sturzkegel**.`,
+      fragen: [
+        { id: 'k07-17', typ: 'mc', frage: 'Wo auf einer Sturzhalde liegen die größten Blöcke?', optionen: [{ t: 'Unten, am weitesten von der Wand entfernt', r: true }, { t: 'Oben, direkt an der Wand', warum: 'Große Blöcke haben mehr kinetische Energie und rollen weiter.' }, { t: 'Gleichmäßig verteilt' }], quelle: 'VL07, S. 61' },
+      ] },
+    { id: 'gleiten', titel: 'Gleiten: die Rotationsrutschung', figur: 'rotationsrutschung',
+      text: `Zwei Formen des Gleitens:
+
+- **Felsgleiten (Bergrutsch)**: Festgestein gleitet als geschlossene Einheit, sehr rasch
+- **Rotationsrutschung**: Lockergestein dreht sich auf einer gebogenen Scherfläche, langsam bis rasch`,
+      fragen: [
+        { id: 'k07-18', typ: 'offen', wichtig: 3, frage: 'Skizziere und beschrifte eine **Rotationsrutschung**.', bildLoesung: 'rotationsrutschung', antwort: 'Oben liegt der Rutschungsscheitel, darunter die steile Rutschungsböschung. Die Rutschmasse mit dem nach hinten gekippten Rutschungskopf (oft mit Stauwasser) bewegt sich auf einer gebogenen Scherfläche. Unten liegt der Rutschungsfuß, wo das Gleiten in Fließen übergehen kann.', kernpunkte: ['Scheitel und Rutschungsböschung', 'Gebogene Scherfläche', 'Rutschungskopf, nach hinten gekippt', 'Rutschungsfuß mit Fließprozessen'], quelle: 'VL07, S. 73–74' },
+      ] },
+    { id: 'kriechen', titel: 'Fließen: das Bodenkriechen', figur: 'bodenkriechen',
+      text: `Die langsamste Form: ==1–10 mm pro Jahr==. Sehen kannst du sie nur an ihren Folgen.`,
+      fragen: [
+        { id: 'k07-19', typ: 'offen', wichtig: 2, frage: 'Woran erkennt man **Bodenkriechen** im Gelände?', antwort: 'An Bäumen mit Säbelwuchs, schiefen Masten und Zäunen, Rissen in Gebäuden und Straßen sowie hangabwärts umgebogenen Schichtköpfen. Die Bewegung ist an der Oberfläche am schnellsten und nimmt mit der Tiefe ab.', kernpunkte: ['Säbelwuchs der Bäume', 'Schiefe Masten und Zäune', 'Risse in Häusern und Straßen', 'Umgebogene Schichtköpfe'], quelle: 'VL07, S. 84' },
+      ] },
+    { id: 'versatz', titel: 'Versatzdenudation', figur: 'versatzdenudation',
+      text: `Durch Frost oder Quellung hebt sich der Boden **senkrecht zum Hang**. Danach sinkt er durch die Schwerkraft **senkrecht nach unten**. So rückt jedes Teilchen mit jedem Zyklus ein Stück hangabwärts.`,
+      fragen: [
+        { id: 'k07-20', typ: 'offen', wichtig: 3, frage: 'Erkläre die **Versatzdenudation**.', bildLoesung: 'versatzdenudation', antwort: 'Beim Gefrieren oder Quellen dehnt sich der Boden aus, die Teilchen werden senkrecht zur Hangoberfläche angehoben. Beim Tauen oder Austrocknen sinken sie der Schwerkraft folgend senkrecht nach unten. Dadurch werden sie bei jedem Wechsel etwas hangabwärts versetzt. Der Vorgang ist sehr langsam.', kernpunkte: ['Hebung durch Frost oder Quellung', 'Hebung senkrecht zum Hang', 'Absinken senkrecht nach unten', 'Netto Bewegung hangabwärts, sehr langsam'], quelle: 'VL07, S. 85' },
+      ] },
+    { id: 'einordnen', titel: 'Alle Prozesse in einem Dreieck', figur: 'dreieck',
+      text: `Das Dreieck ordnet die Prozesse nach **Wassergehalt** und **Geschwindigkeit**.
+
+Die Spanne ist riesig: von unter 16 mm pro Jahr (extrem langsam) bis über 5 m **pro Sekunde** (extrem schnell).`,
+      fragen: [
+        { id: 'k07-21', typ: 'paare', frage: 'Ordne den Prozess der Bewegungsart zu.', paare: [['Steinschlag', 'Stürzen'], ['Rutschung', 'Gleiten'], ['Mure', 'Fließen'], ['Bodenkriechen', 'Versatz']], quelle: 'VL07, S. 49' },
+      ] },
+    { id: 'mure', titel: 'Fließen: Mure, Schutt und Schlamm', figur: 'mure',
+      text: `Schnelle Fließprozesse unterscheiden sich im Material:
+
+- **Schuttstrom**: Gesteinsbruchstücke in feiner Matrix, bis 100 km/h
+- **Schlammstrom**: feines Material; an Vulkanen heißt er **Lahar**
+- **Mure (Murgang)**: wassergesättigt, vom feinen Korn bis zum Block`,
+      fragen: [
+        { id: 'k07-22', typ: 'offen', wichtig: 2, frage: 'Was ist eine **Mure**? Welche Formen hinterlässt sie?', bildLoesung: 'mure', antwort: 'Eine Mure ist ein schneller Fließprozess aus wassergesättigtem, blockigem bis feinem Material. Entlang der Rinne bleiben seitliche Wälle aus groben Blöcken (Levees) zurück, unten wird das Material abgelagert.', kernpunkte: ['Schneller Fließprozess', 'Wassergesättigt, Blöcke bis Feinmaterial', 'Seitliche Levees', 'Ablagerung am Fuß'], quelle: 'VL07, S. 91' },
+        { id: 'k07-23', typ: 'mc', frage: 'Was ist ein **Lahar**?', optionen: [{ t: 'Ein Schlamm- oder Schuttstrom an einem Vulkan', r: true }, { t: 'Ein Lavastrom', warum: 'Ein Lahar besteht aus Wasser und vulkanischem Material.' }, { t: 'Eine Glutwolke' }, { t: 'Eine Rutschung im Meer' }], quelle: 'VL07, S. 89–90' },
+      ] },
+    { id: 'submarin', titel: 'Rutschungen im Meer', figur: 'submarin',
+      text: `==Submarine Massenbewegungen== gehören zu den größten überhaupt: mehrere hundert Kilometer lang, über 1000 km³ Material.`,
+      fragen: [
+        { id: 'k07-24', typ: 'offen', wichtig: 2, frage: 'Nenne Voraussetzungen und Auslöser **submariner Massenbewegungen**.', antwort: 'Voraussetzungen: Gleithorizonte wie Ton- oder Aschelagen und schnelle Sedimentablagerung, die hohen Porenwasserdruck erzeugt und die Scherfestigkeit senkt. Auslöser: Erdbeben, Vulkanismus, Stürme und der Austritt von Gashydraten.', kernpunkte: ['Gleithorizonte (Ton, Asche)', 'Schnelle Ablagerung, hoher Porenwasserdruck', 'Auslöser Erdbeben, Vulkanismus', 'Auslöser Stürme, Gashydrate'], quelle: 'VL07, S. 94–95' },
+      ] },
+    { id: 'tsunami', titel: 'Tsunamis', figur: 'tsunami',
+      text: `Ein Tsunami bewegt die **ganze Wassersäule**, nicht nur die Oberfläche. Auslöser sind Seebeben oder Rutschungen.
+
+Auf hoher See ist er meist nur 10–50 cm hoch, aber 100–500 km lang.`,
+      fragen: [
+        { id: 'k07-25', typ: 'offen', wichtig: 2, frage: 'Wie verändert sich ein **Tsunami** vom offenen Meer bis zur Küste?', bildLoesung: 'tsunami', antwort: 'Im offenen Meer hat er eine sehr große Wellenlänge (100–500 km), eine geringe Höhe (10–50 cm) und ist 600–800 km/h schnell. Im flachen Wasser wird er langsamer, die Wellenlänge kürzer und die Höhe nimmt stark zu.', kernpunkte: ['Offenes Meer: lang, niedrig, schnell', 'Geschwindigkeit hängt von der Wassertiefe ab', 'Küste: langsamer und kürzer', 'Wellenhöhe nimmt stark zu'], quelle: 'VL07, S. 98–99' },
+      ] },
+    { id: 'storegga', titel: 'Storegga: ein Tsunami in der Nordsee', figur: 'storegga',
+      text: `Die **Storegga-Rutschung** vor Norwegen löste vor etwa ==8.150 Jahren== den größten Tsunami der Nordsee im Holozän aus.
+
+Noch größer war die **Stad-Rutschung** im selben Gebiet vor etwa 400.000 Jahren mit rund 4300 km³.`,
+      fragen: [
+        { id: 'k07-26', typ: 'offen', frage: 'Was war die **Storegga-Rutschung** und welche Folgen hatte sie?', antwort: 'Eine riesige submarine Rutschung am Kontinentalhang vor Norwegen vor etwa 8.150 Jahren. Sie löste den größten Tsunami der Nordsee im Holozän aus. Auf den Shetland-Inseln waren die Wellen vermutlich 20 m hoch.', kernpunkte: ['Submarine Rutschung vor Norwegen', 'Vor etwa 8.150 Jahren', 'Großer Tsunami in der Nordsee'], quelle: 'VL07, S. 105' },
+      ] },
+  ],
+});
+//# sourceURL=content/k07-massenbewegungen.js
+</script>
+<script>
+/* Kapitel 8: Periglaziale Formen und Prozesse (VL08). Seitenangaben = Seite der PDF-Datei. */
+'use strict';
+
+Atlas.figur('permafrost-schnitt', {
+  titel: 'Permafrost von Nord nach Süd', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL08, S. 7 und 12 (Dikau et al. 2019); Tiefen nicht maßstäblich',
+  svg: `<rect width="360" height="230" class="f-himmel"/><rect y="50" width="360" height="180" class="f-boden"/>
+    <g data-teil="kontinuierlich"><path d="M0 58H186Q196 84 178 100L0 206z" class="f-eis rand"/></g><g data-teil="diskontinuierlich"><path d="M204 60H250Q256 92 228 98Q200 92 204 60z" class="f-eis rand"/></g><g data-teil="sporadisch"><path d="M286 64H308Q310 80 297 82Q284 80 286 64zM328 66H346Q346 78 337 80Q328 78 328 66z" class="f-eis rand"/></g>
+    <g data-teil="auftauschicht"><path d="M0 50H360V68L200 60L0 56z" class="f-erde rand"/></g><g data-teil="talik"><path d="M186 60H204Q200 100 226 104L250 160L160 150L178 100Q196 84 186 60z" class="f-huegel rand"/></g>${[14, 40, 66].map((x) => `<path d="M${x} 50v-6m-4 0h8" class="l-gruen" stroke-width="2"/>`).join('')}${[226, 264, 296, 340].map((x, i) => Skizze.baum(x, 50, 0.7 + i * 0.12)).join('')}${Skizze.text(44, 24, 'Norden (75°)')}${Skizze.text(316, 14, 'Süden (60°)')}`,
+  teile: [
+    { id: 'auftauschicht', name: 'Auftauschicht (active layer)', x: 120, y: 30, text: 'Taut jeden Sommer auf: im Norden etwa 0,5 m, im Süden etwa 1 m tief.' },
+    { id: 'kontinuierlich', name: 'Kontinuierlicher Permafrost', x: 62, y: 116, text: 'Über **90 %** der Fläche. Bis etwa 1000 m tief.' },
+    { id: 'diskontinuierlich', name: 'Diskontinuierlicher Permafrost', x: 228, y: 80, text: '**50–90 %** der Fläche, mit Lücken.' },
+    { id: 'sporadisch', name: 'Sporadischer und fleckenhafter Permafrost', x: 318, y: 106, text: 'Sporadisch **10–50 %**, fleckenhaft **unter 10 %** der Fläche.' },
+    { id: 'talik', name: 'Talik', x: 184, y: 138, text: 'Ungefrorener Bereich zwischen oder unter dem Permafrost.' },
+  ],
+});
+
+const PG = Skizze.karte(360, [-11, 41, 30, 60]);
+const pgOrt = (o, a, dx = 0, dy = 0) => { const [x, y] = PG.xy(o, a); return { x: Math.round(x + dx), y: Math.round(y + dy) }; };
+const pgWb = pgOrt(9.9, 49.8);
+Atlas.figur('permafrost-eiszeit', {
+  titel: 'Europa vor 21.000 Jahren', breite: 360, hoehe: PG.hoehe, quelle: 'eigene Karte nach VL08, S. 18 (Meschede 2018), Grenzen stark vereinfacht. Umrisse: Natural Earth',
+  svg: `<rect width="360" height="${PG.hoehe}" class="f-wasser"/>${PG.land}<g data-teil="permafrost"><path d="${PG.weg([[-6, 50.5], [-1.2, 45.8], [3, 46.2], [6, 46.9], [9, 47.8], [13, 47.9], [17, 48.5], [22, 49], [31, 50.5], [31, 57.5], [28, 56], [22, 54], [18, 52.7], [14.5, 52], [12, 52.7], [10, 54], [9.5, 56], [7.5, 57], [4, 55.5], [2, 53.5], [0, 53.5], [-3, 53], [-5, 51.9]])}z" class="f-tief" opacity=".55"/></g>
+    <g data-teil="inlandeis"><path d="${PG.weg([[-11, 53], [-9, 52.3], [-5, 51.9], [-3, 53], [0, 53.5], [2, 53.5], [4, 55.5], [7.5, 57], [9.5, 56], [10, 54], [12, 52.7], [14.5, 52], [18, 52.7], [22, 54], [28, 56], [31, 57.5], [31, 60.5], [-11, 60.5]])}z" class="f-weiss rand"/></g><g data-teil="alpen"><path d="${PG.weg([[5.6, 45], [7, 46.6], [9.5, 47.6], [13, 47.7], [14, 46.8], [11, 45.9], [8, 45.8], [6.8, 44.4]])}z" class="f-weiss rand"/></g><g data-teil="wuerzburg"><circle cx="${pgWb.x}" cy="${pgWb.y}" r="6" class="f-glut rand"/></g>`,
+  teile: [
+    { id: 'inlandeis', name: 'Skandinavisches und britisches Inlandeis', ...pgOrt(17, 57), text: 'Reichte bis Norddeutschland.' },
+    { id: 'alpen', name: 'Alpenvergletscherung', ...pgOrt(10, 45, 0, 8), text: 'Ein eigenes Eisgebiet im Süden.' },
+    { id: 'permafrost', name: 'Permafrostgebiet', ...pgOrt(0.6, 48.8), text: 'Zwischen den Eismassen: baumlose Tundra auf gefrorenem Boden.' },
+    { id: 'wuerzburg', name: 'Würzburg', ...pgOrt(9.9, 49.8, 26, -8), text: 'Lag im kontinuierlichen bzw. diskontinuierlichen Permafrost.' },
+  ],
+});
+
+const JAHR = [['Spätsommer: Die Auftauschicht ist ganz aufgetaut', [[0, 110, 'f-glut']]], ['Herbst: Es gefriert von oben **und** von unten', [[0, 28, 'f-eis'], [28, 90, 'f-glut'], [90, 110, 'f-eis']]], ['Spätwinter: alles gefroren', [[0, 110, 'f-eis']]], ['Frühjahr: Es taut von oben', [[0, 52, 'f-glut'], [52, 110, 'f-eis']]]];
+Atlas.figur('auftauschicht', {
+  titel: 'Ein Jahr im Permafrostboden', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL08, S. 13 (Dikau et al. 2019)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><g data-rolle="saeule"></g><rect x="60" y="160" width="170" height="60" class="f-tief rand"/><path d="M40 160H236" class="l-tinte" stroke-width="2.4"/><g data-rolle="wetter"></g>${Skizze.text(244, 164, 'Permafrosttafel', 't-klein', 'start')}${Skizze.text(244, 108, 'Auftauschicht', 't-klein', 'start')}${Skizze.text(244, 196, 'Permafrost', 't-klein', 'start')}`,
+  regler: { name: 'Jahreszeit', min: 1, max: 4, start: 1, male(svg, w) { w = +w; const [t, s] = JAHR[w - 1]; svg.querySelector('[data-rolle=saeule]').innerHTML = s.map(([a, b, k]) => `<rect x="60" y="${50 + a}" width="170" height="${b - a}" class="${k} rand"/>`).join('') + (w === 2 ? Skizze.pfeil('M145 56V92', 'kalt') + Skizze.pfeil('M145 156V122', 'kalt') : w === 4 ? Skizze.pfeil('M145 58V98', 'warm') : ''); svg.querySelector('[data-rolle=wetter]').innerHTML = w === 1 || w === 4 ? Skizze.sonne(38, 26, w === 1 ? 11 : 7) : Skizze.wolke(42, 26, 0.6, 'f-wolke'); return t.replace(/\*\*/g, ''); } },
+});
+
+Atlas.figur('temperaturprofil', {
+  titel: 'Temperatur im Permafrost', breite: 360, hoehe: 270, quelle: 'eigene Skizze nach VL08, S. 15 (Baumhauer 2024)',
+  svg: `<rect width="360" height="270" class="f-himmel"/><rect x="30" y="66" width="300" height="164" class="f-eis"/><g data-teil="auftaubereich"><rect x="30" y="30" width="300" height="36" class="f-boden rand"/></g><g data-teil="niefrost"><rect x="30" y="230" width="300" height="34" class="f-huegel rand"/></g>
+    <path d="M200 24V264" class="l-tinte" stroke-width="1.4" stroke-dasharray="5 4"/>${Skizze.text(200, 18, '0 °C')}${Skizze.text(66, 18, 'kälter')}${Skizze.text(320, 18, 'wärmer')}<path d="M30 132H330" class="l-tinte" stroke-width="1.4" stroke-dasharray="8 5"/>
+    <g data-teil="minimum"><path d="M70 30Q120 60 158 132" class="l-kalt" stroke-width="4"/></g><g data-teil="maximum"><path d="M262 30Q206 60 158 132" class="l-warm" stroke-width="4"/></g><g data-teil="mittel"><path d="M140 30L158 132L204 262" class="l-tinte" stroke-width="3"/></g><g data-teil="nullamplitude"><circle cx="158" cy="132" r="6" class="f-weiss rand"/></g>`,
+  teile: [
+    { id: 'auftaubereich', name: 'Auftaubereich', x: 306, y: 48, text: 'Hier steigt die Temperatur im Sommer über 0 °C.' },
+    { id: 'minimum', name: 'Mittlere Minimumtemperatur', x: 76, y: 74, text: 'So kalt wird es im Winter. Nach unten schwindet der Einfluss der Jahreszeit.' },
+    { id: 'maximum', name: 'Mittlere Maximumtemperatur', x: 240, y: 88, text: 'So warm wird es im Sommer. Wo sie 0 °C schneidet, liegt die **Permafrosttafel**.' },
+    { id: 'mittel', name: 'Jahresmittel der Bodentemperatur', x: 210, y: 196, text: 'Steigt mit der Tiefe durch die Erdwärme.' },
+    { id: 'nullamplitude', name: 'Thermische Null-Amplitude', x: 120, y: 152, text: 'Ab hier ist die Temperatur das ganze Jahr gleich.' },
+    { id: 'niefrost', name: 'Niefrostbereich', x: 90, y: 247, text: 'Unterhalb der **Permafrostbasis**: Durch die Erdwärme immer über 0 °C.' },
+  ],
+});
+
+Atlas.figur('frostsprengung', {
+  titel: 'Zwei Wege der Frostsprengung', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL08, S. 20 (Hallet 2006, Murton et al. 2006)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><rect x="14" y="40" width="156" height="170" class="f-fels rand"/><rect x="190" y="40" width="156" height="170" class="f-fels rand"/>
+    <g data-teil="ausdehnung"><path data-rolle="keil" class="f-eis rand"/><g data-rolle="druck"></g></g><g data-teil="segregation"><g data-rolle="linsen"></g><path d="M214 200V70M244 200V84M324 200V72" class="l-wasser a-fliesst" stroke-width="2.6"/></g>`,
+  regler: { name: 'Fortschritt', min: 0, max: 100, start: 60, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), b = 6 + w * 0.13, l = w / 100; q('keil').setAttribute('d', `M${92 - b} 40H${92 + b}L93 ${120 + l * 40}H91z`); q('druck').innerHTML = Skizze.pfeil(`M${84 - b} 74H${66 - b - l * 14}`, 'warm', false) + Skizze.pfeil(`M${100 + b} 74H${118 + b + l * 14}`, 'warm', false); q('linsen').innerHTML = [66, 104, 144].map((y, i) => { const br = (70 - i * 12) * (0.3 + l * 0.7), h = 2 + l * (10 - i * 2); return `<ellipse cx="${270 - i * 3}" cy="${y}" rx="${br}" ry="${h}" class="f-eis rand"/>`; }).join(''); return w < 30 ? 'erste Eisbildung' : w < 75 ? 'Das Eis wächst, der Druck steigt' : 'Der Fels reißt'; } },
+  teile: [
+    { id: 'ausdehnung', name: 'Volumenausdehnung', x: 40, y: 22, text: 'Wasser dehnt sich beim Gefrieren um **9 %** aus. Wirkt nur in fast wassergesättigten, geschlossenen Klüften bei raschem Durchfrieren.' },
+    { id: 'segregation', name: 'Eissegregation', x: 216, y: 22, text: 'Wasser wandert zu wachsenden **Eislinsen** und weitet Risse Schritt für Schritt. Am besten bei −3 bis −8 °C. Meist der wirksamere Weg.' },
+  ],
+});
+
+const EK = [[0, 0, '1. Winter: Der Boden zieht sich in der Kälte zusammen und reißt'], [3, 0.4, 'Frühjahr: Schmelzwasser füllt den Riss und gefriert'], [9, 0.7, 'Der Riss öffnet sich jeden Winter wieder, das Eis wird breiter'], [22, 1, 'Nach Jahrhunderten: ein meterbreiter Eiskeil'], [22, 1, 'Permafrost taut: Sediment füllt den Hohlraum (Eiskeilpseudomorphose)']];
+Atlas.figur('eiskeil', {
+  titel: 'Wie ein Eiskeil wächst', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL08, S. 27 und 30 (Dikau et al. 2019)',
+  svg: `<rect width="360" height="240" class="f-himmel"/><g data-rolle="boden"></g>`,
+  regler: { name: 'Zeit', min: 1, max: 5, start: 4, male(svg, w) { w = +w; const [b, h, t] = EK[w - 1], tief = 214, d = w === 5, wulst = b * 0.6; let s = `<rect y="44" width="360" height="196" class="${d ? 'f-huegel' : 'f-tief'}"/>`; for (const y of [110, 144, 178]) s += `<path d="M0 ${y}H${150 - b}Q${172 - b} ${y} ${178 - b} ${y - b * 0.8}M360 ${y}H${210 + b}Q${188 + b} ${y} ${182 + b} ${y - b * 0.8}" class="l-tinte" stroke-width="1.6"/>`;
+    s += w === 1 ? `<path d="M180 44L176 90L183 130L179 ${tief}" class="l-tinte" stroke-width="3"/>` : `<path d="M${180 - b} 76H${180 + b}L180 ${76 + (tief - 76) * h}z" class="${d ? 'f-boden' : 'f-eis'} rand"/>`; if (d) s += Skizze.steine(166, 86, 26, 60, 9, [2, 4]);
+    s += `<path d="M0 44H${140 - b}Q${160 - b} ${44 - wulst} ${172 - b} ${46 - wulst}Q180 ${50 + wulst * 0.6} ${188 + b} ${46 - wulst}Q${200 + b} ${44 - wulst} ${220 + b} 44H360V76H0z" class="f-erde rand"/>`; if (w === 1) s += `<path d="M180 46L177 76" class="l-himmel l-tinte" stroke-width="3"/>`; if (w === 2) s += `<path d="M180 46V76" class="l-wasser a-fliesst" stroke-width="4"/>`; svg.querySelector('[data-rolle=boden]').innerHTML = s; return t; } },
+});
+
+const eksKeil = (x, y, b, h, k) => `<path d="M${x - b} ${y}H${x + b}L${x} ${y + h}z" class="${k} rand"/>`;
+Atlas.figur('eiskeil-typen', {
+  titel: 'Drei Arten von Eiskeilen', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL08, S. 28 (Ehlers 2020)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="200" class="f-himmel"/>
+    <g data-teil="epigenetisch"><rect x="10" y="70" width="100" height="120" class="f-fels rand"/><rect x="10" y="56" width="100" height="20" class="f-erde rand"/>${eksKeil(60, 76, 24, 92, 'f-tief')}${eksKeil(60, 76, 15, 92, 'f-wasser')}${eksKeil(60, 76, 7, 92, 'f-eis')}</g>
+    <g data-teil="syngenetisch"><rect x="130" y="56" width="100" height="134" class="f-fels rand"/><rect x="130" y="42" width="100" height="20" class="f-erde rand"/>${eksKeil(180, 110, 22, 72, 'f-tief')}${eksKeil(180, 86, 16, 66, 'f-wasser')}${eksKeil(180, 62, 11, 60, 'f-eis')}${Skizze.pfeil('M218 150V84', 'tinte')}</g>
+    <g data-teil="antisyngenetisch"><path d="M250 60L350 110V190H250z" class="f-fels rand"/><path d="M250 46L350 96V116L250 66z" class="f-erde rand"/><g transform="rotate(26 300 92)">${eksKeil(300, 92, 20, 50, 'f-tief')}${eksKeil(300, 92, 14, 66, 'f-wasser')}${eksKeil(300, 92, 7, 84, 'f-eis')}</g>${Skizze.pfeil('M340 126V174', 'tinte')}</g>`,
+  teile: [
+    { id: 'epigenetisch', name: 'Epigenetischer Eiskeil', x: 60, y: 30, text: 'Die Oberfläche bleibt gleich hoch. Der Keil wird nur **breiter**.' },
+    { id: 'syngenetisch', name: 'Syngenetischer Eiskeil', x: 180, y: 20, text: 'Es wird Sediment **abgelagert**, der Keil wächst nach **oben** mit.' },
+    { id: 'antisyngenetisch', name: 'Anti-syngenetischer Eiskeil', x: 316, y: 50, text: 'Am Hang wird Material **abgetragen**, der Keil wächst nach **unten**.' },
+  ],
+});
+
+Atlas.figur('frosthuegel', {
+  titel: 'Thufur, Palsa und Pingo', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL08, S. 33–39; Größen nicht maßstäblich',
+  svg: `<rect width="360" height="220" class="f-himmel"/><rect y="150" width="360" height="70" class="f-tief"/><rect y="140" width="360" height="18" class="f-boden"/>
+    <g data-teil="thufur"><path d="M14 142Q24 124 34 142Q44 126 54 142Q64 124 74 142z" class="f-land rand"/></g><g data-teil="palsa"><path d="M96 142Q126 88 164 92Q196 96 204 142z" class="f-erde rand"/><path d="M112 146Q134 106 160 108Q184 112 190 146z" class="f-eis rand"/><path d="M118 134H184M126 122H178" class="l-kalt" stroke-width="1.4"/></g>
+    <g data-teil="pingo"><path d="M220 142L262 74Q284 44 308 74L350 142z" class="f-land rand"/><path d="M240 148Q264 80 285 76Q306 80 330 148z" class="f-eis rand"/><path d="M276 60L284 74L292 58" class="l-tinte" stroke-width="2.4"/></g>`,
+  teile: [
+    { id: 'thufur', name: 'Thufur (Erdbülte)', x: 44, y: 100, text: 'Unter **50 cm** hoch. Entsteht durch ungleichen Frosthub, auch **ohne** Permafrost.' },
+    { id: 'palsa', name: 'Palsa', x: 150, y: 66, text: 'Torfhügel mit gefrorenem Kern, bis **10 m** hoch und 100 m breit.' },
+    { id: 'pingo', name: 'Pingo', x: 334, y: 62, text: 'Hügel mit dauerhaftem **Eiskern**, bis **70 m** hoch und 800 m breit.' },
+  ],
+});
+
+const PINGO = ['Ein Thermokarstsee hält den Boden darunter ungefroren (Talik)', 'Der See läuft aus: Permafrost dringt von allen Seiten vor, Wasser wird zusammengepresst', 'Das Wasser gefriert zu einem Eiskern und wölbt die Oberfläche auf', 'Der Eiskern taut: Zurück bleibt ein Restsee mit Ringwall (fossiler Pingo)'];
+Atlas.figur('pingo', {
+  titel: 'Wie ein Pingo entsteht (Mackenzie-Typ)', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL08, S. 40 (Lexikon der Geowissenschaften)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><g data-rolle="bild"></g>`,
+  regler: { name: 'Phase', min: 1, max: 4, start: 3, male(svg, w) { w = +w; const ob = ['M0 100H70Q90 122 120 124H240Q270 122 290 100H360', 'M0 100H70Q90 118 120 120H240Q270 118 290 100H360', 'M0 100H80Q110 108 130 92Q180 20 230 92Q250 108 280 100H360', 'M0 100H100Q124 78 138 104Q180 126 222 104Q236 78 260 100H360'][w - 1];
+    let s = `<path d="${ob}V230H0z" class="f-tief rand"/>`; if (w === 1) s += `<path d="M80 114Q100 210 180 214Q260 210 280 114z" class="f-boden rand"/><path d="M76 106H284Q268 124 240 124H120Q92 124 76 106z" class="f-wasser rand"/>`;
+    if (w === 2) s += `<path d="M116 134Q124 192 180 194Q236 192 244 134Q180 122 116 134z" class="f-boden rand"/><path d="M160 120H200L194 126H166z" class="f-wasser rand"/>` + Skizze.pfeil('M86 160H122', 'kalt') + Skizze.pfeil('M274 160H238', 'kalt') + Skizze.pfeil('M180 218V192', 'kalt') + Skizze.pfeil('M180 176V142', 'wasser');
+    if (w === 3) s += `<path d="M130 112Q180 34 230 112Q180 130 130 112z" class="f-eis rand"/><path d="M150 122Q156 168 180 170Q204 168 210 122Q180 130 150 122z" class="f-boden rand"/>` + Skizze.pfeil('M180 156V122', 'wasser') + `<path d="M170 58L178 74L188 56" class="l-tinte" stroke-width="2.4"/>`;
+    if (w === 4) s += `<path d="M134 98Q136 128 180 130Q224 128 226 98z" class="f-wasser rand"/>`; svg.querySelector('[data-rolle=bild]').innerHTML = s; return PINGO[w - 1]; } },
+});
+
+const FH = [['Ausgangslage: Der Stein liegt im Boden', 0, 0, 0], ['Frost dringt ein: Der Stein friert fest', 0, 8, 46], ['Der ganze Boden friert und hebt sich mit dem Stein', 24, 24, 130], ['Es taut von oben: Feinmaterial fällt in den Hohlraum unter dem Stein', 10, 20, 60], ['Der Stein liegt höher als vorher', 0, 14, 0]];
+Atlas.figur('frosthub', {
+  titel: 'Warum Steine nach oben wandern', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL08, S. 44 (Leser 1993)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><g data-rolle="bild"></g><path d="M20 70H340M60 134H300" class="l-tinte" stroke-width="1.2" stroke-dasharray="5 4"/>`,
+  regler: { name: 'Frostwechsel', min: 1, max: 5, start: 1, male(svg, w) { w = +w; const [t, hub, st, frost] = FH[w - 1], o = 70 - hub, y = 134 - st; let s = `<rect x="90" y="${o}" width="180" height="${220 - o}" class="f-boden rand"/>`; if (frost) s += w === 4 ? `<rect x="90" y="${o + 78}" width="180" height="${220 - o - 78}" class="f-eis" opacity=".8"/>` : `<rect x="90" y="${o}" width="180" height="${Math.min(frost + hub, 220 - o)}" class="f-eis" opacity=".8"/>`; if (w === 3 || w === 4) s += `<path d="M152 ${y + 16}Q180 ${y + 38} 208 ${y + 16}z" class="${w === 3 ? 'f-weiss' : 'f-huegel'} rand"/>`; s += `<ellipse cx="180" cy="${y}" rx="30" ry="18" class="f-fels rand"/>`; if (w === 2 || w === 3) s += Skizze.pfeil('M120 8V34', 'kalt') + Skizze.pfeil('M240 8V34', 'kalt'); if (w === 3) s += Skizze.pfeil('M290 130V84', 'tinte'); if (w === 4) s += Skizze.sonne(300, 26, 9) + Skizze.pfeil('M290 84V126', 'tinte'); svg.querySelector('[data-rolle=bild]').innerHTML = s; return t; } },
+});
+
+const HNF = [[2, 'Steinringe und Steinpolygone'], [6, 'Übergangsformen: verformte Ringe, Halbmonde, Kometenschweife'], [12, 'geregelte Steinstreifen'], [25, 'ungeregelte Steinstreifen'], [99, 'Der Hang wird durch Spülung zerschnitten']];
+Atlas.figur('strukturboeden', {
+  titel: 'Von Steinringen zu Steinstreifen', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL08, S. 46–50 (Büdel)',
+  svg: `<rect width="360" height="240" class="f-himmel"/><rect x="16" y="16" width="200" height="208" class="f-boden rand"/><g data-rolle="muster"></g><path data-rolle="hang" class="f-huegel rand"/>${Skizze.text(116, 12, '', 't-klein')}`,
+  regler: { name: 'Hangneigung', min: 0, max: 35, start: 0, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), z = U.rng(5), st = (x, y) => x > 20 && x < 212 && y > 20 && y < 220 ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.2 + z() * 2).toFixed(1)}" class="f-weiss rand"/>` : ''; let s = '';
+    if (w < 6) { const l = 1 + w * 0.22; for (let j = -1; j < 5; j++) for (let i = 0; i < 4; i++) { const cx = 42 + i * 52 + (j % 2 ? 26 : 0), cy = 44 + j * 46 * l; for (let k = 0; k < 24; k++) { const a = k / 24 * 6.283; if (w >= 3 && Math.sin(a) > 0.55) continue; s += st(cx + 25 * Math.cos(a) + (z() - 0.5) * 5, cy + 24 * l * Math.sin(a) + (z() - 0.5) * 5); } } }
+    else if (w < 12) for (let i = 0; i < 6; i++) for (let k = 0; k < 44; k++) s += st(34 + i * 33 + (z() - 0.5) * 9, 20 + k * 4.7); else if (w <= 25) for (let i = 0; i < 6; i++) { let x = 34 + i * 33; for (let k = 0; k < 44; k++) { x += (z() - 0.5) * 8; if (z() > 0.25) s += st(x + (z() - 0.5) * 16, 20 + k * 4.7); } } else for (const x of [58, 116, 174]) s += `<path d="M${x} 18Q${x + 14} 70 ${x} 120T${x + 6} 222" class="l-wasser a-fliesst" stroke-width="5"/>`;
+    q('muster').innerHTML = s; const h = Math.min(130, 118 * Math.tan(w * Math.PI / 180)); q('hang').setAttribute('d', `M232 ${206 - h}L350 206H232z`); return w + '° · ' + HNF.find((x) => w < x[0] || (x[0] === 25 && w === 25))[1]; } },
+});
+
+Atlas.figur('strukturboden-entstehung', {
+  titel: 'So entsteht ein Steinring', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL08, S. 45 (Karte 1979)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="200" class="f-himmel"/><rect y="160" width="360" height="40" class="f-tief"/><path data-rolle="fein" class="f-boden rand"/><g data-rolle="steine"></g><g data-rolle="druck">${Skizze.pfeil('M110 156V124', 'warm')}${Skizze.pfeil('M250 156V124', 'warm')}</g>`,
+  regler: { name: 'Frostwechsel', min: 0, max: 100, start: 0, male(svg, w) { const a = w / 100, q = (r) => svg.querySelector('[data-rolle=' + r + ']'), f = (x) => 92 - 24 * a * Math.cos((x - 110) / 70 * Math.PI) ; let d = 'M0 160'; for (let x = 0; x <= 360; x += 6) d += `L${x} ${f(x).toFixed(1)}`; q('fein').setAttribute('d', d + 'V160z'); const z = U.rng(11); let s = ''; for (let i = 0; i < 90; i++) { const x0 = z() * 360, m = 40 + Math.round((x0 - 40) / 140) * 140, x = x0 + (m - x0) * a * 0.72, y = f(x) - 3 - z() * (8 + 10 * a); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3 + z() * 2.4).toFixed(1)}" class="f-fels rand"/>`; } q('steine').innerHTML = s; q('druck').style.opacity = 0.2 + a * 0.8; return w < 25 ? 'Steine liegen gleichmäßig auf feinem Material' : w < 75 ? 'Feines Material wölbt sich auf, Steine rutschen ab' : 'Die Steine sammeln sich in den Senken: von oben ein Ring'; } },
+});
+
+Atlas.figur('solifluktion', {
+  titel: 'Solifluktion am Hang', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL08, S. 52–53',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M0 60L360 190V230H0z" class="f-tief"/>${Skizze.sonne(320, 34, 11)}
+    <g data-teil="auftau"><path d="M0 40L84 62Q110 72 108 98L190 110Q216 118 212 136L300 150Q324 156 322 176L360 186V190L0 60z" class="f-boden rand"/><path d="M0 50L92 80M120 104L198 126M226 142L308 168" class="l-wasser a-fliesst" stroke-width="3"/></g>
+    <g data-teil="lobus"><path d="M84 62Q110 72 108 98L88 88zM190 110Q216 118 212 136L194 128zM300 150Q324 156 322 176L304 168z" class="f-land rand"/></g><g data-teil="bewegung">${Skizze.pfeil('M120 56L196 84', 'warm')}</g><g data-teil="frost"><path d="M0 60L360 190" class="l-kalt" stroke-width="4"/></g>`,
+  teile: [
+    { id: 'auftau', name: 'Aufgetauter, wassergesättigter Boden', x: 38, y: 24, text: 'Das Schmelzwasser kann nicht versickern, der Boden wird breiig.' },
+    { id: 'frost', name: 'Gefrorener Untergrund', x: 150, y: 160, text: 'Staut das Wasser und dient als Gleitbahn.' },
+    { id: 'bewegung', name: 'Langsames Fließen', x: 172, y: 50, text: 'Schon bei geringer Neigung bewegt sich der Boden hangabwärts.' },
+    { id: 'lobus', name: 'Solifluktionslobus', x: 246, y: 108, text: 'Zungenförmige Wülste. Sie entstehen, wo Pflanzen den Boden festhalten (*gebundene* Solifluktion).' },
+  ],
+});
+
+Atlas.figur('deckschichten', {
+  titel: 'Periglaziale Lagen', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL08, S. 54–57 (Semmel & Terhorst 2010)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="260" class="f-himmel"/>${Skizze.baum(60, 54, 1.4)}${Skizze.baum(250, 90, 1.4)}
+    <g data-teil="festgestein"><path d="M0 170L360 226V260H0z" class="f-fels rand"/><path d="M0 200L200 230M60 186L52 210M160 200L152 224M260 214L252 240" class="l-tinte" stroke-width="1.2"/></g><g data-teil="basislage"><path d="M0 118L360 174V226L0 170z" class="f-erde rand"/>${[[40, 136], [90, 152], [140, 148], [186, 170], [234, 168], [280, 190], [326, 186], [60, 162], [120, 172], [210, 190]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="13" ry="4.5" transform="rotate(9 ${x} ${y})" class="f-fels rand"/>`).join('')}</g>
+    <g data-teil="mittellage"><path d="M120 124Q200 118 360 142V174L120 136z" class="f-huegel rand"/></g><g data-teil="hauptlage"><path d="M0 52L360 108V142Q200 118 120 124V136L0 118z" class="f-boden rand"/></g><g data-teil="interflow">${Skizze.pfeil('M20 106L112 120', 'wasser')}</g>`,
+  teile: [
+    { id: 'hauptlage', name: 'Hauptlage', x: 110, y: 94, text: 'Fast überall, meist rund **50 cm**. Enthält Löss und oft Laacher-See-Tephra: in der Jüngeren Dryas gebildet.' },
+    { id: 'mittellage', name: 'Mittellage', x: 262, y: 144, text: 'Mit Löss. Nur an Unterhängen und in Mulden erhalten.' },
+    { id: 'basislage', name: 'Basislage', x: 160, y: 186, text: 'Älteste Lage, **ohne Löss**. Dicht, mit hangparallel eingeregelten Steinen.' },
+    { id: 'festgestein', name: 'Festgestein', x: 304, y: 240, text: 'Zum Beispiel Muschelkalk oder Buntsandstein.' },
+    { id: 'interflow', name: 'Interflow', x: 26, y: 78, text: 'Die dichte Basislage staut das Sickerwasser. Es fließt hangparallel in der Hauptlage ab.' },
+  ],
+});
+
+Atlas.figur('blockgletscher', {
+  titel: 'Aufbau eines Blockgletschers', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL08, S. 58',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M0 10L40 20L84 86L330 186L360 190V230H0z" class="f-fels rand"/>
+    <g data-teil="eis"><path d="M84 86L282 166L276 142Q180 92 100 74z" class="f-eis rand"/></g><g data-teil="schutt"><path d="M84 86L78 66Q96 58 112 68Q126 62 140 78Q156 74 168 92Q184 88 196 106Q212 104 222 120Q240 118 250 134L278 142Q180 92 100 74z" class="f-boden rand"/>${Skizze.steine(96, 62, 50, 14, 10, [2, 4.5])}${Skizze.steine(164, 90, 50, 18, 10, [2, 4.5])}</g>
+    <g data-teil="stirn"><path d="M250 134Q288 140 300 174L282 166L276 142z" class="f-erde rand"/>${Skizze.steine(280, 160, 34, 16, 10, [2.5, 5])}</g><g data-teil="felswand"><path d="M40 20L84 86" class="l-warm" stroke-width="3"/>${Skizze.steine(56, 36, 26, 26, 6, [2.5, 4.5])}</g>${Skizze.pfeil('M190 72L252 104', 'warm')}`,
+  teile: [
+    { id: 'felswand', name: 'Schuttliefernde Wand', x: 84, y: 28, text: 'Frostverwitterung liefert ständig Nachschub.' },
+    { id: 'schutt', name: 'Wülste und Furchen', x: 158, y: 54, text: 'Die Oberfläche sieht aus wie zähe Lava, weil der Körper langsam fließt.' },
+    { id: 'eis', name: 'Eis im Inneren', x: 166, y: 146, text: 'Eis hält den Schutt zusammen und lässt ihn kriechen.' },
+    { id: 'stirn', name: 'Steile Stirn', x: 310, y: 142, text: 'Frisch und steil: Der Blockgletscher ist **aktiv**.' },
+  ],
+});
+
+Atlas.figur('thermokarst', {
+  titel: 'Thermokarst: Der Boden sackt ein', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL08, S. 62–65',
+  svg: `<rect width="360" height="230" class="f-himmel"/><g data-rolle="bild"></g>`,
+  regler: { name: 'Erwärmung', min: 0, max: 100, start: 0, male(svg, w) { const a = w / 100, t = a * 58; let s = `<path d="M0 60H70Q100 ${60 + t} 150 ${60 + t}H230Q270 ${60 + t} 290 60H360V230H0z" class="f-tief"/>`; for (const [x, h] of [[90, 60], [140, 84], [190, 84], [240, 70], [30, 60], [330, 60]]) { const innen = x > 80 && x < 280, d = innen ? a * h * 0.8 : 0; if (h - d > 6) s += `<path d="M${x - 16 * (1 - (innen ? a * 0.7 : 0))} ${80 + d}H${x + 16 * (1 - (innen ? a * 0.7 : 0))}L${x} ${80 + h + 10}z" class="f-eis rand"/>`; }
+    s += `<path d="M0 60H70Q100 ${60 + t} 150 ${60 + t}H230Q270 ${60 + t} 290 60H360V${78}H300Q276 ${78 + t * 1.3} 230 ${78 + t * 1.3}H150Q104 ${78 + t * 1.3} 64 78H0z" class="f-boden rand"/>`; if (a > 0.35) s += `<path d="M${112 - a * 16} ${64 + t * 0.45}H${268 + a * 8}Q250 ${60 + t} 230 ${60 + t}H150Q124 ${60 + t} ${112 - a * 16} ${64 + t * 0.45}z" class="f-wasser rand"/>`; s += Skizze.baum(30, 60, 1) + Skizze.baum(332, 60, 1); for (const [x, r] of [[104, -1], [264, 1]]) s += `<g transform="rotate(${r * a * 50} ${x} ${60 + t * 0.6})">${Skizze.baum(x, 60 + t * 0.55, 0.9)}</g>`; svg.querySelector('[data-rolle=bild]').innerHTML = s; return a < 0.2 ? 'Viel Eis im Boden, ebene Oberfläche' : a < 0.6 ? 'Das Bodeneis taut, die Oberfläche sackt ein' : 'In der Senke steht ein Thermokarstsee'; } },
+});
+
+Atlas.figur('permafrost-klima', {
+  titel: 'Ein Kreislauf, der sich selbst verstärkt', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL08, S. 66–68',
+  svg: `${Skizze.spitzen()}<rect width="360" height="240" class="f-himmel"/>${Skizze.pfeil('M224 48Q284 66 296 108', 'tinte')}${Skizze.pfeil('M280 168Q240 206 196 210', 'tinte')}${Skizze.pfeil('M146 208Q84 192 68 158', 'tinte')}${Skizze.pfeil('M66 104Q82 62 142 46', 'tinte')}
+    <g data-teil="waerme"><rect x="152" y="26" width="64" height="40" rx="8" class="f-weiss rand"/>${Skizze.sonne(184, 46, 8)}</g><g data-teil="tauen"><rect x="262" y="118" width="70" height="44" rx="8" class="f-tief rand"/><path d="M278 124H296L287 154zM304 124H318L311 146z" class="f-eis rand"/></g><g data-teil="zersetzung"><rect x="150" y="186" width="70" height="44" rx="8" class="f-erde rand"/>${Skizze.steine(158, 194, 54, 28, 14, [1.5, 3], 'f-land')}</g><g data-teil="gase"><rect x="32" y="110" width="74" height="44" rx="8" class="f-wolke rand"/>${Skizze.text(69, 137, 'CO₂, CH₄')}</g>`,
+  teile: [
+    { id: 'waerme', name: 'Es wird wärmer', x: 236, y: 26, text: 'Die Arktis erwärmt sich.' },
+    { id: 'tauen', name: 'Permafrost taut', x: 340, y: 100, text: 'Im Permafrost stecken rund **1.460–1.600 Gt Kohlenstoff**, in der Atmosphäre nur etwa 918 Gt.' },
+    { id: 'zersetzung', name: 'Organisches Material zersetzt sich', x: 240, y: 222, text: 'Was gefroren war, wird jetzt abgebaut.' },
+    { id: 'gase', name: 'Treibhausgase', x: 24, y: 92, text: 'Sie gelangen in die Atmosphäre und verstärken die Erwärmung.' },
+  ],
+});
+
+Atlas.figur('franken-spuren', {
+  titel: 'Eiszeitspuren im Maintal', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL08, S. 69–70; schematischer Schnitt',
+  svg: `<rect width="360" height="240" class="f-himmel"/><path d="M0 74H40L66 92L92 74H140L196 172H248L262 148H300L330 74H360V240H0z" class="f-fels rand"/>
+    <g data-teil="loess"><path d="M92 74H140L146 86Q120 82 88 80zM330 74H360V84H326z" class="f-huegel rand"/></g><g data-teil="trockental"><path d="M36 74L66 92L96 74L90 72L66 86L42 72z" class="f-land rand"/></g><g data-teil="hangschutt"><path d="M150 92L196 172L172 172Q164 130 150 92z" class="f-boden rand"/><path d="M140 74L196 172H184Q160 120 136 78z" class="f-boden rand"/>${Skizze.steine(156, 112, 24, 48, 9, [2, 4])}</g>
+    <g data-teil="terrasse"><path d="M258 156L264 148H300L294 176H258z" class="f-huegel rand"/>${Skizze.steine(262, 152, 32, 20, 14, [1.6, 3])}<path d="M276 148H286L281 172z" class="f-boden rand"/></g><path d="M196 172H250L244 186H204z" class="f-wasser rand"/><g class="nur-schau">${Skizze.text(224, 204, 'Main')}</g>`,
+  teile: [
+    { id: 'loess', name: 'Löss auf den Gäuflächen', x: 116, y: 50, text: 'Vom Wind herangeweht, z. B. im Ochsenfurter Gau.' },
+    { id: 'trockental', name: 'Trockental', x: 66, y: 116, text: 'Auf der Fränkischen Platte: Der gefrorene Boden ließ kein Wasser versickern, Bäche konnten einschneiden. Beispiel: Oberes Dürrbachtal.' },
+    { id: 'hangschutt', name: 'Hangschutt und Deckschichten', x: 196, y: 118, text: 'An den Hängen aus Muschelkalk und Buntsandstein.' },
+    { id: 'terrasse', name: 'Mainterrasse mit Eiskeilpseudomorphose', x: 276, y: 122, text: 'In den Schottern sind Kryoturbationen und verfüllte Eiskeile erhalten.' },
+  ],
+});
+
+Atlas.kapitel({
+  id: 'k08', nr: 8, titel: 'Periglazial', untertitel: 'VL 8', farbe: 'klima',
+  abschnitte: [
+    { id: 'begriff', titel: 'Was heißt periglazial?', figur: 'permafrost-schnitt',
+      text: `==Periglazial== = kalte, **nicht vergletscherte** Gebiete mit typischen Prozessen und Formen. Die Nähe zu einem Gletscher ist nicht nötig.
+
+==Permafrost== = Fest- oder Lockergestein mit einer Temperatur von höchstens **0 °C in mindestens zwei aufeinanderfolgenden Jahren**.
+
+Permafrost ist nur über die Temperatur definiert, er muss **kein Eis** enthalten.`,
+      fragen: [
+        { id: 'k08-01', typ: 'offen', wichtig: 3, frage: 'Definiere **Permafrost**. Muss er Eis enthalten?', antwort: 'Permafrost ist Fest- oder Lockergestein, dessen Temperatur mindestens zwei aufeinanderfolgende Jahre lang höchstens 0 °C beträgt. Er ist rein thermisch definiert und muss kein Eis enthalten.', kernpunkte: ['Fest- oder Lockergestein', 'Höchstens 0 °C', 'Mindestens zwei aufeinanderfolgende Jahre', 'Eis ist nicht nötig'], quelle: 'VL08, S. 6' },
+        { id: 'k08-02', typ: 'offen', wichtig: 2, frage: 'Was versteht man unter **periglazial**?', antwort: 'Periglaziale Gebiete sind die kalten, nicht vergletscherten Regionen der Erde mit charakteristischen Prozessen und Reliefformen, unabhängig von der Nähe zu Gletschern. Typisch sind tiefe Temperaturen und häufige Wechsel zwischen Wasser und Eis. Permafrost ist ein zentrales, aber kein ausschließliches Merkmal.', kernpunkte: ['Kalte, nicht vergletscherte Gebiete', 'Typische Prozesse und Formen', 'Häufiger Wechsel von Wasser und Eis', 'Permafrost zentral, aber nicht zwingend'], quelle: 'VL08, S. 5' },
+        { id: 'k08-03', typ: 'paare', frage: 'Ordne dem Permafrosttyp seinen Flächenanteil zu.', paare: [['kontinuierlich', 'über 90 %'], ['diskontinuierlich', '50–90 %'], ['sporadisch', '10–50 %'], ['fleckenhaft', 'unter 10 %']], quelle: 'VL08, S. 7' },
+      ] },
+    { id: 'eiszeit', titel: 'Permafrost in der Eiszeit', figur: 'permafrost-eiszeit',
+      text: `Im **Letzten Glazialmaximum** (vor etwa 21.000 Jahren) lag zwischen dem nordischen und dem alpinen Eis eine Tundra mit Permafrost. ==Auch Würzburg lag im Permafrost.==`,
+      fragen: [
+        { id: 'k08-04', typ: 'wf', frage: 'Würzburg war im Letzten Glazialmaximum von einem Gletscher bedeckt.', wahr: false, erklaerung: 'Würzburg lag eisfrei zwischen den Eismassen, aber im Permafrost.', quelle: 'VL08, S. 18' },
+      ] },
+    { id: 'jahr', titel: 'Die Auftauschicht im Jahreslauf', figur: 'auftauschicht',
+      text: `Nur die oberste Schicht taut im Sommer auf (==Auftauschicht==, *active layer*). Im Herbst wird der ungefrorene Rest **von oben und unten eingeklemmt**: So entstehen verwürgte Schichten (*Würgeböden*, Kryoturbation).`,
+      fragen: [
+        { id: 'k08-05', typ: 'offen', wichtig: 2, frage: 'Beschreibe, wie sich die **Auftauschicht** im Lauf eines Jahres verändert.', antwort: 'Im Spätsommer ist sie ganz aufgetaut. Im Herbst gefriert sie von oben (kalte Luft) und von unten (Permafrost). Im Spätwinter ist alles gefroren. Im Frühjahr taut sie von oben wieder auf.', kernpunkte: ['Spätsommer: ganz aufgetaut', 'Herbst: Gefrieren von oben und unten', 'Spätwinter: ganz gefroren', 'Frühjahr: Tauen von oben'], quelle: 'VL08, S. 13' },
+        { id: 'k08-06', typ: 'offen', frage: 'Wie entstehen **Würgeböden** (Kryoturbation)?', antwort: 'Beim Wiedergefrieren im Herbst dringt der Frost von oben und von der Permafrosttafel her vor. Das ungefrorene, wasserreiche Material dazwischen gerät unter Druck, wird verpresst und verformt. Die Schichten werden verwürgt.', kernpunkte: ['Gefrieren von oben und unten', 'Ungefrorenes Material dazwischen', 'Druck verformt die Schichten'], quelle: 'VL08, S. 42–43' },
+      ] },
+    { id: 'temperatur', titel: 'Das Temperaturprofil', figur: 'temperaturprofil',
+      text: `Je tiefer, desto schwächer der Einfluss von Sommer und Winter. Deshalb sieht die Kurve aus wie eine Trompete.`,
+      fragen: [
+        { id: 'k08-07', typ: 'offen', wichtig: 2, frage: 'Skizziere und erkläre das Temperaturprofil im **Permafrost**.', bildLoesung: 'temperaturprofil', antwort: 'An der Oberfläche schwankt die Temperatur im Jahr stark, nach unten immer weniger. Der Auftaubereich reicht bis zur Permafrosttafel, wo die Maximumtemperatur 0 °C beträgt. Ab der Tiefe der thermischen Null-Amplitude ist die Temperatur ganzjährig gleich. An der Permafrostbasis steigt sie durch die Erdwärme über 0 °C, darunter liegt der Niefrostbereich.', kernpunkte: ['Kurven für Minimum und Maximum', 'Auftaubereich bis zur Permafrosttafel', 'Thermische Null-Amplitude', 'Permafrostbasis, darunter Niefrost'], quelle: 'VL08, S. 15' },
+      ] },
+    { id: 'frost', titel: 'Frostsprengung', figur: 'frostsprengung',
+      text: `Der wichtigste Verwitterungsprozess im Periglazial. Ergebnis ist kantiger **Frostschutt**.
+
+Besonders anfällig sind poröse und geklüftete Gesteine wie Mergel, Sandstein, Kalkstein und Schiefer.`,
+      fragen: [
+        { id: 'k08-08', typ: 'offen', wichtig: 3, frage: 'Erkläre die beiden Mechanismen der **Frostsprengung**.', bildLoesung: 'frostsprengung', antwort: 'Volumenausdehnung: Wasser dehnt sich beim Gefrieren um etwa 9 % aus und sprengt fast gesättigte, geschlossene Klüfte. Eissegregation: Wasser wandert durch das Gestein zu wachsenden Eislinsen und weitet Risse schrittweise, am wirksamsten bei etwa −3 bis −8 °C mit stetiger Wasserzufuhr. Sie gilt meist als der wirksamere Mechanismus.', kernpunkte: ['Volumenausdehnung um 9 %', 'Nur in gesättigten, geschlossenen Klüften', 'Eissegregation: Wasser wandert zu Eislinsen', 'Bei −3 bis −8 °C, Wasserzufuhr nötig', 'Eissegregation meist wirksamer'], quelle: 'VL08, S. 20' },
+        { id: 'k08-09', typ: 'zahl', frage: 'Um wie viel Prozent dehnt sich Wasser beim Gefrieren aus?', loesung: 9, einheit: '%', toleranz: 0.5, quelle: 'VL08, S. 20' },
+      ] },
+    { id: 'eiskeil', titel: 'Eiskeile', figur: 'eiskeil',
+      text: `Eiskeile bilden von oben gesehen ein Netz aus Vielecken (**Polygone**). Sie sind die häufigste Form in Permafrostgebieten.
+
+Eine mit Sediment gefüllte Form heißt ==Eiskeilpseudomorphose==. Sie ist der wichtigste Beweis für früheren Permafrost: Aktive Eiskeile brauchen Jahresmittel von etwa −6 bis −8 °C.`,
+      fragen: [
+        { id: 'k08-10', typ: 'offen', wichtig: 3, frage: 'Erkläre die Entstehung eines **Eiskeils** und einer **Eiskeilpseudomorphose**.', bildLoesung: 'eiskeil', antwort: 'Bei starker Kälte zieht sich der gefrorene Boden zusammen und reißt. Schmelzwasser füllt den Riss und gefriert. Der Riss öffnet sich immer wieder, der Keil wird über Jahrhunderte breiter. Taut der Permafrost, füllt Sediment den Hohlraum: Es entsteht eine Eiskeilpseudomorphose, ein Hinweis auf früheren Permafrost.', kernpunkte: ['Kontraktion durch Kälte, Rissbildung', 'Wasser füllt den Riss und gefriert', 'Wiederholung über viele Jahre', 'Nach dem Tauen Füllung mit Sediment', 'Beleg für früheren Permafrost'], quelle: 'VL08, S. 27 und 30' },
+        { id: 'k08-11', typ: 'reihe', frage: 'Ordne die Schritte bis zur Eiskeilpseudomorphose.', schritte: ['Der gefrorene Boden reißt', 'Schmelzwasser füllt den Riss', 'Das Wasser gefriert', 'Der Keil wächst über Jahrhunderte', 'Der Permafrost taut', 'Sediment füllt den Hohlraum'], quelle: 'VL08, S. 27 und 30' },
+      ] },
+    { id: 'eiskeiltypen', titel: 'Drei Arten von Eiskeilen', figur: 'eiskeil-typen',
+      text: `Der Unterschied liegt darin, was mit der **Oberfläche** passiert, während der Keil wächst: gleich bleibend, aufgeschüttet oder abgetragen.`,
+      fragen: [
+        { id: 'k08-12', typ: 'paare', frage: 'Ordne zu.', paare: [['epigenetisch', 'Oberfläche bleibt gleich'], ['syngenetisch', 'Sediment wird abgelagert'], ['anti-syngenetisch', 'Material wird abgetragen']], quelle: 'VL08, S. 28 (Abbildung)' },
+      ] },
+    { id: 'huegel', titel: 'Hügel aus Frost', figur: 'frosthuegel',
+      text: `Drei Hügelformen, die man leicht verwechselt. Merke sie dir nach der **Größe** und dem **Kern**.
+
+Eine vierte Form sind **Lithalsas**: wie Palsas, aber ohne Torf. Reste davon gibt es im Hohen Venn.`,
+      fragen: [
+        { id: 'k08-13', typ: 'offen', wichtig: 3, frage: 'Unterscheide **Thufur**, **Palsa** und **Pingo**.', bildLoesung: 'frosthuegel', antwort: 'Thufur: Erdbülten unter 50 cm Höhe durch ungleichen Frosthub, auch außerhalb des Permafrosts. Palsa: Torfhügel mit gefrorenem Kern, bis 10 m hoch und 100 m breit. Pingo: Hügel mit dauerhaftem Eiskern, bis 70 m hoch und 800 m breit.', kernpunkte: ['Thufur: unter 50 cm, auch ohne Permafrost', 'Palsa: Torf, gefrorener Kern, bis 10 m', 'Pingo: Eiskern, bis 70 m'], quelle: 'VL08, S. 33–39' },
+      ] },
+    { id: 'pingo', titel: 'Entstehung eines Pingos', figur: 'pingo',
+      text: `Beim **Mackenzie-Typ** (geschlossenes System) stammt das Wasser aus dem ungefrorenen Boden unter einem ehemaligen See.
+
+Beim **Ostgrönland-Typ** (offenes System) steigt Grundwasser unter Druck von unten auf.`,
+      fragen: [
+        { id: 'k08-14', typ: 'offen', wichtig: 2, frage: 'Erkläre die Entstehung eines **Pingos** vom Mackenzie-Typ.', bildLoesung: 'pingo', antwort: 'Unter einem Thermokarstsee ist der Boden ungefroren (Talik). Läuft der See aus, dringt der Permafrost von allen Seiten vor. Das eingeschlossene Wasser wird zusammengepresst, steigt auf und gefriert zu einem Eiskern, der die Oberfläche aufwölbt. Taut der Kern, bleibt ein Restsee mit Ringwall.', kernpunkte: ['Talik unter einem See', 'See läuft aus, Permafrost dringt vor', 'Wasser wird gepresst und gefriert', 'Eiskern wölbt den Boden auf'], quelle: 'VL08, S. 40 (Abbildung)' },
+      ] },
+    { id: 'frosthub', titel: 'Frosthub', figur: 'frosthub',
+      text: `Bei jedem Frostwechsel wandert der Stein ein kleines Stück nach oben. Er sinkt beim Tauen nicht ganz zurück, weil **Feinmaterial den Hohlraum** unter ihm füllt.
+
+So sortiert der Frost den Boden nach Korngrößen.`,
+      fragen: [
+        { id: 'k08-15', typ: 'offen', wichtig: 2, frage: 'Warum wandern Steine im Frostboden nach oben (**Frosthub**)?', bildLoesung: 'frosthub', antwort: 'Der Stein friert am Boden fest und wird mit ihm angehoben. Unter dem Stein entsteht ein Hohlraum. Beim Tauen von oben rieselt Feinmaterial hinein, der Stein kann nicht ganz zurücksinken. Nach vielen Wechseln liegt er an der Oberfläche.', kernpunkte: ['Stein friert fest und wird gehoben', 'Hohlraum unter dem Stein', 'Feinmaterial füllt ihn beim Tauen', 'Stein liegt danach höher'], quelle: 'VL08, S. 44' },
+      ] },
+    { id: 'steinringe', titel: 'Steinringe', figur: 'strukturboden-entstehung',
+      text: `Aus der Materialsortierung entstehen ==Strukturböden==: regelmäßige Muster aus grobem und feinem Material.`,
+      fragen: [
+        { id: 'k08-16', typ: 'offen', wichtig: 2, frage: 'Erkläre die Entstehung von **Steinringen**.', bildLoesung: 'strukturboden-entstehung', antwort: 'Durch Frosthub gelangen Steine an die Oberfläche. Feines, wasserreiches Material wölbt sich beim Gefrieren auf. Die Steine rutschen von den Aufwölbungen ab und sammeln sich in den Senken. Von oben gesehen umgeben sie das feine Material als Ring oder Polygon.', kernpunkte: ['Frosthub bringt Steine nach oben', 'Feinmaterial wölbt sich auf', 'Steine sammeln sich in den Senken', 'Es entsteht ein Ring oder Polygon'], quelle: 'VL08, S. 45–46' },
+      ] },
+    { id: 'neigung', titel: 'Die Hangneigung formt das Muster', figur: 'strukturboeden',
+      text: `Am Hang werden die Ringe in die Länge gezogen, bis nur noch **Streifen** übrig sind.`,
+      fragen: [
+        { id: 'k08-17', typ: 'reihe', wichtig: 2, frage: 'Ordne nach zunehmender Hangneigung.', schritte: ['Steinringe und Steinpolygone', 'Halbmonde und Kometenschweife', 'geregelte Steinstreifen', 'ungeregelte Steinstreifen'], quelle: 'VL08, S. 46–50' },
+        { id: 'k08-18', typ: 'mc', frage: 'Bei welcher Hangneigung findest du **Steinringe**?', optionen: [{ t: 'Unter 2°', r: true }, { t: 'Ab 6°', warum: 'Dort entstehen geregelte Steinstreifen.' }, { t: 'Zwischen 12° und 25°', warum: 'Dort sind die Steinstreifen ungeregelt.' }, { t: 'Nur über 30°' }], quelle: 'VL08, S. 46' },
+      ] },
+    { id: 'solifluktion', titel: 'Solifluktion', figur: 'solifluktion',
+      text: `==Solifluktion== = hangabwärts gerichtetes Fließen von wassergesättigtem Boden.
+
+Betont man die Rolle des Gefrierens, spricht man von ==Gelifluktion==: dem Fließen des **Auftaubodens**.`,
+      fragen: [
+        { id: 'k08-19', typ: 'offen', wichtig: 3, frage: 'Erkläre **Solifluktion** und **Gelifluktion**.', bildLoesung: 'solifluktion', antwort: 'Solifluktion ist die hangabwärts gerichtete Fließbewegung von wassergesättigtem Bodenmaterial. Gelifluktion ist die Fließbewegung des Auftaubodens. Der gefrorene Untergrund staut das Schmelzwasser, die Auftauschicht wird breiig und fließt schon bei geringer Neigung. Unter Vegetation entstehen Solifluktionsloben.', kernpunkte: ['Fließen von wassergesättigtem Boden', 'Gelifluktion: Fließen des Auftaubodens', 'Gefrorener Untergrund staut Wasser', 'Es entstehen Loben'], quelle: 'VL08, S. 52–53' },
+      ] },
+    { id: 'lagen', titel: 'Periglaziale Lagen', figur: 'deckschichten',
+      text: `Fast alle Hänge in Mitteleuropa sind von ==kaltzeitlichen Solifluktionsdecken== bedeckt. In ihnen haben sich unsere **Böden** entwickelt.`,
+      fragen: [
+        { id: 'k08-20', typ: 'offen', wichtig: 3, frage: 'Beschreibe die drei **periglazialen Lagen** und ihre Bedeutung.', bildLoesung: 'deckschichten', antwort: 'Hauptlage: fast überall, rund 50 cm mächtig, mit Löss und oft Laacher-See-Tephra. Mittellage: mit Löss, nur an Unterhängen und in Mulden. Basislage: älteste Lage, ohne Löss, dicht, mit hangparallelen Steinen. Sie sind Ausgangsmaterial der Böden, die Basislage staut Wasser (Interflow), der Löss bringt Nährstoffe.', kernpunkte: ['Hauptlage: Löss, rund 50 cm, fast überall', 'Mittellage: Löss, nur stellenweise', 'Basislage: ohne Löss, dicht, eingeregelte Steine', 'Ausgangsmaterial der Böden', 'Wasserstau und Interflow'], quelle: 'VL08, S. 54–57' },
+        { id: 'k08-21', typ: 'mc', frage: 'Woran erkennt man, dass die Hauptlage jünger als etwa 13.000 Jahre ist?', optionen: [{ t: 'Sie enthält Asche vom Ausbruch des Laacher Sees', r: true }, { t: 'Sie enthält keinen Löss', warum: 'Gerade die Hauptlage enthält Löss.' }, { t: 'Sie ist die unterste Lage' }, { t: 'Ihre Steine sind gerundet' }], quelle: 'VL08, S. 55 und 57' },
+      ] },
+    { id: 'blockgletscher', titel: 'Blockgletscher', figur: 'blockgletscher',
+      text: `Ein ==Blockgletscher== ist kein Gletscher, sondern ein Schuttkörper mit Eis im Inneren. Er ist der wichtigste **Anzeiger für Permafrost im Gebirge**.
+
+Blockgletscher ohne Eis (*reliktisch*) zeigen, wie tief der Permafrost früher reichte.`,
+      fragen: [
+        { id: 'k08-22', typ: 'offen', wichtig: 2, frage: 'Was ist ein **Blockgletscher** und was zeigt er an?', antwort: 'Ein zungen- oder lappenförmiger Schuttkörper mit Eis im Inneren, der langsam hangabwärts kriecht. Typisch sind Wülste, Furchen und eine steile Stirn. Er zeigt Gebirgspermafrost an. Reliktische Blockgletscher ohne Eis zeigen die frühere Untergrenze.', kernpunkte: ['Schuttkörper mit Eis im Inneren', 'Kriecht langsam hangabwärts', 'Wülste, Furchen, steile Stirn', 'Anzeiger für Gebirgspermafrost'], quelle: 'VL08, S. 58' },
+      ] },
+    { id: 'thermokarst', titel: 'Thermokarst', figur: 'thermokarst',
+      text: `Taut eisreicher Permafrost, fehlt dem Boden Volumen: Er sackt ein (==Thermokarst==). Ein eindrucksvolles Beispiel ist der **Batagaika-Krater** in Sibirien.
+
+Trotz des Namens hat das nichts mit der Lösung von Kalk zu tun.`,
+      fragen: [
+        { id: 'k08-23', typ: 'offen', wichtig: 2, frage: 'Was ist **Thermokarst**?', antwort: 'Formen, die durch das Tauen von eisreichem Permafrost entstehen. Das Eis schmilzt, der Boden verliert Volumen und sackt ein. Es bilden sich Senken und Seen, z. B. im Lena-Delta, oder große Einbrüche wie der Batagaika-Krater.', kernpunkte: ['Tauen von eisreichem Permafrost', 'Volumenverlust, Boden sackt ein', 'Senken und Seen'], quelle: 'VL08, S. 62–65' },
+      ] },
+    { id: 'klima', titel: 'Permafrost und Klima', figur: 'permafrost-klima',
+      text: `Permafrost gilt als mögliches **Kippelement** im Klimasystem.`,
+      fragen: [
+        { id: 'k08-24', typ: 'offen', wichtig: 2, frage: 'Warum verstärkt tauender Permafrost den Klimawandel?', antwort: 'Im Permafrost sind etwa 1.460–1.600 Gt Kohlenstoff gebunden, mehr als in der Atmosphäre. Beim Tauen wird organisches Material zersetzt, Treibhausgase werden frei. Sie verstärken die Erwärmung, wodurch mehr Permafrost taut (positive Rückkopplung).', kernpunkte: ['Große Menge gebundener Kohlenstoff', 'Zersetzung setzt Treibhausgase frei', 'Selbstverstärkende Rückkopplung'], quelle: 'VL08, S. 66–68' },
+      ] },
+    { id: 'franken', titel: 'Spuren in Franken', figur: 'franken-spuren',
+      text: `Rund um Würzburg findest du die Eiszeit überall: am Hang, auf der Hochfläche und in den Schottern.`,
+      fragen: [
+        { id: 'k08-25', typ: 'offen', wichtig: 2, frage: 'Nenne periglaziale Spuren in **Franken**.', antwort: 'Hangschutt und periglaziale Lagen an den Hängen des Maintals, Kryoturbationen und Eiskeilpseudomorphosen in den Mainterrassen, Lössdecken auf den Gäuflächen (z. B. Ochsenfurter Gau) und Trockentäler auf der Fränkischen Platte.', kernpunkte: ['Hangschutt und Deckschichten', 'Eiskeilpseudomorphosen in den Terrassen', 'Lössdecken', 'Trockentäler'], quelle: 'VL08, S. 69' },
+      ] },
+  ],
+});
+//# sourceURL=content/k08-periglazial.js
 </script>
 <script>
 /* Klausur WS 26/27: 45 min, 75 % Geomorphologie (offene Fragen), 25 % Boden (Single Choice).
