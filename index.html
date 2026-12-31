@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Gebaut 31.12.2026, 12:55. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
+<!-- Gebaut 31.12.2026, 14:00. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
@@ -195,7 +195,7 @@ summary { display: flex; align-items: center; gap: 12px; min-height: 44px; curso
 <body>
   <noscript>Lerni 2 braucht JavaScript.</noscript>
 <script>const APP = {"name": "Lerni 2", "kurzname": "Lerni 2", "kuerzel": "lerni2", "farbe": "#14607a", "url": "https://additiv3.github.io/lerni2/"};
-const BUILD = {"id": "7370846-20261231125521", "stamp": "31.12.2026, 12:55", "commit": "7370846"};</script>
+const BUILD = {"id": "4b67b5c-20261231140042", "stamp": "31.12.2026, 14:00", "commit": "4b67b5c"};</script>
 <script>
 /* Hilfsfunktionen: DOM, Datum, Text, Zufall, toleranter Textvergleich.
    Läuft auch in Node (tools/check.js): beim Laden nichts am DOM anfassen. */
@@ -1792,6 +1792,17 @@ Atlas.figur('gestein-boden', {
   ],
 });
 
+Atlas.figur('c-horizonte', {
+  titel: 'Vom Boden zum Fels', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach Horizontsymbole, S. 2',
+  svg: `<rect width="360" height="230" class="f-himmel"/><g data-teil="oben"><rect x="60" y="30" width="240" height="60" class="f-boden rand"/><path d="M80 30l-4-12M80 30l4-12M150 30l-4-12M150 30l4-12M224 30l-4-12M224 30l4-12M282 30l-4-12M282 30l4-12" class="l-gruen" stroke-width="3"/></g>
+    <g data-teil="cv"><rect x="60" y="90" width="240" height="66" class="f-huegel rand"/>${Skizze.steine(72, 104, 216, 42, 34, [5, 11])}</g><g data-teil="cn"><rect x="60" y="156" width="240" height="68" class="f-fels rand"/><path d="M120 156L112 190M214 156L222 184" class="l-tinte" stroke-width="1.5"/></g>`,
+  teile: [
+    { id: 'oben', name: 'Ober- und Unterboden', x: 326, y: 60, text: 'Die Horizonte A und B liegen über dem Untergrund.' },
+    { id: 'cv', name: 'Cv', x: 326, y: 124, text: 'Schwach **v**erwittert: Das Gestein ist in Stücke zerfallen. Übergang zum frischen Gestein.' },
+    { id: 'cn', name: 'Cn', x: 326, y: 190, text: 'Unverwittert, zum Beispiel massiver Fels (**n** = novus, frisch).' },
+  ],
+});
+
 Atlas.kapitel({
   id: 'b01', nr: 21, titel: 'Boden: Einführung', untertitel: 'Bodenteil 1', farbe: 'boden', gebiet: 'boden',
   abschnitte: [
@@ -1884,7 +1895,7 @@ Ziel für 2020 waren 30 Hektar pro Tag, für 2030 „30 minus X“.`,
       fragen: [
         { id: 'b01-26', typ: 'mc', wichtig: 3, frage: 'Welches Horizontpaar zeigt eine **Tonverlagerung** an?', optionen: [{ t: 'Al über Bt', r: true }, { t: 'Ae über Bs', warum: 'Hier wandern Eisen und Aluminium.' }, { t: 'Ah über Bv', warum: 'Bv entsteht durch Verwitterung an Ort und Stelle.' }, { t: 'Of über Oh' }], quelle: 'Horizontsymbole, S. 1' },
       ] },
-    { id: 'untergrund', titel: 'C: der Untergrund',
+    { id: 'untergrund', titel: 'C: der Untergrund', figur: 'c-horizonte',
       text: `- ==Cv== = schwach verwittert, Übergang zum frischen Gestein
 - ==Cn== = unverwittert, zum Beispiel massiver Fels (n = novus, frisch)`,
       fragen: [
@@ -2853,6 +2864,24 @@ Atlas.figur('kontinentalraender', {
   ],
 });
 
+/* ---------- Andere Welten ---------- */
+Atlas.figur('andere-welten', {
+  titel: 'Plattentektonik im Sonnensystem?', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL04, S. 115–117; Größen nicht maßstäblich',
+  svg: `<rect width="360" height="250" class="f-dunkel"/>
+    <g data-teil="venus"><circle cx="64" cy="66" r="34" class="f-schnee rand"/><path d="M34 54Q64 42 94 54M31 68Q64 56 97 68M36 84Q64 74 92 84" class="l-warm" stroke-width="3" opacity=".6"/></g>
+    <g data-teil="erde"><circle cx="180" cy="66" r="36" class="f-wasser rand"/><path d="M158 44Q172 36 184 44Q190 56 178 60Q176 74 166 72Q154 60 158 44zM192 64Q206 58 212 68Q206 88 194 92Q186 78 192 64z" class="f-land"/><path d="M186 32Q178 50 188 66Q180 84 184 101" class="l-warm a-pulst" stroke-width="3"/></g>
+    <g data-teil="mars"><circle cx="296" cy="66" r="24" class="f-glut rand"/><path d="M282 72L292 56H299L310 72z" class="f-erde rand"/></g>
+    <g data-teil="mond"><circle cx="112" cy="182" r="24" class="f-fels rand"/><circle cx="104" cy="174" r="6" class="f-huegel rand"/><circle cx="120" cy="190" r="5" class="f-huegel rand"/><circle cx="121" cy="171" r="3" class="f-huegel rand"/></g>
+    <g data-teil="europa"><circle cx="248" cy="182" r="26" class="f-eis rand"/><path d="M226 172Q248 184 272 172M232 200Q246 178 262 162M224 188Q250 192 270 194" class="l-warm" stroke-width="2"/></g>`,
+  teile: [
+    { id: 'venus', name: 'Venus: vielleicht', x: 64, y: 118, text: 'Es gibt Hinweise auf **tektonische Aktivität in der Vergangenheit**.' },
+    { id: 'erde', name: 'Erde: ja', x: 180, y: 118, text: 'Hier bewegen sich die Platten bis heute.' },
+    { id: 'mars', name: 'Mars: nein', x: 296, y: 118, text: 'Zu klein, zu schnell abgekühlt, keine Wärmequelle. Vulkane gab es trotzdem.' },
+    { id: 'mond', name: 'Mond: nein', x: 112, y: 226, text: 'Keine Plattentektonik.' },
+    { id: 'europa', name: 'Europa (Jupitermond): Eistektonik', x: 248, y: 226, text: 'Vermutlich bewegt sich hier die **Eiskruste**. Die Linien sind Risse im Eis.' },
+  ],
+});
+
 Atlas.kapitel({
   id: 'k04', nr: 4, titel: 'Platten­tektonik', untertitel: 'VL 4', farbe: 'relief',
   abschnitte: [
@@ -2916,6 +2945,7 @@ Island ragt als Stück des Mittelatlantischen Rückens über den Meeresspiegel.`
 Die Begriffe *ensimatisch* (Sima: Silizium und Magnesium) und *ensialisch* (Sial: Silizium und Aluminium) sind veraltet, stehen aber noch in vielen Lehrbüchern.`,
       fragen: [
         { id: 'k04-16', typ: 'offen', wichtig: 3, frage: 'Vergleiche die drei Arten konvergenter Plattengrenzen und nenne je ein Beispiel.', bildLoesung: 'konvergenz-arten', antwort: 'Ozean–Ozean: Subduktion, Tiefseerinne und vulkanischer Inselbogen (Marianen). Ozean–Kontinent: ozeanische Platte taucht ab, Vulkangebirge am Kontinentrand (Anden). Kontinent–Kontinent: Faltung, Überschiebung und Krustenverdickung, Hochgebirge (Himalaya).', kernpunkte: ['Ozean–Ozean: Inselbogen, Marianen', 'Ozean–Kontinent: Vulkangebirge, Anden', 'Kontinent–Kontinent: Krustenverdickung, Himalaya'], quelle: 'VL04, S. 70–77' },
+        { id: 'k04-30', typ: 'offen', frage: 'Indien wandert auch nach der Kollision weiter nach Norden. Was passiert mit den Krustenblöcken in **Südostasien**?', antwort: 'Sie weichen seitlich in Richtung Pazifik aus. Dabei wird die Kruste gedehnt, es entstehen Grabenbrüche.', kernpunkte: ['Blöcke weichen seitlich aus', 'Richtung Pazifik', 'Dehnung der Kruste, Gräben'], quelle: 'VL04, S. 78' },
         { id: 'k04-17', typ: 'paare', frage: 'Ordne zu.', paare: [['Ensimatischer Inselbogen', 'Marianen'], ['Ensialischer Inselbogen', 'Japan'], ['Aktiver Kontinentrand', 'Anden'], ['Kontinentkollision', 'Himalaya']], quelle: 'VL04, S. 71–77' },
         { id: 'k04-18', typ: 'ort', frage: 'Hier stoßen Indien und Eurasien zusammen. Zeige den **Himalaya**.', ziel: { art: 'region', id: 'himalaya' }, quelle: 'VL04, S. 76–78' },
       ] },
@@ -2966,7 +2996,7 @@ In etwa 250 Mio. Jahren könnte so der nächste Superkontinent entstehen: *Panga
         { id: 'k04-27', typ: 'offen', wichtig: 3, frage: 'Erkläre den **Wilson-Zyklus** mit heutigen Beispielen.', bildLoesung: 'wilson-zyklus', antwort: 'Ein Kontinent reißt auf (Oberrheingraben), ein schmales Meer entsteht (Rotes Meer), es wird zum Ozean (Atlantik). Dann setzt Subduktion ein (Pazifik), der Ozean schließt sich (Mittelmeer), die Kontinente kollidieren zu einem Gebirge (Himalaya, Alpen). Zuletzt folgt die Ruhephase als stabiler Kraton (Afrika).', kernpunkte: ['Graben und Rift: Oberrheingraben, Rotes Meer', 'Ozean: Atlantik', 'Subduktion: Pazifik, Mittelmeer', 'Gebirgsbildung: Himalaya oder Alpen', 'Ruhephase, stabiler Kraton'], quelle: 'VL04, S. 100–111' },
         { id: 'k04-28', typ: 'paare', frage: 'Welches Beispiel gehört zu welchem Stadium?', paare: [['Grabenbruch', 'Oberrheingraben'], ['Rift mit Ozeanboden', 'Rotes Meer'], ['Ozeanisches Stadium', 'Atlantik'], ['Subduktion im Endstadium', 'Mittelmeer']], quelle: 'VL04, S. 100–106' },
       ] },
-    { id: 'andere', titel: 'Plattentektonik auf anderen Welten',
+    { id: 'andere', titel: 'Plattentektonik auf anderen Welten', figur: 'andere-welten',
       text: `- **Erde**: ja
 - **Venus**: vielleicht, Hinweise auf frühere tektonische Aktivität
 - **Mars**: nein, zu klein und zu schnell abgekühlt, es fehlt die Wärmequelle (aber Vulkanismus)
@@ -3894,6 +3924,24 @@ Atlas.figur('storegga', {
   ],
 });
 
+Atlas.figur('fliessarten', {
+  titel: 'Plastisch oder viskos?', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL07, S. 26 und 29 (Ahnert 2015); Schwellenwert als Beispiel gewählt',
+  svg: `<rect width="360" height="230" class="f-himmel"/>
+    <g data-teil="plastisch"><path d="M10 70L170 140V170H10z" class="f-huegel rand"/><g data-rolle="p"><path d="M-20 0V-22H20V0z" class="f-boden rand"/></g></g>
+    <g data-teil="viskos"><path d="M190 70L350 140V170H190z" class="f-huegel rand"/><g data-rolle="v"></g></g>
+    <rect x="20" y="196" width="140" height="12" class="f-weiss rand"/><rect x="200" y="196" width="140" height="12" class="f-weiss rand"/><rect data-rolle="b1" x="20" y="196" height="12" class="f-glut rand"/><rect data-rolle="b2" x="200" y="196" height="12" class="f-glut rand"/>
+    <g data-teil="schwelle"><path d="M104 188V216" class="l-tinte" stroke-width="4"/></g>`,
+  regler: { name: 'Scherspannung τ', min: 0, max: 100, start: 30, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), a = Math.atan(70 / 160), t = w > 60 ? (w - 60) * 1.5 : 0, x = 50 + t, k = w * 0.7;
+    q('p').setAttribute('transform', `translate(${x} ${70 + (x - 10) * 70 / 160}) rotate(${a * 180 / Math.PI})`); q('b1').setAttribute('width', w * 1.4); q('b2').setAttribute('width', w * 1.4);
+    const y = (px) => 70 + (px - 190) * 70 / 160; q('v').innerHTML = `<path d="M204 ${y(204)}Q${216 + k / 3} ${y(216 + k / 3) - 30 + k / 7} ${246 + k} ${y(246 + k)}z" class="f-boden rand"/>`;
+    return w === 0 ? 'Keine Scherspannung: Beide Massen ruhen' : w <= 60 ? 'Unter dem Schwellenwert: Links ruht die Masse, rechts kriecht sie schon' : 'Grenzscherspannung überschritten: Jetzt bewegen sich beide'; } },
+  teile: [
+    { id: 'plastisch', name: 'Plastisches Fließen', x: 126, y: 66, text: 'Mit **Kohäsion und Reibung**. Bewegung erst, wenn die Grenzscherspannung überschritten ist.' },
+    { id: 'viskos', name: 'Viskoses Fließen', x: 306, y: 66, text: 'Praktisch **ohne Kohäsion und Reibung**. Bewegung, solange die Scherspannung größer als null ist.' },
+    { id: 'schwelle', name: 'Grenzscherspannung', x: 104, y: 174, text: 'Der Schwellenwert. Beim viskosen Fließen fehlt er.' },
+  ],
+});
+
 Atlas.kapitel({
   id: 'k07', nr: 7, titel: 'Massen­bewegungen', untertitel: 'VL 7', farbe: 'relief',
   abschnitte: [
@@ -3936,6 +3984,11 @@ Gesenkt wird sie durch **Verwitterung, Porenwasser** sowie **Formveränderungen 
 Deshalb folgen viele Rutschungen auf Starkregen oder Schneeschmelze.`,
       fragen: [
         { id: 'k07-08', typ: 'offen', wichtig: 3, frage: 'Erkläre, warum feuchter Sand stabil ist, wassergesättigter aber nicht.', bildLoesung: 'porenwasser', antwort: 'Bei feuchtem Sand sind die Poren nur teilweise gefüllt. Die Oberflächenspannung hält die Körner zusammen (negativer Porenwasserdruck). Sind alle Poren gefüllt, trennt das Wasser die Körner und senkt den Reibungswiderstand (positiver Porenwasserdruck).', kernpunkte: ['Feucht: Poren teilweise gefüllt', 'Oberflächenspannung hält zusammen', 'Gesättigt: Poren ganz gefüllt', 'Reibung sinkt, Material fließt'], quelle: 'VL07, S. 28' },
+      ] },
+    { id: 'fliessarten', titel: 'Mit oder ohne Schwelle', figur: 'fliessarten',
+      text: `==Plastisches Fließen== braucht einen Mindestwert, die **Grenzscherspannung**. ==Viskoses Fließen== hat keinen: Tonhaltige Verwitterungsdecken bewegen sich langsam und stetig (*kontinuierliches Kriechen*).`,
+      fragen: [
+        { id: 'k07-27', typ: 'offen', wichtig: 2, frage: 'Unterscheide **plastisches** und **viskoses** Fließen.', bildLoesung: 'fliessarten', antwort: 'Beim plastischen Fließen haben die Teilchen Kohäsion und Reibung. Bewegung beginnt erst, wenn die Grenzscherspannung überschritten ist. Beim viskosen Fließen gibt es keinen echten Schwellenwert: Das Material ist praktisch kohäsionslos und bewegt sich, solange die Scherspannung größer als null ist, zum Beispiel beim kontinuierlichen Kriechen.', kernpunkte: ['Plastisch: Grenzscherspannung muss überschritten werden', 'Plastisch: Kohäsion und Reibung', 'Viskos: kein Schwellenwert', 'Viskos: kaum Reibung und Kohäsion'], quelle: 'VL07, S. 26 und 29' },
       ] },
     { id: 'ausloeser', titel: 'Was löst eine Bewegung aus?', figur: 'ausloeser',
       text: `Zu den vier Auslösern im Bild kommt die **Thixotropie**: Manche Tone verflüssigen sich bei Erschütterung (*Quickton*), etwa 1964 beim Erdbeben in Alaska.
@@ -4246,6 +4299,19 @@ Atlas.figur('franken-spuren', {
   ],
 });
 
+Atlas.figur('blockgletscher-klima', {
+  titel: 'Blockgletscher oder Gletscher?', breite: 360, hoehe: 250, quelle: 'eigenes Diagramm nach VL08, S. 59 (Dikau et al. 2019), idealisiert',
+  svg: `<g data-teil="gletscher"><path d="M74 20H340V206Q250 200 180 178Q100 150 74 60z" class="f-eis"/></g><g data-teil="block"><path d="M60 20H74V60Q100 150 180 178Q250 200 340 206V214H60z" class="f-huegel"/></g><g data-teil="linie"><path d="M74 24V60Q100 150 180 178Q250 200 340 206" class="l-kalt" stroke-width="5"/></g>
+    <path d="M60 14V222H346" class="l-tinte" stroke-width="2"/>${Skizze.text(203, 244, 'Niederschlag im Jahr →', 't-klein')}${Skizze.text(54, 34, 'kalt', 't-klein', 'end')}${Skizze.text(54, 214, 'mild', 't-klein', 'end')}${Skizze.text(96, 236, '500 mm', 't-klein')}${Skizze.text(314, 236, '2500 mm', 't-klein')}
+    <path d="M60 130H340" class="l-tinte" stroke-width="1" stroke-dasharray="4 4"/><circle data-rolle="p" cy="130" r="8" class="f-glut rand"/>`,
+  regler: { name: 'Niederschlag', min: 0, max: 100, start: 5, male(svg, w) { w = +w; const x = 66 + w * 2.6; svg.querySelector('[data-rolle=p]').setAttribute('cx', x); return x < 110 ? 'Kalt und trocken: Blockgletscher' : 'Gleich kalt, aber mehr Schnee: Gletscher'; } },
+  teile: [
+    { id: 'block', name: 'Blockgletscher', x: 104, y: 192, text: 'Kalt genug für Permafrost, aber zu **trocken** für einen Gletscher.' },
+    { id: 'linie', name: 'Gleichgewichtslinie', x: 180, y: 160, text: 'Trennt beide Bereiche. Je mehr Schnee fällt, desto milder darf es für Gletscher sein.' },
+    { id: 'gletscher', name: 'Gletscher', x: 252, y: 74, text: 'Genug **Niederschlag**, damit sich Eis aus Schnee bildet.' },
+  ],
+});
+
 Atlas.kapitel({
   id: 'k08', nr: 8, titel: 'Periglazial', untertitel: 'VL 8', farbe: 'klima',
   abschnitte: [
@@ -4282,6 +4348,7 @@ Permafrost ist nur über die Temperatur definiert, er muss **kein Eis** enthalte
 Besonders anfällig sind poröse und geklüftete Gesteine wie Mergel, Sandstein, Kalkstein und Schiefer.`,
       fragen: [
         { id: 'k08-08', typ: 'offen', wichtig: 3, frage: 'Erkläre die beiden Mechanismen der **Frostsprengung**.', bildLoesung: 'frostsprengung', antwort: 'Volumenausdehnung: Wasser dehnt sich beim Gefrieren um etwa 9 % aus und sprengt fast gesättigte, geschlossene Klüfte. Eissegregation: Wasser wandert durch das Gestein zu wachsenden Eislinsen und weitet Risse schrittweise, am wirksamsten bei etwa −3 bis −8 °C mit stetiger Wasserzufuhr. Sie gilt meist als der wirksamere Mechanismus.', kernpunkte: ['Volumenausdehnung um 9 %', 'Nur in gesättigten, geschlossenen Klüften', 'Eissegregation: Wasser wandert zu Eislinsen', 'Bei −3 bis −8 °C, Wasserzufuhr nötig', 'Eissegregation meist wirksamer'], quelle: 'VL08, S. 20' },
+        { id: 'k08-27', typ: 'mc', frage: 'Welches Gestein ist für Frostverwitterung **weniger** anfällig?', optionen: [{ t: 'massiver Granit', r: true }, { t: 'Mergel' }, { t: 'Schiefer' }, { t: 'Sandstein' }], erklaerung: 'Poröse, feinporige und geklüftete Gesteine nehmen Wasser auf. Massiver Granit und Quarzit kaum.', quelle: 'VL08, S. 22' },
         { id: 'k08-09', typ: 'zahl', frage: 'Um wie viel Prozent dehnt sich Wasser beim Gefrieren aus?', loesung: 9, einheit: '%', toleranz: 0.5, quelle: 'VL08, S. 20' },
       ] },
     { id: 'eiskeil', titel: 'Eiskeile', figur: 'eiskeil',
@@ -4348,6 +4415,13 @@ Betont man die Rolle des Gefrierens, spricht man von ==Gelifluktion==: dem Flie�
 Blockgletscher ohne Eis (*reliktisch*) zeigen, wie tief der Permafrost früher reichte.`,
       fragen: [
         { id: 'k08-22', typ: 'offen', wichtig: 2, frage: 'Was ist ein **Blockgletscher** und was zeigt er an?', antwort: 'Ein zungen- oder lappenförmiger Schuttkörper mit Eis im Inneren, der langsam hangabwärts kriecht. Typisch sind Wülste, Furchen und eine steile Stirn. Er zeigt Gebirgspermafrost an. Reliktische Blockgletscher ohne Eis zeigen die frühere Untergrenze.', kernpunkte: ['Schuttkörper mit Eis im Inneren', 'Kriecht langsam hangabwärts', 'Wülste, Furchen, steile Stirn', 'Anzeiger für Gebirgspermafrost'], quelle: 'VL08, S. 58' },
+      ] },
+    { id: 'blockklima', titel: 'Wo gibt es Blockgletscher?', figur: 'blockgletscher-klima',
+      text: `Beide brauchen Kälte. Den Unterschied macht der **Niederschlag**.
+
+Aktive Blockgletscher gibt es meist, wenn das Jahresmittel der Luft unter etwa **−1 bis −2 °C** liegt.`,
+      fragen: [
+        { id: 'k08-26', typ: 'mc', wichtig: 2, frage: 'In welchem Klima gibt es eher **Blockgletscher** als Gletscher?', optionen: [{ t: 'kalt und trocken', r: true }, { t: 'kalt und niederschlagsreich', warum: 'Bei viel Schnee entsteht ein Gletscher.' }, { t: 'mild und trocken', warum: 'Ohne Permafrost bleibt kein Eis im Schutt.' }], quelle: 'VL08, S. 58–59' },
       ] },
     { id: 'thermokarst', titel: 'Thermokarst', figur: 'thermokarst',
       text: `Taut eisreicher Permafrost, fehlt dem Boden Volumen: Er sackt ein (==Thermokarst==). Ein eindrucksvolles Beispiel ist der **Batagaika-Krater** in Sibirien.
@@ -5007,6 +5081,7 @@ Flüsse fließen praktisch immer **turbulent**.`,
 - **BV = 1**: Gleichgewicht
 - **BV > 1**: überlastet → Akkumulation`,
       fragen: [
+        { id: 'k10-38', typ: 'mc', frage: 'Ein Fluss fließt **doppelt** so schnell. Wie ändert sich etwa die Schleppkraft?', optionen: [{ t: 'Sie wird viermal so groß', r: true }, { t: 'Sie verdoppelt sich', warum: 'Sie wächst mit dem Quadrat der Geschwindigkeit.' }, { t: 'Sie bleibt gleich' }, { t: 'Sie halbiert sich' }], quelle: 'VL10, S. 49' },
         { id: 'k10-08', typ: 'offen', wichtig: 3, frage: 'Erkläre das **Belastungsverhältnis** und seine Folgen.', antwort: 'BV = L / S, also Sedimentlast geteilt durch Schleppkraft. Bei BV < 1 hat der Fluss freie Transportkapazität und erodiert. Bei BV = 1 besteht Gleichgewicht. Bei BV > 1 ist er überlastet und lagert ab.', kernpunkte: ['BV = Last / Schleppkraft', 'BV < 1: Erosion', 'BV = 1: Gleichgewicht', 'BV > 1: Akkumulation'], quelle: 'VL10, S. 50' },
         { id: 'k10-09', typ: 'mc', frage: 'Ein Fluss bekommt durch einen Bergsturz plötzlich viel Schutt. Was passiert zunächst?', optionen: [{ t: 'Er lagert Material ab', r: true }, { t: 'Er schneidet sich tiefer ein', warum: 'Dafür müsste Schleppkraft übrig sein.' }, { t: 'Nichts, BV bleibt gleich', warum: 'Die Last steigt, also steigt auch BV.' }, { t: 'Er fließt schneller' }], quelle: 'VL10, S. 50' },
       ] },
@@ -5729,6 +5804,8 @@ Atlas.kapitel({
 Er entsteht, wo über lange Zeit mehr Schnee fällt, als schmilzt. Schmelzen, Wiedergefrieren und Druck pressen die Luft heraus.`,
       fragen: [
         { id: 'k12-01', typ: 'reihe', wichtig: 2, frage: 'Ordne von locker nach dicht.', schritte: ['Neuschnee', 'Altschnee (Harsch)', 'Firn', 'Firneis', 'Gletschereis'], quelle: 'VL12, S. 11–12' },
+        { id: 'k12-32', typ: 'paare', frage: 'Das Wort **glazial** hat mehrere Bedeutungen. Ordne zu.', paare: [['Räumlich', 'Verbreitung von Gletschern'], ['Zeitlich', 'Kaltzeit'], ['Prozesse', 'Abtragung durch Gletschereis'], ['Formen', 'von Gletschern geschaffene Landformen'], ['Sedimente', 'Ablagerungen durch Gletscher']], quelle: 'VL12, S. 9' },
+        { id: 'k12-33', typ: 'mc', frage: 'Was untersucht die **Glazialgeomorphologie**?', optionen: [{ t: 'die von Gletschern geschaffenen Landformen', r: true }, { t: 'die Gletscher selbst', warum: 'Das macht die Glaziologie.' }, { t: 'den Permafrost' }], quelle: 'VL12, S. 6' },
         { id: 'k12-02', typ: 'offen', wichtig: 3, frage: 'Definiere **Gletscher** und erkläre, wie Gletschereis entsteht.', antwort: 'Ein Gletscher ist eine Eismasse aus festem Niederschlag, die sich dem Gefälle folgend bewegt. Er entsteht, wo langfristig mehr Schnee fällt als durch Ablation verloren geht. Durch Schmelzen, Wiedergefrieren und Druck wird aus Neuschnee Altschnee, Firn und schließlich dichtes Gletschereis.', kernpunkte: ['Bewegte Eismasse aus Schnee', 'Mehr Niederschlag als Ablation', 'Neuschnee, Altschnee, Firn, Eis', 'Dichte nimmt zu, Luft wird verdrängt'], quelle: 'VL12, S. 10–13' },
       ] },
     { id: 'aufbau', titel: 'Nähr- und Zehrgebiet', figur: 'gletscher-aufbau',
@@ -6078,6 +6155,35 @@ Atlas.figur('loessplateau', {
   regler: { name: 'Abstand (km)', min: 40, max: 640, schritt: 20, start: 60, male(svg, w) { const x = 40 + w * 0.46, m = CLP(+w); svg.querySelector('[data-rolle=l]').setAttribute('d', `M${x} 170V${170 - m * 4.2}`); svg.querySelector('[data-rolle=k]').innerHTML = `<circle cx="${x}" cy="${(150 - m * 4.2).toFixed(1)}" r="${(3 + m * 0.3).toFixed(1)}" class="f-boden rand"/>`; return `${w} km: oberste Lösslage etwa ${Math.round(m)} m dick, das Korn wird mit der Entfernung feiner`; } },
 });
 
+Atlas.figur('sandnachschub', {
+  titel: 'Woher der Dünensand kommt', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL13, S. 32 (Stauch et al. 2014)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="250" class="f-land"/>
+    <g data-teil="gletscher"><path d="M300 176L352 146V212z" class="f-eis rand"/></g><g data-teil="faecher"><path d="M250 178L156 118V236z" class="f-boden rand"/></g><g data-teil="see"><ellipse cx="56" cy="180" rx="42" ry="30" class="f-wasser rand"/></g>
+    <g data-teil="hang"><path d="M250 74L290 22L334 74z" class="f-fels rand"/></g><g data-teil="duenen"><path d="M168 168Q180 142 194 168zM188 158Q200 132 214 158z" class="f-glut rand"/></g>
+    ${Skizze.pfeil('M298 178H256', 'wasser')}${Skizze.pfeil('M152 194H104', 'wasser')}${Skizze.pfeil('M284 80Q276 130 240 158', 'wasser')}${Skizze.pfeil('M56 144Q60 60 176 128', 'warm')}${Skizze.pfeil('M206 126Q212 74 246 60', 'warm')}`,
+  teile: [
+    { id: 'gletscher', name: 'Gletscher', x: 334, y: 180, text: 'Sein Schmelzwasser bringt Sediment ins Vorland.' },
+    { id: 'faecher', name: 'Schwemmfächer', x: 176, y: 210, text: 'Hier legen Flüsse **Sand** ab. Er ist die Quelle für den Wind.' },
+    { id: 'see', name: 'See', x: 56, y: 180, text: 'Endpunkt des Wassers. Auch von hier weht Sediment zurück.' },
+    { id: 'hang', name: 'Hang', x: 292, y: 56, text: 'Der Wind trägt Sediment hinauf, Wasser spült es wieder hinunter.' },
+    { id: 'duenen', name: 'Dünen', x: 160, y: 146, text: 'Entstehen auf dem Fächer aus ausgewehtem Sand.' },
+  ],
+  schritte: [
+    { titel: 'Wasser liefert', text: 'Schmelzwasser und Flüsse (blau) bringen Sediment auf den Schwemmfächer und in den See.', zeigt: ['gletscher', 'faecher', 'see'] },
+    { titel: 'Wind baut Dünen', text: 'Der Wind (orange) weht das trockene Material aus und häuft es zu Dünen auf.', zeigt: ['duenen'] },
+    { titel: 'Zurück auf Anfang', text: 'Ein Teil landet am Hang und wird vom Wasser wieder hinabgespült: ein **Kreislauf**.', zeigt: ['hang'] },
+  ],
+});
+
+Atlas.figur('duenen-klima', {
+  titel: 'Mehr Regen bremst die Düne', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL13, S. 100 (Dörwald et al. 2023)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="200" class="f-himmel"/><rect y="150" width="360" height="50" class="f-boden"/><g data-rolle="regen"></g><path d="M70 150Q150 84 196 80Q210 110 236 150z" class="f-glut rand"/><g data-rolle="gras"></g><g data-rolle="tempo"></g>`,
+  regler: { name: 'Monsunregen', min: 0, max: 100, start: 10, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), n = Math.round(w / 6); let g = '';
+    for (let i = 0; i < n; i++) { const x = [20, 330, 44, 300, 262, 8, 346, 316, 32, 280, 248, 56, 90, 226, 116, 212, 140][i], y = x < 70 || x > 236 ? 152 : x < 196 ? 150 - (x - 70) * 0.55 : 88 + (x - 196) * 1.5; g += `<path d="M${x} ${y}l-6 -14M${x} ${y}v-18M${x} ${y}l6 -14" class="l-gruen" stroke-width="3"/>`; }
+    q('gras').innerHTML = g; q('regen').innerHTML = w > 30 ? Skizze.regen(20, 14, 320, 50, Math.round(w / 8)) : ''; q('tempo').innerHTML = Skizze.pfeil(`M214 70H${(330 - w * 0.86).toFixed(0)}`, 'warm');
+    return w < 40 ? 'Wenig Regen, wenig Pflanzen: Der Barchan wandert schnell' : 'Mehr Regen, mehr Pflanzen: Der Barchan wird langsamer'; } },
+});
+
 Atlas.kapitel({
   id: 'k13', nr: 13, titel: 'Wind und Wüste', untertitel: 'VL 13', farbe: 'mensch',
   abschnitte: [
@@ -6092,6 +6198,11 @@ Trockengebiete bedecken rund **41 %** der Landfläche. Der Wind formt aber auch 
       text: `Fehlt eine davon, passiert fast nichts.`,
       fragen: [
         { id: 'k13-02', typ: 'offen', wichtig: 3, frage: 'Nenne die vier **Voraussetzungen** für äolische Prozesse.', bildLoesung: 'wind-voraussetzungen', antwort: 'Geringe Bodenfeuchte (wenig Kohäsion), wenig Vegetation, ausreichend Wind und feines Sediment.', kernpunkte: ['Geringe Bodenfeuchte', 'Wenig Vegetation', 'Ausreichend Wind', 'Feines Sediment'], quelle: 'VL13, S. 6' },
+      ] },
+    { id: 'nachschub', titel: 'Woher kommt der Sand?', figur: 'sandnachschub',
+      text: `Ohne Nachschub keine Dünen. ==Flüsse sind in Trockengebieten eine wichtige Sedimentquelle.==`,
+      fragen: [
+        { id: 'k13-27', typ: 'offen', wichtig: 2, frage: 'Warum sind **Flüsse** in Trockengebieten wichtig für die Bildung von Dünen?', bildLoesung: 'sandnachschub', antwort: 'Dünen brauchen genug verfügbares Sediment. Flüsse bringen es ständig nach, zum Beispiel auf Schwemmfächer. Von dort weht der Wind es aus und häuft es zu Dünen auf.', kernpunkte: ['Dünen brauchen verfügbares Sediment', 'Flüsse liefern Nachschub', 'Wind weht es aus und lagert es ab'], quelle: 'VL13, S. 32' },
       ] },
     { id: 'feuchte', titel: 'Sand und Wasser', figur: 'sandfeuchte',
       text: `Kennst du von der Sandburg: Nur **feuchter** Sand hält.`,
@@ -6185,6 +6296,14 @@ Trockengebiete bedecken rund **41 %** der Landfläche. Der Wind formt aber auch 
       fragen: [
         { id: 'k13-21', typ: 'reihe', frage: 'Ordne von klein nach groß.', schritte: ['Windrippel', 'Düne', 'Draa', 'Erg'], quelle: 'VL13, S. 54' },
       ] },
+    { id: 'klimaanzeiger', titel: 'Dünen zeigen das Klima', figur: 'duenen-klima',
+      text: `Beispiel **Tibet-Plateau**: Durch den Klimawandel bringt der Monsun im Osten mehr Regen. Alte Dünensande zeigen, wie stark der Sommermonsun früher war.
+
+Auch in **Mitteleuropa** gab es in den Kaltzeiten viele Dünen: wenig Pflanzen, starke Winde.`,
+      fragen: [
+        { id: 'k13-28', typ: 'offen', wichtig: 2, frage: 'Warum wandern die Barchane im Osten des **Tibet-Plateaus** langsamer als früher?', bildLoesung: 'duenen-klima', antwort: 'Durch den Klimawandel nehmen die Monsunniederschläge zu. Die Vegetation wird dichter, die äolische Aktivität geht zurück und die Barchane bewegen sich langsamer.', kernpunkte: ['Mehr Monsunniederschlag', 'Dichtere Vegetation', 'Weniger äolische Aktivität'], quelle: 'VL13, S. 100' },
+        { id: 'k13-29', typ: 'mc', frage: 'Warum war der Wind in Mitteleuropa in den **Kaltzeiten** so wirksam?', optionen: [{ t: 'Weniger Vegetation und starke Winde', r: true }, { t: 'Es war wärmer und trockener', warum: 'Es war kalt.' }, { t: 'Es gab mehr Wald', warum: 'Pflanzen bremsen den Wind und halten den Boden fest.' }], quelle: 'VL13, S. 95' },
+      ] },
     { id: 'loess', titel: 'Löss: Staub der Eiszeit', figur: 'loess-entstehung',
       text: `==Löss== = vom Wind abgelagertes Sediment, hauptsächlich **Schluff**. Meist ungeschichtet, porös, kalkhaltig, gelblich.
 
@@ -6267,7 +6386,7 @@ Atlas.figur('karren', {
 });
 
 Atlas.figur('karstsystem', {
-  titel: 'Eine Karstlandschaft', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL16, S. 23 und 76 (Dikau et al. 2019, Menschede 2018)',
+  titel: 'Eine Karstlandschaft', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL16, S. 23 und 76 (Dikau et al. 2019, Meschede 2018)',
   svg: `<rect width="360" height="260" class="f-himmel"/><path d="M0 70H58Q76 100 94 70H142L152 78L162 70H214Q236 92 258 70H300L330 196H360V260H0z" class="f-fels rand"/>${ksKluft(0, 110, 296, 150, 30, 46)}<g data-teil="doline"><path d="M58 70Q76 100 94 70" class="l-warm" stroke-width="5"/></g><g data-teil="ponor"><path d="M108 66L142 68L152 78L162 70" class="l-wasser" stroke-width="5"/><path d="M148 76Q140 110 156 140Q148 166 154 196H164Q160 166 168 140Q152 110 157 76z" class="f-wasser rand"/></g><g data-teil="trockental"><path d="M214 70Q236 92 258 70" class="l-gruen" stroke-width="5"/></g><g data-teil="hoehle"><path d="M40 196Q60 138 100 146Q140 150 156 180Q190 146 236 160Q262 176 270 196z" class="f-himmel rand"/><path d="M76 150L82 172L88 147zM208 154L214 176L220 156z" class="f-schnee rand"/><path d="M96 196L104 176L112 196z" class="f-schnee rand"/></g><g data-teil="fluss"><path d="M30 196H332V206H30z" class="f-wasser"/><path d="M60 201H320" class="l-tief a-fliesst" stroke-width="2"/></g><g data-teil="quelle"><path d="M324 196Q344 198 360 214V226Q340 210 324 206z" class="f-wasser rand"/></g>`,
   teile: [
     { id: 'doline', name: 'Doline', x: 76, y: 40, text: 'Runde, geschlossene Hohlform.' }, { id: 'ponor', name: 'Ponor (Schluckloch)', x: 146, y: 40, text: 'Hier verschwindet ein Bach im Untergrund.' }, { id: 'trockental', name: 'Trockental', x: 236, y: 44, text: 'Ein Bach hat es geschaffen, heute fließt keiner mehr.' }, { id: 'hoehle', name: 'Höhle mit Tropfsteinen', x: 60, y: 122, text: 'Stalaktiten hängen von der Decke, Stalagmiten wachsen vom Boden.' }, { id: 'fluss', name: 'Höhlenfluss', x: 190, y: 228, text: 'Das Wasser fließt unterirdisch ab.' }, { id: 'quelle', name: 'Karstquelle', x: 338, y: 172, text: 'Hier tritt das Wasser gebündelt und kräftig aus.' },
@@ -6378,6 +6497,20 @@ Atlas.figur('stalagmit-archiv', {
   svg: `<rect width="360" height="230" class="f-himmel"/><path d="M0 206H360V230H0z" class="f-fels rand"/><g data-teil="alt"><path d="M104 206Q108 130 128 118H232Q252 130 256 206z" class="f-schnee rand"/><path d="M112 180Q180 160 248 180M118 156Q180 138 242 156" class="l-fein" stroke-width="2"/></g><g data-teil="grenze"><path d="M122 118H238L232 106H128z" class="f-glut rand"/></g><g data-teil="jung"><path d="M128 106H232Q220 30 180 26Q140 30 128 106z" class="f-huegel rand"/><path d="M136 84Q180 66 224 84M146 60Q180 46 214 60" class="l-fein" stroke-width="2"/></g>`,
   teile: [
     { id: 'jung', name: 'Junge Lagen', x: 270, y: 60, text: 'Außen und oben liegt das jüngste Material.' }, { id: 'grenze', name: 'Grenze vor 4250 Jahren', x: 84, y: 112, text: 'Der asiatische Sommermonsun wird plötzlich schwächer. Hier beginnt das **späte Holozän** (Meghalayum).' }, { id: 'alt', name: 'Alte Lagen', x: 284, y: 160, text: 'Unten und innen liegt das älteste Material.' },
+  ],
+});
+
+Atlas.figur('silikatkarst', {
+  titel: 'Lösung in Kalk und Granit', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL16, S. 69–71 (Blume 1994)',
+  svg: `<rect width="360" height="220" class="f-himmel"/><rect y="176" width="360" height="44" class="f-boden"/><g data-teil="kalk"><path data-rolle="k" class="f-weiss rand"/></g><g data-teil="silikat"><path d="M206 178Q196 112 226 82Q264 56 312 78Q344 110 334 178z" class="f-fels rand"/></g><g data-teil="loecher" data-rolle="l"></g>`,
+  regler: { name: 'Feucht und warm', min: 0, max: 100, start: 40, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), t = 64, r = 3 + w * 0.09;
+    q('k').setAttribute('d', `M22 178V74H44L52 ${74 + t}L60 74H82L92 ${74 + t * 1.1}L102 74H122L130 ${74 + t * 0.9}L138 74H158V178z`);
+    q('l').innerHTML = [[236, 108], [262, 92], [296, 100], [250, 130], [282, 126], [314, 128]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="${r * (i % 2 ? 0.8 : 1.1)}" ry="${r * 0.8}" class="f-dunkel rand"/>`).join('');
+    return w < 60 ? 'Im Kalk tiefe Rinnen, im Granit nur kleine Löcher' : 'Feuchte Tropen und Subtropen: Auch der Granit wird stärker gelöst'; } },
+  teile: [
+    { id: 'kalk', name: 'Karst im Kalk', x: 90, y: 46, text: 'Lösung wirkt hier am stärksten.' },
+    { id: 'silikat', name: 'Granit oder Sandstein', x: 270, y: 158, text: 'Formen darin heißen **Silikatkarst**. Die Lösung ist viel schwächer.' },
+    { id: 'loecher', name: 'Lösungsformen', x: 270, y: 46, text: 'Löcher und Höhlungen im Gestein. Am kräftigsten in den feuchten Tropen und Subtropen.' },
   ],
 });
 
@@ -6500,7 +6633,7 @@ Dazwischen schwankt der **Karstwasserspiegel**.`,
       fragen: [
         { id: 'k16-23', typ: 'wf', frage: 'Die Grenze zwischen mittlerem und spätem Holozän wurde an einem Tropfstein festgelegt.', wahr: true, erklaerung: 'In einer Höhle in Meghalaya (Indien), vor rund 4250 Jahren. Daher der Name Meghalayum.', quelle: 'VL16, S. 101–104' },
       ] },
-    { id: 'silikat', titel: 'Karst ohne Kalk',
+    { id: 'silikat', titel: 'Karst ohne Kalk', figur: 'silikatkarst',
       text: `==Pseudokarst== = Lösungsformen in anderen Gesteinen, viel schwächer als im Kalk.
 
 ==Silikatkarst== = Pseudokarst in **Granit und Sandstein**, am stärksten in den feuchten Tropen und Subtropen.`,
