@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Gebaut 24.12.2026, 23:12. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
+<!-- Gebaut 31.12.2026, 11:42. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
@@ -190,7 +190,7 @@ summary { display: flex; align-items: center; gap: 12px; min-height: 44px; curso
 <body>
   <noscript>Lerni 2 braucht JavaScript.</noscript>
 <script>const APP = {"name": "Lerni 2", "kurzname": "Lerni 2", "kuerzel": "lerni2", "farbe": "#14607a", "url": "https://additiv3.github.io/lerni2/"};
-const BUILD = {"id": "0376ac9-20261224231244", "stamp": "24.12.2026, 23:12", "commit": "0376ac9"};</script>
+const BUILD = {"id": "dfd6e8a-20261231114245", "stamp": "31.12.2026, 11:42", "commit": "dfd6e8a"};</script>
 <script>
 /* Hilfsfunktionen: DOM, Datum, Text, Zufall, toleranter Textvergleich.
    Läuft auch in Node (tools/check.js): beim Laden nichts am DOM anfassen. */
@@ -1584,7 +1584,7 @@ const Atlas = {
     for (const k of this.kapitelListe) {
       const w = 'Kapitel ' + (k.id || '?');
       if (!k.id || !ID_MUSTER.test(k.id)) F.push(w + ': ungültige id'); if (kIds.has(k.id)) F.push(w + ': id doppelt'); kIds.add(k.id);
-      if (!k.titel) F.push(w + ': titel fehlt'); if (!FARBEN.includes(k.farbe)) F.push(w + ': farbe muss eine von ' + FARBEN.join(', ') + ' sein');
+      if (!k.titel) F.push(w + ': titel fehlt'); if (k.gebiet && !ID_MUSTER.test(k.gebiet)) F.push(w + ': ungültiges gebiet'); if (!FARBEN.includes(k.farbe)) F.push(w + ': farbe muss eine von ' + FARBEN.join(', ') + ' sein');
       if (!(k.abschnitte || []).length) H.push(w + ': noch keine Abschnitte');
       const aIds = new Set();
       for (const a of k.abschnitte || []) {
@@ -1600,6 +1600,7 @@ const Atlas = {
     for (const id in this.figuren) if (!genutzt.has(id)) H.push('Figur ' + id + ' wird nirgends verwendet');
     for (const id in this.sets) if (!setsGenutzt.has(id)) H.push('Kartenset ' + id + ' wird nirgends verwendet');
     for (const t of this.pruefungsform.teile) for (const y of t.typen) if (!TYPEN[y] || y === 'karte') F.push('Prüfung, Teil ' + t.name + ': Typ ' + y + ' geht nicht');
+    for (const t of this.pruefungsform.teile) if (t.gebiet && !this.kapitelListe.some((k) => (k.gebiet || 'exo') === t.gebiet)) H.push('Prüfung, Teil ' + t.name + ': kein Kapitel im Gebiet ' + t.gebiet);
     if (this.pruefungsform.datum && !/^\d{4}-\d{2}-\d{2}$/.test(this.pruefungsform.datum)) F.push('Prüfung: datum als JJJJ-MM-TT');
     return { fehler: F, hinweise: H };
   },
@@ -1640,152 +1641,693 @@ const Skizze = {
   wolke(x, y, g = 1, klasse = 'f-weiss') { return `<g transform="translate(${x} ${y}) scale(${g})"><path class="${klasse} rand" d="M-30 12a13 13 0 0 1 2-26a18 18 0 0 1 34-6a14 14 0 0 1 22 12a11 11 0 0 1-2 20z"/></g>`; },
   sonne(x, y, r = 14) { let s = ''; for (let i = 0; i < 12; i++) { const w = i * Math.PI / 6, c = Math.cos(w), n = Math.sin(w); s += `M${(x + c * (r + 4)).toFixed(1)} ${(y + n * (r + 4)).toFixed(1)}L${(x + c * (r + 10)).toFixed(1)} ${(y + n * (r + 10)).toFixed(1)}`; } return `<g class="a-dreht" style="transform-origin:${x}px ${y}px;--d:40s"><path d="${s}" class="l-warm" stroke-width="2.5"/></g><circle cx="${x}" cy="${y}" r="${r}" class="f-glut"/>`; },
   regen(x, y, breite, hoehe, n = 7) { let s = ''; for (let i = 0; i < n; i++) { const px = x + (i + 0.5) * breite / n; s += `<path d="M${px.toFixed(1)} ${y}l-3 9" class="l-wasser a-faellt" stroke-width="2" style="--h:${hoehe}px;--v:${(-(i * 0.37) % 1.4).toFixed(2)}s"/>`; } return s; },
+  /* Text im Bild; verrät er etwas, Klasse 'nur-schau' mitgeben. lage: start | middle | end */
+  text(x, y, s, klasse = '', lage = 'middle') { return `<text x="${x}" y="${y}" text-anchor="${lage}" class="t ${klasse}">${s}</text>`; },
+  /* n Steine in einem Rechteck, immer gleich verteilt; r = [klein, groß] */
+  steine(x, y, breite, hoehe, n = 12, r = [1.5, 3.5], klasse = 'f-fels') { const z = U.rng(U.hash([x, y, breite, hoehe, n].join())); let s = ''; for (let i = 0; i < n; i++) { const g = r[0] + z() * (r[1] - r[0]); s += `<ellipse cx="${(x + z() * breite).toFixed(1)}" cy="${(y + z() * hoehe).toFixed(1)}" rx="${g.toFixed(1)}" ry="${(g * (0.6 + z() * 0.3)).toFixed(1)}"/>`; } return `<g class="${klasse} rand" stroke-width=".5">${s}</g>`; },
+  haus(x, y, g = 1) { return `<g transform="translate(${x} ${y}) scale(${g})"><path d="M-7 0v-9h14v9z" class="f-weiss rand"/><path d="M-9-9L0-16L9-9z" class="f-glut rand"/></g>`; },
   baum(x, y, g = 1) { return `<g transform="translate(${x} ${y}) scale(${g})"><path d="M0 0v-8" class="l-tinte" stroke-width="2"/><path d="M0-26l8 11h-4l6 8h-20l6-8h-4z" class="f-wald"/></g>`; },
 };
 //# sourceURL=js/bild/skizze.js
 </script>
 <script>
-/* BEISPIELKAPITEL – zeigt alle Bausteine. Wird durch die echten Vorlesungsinhalte ersetzt (docs/INHALTE.md). */
+/* Kapitel 1: Einführung in die Geomorphologie (VL01). Seitenangaben = Seite der PDF-Datei. */
 'use strict';
 
-Atlas.figur('wasserkreislauf', {
-  titel: 'Der Wasserkreislauf', breite: 360, hoehe: 250, quelle: 'Beispiel (Allgemeinwissen)',
+Atlas.figur('sphaeren', {
+  titel: 'Das Relief zwischen den Sphären', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL01, S. 33–36',
   svg: `${Skizze.spitzen()}
-    <rect width="360" height="250" class="f-himmel"/>
-    ${Skizze.sonne(34, 34)}
-    <path d="M150 178L190 160L222 118L246 86L262 104L280 72L306 112L330 128L360 132V250H150z" class="f-huegel"/>
-    <path d="M222 118L246 86L262 104L280 72L306 112L292 104L280 112L262 122L246 112z" class="f-schnee"/>
-    <path d="M150 178L190 160L250 168L360 150V250H150z" class="f-land"/>
-    <path d="M118 196L150 178L250 200L360 186V250H118z" class="f-boden"/>
-    <path d="M118 214L190 210L360 218V250H118z" class="f-fels"/>
-    <g data-teil="grundwasser"><path d="M128 212L200 206L360 213V228L200 224L126 226z" class="f-wasser"/>${Skizze.pfeil('M300 219C250 217 200 214 140 219', 'kalt')}</g>
-    <path d="M0 182H122Q130 200 118 250H0z" class="f-wasser"/><path d="M0 206H124Q126 230 118 250H0z" class="f-tief"/>
-    <g data-teil="verdunstung">${Skizze.pfeil('M34 176C26 150 46 132 36 104', 'warm')}${Skizze.pfeil('M64 176C56 150 76 132 66 104', 'warm')}${Skizze.pfeil('M94 176C86 150 106 132 96 108', 'warm')}</g>
-    <g data-teil="wolken"><g class="a-weht" style="--d:9s">${Skizze.wolke(96, 66, 1.05)}</g></g>
-    <g data-teil="transport">${Skizze.pfeil('M142 44C172 34 196 34 222 40', 'tinte')}${Skizze.pfeil('M142 60C168 52 190 52 212 58', 'tinte')}</g>
-    <g data-teil="niederschlag">${Skizze.regen(248, 62, 66, 44, 8)}${Skizze.wolke(282, 46, 1.25, 'f-wolke')}</g>
-    <g data-teil="transpiration">${Skizze.baum(196, 172)}${Skizze.baum(214, 173, 0.85)}${Skizze.pfeil('M205 144C198 130 210 120 204 104', 'gruen')}</g>
-    <g data-teil="abfluss">${Skizze.pfeil('M288 118C270 142 258 160 226 178S160 186 130 192', 'wasser')}</g>
-    <g data-teil="versickerung">${Skizze.pfeil('M318 172V202', 'kalt')}${Skizze.pfeil('M340 172V202', 'kalt')}</g>`,
+    <rect width="360" height="250" class="f-himmel"/><path d="M0 122L60 104L104 66L136 98L196 132L250 160V250H0z" class="f-fels" opacity=".35"/>
+    <g data-teil="atmosphaere">${Skizze.sonne(326, 32, 12)}<g class="a-weht" style="--d:9s">${Skizze.wolke(210, 40, 0.8)}</g></g>
+    <g data-teil="lithosphaere"><path d="M0 122L60 104L104 66L136 98L196 132L250 160H360V250H0z" class="f-fels"/><path d="M0 178Q90 168 180 192T360 206M0 206Q90 196 180 220T360 232" class="l-fein" stroke-width="1.2"/></g>
+    <g data-teil="hydrosphaere"><path d="M250 160Q262 186 290 192H360V160z" class="f-wasser"/><path d="M112 76C130 104 168 122 252 164" class="l-wasser" stroke-width="3"/></g>
+    <g data-teil="pedosphaere"><path d="M0 122L60 104L84 86L88 94L62 114L0 134zM120 84L136 98L196 132L250 160L254 170L194 144L132 110L116 92z" class="f-erde"/></g>
+    <g data-teil="biosphaere">${Skizze.baum(20, 118)}${Skizze.baum(38, 112, 0.85)}${Skizze.baum(188, 128, 0.9)}</g>
+    <g data-teil="anthroposphaere">${Skizze.haus(216, 142)}${Skizze.haus(234, 152, 0.8)}</g>`,
   teile: [
-    { id: 'verdunstung', name: 'Verdunstung', x: 50, y: 142, text: 'Die Sonne erwärmt das Meer, flüssiges Wasser wird zu Wasserdampf und steigt auf.' },
-    { id: 'wolken', name: 'Kondensation', x: 96, y: 60, text: 'In der Höhe kühlt die feuchte Luft ab. Der Wasserdampf kondensiert zu Tröpfchen: Wolken entstehen.' },
-    { id: 'transport', name: 'Transport durch Wind', x: 180, y: 46, text: 'Wind trägt Wolken und Wasserdampf vom Meer zum Land.' },
-    { id: 'niederschlag', name: 'Niederschlag', x: 282, y: 60, text: 'Tröpfchen und Eiskristalle werden zu schwer und fallen als Regen, Schnee oder Hagel.' },
-    { id: 'transpiration', name: 'Transpiration', x: 204, y: 130, text: 'Pflanzen geben Wasserdampf über ihre Spaltöffnungen ab.' },
-    { id: 'abfluss', name: 'Oberflächenabfluss', x: 236, y: 174, text: 'Bäche und Flüsse führen das Wasser zurück ins Meer.' },
-    { id: 'versickerung', name: 'Versickerung', x: 329, y: 184, text: 'Ein Teil des Niederschlags dringt in den Boden ein.' },
-    { id: 'grundwasser', name: 'Grundwasserabfluss', x: 230, y: 216, text: 'Versickertes Wasser sammelt sich über undurchlässigen Schichten und fließt unterirdisch ab.' },
+    { id: 'atmosphaere', name: 'Atmosphäre', x: 130, y: 30, text: 'Lufthülle. Fachgebiete: Meteorologie, Klimatologie.' },
+    { id: 'lithosphaere', name: 'Lithosphäre', x: 110, y: 214, text: 'Gesteinshülle. Fachgebiete: Geologie, Geomorphologie.' },
+    { id: 'hydrosphaere', name: 'Hydrosphäre', x: 316, y: 176, text: 'Wasserhülle. Fachgebiete: Hydrologie, Ozeanographie, Limnologie.' },
+    { id: 'pedosphaere', name: 'Pedosphäre', x: 150, y: 110, text: 'Die Böden, gehört zur obersten Lithosphäre. Fachgebiete: Bodenkunde, Biogeographie.' },
+    { id: 'biosphaere', name: 'Biosphäre', x: 28, y: 88, text: 'Lebensbereich auf der Erde. Fachgebiete: Botanik, Zoologie, Biogeographie.' },
+    { id: 'anthroposphaere', name: 'Anthroposphäre', x: 238, y: 118, text: 'Lebensbereich des Menschen. Fachgebiete: Anthropologie, Kultur-, Sozial- und Wirtschaftsgeographie.' },
   ],
   schritte: [
-    { titel: 'Wasser steigt auf', text: 'Über dem Meer wird durch **Verdunstung** Wasser zu Wasserdampf. Auch Pflanzen geben Dampf ab (**Transpiration**).', zeigt: ['verdunstung', 'transpiration'] },
-    { titel: 'Wolken entstehen', text: 'Aufsteigende Luft kühlt ab. Ist sie gesättigt, beginnt die **Kondensation**. Der Wind trägt die Wolken zum Land.', zeigt: ['wolken', 'transport'] },
-    { titel: 'Es regnet', text: 'Am Gebirge muss die Luft weiter aufsteigen, es fällt **Niederschlag**.', zeigt: ['niederschlag'] },
-    { titel: 'Zurück zum Meer', text: 'Das Wasser fließt an der Oberfläche ab oder **versickert** und strömt als Grundwasser zurück. Der Kreislauf ist geschlossen.', zeigt: ['abfluss', 'versickerung', 'grundwasser'] },
+    { titel: 'Das Gestein trägt', text: 'Die Formen der **festen Erdoberfläche** liegen an der Grenze der Lithosphäre. Der Boden (Pedosphäre) ist ihre oberste Haut.', zeigt: ['lithosphaere', 'pedosphaere'] },
+    { titel: 'Luft und Wasser formen', text: 'Niederschlag, fließendes Wasser, Wind und Temperatur greifen die Oberfläche an.', zeigt: ['atmosphaere', 'hydrosphaere'] },
+    { titel: 'Leben und Mensch', text: 'Pflanzen, Tiere und der Mensch verändern das Relief und sind zugleich davon abhängig, z. B. über Hangneigung und Exposition.', zeigt: ['biosphaere', 'anthroposphaere'] },
   ],
 });
 
-Atlas.kapitel({
-  id: 'k01', nr: 1, titel: 'Wasser', farbe: 'wasser', untertitel: 'Beispielkapitel',
-  abschnitte: [
-    { id: 'kreislauf', titel: 'Der Wasserkreislauf', figur: 'wasserkreislauf',
-      text: `Wasser geht auf der Erde nicht verloren, es wechselt nur Ort und Zustand. Antrieb ist die ==Sonnenenergie==.
-
-- Über den **Meeren** verdunstet mehr Wasser, als dort als Niederschlag fällt.
-- Über dem **Land** ist es umgekehrt: Der Überschuss fließt über Flüsse und Grundwasser zurück.`,
-      fragen: [
-        { id: 'k01-01', typ: 'mc', frage: 'Woher kommt die Energie, die den Wasserkreislauf antreibt?', optionen: [{ t: 'Von der Sonne', r: true }, { t: 'Aus dem Erdinneren', warum: 'Erdwärme spielt für die Verdunstung kaum eine Rolle.' }, { t: 'Von den Gezeiten' }, { t: 'Aus der Erdrotation', warum: 'Sie lenkt Winde ab, treibt den Kreislauf aber nicht an.' }], quelle: 'Beispiel' },
-        { id: 'k01-02', typ: 'reihe', frage: 'Bringe den Weg eines Wassertropfens in die richtige Reihenfolge, beginnend im Meer.', schritte: ['Verdunstung', 'Kondensation', 'Niederschlag', 'Abfluss'], quelle: 'Beispiel' },
-        { id: 'k01-03', typ: 'luecke', text: 'Geben Pflanzen Wasserdampf ab, heißt das [[Transpiration]]. Verdunstet Wasser direkt vom Boden oder von Gewässern, heißt das [[Evaporation|Verdunstung]].', erklaerung: 'Beides zusammen ist die **Evapotranspiration**.', quelle: 'Beispiel' },
-        { id: 'k01-04', typ: 'wf', frage: 'Über den Meeren fällt insgesamt mehr Niederschlag, als dort verdunstet.', wahr: false, erklaerung: 'Über den Meeren überwiegt die Verdunstung. Der Überschuss gelangt mit dem Wind zum Land.', quelle: 'Beispiel' },
-        { id: 'k01-05', typ: 'offen', frage: 'Erkläre, warum der Wasserkreislauf ohne Flüsse und Grundwasser nicht geschlossen wäre.', bild: 'wasserkreislauf', antwort: 'Über dem Land fällt mehr Niederschlag, als dort verdunstet. Dieser Überschuss stammt aus den Meeren, über denen die Verdunstung überwiegt. Flüsse und Grundwasser bringen ihn zurück ins Meer. Ohne diesen Abfluss würde sich das Wasser an Land sammeln.', kernpunkte: ['Über dem Land: mehr Niederschlag als Verdunstung', 'Über dem Meer: mehr Verdunstung als Niederschlag', 'Abfluss (Flüsse, Grundwasser) gleicht das aus'], wichtig: 2, quelle: 'Beispiel' },
-      ] },
-  ],
-});
-//# sourceURL=content/k01-wasser.js
-</script>
-<script>
-/* BEISPIELKAPITEL – Regler, Rechenaufgabe und Klimadiagramm. Wird durch echte Inhalte ersetzt. */
-'use strict';
-
-/* Lufttemperatur auf dem Weg über das Gebirge: 1 K je 100 m trocken, 0,6 K je 100 m feucht (ab 1000 m bis zum Gipfel) */
-const foehnWeg = (w) => {                          // w = 0…100 % des Wegs
-  const auf = w <= 50, h = auf ? w * 60 : (100 - w) * 60, x = 30 + w * 3, y = 210 - h * 0.05;
-  const t = auf ? (h <= 1000 ? 20 - h / 100 : 10 - (h - 1000) * 0.006) : -2 + (3000 - h) / 100;
-  return { h, x, y, t };
-};
-Atlas.figur('foehn', {
-  titel: 'Föhn: warme Luft hinter dem Gebirge', breite: 360, hoehe: 250, quelle: 'Beispiel (Rechenmodell mit gerundeten Werten)',
-  svg: `${Skizze.spitzen()}
-    <rect width="360" height="250" class="f-himmel"/>
-    <path d="M30 210L180 60L330 210z" class="f-huegel"/><path d="M155 85L180 60L205 85L192 82L180 90L168 82z" class="f-schnee"/>
-    <rect y="210" width="360" height="40" class="f-land"/>
-    <path d="M0 160H360" class="l-fein" stroke-dasharray="4 4"/><text x="354" y="155" text-anchor="end" class="t t-klein">1000 m</text>
-    <text x="196" y="56" class="t t-klein">3000 m</text>
-    <g data-teil="trocken">${Skizze.pfeil('M16 202L58 160', 'warm')}</g>
-    <g data-teil="feucht">${Skizze.pfeil('M66 152L148 70', 'kalt')}</g>
-    <g data-teil="stau">${Skizze.regen(92, 72, 50, 34, 6)}${Skizze.wolke(116, 56, 1.15, 'f-wolke')}</g>
-    <g data-teil="abstieg">${Skizze.pfeil('M214 74L342 202', 'warm')}</g>
-    <g class="nur-schau" data-rolle="paket"><circle r="11" class="f-weiss rand"/><circle r="4" class="f-glut"/></g>`,
+Atlas.figur('formentypen', {
+  titel: 'Reliefgrundtypen', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL01, S. 63',
+  svg: `<rect width="360" height="230" class="f-himmel"/>
+    <path d="M0 96H54Q74 40 96 40T138 96H160L178 140L196 96H214Q224 136 246 136T278 96H284V112H360V230H0z" class="f-huegel"/>
+    <g data-teil="vollform"><path d="M54 96Q74 40 96 40T138 96z" class="f-land rand"/></g>
+    <g data-teil="offen"><path d="M160 96L178 140L196 96z" class="f-himmel"/><path d="M160 96L178 140L196 96" class="l-tinte"/><path d="M172 126L178 140L184 126z" class="f-wasser"/></g>
+    <g data-teil="geschlossen"><path d="M214 96Q224 136 246 136T278 96z" class="f-himmel"/><path d="M214 96Q224 136 246 136T278 96" class="l-tinte"/><path d="M221 116Q230 136 246 136T271 116z" class="f-wasser"/></g>
+    <g data-teil="akkuflaeche"><path d="M284 112H360V136H284z" class="f-boden"/>${Skizze.steine(290, 116, 66, 16, 16)}<path d="M284 112H360" class="l-tinte"/></g>
+    <g data-teil="abtragflaeche"><path d="M0 96H54V112H0z" class="f-fels"/><path d="M0 96H54" class="l-tinte"/><path d="M4 112l10-16M18 112l10-16M32 112l10-16" class="l-fein" stroke-width="1.2"/></g>`,
   teile: [
-    { id: 'trocken', name: 'Trockenadiabatischer Aufstieg', x: 30, y: 176, text: 'Ungesättigte Luft kühlt beim Aufsteigen um 1 °C je 100 m ab.' },
-    { id: 'feucht', name: 'Feuchtadiabatischer Aufstieg', x: 88, y: 122, text: 'Ab der Wolkenbildung wird Kondensationswärme frei. Die Luft kühlt nur noch um rund 0,6 °C je 100 m ab.' },
-    { id: 'stau', name: 'Stauniederschlag', x: 116, y: 50, text: 'An der Luvseite staut sich die Luft, es regnet oder schneit.' },
-    { id: 'abstieg', name: 'Trockenadiabatischer Abstieg', x: 280, y: 138, text: 'Die absinkende Luft ist nicht mehr gesättigt und erwärmt sich um 1 °C je 100 m: der warme, trockene Föhn.' },
+    { id: 'abtragflaeche', name: 'Fläche durch Abtragung', x: 24, y: 76, text: 'Flächenartige Form mit geringer Neigung, durch **Abtragung** entstanden, z. B. Rumpffläche.' },
+    { id: 'vollform', name: 'Vollform', x: 96, y: 72, text: 'Erhabene Form: Berg, Hügel, Stufe. Sie kann durch Erosion oder durch Akkumulation entstehen.' },
+    { id: 'offen', name: 'Offene Hohlform', x: 178, y: 78, text: 'Nach mindestens einer Seite offen: Rinne, Graben, Tal.' },
+    { id: 'geschlossen', name: 'Geschlossene Hohlform', x: 246, y: 98, text: 'Ringsum geschlossen: Becken, Pfanne, Trichter.' },
+    { id: 'akkuflaeche', name: 'Fläche durch Akkumulation', x: 324, y: 92, text: 'Flächenartige Form, durch **Ablagerung** entstanden, z. B. Schotterterrasse.' },
+  ],
+});
+
+Atlas.figur('formungsfaktoren', {
+  titel: 'Was den heutigen Formenschatz prägt', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL01, S. 39–58',
+  svg: `${Skizze.spitzen()}
+    <rect width="360" height="260" class="f-himmel"/>
+    <path d="M0 74H72L112 118H150L178 178H238L286 96H360V260H0z" class="f-huegel"/>
+    <g data-teil="endogen"><path d="M0 108H103L112 118H0zM0 150H164L170 162H0zM262 138H360V150H255zM238 178H360V190H238z" class="f-fels"/><path d="M52 60L84 258" class="l-warm" stroke-width="2.5" stroke-dasharray="7 4"/>${Skizze.pfeil('M36 232V200', 'warm')}</g>
+    <g data-teil="palaeo"><path d="M112 118H150L156 132H112z" class="f-boden"/>${Skizze.steine(114, 120, 36, 9, 11)}<path d="M112 118H150" class="l-tinte"/></g>
+    <g data-teil="exogen"><path d="M238 178L262 137L270 150L254 178z" class="f-erde"/>${Skizze.steine(244, 154, 16, 22, 9)}${Skizze.pfeil('M288 108L262 152', 'tinte')}</g>
+    <path d="M178 178H238V190H172z" class="f-wasser"/>
+    <g data-teil="mensch"><path d="M204 164H210V192H204z" class="f-tinte"/>${Skizze.haus(190, 176, 0.9)}</g>
+    <g data-teil="biosphaere">${Skizze.baum(14, 74)}${Skizze.baum(30, 74, 0.8)}</g>
+    <g data-teil="hoehe"><path d="M340 94V178" class="l-kalt" stroke-dasharray="4 4"/>${Skizze.sonne(312, 30, 10)}</g>`,
+  teile: [
+    { id: 'palaeo', name: 'Paläoformenschatz', x: 132, y: 96, text: 'Vorformen: Formen, Sedimente, Böden und Relief aus früheren Zeiten. Beispiel: alte Flussterrassen des Mains.' },
+    { id: 'endogen', name: 'Endogene Formung', x: 74, y: 196, text: 'Tektonik, Vulkanismus, Gesteinslagerung und Gesteinseigenschaften.' },
+    { id: 'exogen', name: 'Exogene Formung', x: 272, y: 178, text: 'Klimatisch beeinflusst: Verwitterung, gravitative Massenverlagerung, Abtragung, Akkumulation.' },
+    { id: 'hoehe', name: 'Hypsometrischer Einfluss', x: 336, y: 66, text: 'Höhenstufe und Exposition (Ausrichtung zur Sonne).' },
+    { id: 'biosphaere', name: 'Einfluss der Biosphäre', x: 24, y: 34, text: 'Vegetation und Fauna, klimatisch mitgesteuert.' },
+    { id: 'mensch', name: 'Anthropogene Einflüsse', x: 198, y: 138, text: 'Entwaldung, Landmanagement, Wasserbau, Verkehrsinfrastruktur, Urbanisierung, Tourismus. Beispiel: Staustufe Würzburg.' },
   ],
   schritte: [
-    { titel: 'Aufstieg ohne Wolken', text: 'Die Luft kühlt um **1 °C je 100 m** ab: von 20 °C auf 10 °C in 1000 m Höhe.', zeigt: ['trocken'] },
-    { titel: 'Aufstieg in der Wolke', text: 'Kondensation setzt Wärme frei. Die Luft kühlt nur um **0,6 °C je 100 m** ab und es regnet.', zeigt: ['feucht', 'stau'] },
-    { titel: 'Abstieg im Lee', text: 'Die Luft erwärmt sich auf dem ganzen Weg um **1 °C je 100 m** und kommt mit 28 °C an: 8 °C wärmer als zuvor.', zeigt: ['abstieg'] },
+    { titel: 'Das Erbe', text: 'Eine Form ist das Produkt ihrer **Geschichte**. Terrassen und alte Schotter stammen aus früheren Klimaten.', zeigt: ['palaeo'] },
+    { titel: 'Von innen', text: 'Hebung, Störungen und hartes oder weiches Gestein geben den Rahmen vor.', zeigt: ['endogen'] },
+    { titel: 'Von außen', text: 'Verwitterung und Abtragung arbeiten diesen Rahmen heraus. Höhe, Exposition und Pflanzen steuern, wie schnell das geht.', zeigt: ['exogen', 'hoehe', 'biosphaere'] },
+    { titel: 'Durch den Menschen', text: 'Staustufen, Straßen, Weinberge und Städte überprägen das Tal.', zeigt: ['mensch'] },
   ],
-  regler: { name: 'Luftpaket', min: 0, max: 100, schritt: 1, start: 0,
-    male(svg, w) { const p = foehnWeg(w); svg.querySelector('[data-rolle=paket]').setAttribute('transform', `translate(${p.x} ${p.y - 9})`); return `${U.fmtInt(p.h)} m · ${p.t.toFixed(1).replace('.', ',').replace('-', '−')} °C`; } },
 });
 
-Atlas.klima('klima-muster', {
-  ort: 'Musterstadt', hoehe_m: 100, quelle: 'Erfundene Beispielwerte – durch echte Klimadaten ersetzen',
-  t: [9, 10, 12, 15, 19, 23, 26, 26, 22, 18, 13, 10], n: [82, 70, 60, 48, 28, 12, 4, 8, 34, 72, 96, 90],
+Atlas.figur('energiequellen', {
+  titel: 'Woher die Energie für das Relief kommt', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL01, S. 79–80',
+  svg: `${Skizze.spitzen()}
+    <rect width="360" height="260" class="f-himmel"/>
+    <path d="M0 150H96L130 138L188 84L226 128L262 112L300 138H360V260H0z" class="f-huegel"/>
+    <path d="M0 214Q180 196 360 214V260H0z" class="f-glut" opacity=".55"/>
+    <path d="M0 150H96L118 172H0z" class="f-wasser"/>
+    <g data-teil="sonne">${Skizze.sonne(300, 34, 15)}${Skizze.pfeil('M276 48L232 84', 'warm')}</g>
+    <g data-teil="exogen">${Skizze.pfeil('M196 82C214 98 220 116 232 124', 'wasser')}${Skizze.pfeil('M180 84C160 104 146 124 124 142', 'wasser')}${Skizze.pfeil('M120 60H168', 'tinte')}</g>
+    <g data-teil="gezeiten"><circle cx="34" cy="34" r="11" class="f-weiss rand"/>${Skizze.pfeil('M30 146V118', 'kalt')}${Skizze.pfeil('M54 118V146', 'kalt')}</g>
+    <g data-teil="endogen">${Skizze.pfeil('M172 192V150', 'warm')}${Skizze.pfeil('M200 192V146', 'warm')}${Skizze.pfeil('M228 192V158', 'warm')}</g>
+    <g data-teil="erdwaerme"><path d="M150 236q8-10 16 0t16 0t16 0t16 0t16 0" class="l-warm a-pulst" stroke-width="3"/></g>
+    <g data-teil="schwerkraft">${Skizze.pfeil('M326 150V196', 'tinte')}</g>`,
+  teile: [
+    { id: 'sonne', name: 'Sonnenenergie', x: 300, y: 34, text: 'Extraterrestrische Energie aus Kernfusion in der Sonne. Sie treibt Wind und Wasserkreislauf an.' },
+    { id: 'exogen', name: 'Exogene Vorgänge', x: 142, y: 98, text: 'Verwitterung, Abtragung und Ablagerung durch Wasser, Eis und Wind. Sie wirken **vorwiegend reliefvermindernd**.' },
+    { id: 'gezeiten', name: 'Rotationsenergie', x: 42, y: 78, text: 'Energie aus der Rotation im Sonnensystem. Sie zeigt sich in den Gezeiten.' },
+    { id: 'endogen', name: 'Endogene Vorgänge', x: 200, y: 172, text: 'Krustenbewegungen und Vulkanismus. Sie wirken **vorwiegend relieferhöhend** und strukturbildend.' },
+    { id: 'erdwaerme', name: 'Erdwärme', x: 190, y: 236, text: 'Terrestrische Energie aus Abkühlung der Erde und radioaktivem Zerfall.' },
+    { id: 'schwerkraft', name: 'Schwerkraft', x: 326, y: 128, text: 'Sie wirkt auf exogene und endogene Vorgänge.' },
+  ],
+  schritte: [
+    { titel: 'Energie von außen', text: 'Die **Sonne** treibt Wind, Niederschlag und damit Flüsse und Gletscher an. Die Rotationsenergie steckt in den Gezeiten.', zeigt: ['sonne', 'gezeiten'] },
+    { titel: 'Exogen: abtragen', text: 'Die exogenen Vorgänge gleichen das Relief vorwiegend aus. Es entstehen **Skulpturformen**.', zeigt: ['exogen'] },
+    { titel: 'Energie von innen', text: 'Abkühlung und **radioaktiver Zerfall** liefern Wärme.', zeigt: ['erdwaerme'] },
+    { titel: 'Endogen: aufbauen', text: 'Die endogenen Vorgänge erhöhen das Relief vorwiegend. Es entstehen **Strukturformen**.', zeigt: ['endogen'] },
+    { titel: 'Schwerkraft überall', text: 'Die Schwerkraft wirkt auf beide Seiten: Sie zieht Material hangabwärts und bestimmt auch Bewegungen der Kruste.', zeigt: ['schwerkraft'] },
+  ],
+});
+
+const RELIEFSTUFEN = [
+  ['Erosionsrille', '3 cm breit', 'besteht rund 100 Tage', 'Nanorelief'],
+  ['Hang', '300 m breit', 'besteht rund 100 000 Jahre', 'Mesorelief'],
+  ['Mittelgebirge', '40 km breit', 'besteht rund 3 Mio. Jahre', 'Makrorelief'],
+];
+Atlas.figur('groesse-dauer', {
+  titel: 'Größe und Lebensdauer von Formen', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL01, S. 65–66 (Kugler 1974)',
+  svg: `<rect width="360" height="240" class="f-himmel"/>
+    <g data-rolle="g0"><path d="M0 110H128L150 168H176L200 110H360V240H0z" class="f-erde"/><path d="M150 168H176L172 156H153z" class="f-wasser"/>${Skizze.steine(10, 124, 110, 100, 22)}${Skizze.steine(220, 124, 130, 100, 24)}</g>
+    <g data-rolle="g1"><path d="M0 74Q110 80 200 140T360 196V240H0z" class="f-land"/><path d="M120 92C150 112 170 130 210 146M150 88C176 112 190 126 210 146L290 178" class="l-wasser"/>${Skizze.baum(40, 74)}${Skizze.baum(70, 77, 0.8)}</g>
+    <g data-rolle="g2"><path d="M0 176L40 126L76 148L120 82L158 132L196 70L236 128L276 96L318 150L360 170V240H0z" class="f-huegel"/><path d="M0 206H360V240H0z" class="f-land"/><path d="M158 132L172 206M236 128L226 206" class="l-wasser"/></g>`,
+  regler: { name: 'Hineinzoomen und herauszoomen', min: 0, max: 2, start: 1, male(svg, w) { for (let i = 0; i < 3; i++) svg.querySelector('[data-rolle=g' + i + ']').style.display = i === +w ? '' : 'none'; const r = RELIEFSTUFEN[w]; return r[3] + ': ' + r[0]; } },
+  schritte: [
+    { titel: 'Klein und kurzlebig', text: 'Eine **Erosionsrille** (Nanorelief): 3 cm breit, sie besteht etwa 100 Tage. Schiebe den Regler ganz nach links.' },
+    { titel: 'Mittelgroß', text: 'Ein **Hang** (Mesorelief): 300 m breit, er besteht etwa 100 000 Jahre. Regler in die Mitte.' },
+    { titel: 'Groß und langlebig', text: 'Ein **Mittelgebirge** (Makrorelief): 40 km breit, es besteht etwa 3 Millionen Jahre. Regler nach rechts.' },
+  ],
 });
 
 Atlas.kapitel({
-  id: 'k02', nr: 2, titel: 'Klima', farbe: 'klima', untertitel: 'Beispielkapitel',
+  id: 'k01', nr: 1, titel: 'Grundlagen', untertitel: 'VL 1', farbe: 'karte',
   abschnitte: [
-    { id: 'foehn', titel: 'Föhn', figur: 'foehn',
-      text: 'Föhn ist ein **warmer, trockener Fallwind** auf der Leeseite eines Gebirges. Schiebe den Regler und beobachte die Temperatur des Luftpakets.',
-      fragen: [
-        { id: 'k02-01', typ: 'zahl', frage: 'Luft mit 20 °C steigt vom Meeresspiegel **trockenadiabatisch** bis 800 m auf. Wie warm ist sie dort?', loesung: 12, einheit: '°C', toleranz: 0.05, erklaerung: '20 °C − 8 · 1 °C = 12 °C', quelle: 'Beispiel' },
-        { id: 'k02-02', typ: 'paare', frage: 'Was gehört zusammen?', paare: [['Luv', 'Stau und Niederschlag'], ['Lee', 'warmer, trockener Wind'], ['Kondensation', 'setzt Wärme frei']], quelle: 'Beispiel' },
-        { id: 'k02-03', typ: 'karte', frage: 'Warum kühlt feuchte Luft in der Wolke langsamer ab als trockene?', antwort: 'Beim Kondensieren wird **latente Wärme** frei. Sie gleicht einen Teil der Abkühlung aus.', quelle: 'Beispiel' },
-      ] },
-    { id: 'diagramm', titel: 'Klimadiagramme lesen', figur: 'klima-muster',
-      text: `Im Diagramm entsprechen **10 °C** auf der linken Achse **20 mm** auf der rechten.
+    { id: 'was', titel: 'Was ist Geomorphologie?', figur: 'sphaeren',
+      text: `*gé* = Erde, *morphé* = Form, *logia* = Lehre. Die **Geomorphologie** untersucht die ==Formen der festen Erdoberfläche== und die Faktoren und Prozesse, die sie entstehen lassen und weiterbilden.
 
-- Liegen die Niederschläge über der Temperaturkurve, ist der Monat **humid**.
-- Liegen sie darunter, ist er **arid**.`,
+Sie **beschreibt**, **klassifiziert** und **erklärt** Formen und zeigt, wo sie auf der Erde vorkommen.
+
+# Zwei Teilbereiche
+- **Allgemeine Geomorphologie**: sucht Gesetzmäßigkeiten der Reliefentwicklung (Gestein, Tektonik, Klima, Gravitation, Basisdistanz, Höhe, Lebewesen, Mensch).
+- **Regionale Geomorphologie**: erfasst alle Formen eines bestimmten Raums und rekonstruiert seine Landschaftsgeschichte.`,
       fragen: [
-        { id: 'k02-04', typ: 'mc', bild: 'klima-muster', frage: 'Welche Aussagen passen zum Diagramm?', optionen: [{ t: 'Der Sommer ist trocken.', r: true }, { t: 'Das Jahr ist durchgehend humid.' }, { t: 'Der meiste Niederschlag fällt im Winterhalbjahr.', r: true }, { t: 'Im Winter liegt das Monatsmittel unter 0 °C.' }], quelle: 'Beispiel' },
+        { id: 'k01-01', typ: 'offen', wichtig: 3, frage: 'Definiere den Begriff **Geomorphologie**.', antwort: 'Geomorphologie ist die Lehre von den Formen der festen Erdoberfläche und von den Faktoren und Prozessen ihrer Entstehung und Weiterbildung. Sie ist als Wissenschaft vom Relief der Erdkruste ein Teil der Physischen Geographie.', kernpunkte: ['Lehre von den Formen der festen Erdoberfläche', 'Faktoren und Prozesse der Entstehung und Weiterbildung', 'Teildisziplin der Physischen Geographie'], quelle: 'VL01, S. 4' },
+        { id: 'k01-02', typ: 'offen', frage: 'Worin unterscheiden sich **allgemeine** und **regionale** Geomorphologie?', antwort: 'Die allgemeine Geomorphologie sucht nach Gesetzmäßigkeiten der Reliefentwicklung, abhängig von Faktoren wie Gestein, Tektonik, Klima und Gravitation. Die regionale Geomorphologie erfasst das gesamte Formeninventar eines abgegrenzten Raums und rekonstruiert daraus dessen Relief- und Landschaftsgeschichte.', kernpunkte: ['Allgemein: Gesetzmäßigkeiten der Reliefentwicklung', 'Regional: gesamtes Formeninventar eines Ausschnitts', 'Regional: daraus die Landschaftsgeschichte'], quelle: 'VL01, S. 61' },
+        { id: 'k01-03', typ: 'paare', frage: 'Welche Hülle gehört zu welcher Sphäre?', paare: [['Lithosphäre', 'Gesteinshülle'], ['Pedosphäre', 'Böden'], ['Hydrosphäre', 'Wasserhülle'], ['Atmosphäre', 'Lufthülle'], ['Anthroposphäre', 'Lebensbereich des Menschen']], quelle: 'VL01, S. 35' },
+        { id: 'k01-04', typ: 'mc', frage: 'Welche Faktoren untersucht die allgemeine Geomorphologie?', optionen: [{ t: 'Gestein und Tektonik', r: true }, { t: 'Klima und Gravitation', r: true }, { t: 'Politische Grenzen', warum: 'Sie können nur in der regionalen Geomorphologie den Untersuchungsraum abgrenzen.' }, { t: 'Biogene und anthropogene Faktoren', r: true }], quelle: 'VL01, S. 61' },
+        { id: 'k01-05', typ: 'karte', frage: 'Was bedeutet das Wort Geomorphologie wörtlich?', antwort: '**gé** = Erde, **morphé** = Form oder Gestalt, **logia** = Lehre, Wissenschaft.', quelle: 'VL01, S. 4' },
+      ] },
+    { id: 'beschreiben', titel: 'Formen beschreiben', figur: 'formentypen',
+      text: `Die Geomorphologie betrachtet Formen auf fünf Weisen:
+
+- **Morphographie**: Formen *beschreiben* (qualitativ)
+- **Morphometrie**: Formen *messen* (quantitativ), z. B. Hangneigung, Exposition
+- **Morphogenese**: wie Formen *entstehen*
+- **Morphodynamik**: welche *Prozesse* mit Eis, Wasser oder Wind formen
+- **Morphochronologie**: wie *alt* Formen sind (Datierung)
+
+Beschrieben wird die **Gestalt** (Grundriss, Aufriss, Neigung, Wölbung, Exposition), die **Größe** (Breite, Fläche, Höhe) und die **Lage** (Situation, Position).`,
+      fragen: [
+        { id: 'k01-06', typ: 'offen', wichtig: 2, frage: 'Nenne die fünf Hauptbetrachtungsweisen der Geomorphologie und erkläre sie kurz.', antwort: 'Morphographie: qualitative Beschreibung der Formen. Morphometrie: quantitative Vermessung. Morphogenese: Entstehung der Formen. Morphodynamik: formende Prozesse und beteiligte Medien (Eis, Wasser, Wind). Morphochronologie: Altersbestimmung und zeitliche Einordnung.', kernpunkte: ['Morphographie: beschreiben (qualitativ)', 'Morphometrie: messen (quantitativ)', 'Morphogenese: Entstehung', 'Morphodynamik: Prozesse und Medien', 'Morphochronologie: Alter, Datierung'], quelle: 'VL01, S. 62' },
+        { id: 'k01-07', typ: 'paare', frage: 'Ordne die Tätigkeit der Betrachtungsweise zu.', paare: [['Hangneigung messen', 'Morphometrie'], ['Terrasse datieren', 'Morphochronologie'], ['Talform in Worten beschreiben', 'Morphographie'], ['Sedimenttransport durch Eis untersuchen', 'Morphodynamik']], quelle: 'VL01, S. 62–67' },
+        { id: 'k01-08', typ: 'mc', frage: 'Welche Form ist eine **geschlossene** Hohlform?', optionen: [{ t: 'Becken', r: true }, { t: 'Tal', warum: 'Ein Tal ist zu mindestens einer Seite offen.' }, { t: 'Rinne', warum: 'Offene Hohlform.' }, { t: 'Stufe', warum: 'Eine Vollform.' }], quelle: 'VL01, S. 63' },
+        { id: 'k01-09', typ: 'luecke', text: 'Eine Rumpffläche ist eine flächenartige Form der [[Abtragung|Erosion]], eine Schotterterrasse eine der [[Akkumulation|Ablagerung]].', quelle: 'VL01, S. 63' },
+        { id: 'k01-10', typ: 'karte', frage: 'Was bedeutet **Exposition** und wofür ist sie z. B. wichtig?', antwort: 'Die Ausrichtung eines Hangs zur Himmelsrichtung. In der Vorlesung dient der Weinbau als Beispiel: „Ohne Geomorphologie keinen Wein“.', quelle: 'VL01, S. 17–19 und 64' },
+      ] },
+    { id: 'faktoren', titel: 'Was formt eine Landschaft?', figur: 'formungsfaktoren',
+      text: `Der heutige Formenschatz hat viele Väter. Am Beispiel des **Maintals bei Würzburg** treffen alle zusammen: Muschelkalk als Gestein, alte Flussterrassen, Weinhänge, Staustufe und Stadt.
+
+„Eine Reliefform ist somit das ==Produkt ihrer historischen Entwicklung== in unterschiedlich langen Zeiträumen.“ (Dikau et al. 2019: 14)`,
+      fragen: [
+        { id: 'k01-11', typ: 'offen', wichtig: 2, frage: 'Nenne die Gruppen von Einflüssen, die den aktuellen Formenschatz einer Landschaft prägen, mit je einem Beispiel.', bildLoesung: 'formungsfaktoren', antwort: 'Paläoformenschatz (z. B. alte Terrassen), endogene Formung (z. B. Tektonik), exogene Formung (z. B. Verwitterung), hypsometrischer Einfluss (Höhenstufe, Exposition), Biosphäre (Vegetation) und anthropogene Einflüsse (z. B. Wasserbau).', kernpunkte: ['Paläoformenschatz mit Beispiel', 'Endogene Formung mit Beispiel', 'Exogene Formung mit Beispiel', 'Hypsometrischer Einfluss: Höhe, Exposition', 'Biosphäre und Mensch mit Beispiel'], quelle: 'VL01, S. 39' },
+        { id: 'k01-12', typ: 'offen', frage: 'Warum reicht es nicht aus, nur die heutigen Prozesse zu betrachten, wenn man eine Reliefform erklären will?', antwort: 'Eine Form ist das Produkt ihrer historischen Entwicklung über unterschiedlich lange Zeiträume. Viele Formen, Sedimente und Böden stammen aus früheren Bedingungen (Paläoformen), zum Beispiel Flussterrassen aus dem Pleistozän.', kernpunkte: ['Form = Produkt historischer Entwicklung', 'Unterschiedlich lange Zeiträume', 'Vorformen aus früheren Bedingungen, mit Beispiel'], quelle: 'VL01, S. 49–58' },
+        { id: 'k01-13', typ: 'mc', frage: 'Was zählt zu den **anthropogenen** Einflüssen?', optionen: [{ t: 'Wasserbau', r: true }, { t: 'Entwaldung', r: true }, { t: 'Gesteinslagerung', warum: 'Endogene Formung.' }, { t: 'Exposition', warum: 'Hypsometrischer Einfluss.' }], quelle: 'VL01, S. 39' },
+        { id: 'k01-14', typ: 'wf', frage: 'Die meisten geomorphologischen Prozesse wirken abtragend und gleichen das Relief aus.', wahr: true, erklaerung: 'Es gibt aber Ausnahmen: Tieft sich ein Fluss ein, können die Gipfel daneben durch Entlastung aufsteigen (Kapitel Erdaufbau).', quelle: 'VL01, S. 46–47' },
+      ] },
+    { id: 'energie', titel: 'Endogen und exogen', figur: 'energiequellen',
+      text: `**Endogen** heißt: Der Vorgang hat seinen Ursprung im Erdinneren. **Exogen** heißt: Er wirkt von außen auf die Erdoberfläche.
+
+- **Wirkung**: endogen vorwiegend relieferhöhend, exogen vorwiegend reliefvermindernd
+- **Ergebnis**: endogen ==Strukturformen==, exogen ==Skulpturformen==
+- **Endogene Prozesse**: Tektonik, Vulkanismus
+- **Exogene Prozesse**: Verwitterung, gravitativ, fluvial, äolisch, glazial, periglazial, Lösung (Karst), litoral, biologisch, menschlich`,
+      fragen: [
+        { id: 'k01-15', typ: 'offen', wichtig: 3, frage: 'Erkläre den Unterschied zwischen **endogenen** und **exogenen** Prozessen (Energiequelle, Wirkung auf das Relief, entstehende Formen, Beispiele).', bildLoesung: 'energiequellen', antwort: 'Endogene Prozesse haben ihren Ursprung im Erdinneren. Ihre Energie stammt aus Abkühlung und radioaktivem Zerfall. Sie wirken vorwiegend relieferhöhend und schaffen Strukturformen, z. B. durch Tektonik und Vulkanismus. Exogene Prozesse werden vor allem von der Sonne angetrieben. Sie wirken vorwiegend reliefvermindernd und schaffen Skulpturformen, z. B. durch Flüsse, Gletscher und Wind.', kernpunkte: ['Endogen: Energie aus dem Erdinneren (radioaktiver Zerfall, Abkühlung)', 'Exogen: Energie von außen (Sonne)', 'Endogen vorwiegend relieferhöhend, exogen vorwiegend reliefvermindernd', 'Strukturformen gegen Skulpturformen', 'Beispiele für beide'], quelle: 'VL01, S. 77–80' },
+        { id: 'k01-16', typ: 'paare', frage: 'Welches Agens gehört zu welchem Prozess?', paare: [['fluvial', 'Flusswasser'], ['äolisch', 'Wind'], ['glazial', 'Gletschereis'], ['periglazial', 'Bodeneis'], ['litoral', 'Meereswellen']], quelle: 'VL01, S. 77' },
+        { id: 'k01-17', typ: 'mc', frage: 'Formen, die vor allem durch endogene Prozesse bestimmt sind, heißen …', optionen: [{ t: 'Strukturformen', r: true }, { t: 'Skulpturformen', warum: 'Das sind die exogen bestimmten Formen.' }, { t: 'Akkumulationsformen' }, { t: 'Paläoformen' }], quelle: 'VL01, S. 78' },
+        { id: 'k01-18', typ: 'mc', frage: 'Welche Prozesse sind **exogen**?', optionen: [{ t: 'Lösung von Kalk', r: true }, { t: 'Frostwechsel im Boden', r: true }, { t: 'Vulkanismus', warum: 'Er wird aus dem Erdinneren angetrieben.' }, { t: 'Gravitative Massenbewegung', r: true }], quelle: 'VL01, S. 77' },
+        { id: 'k01-19', typ: 'karte', frage: 'Was treibt die exogenen, was die endogenen Vorgänge im geomorphologischen Hauptsystem nach Ahnert an?', antwort: 'Exogen: **extraterrestrische** Energiezufuhr (Sonnenstrahlung). Endogen: **terrestrische** Energiezufuhr (Zerfall radioaktiver Elemente). Die Schwerkraft wirkt auf beide.', quelle: 'VL01, S. 80' },
+      ] },
+    { id: 'skalen', titel: 'Größe und Zeit', figur: 'groesse-dauer',
+      text: `Je größer eine Form ist, desto länger dauert ihre Bildung und desto länger besteht sie. Kleine Formen sitzen auf größeren: die Rille auf dem Hang, der Hang im Gebirge.
+
+Die Größenstufen heißen ==Pico, Nano, Mikro, Meso, Makro, Mega==.
+
+- Picorelief: Einschlagkrater von Regentropfen
+- Nanorelief: Erosionsrillen
+- Mikrorelief: Erosionsgräben, Dolinen
+- Mesorelief: Hänge, Inselberge
+- Makrorelief: Täler, Hochgebirge
+- Megarelief: Schilde`,
+      fragen: [
+        { id: 'k01-20', typ: 'reihe', frage: 'Ordne die Reliefstufen von klein nach groß.', schritte: ['Picorelief', 'Nanorelief', 'Mikrorelief', 'Mesorelief', 'Makrorelief', 'Megarelief'], quelle: 'VL01, S. 66' },
+        { id: 'k01-21', typ: 'offen', frage: 'Welcher Zusammenhang besteht zwischen der Größe einer Form und ihrer Existenzdauer? Nenne zwei Beispiele.', antwort: 'Je größer die Form, desto länger existiert sie. Eine Erosionsrille von wenigen Zentimetern besteht etwa 100 Tage, ein Hang von 300 m etwa 100 000 Jahre, ein Mittelgebirge von 40 km etwa 3 Millionen Jahre.', kernpunkte: ['Je größer, desto langlebiger', 'Kleines Beispiel mit Dauer', 'Großes Beispiel mit Dauer'], quelle: 'VL01, S. 65–66' },
+        { id: 'k01-22', typ: 'paare', frage: 'Welche Form gehört zu welcher Reliefstufe?', paare: [['Regentropfen-Krater', 'Picorelief'], ['Erosionsrille', 'Nanorelief'], ['Doline', 'Mikrorelief'], ['Hang', 'Mesorelief'], ['Hochgebirge', 'Makrorelief']], quelle: 'VL01, S. 66' },
       ] },
   ],
 });
-//# sourceURL=content/k02-klima.js
+//# sourceURL=content/k01-grundlagen.js
 </script>
 <script>
-/* BEISPIELKAPITEL – Kartensets erzeugen ihre Fragen selbst. Kennungen: node tools/karte-suche.js <Name> */
+/* Kapitel 2: Der Aufbau der Erde (VL02). Seitenangaben = Seite der PDF-Datei. */
 'use strict';
 
-Atlas.kartenset('gebirge-welt', { titel: 'Große Gebirge der Erde', art: 'region', ansicht: 'welt', ids: ['alpen', 'anden', 'himalaya', 'rocky-mountains', 'ural', 'kaukasus', 'atlas', 'karpaten'] });
-Atlas.kartenset('fluesse-welt', { titel: 'Große Flüsse der Erde', art: 'fluss', ansicht: 'welt', ids: ['nil', 'amazonas', 'jangtsekiang', 'mississippi', 'donau', 'rhein', 'wolga', 'kongo'] });
-Atlas.kartenset('europa-laender', { titel: 'Länder und Hauptstädte Europas', art: 'land', kontinent: 'Europa', ansicht: 'europa', fragen: ['ort', 'name', 'hauptstadt'] });
+/* Viertelring um (20, 250) vom Radius innen bis aussen in km; 6370 km = 230 Einheiten */
+const schale = (aussen, innen, klasse) => { const a = aussen * 230 / 6370, i = innen * 230 / 6370, f = (v) => v.toFixed(1); return `<path d="M${f(20 + a)} 250A${f(a)} ${f(a)} 0 0 0 20 ${f(250 - a)}V${f(250 - i)}A${f(i)} ${f(i)} 0 0 1 ${f(20 + i)} 250z" class="${klasse}"/>`; };
+Atlas.figur('schalenbau', {
+  titel: 'Schalenbau der Erde', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL02, S. 27–32',
+  svg: `<rect width="360" height="260" class="f-himmel"/><g opacity=".3">${schale(6500, 0, 'f-fels')}</g>
+    <g data-teil="kruste">${schale(6500, 6330, 'f-erde')}</g><g data-teil="mantel">${schale(6330, 3480, 'f-glut')}</g><g data-teil="asthenosphaere"><path d="M246.6 250A226.6 226.6 0 0 0 20 23.4V34.6A215.4 215.4 0 0 1 235.4 250z" class="f-boden"/></g>
+    <g data-teil="aussenkern">${schale(3480, 1220, 'f-huegel')}<path d="M58 176q14-14 28 0t28 0M78 214q14-14 28 0" class="l-warm a-fliesst" stroke-width="2"/></g><g data-teil="innenkern">${schale(1220, 0, 'f-weiss')}</g>
+    <g class="nur-schau">${Skizze.text(306, 24, 'Dichte in g/cm³', 't-klein')}<path d="M272 34V236" class="l-fein"/>
+      <rect x="272" y="42" width="17" height="14" class="f-erde rand"/>${Skizze.text(294, 53, '2,8–3', 't-klein', 'start')}<rect x="272" y="86" width="34" height="14" class="f-glut rand"/>${Skizze.text(311, 97, '3,4–6', 't-klein', 'start')}
+      <rect x="272" y="146" width="52" height="14" class="f-huegel rand"/>${Skizze.text(300, 174, '9–12', 't-klein')}<rect x="272" y="206" width="66" height="14" class="f-weiss rand"/>${Skizze.text(300, 234, 'über 12', 't-klein')}</g>
+    <g class="nur-schau" data-rolle="sonde"><circle r="7" class="f-weiss rand"/><circle r="3" class="f-tinte"/></g>`,
+  teile: [
+    { id: 'kruste', name: 'Erdkruste', x: 196, y: 98, text: '**Fest**, 0–40 km tief, Dichte 2,8–3 g/cm³. Sie macht nur 0,4 % der Erdmasse aus.' },
+    { id: 'asthenosphaere', name: 'Asthenosphäre', x: 124, y: 52, text: 'Teil des oberen Mantels, **plastisch**, teilweise geschmolzen. Auf ihr „schwimmt“ die Lithosphäre.' },
+    { id: 'mantel', name: 'Erdmantel', x: 144, y: 128, text: '**Fest bis plastisch**, 40–2890 km tief, Dichte 3,4–6 g/cm³. Der größte Teil der Erdmasse.' },
+    { id: 'aussenkern', name: 'Äußerer Kern', x: 104, y: 190, text: '**Flüssig**, 2890–5150 km tief, Dichte 9–12 g/cm³, überwiegend Eisen.' },
+    { id: 'innenkern', name: 'Innerer Kern', x: 38, y: 232, text: '**Fest**, 5150–6370 km tief, Dichte über 12 g/cm³, überwiegend Eisen mit etwas Nickel.' },
+  ],
+  schritte: [
+    { titel: 'Dünne Haut', text: 'Die **Erdkruste** ist im Verhältnis dünner als eine Eierschale (hier übertrieben gezeichnet).', zeigt: ['kruste'] },
+    { titel: 'Der Mantel', text: 'Er reicht bis 2890 km. In seinem oberen Teil liegt die plastische **Asthenosphäre**.', zeigt: ['mantel', 'asthenosphaere'] },
+    { titel: 'Der Kern', text: 'Außen **flüssig**, innen **fest**, beide vor allem aus Eisen. Nach innen steigt die Dichte stark an.', zeigt: ['aussenkern', 'innenkern'] },
+  ],
+  regler: { name: 'Tiefe', min: 0, max: 6370, schritt: 10, start: 0, male(svg, t) { const r = (6370 - t) * 230 / 6370, w = Math.PI / 5; svg.querySelector('[data-rolle=sonde]').setAttribute('transform', `translate(${20 + r * Math.cos(w)} ${250 - r * Math.sin(w)})`); const s = t <= 40 ? 'Kruste, fest' : t <= 2890 ? 'Mantel, fest-plastisch' : t <= 5150 ? 'Äußerer Kern, flüssig' : 'Innerer Kern, fest'; return U.fmtInt(t) + ' km · ' + s; } },
+});
 
-Atlas.kapitel({
-  id: 'k03', nr: 3, titel: 'Topographie', farbe: 'karte', untertitel: 'Beispielkapitel',
-  abschnitte: [
-    { id: 'gebirge', titel: 'Große Gebirge', kartenset: 'gebirge-welt', text: 'Drehe den Globus und tippe auf die markierten Gebirge.' },
-    { id: 'fluesse', titel: 'Große Flüsse', kartenset: 'fluesse-welt' },
-    { id: 'europa', titel: 'Länder Europas', kartenset: 'europa-laender' },
+Atlas.figur('lithosphaere', {
+  titel: 'Kruste, Moho und Asthenosphäre', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL02, S. 32–35',
+  svg: `${Skizze.spitzen()}
+    <rect width="360" height="250" class="f-himmel"/><path d="M0 66H360V90H0z" class="f-wasser"/>
+    <rect y="92" width="360" height="94" class="f-fels" opacity=".4"/><rect y="186" width="360" height="64" class="f-glut" opacity=".3"/>
+    <g data-teil="ozeankruste"><path d="M0 76H104L112 92H0zM264 92L274 76H360V92z" class="f-tinte" opacity=".8"/></g>
+    <g data-teil="kontkruste"><path d="M100 76L118 62L150 52L178 28L196 40L212 32L240 54L262 62L278 76L262 100L232 126L196 146L160 132L122 104z" class="f-huegel rand"/></g>
+    <g data-teil="mantellith"><path d="M0 92H112L122 104L160 132L196 146L232 126L262 100L266 92H360V186H0z" class="f-fels"/></g>
+    <g data-teil="moho"><path d="M0 92H112L122 104L160 132L196 146L232 126L262 100L266 92H360" class="l-warm" stroke-width="3.5"/></g>
+    <g data-teil="asthenosphaere"><path d="M0 186H360V250H0z" class="f-glut"/>${Skizze.pfeil('M60 230C100 206 150 206 176 222', 'warm')}${Skizze.pfeil('M300 230C260 206 220 206 194 222', 'warm')}</g>
+    <g data-teil="lithosphaere"><path d="M346 78H352V184H346" class="l-tinte" stroke-width="2.5"/></g>`,
+  teile: [
+    { id: 'ozeankruste', name: 'Ozeanische Kruste', x: 44, y: 74, text: 'Dünn (**5–10 km**) und schwer (3,0 g/cm³), basaltisch.' },
+    { id: 'kontkruste', name: 'Kontinentale Kruste', x: 186, y: 78, text: 'Dick (**30–50 km**, unter Gebirgen bis 80 km) und leicht (2,8 g/cm³). Sie ragt deshalb über die Ozeankruste hinaus.' },
+    { id: 'moho', name: 'Moho', x: 142, y: 122, text: 'Mohorovičić-Diskontinuität: **Grenze zwischen Kruste und Mantel**. Seismisch erkennbar an Laufzeiten der Wellen, petrologisch am Gesteinswechsel.' },
+    { id: 'mantellith', name: 'Lithosphärischer Mantel', x: 70, y: 146, text: 'Oberster, fester Teil des Mantels. Er gehört zur Lithosphäre.' },
+    { id: 'asthenosphaere', name: 'Asthenosphäre', x: 126, y: 226, text: 'Griechisch *asthenos* = weich. Plastische, teilweise geschmolzene Schicht des oberen Mantels.' },
+    { id: 'lithosphaere', name: 'Lithosphäre', x: 326, y: 134, text: 'Griechisch *lithos* = Stein. **Kruste und oberster Mantel** zusammen: die feste, starre Außenschale.' },
+  ],
+  schritte: [
+    { titel: 'Zwei Arten Kruste', text: 'Kontinentale Kruste ist **dicker und leichter**, ozeanische **dünner und schwerer**.', zeigt: ['ozeankruste', 'kontkruste'] },
+    { titel: 'Die Moho', text: 'Darunter liegt die Grenze zum Mantel. Unter Gebirgen reicht sie am tiefsten hinab.', zeigt: ['moho'] },
+    { titel: 'Starr auf weich', text: 'Kruste und oberster Mantel bilden die starre **Lithosphäre**. Sie schwimmt auf der weichen **Asthenosphäre**.', zeigt: ['mantellith', 'lithosphaere', 'asthenosphaere'] },
   ],
 });
-//# sourceURL=content/k03-topographie.js
+
+Atlas.figur('isostasie', {
+  titel: 'Isostasie: Kruste im Schwimmgleichgewicht', breite: 360, hoehe: 240, quelle: 'eigene Skizze, Rechenmodell nach VL02, S. 35 und 42 (Dichten 2,8 und 3,25 g/cm³)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="240" class="f-himmel"/><rect y="90" width="360" height="150" class="f-glut" opacity=".75"/>
+    <g data-teil="asthenosphaere"><path d="M10 214H350" class="l-warm" stroke-dasharray="4 6"/>${Skizze.pfeil('M106 206H60', 'warm')}${Skizze.pfeil('M254 206H300', 'warm')}</g>
+    <g data-teil="kruste"><rect data-rolle="block" x="120" y="90" width="120" height="60" class="f-huegel rand"/></g>
+    <g data-teil="wurzel"><rect data-rolle="wurzel" x="120" y="150" width="120" height="0" class="f-boden rand"/></g>
+    <path d="M0 90H118M242 90H360" class="l-kalt" stroke-width="1.5" stroke-dasharray="5 4"/>${Skizze.text(8, 84, 'Meeresspiegel', 't-klein', 'start')}`,
+  teile: [
+    { id: 'kruste', name: 'Leichte Kruste', x: 180, y: 112, text: 'Sie verdrängt so viel Mantelmaterial, wie sie selbst wiegt, und ragt nur mit einem kleinen Teil heraus.' },
+    { id: 'wurzel', name: 'Gebirgswurzel', x: 180, y: 168, abfrage: false, text: 'Wird die Kruste dicker, taucht der größte Teil davon nach unten ab.' },
+    { id: 'asthenosphaere', name: 'Asthenosphäre', x: 60, y: 176, text: 'Schwereres, plastisches Material weicht zur Seite aus.' },
+  ],
+  regler: { name: 'Krustendicke', min: 30, max: 60, schritt: 1, start: 30, male(svg, d) { const h = (d - 30) * (3.25 - 2.8) / 3.25, oben = 90 - h * 9, unten = 90 + (d - h) * 2; const b = svg.querySelector('[data-rolle=block]'), w = svg.querySelector('[data-rolle=wurzel]'); b.setAttribute('y', oben); b.setAttribute('height', 150 - oben); w.setAttribute('height', Math.max(0, unten - 150)); return d + ' km dick · Oberfläche +' + U.fmtInt(h * 1000) + ' m'; } },
+});
+
+Atlas.figur('eis-isostasie', {
+  titel: 'Eislast und Hebung Skandinaviens', breite: 360, hoehe: 220, quelle: 'eigene Skizze (Schema, nicht maßstäblich) nach VL02, S. 36–37',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><path data-rolle="mantel" class="f-glut" opacity=".75"/>
+    <path data-rolle="kruste" class="f-huegel rand"/><path data-rolle="eis" class="f-eis rand"/>
+    <g data-rolle="runter">${Skizze.pfeil('M180 176V206', 'kalt')}</g><g data-rolle="hoch">${Skizze.pfeil('M180 208V178', 'warm')}</g>`,
+  regler: { name: 'Zeit seit der Kaltzeit', min: 0, max: 100, start: 0, male(svg, z) {
+    const last = Math.max(0, 1 - z / 45), tief = z < 45 ? 30 - z * 0.08 : 26.4 * Math.exp(-(z - 45) / 28), q = (s) => svg.querySelector('[data-rolle=' + s + ']');
+    q('kruste').setAttribute('d', `M0 110H70Q180 ${110 + 2 * tief} 290 110H360V142H290Q180 ${142 + 2 * tief} 70 142H0z`);
+    q('mantel').setAttribute('d', `M0 141H70Q180 ${141 + 2 * tief} 290 141H360V220H0z`);
+    q('eis').setAttribute('d', last > 0.02 ? `M${70 + 60 * (1 - last)} 110Q180 ${110 - 130 * last} ${290 - 60 * (1 - last)} 110Q180 ${110 + 2 * tief} ${70 + 60 * (1 - last)} 110z` : ''); q('runter').style.display = z < 12 ? '' : 'none'; q('hoch').style.display = z >= 30 ? '' : 'none';
+    return z < 12 ? 'Eis drückt die Kruste ein' : z < 45 ? 'Eis schmilzt ab' : z < 85 ? 'Kruste hebt sich weiter' : 'heute: bis 9 mm Hebung pro Jahr'; } },
+});
+
+/* Höhe in m → y: 3000 m = 196, 1000 m = 64 Einheiten */
+const erosionY = (m) => (196 - (m - 3000) * 0.064).toFixed(1);
+Atlas.figur('erosion-hebung', {
+  titel: 'Warum Gipfel durch Erosion steigen', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL02, S. 43 (Frisch & Meschede 2021)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="240" class="f-himmel"/>
+    <g data-teil="plateau"><path d="M16 ${erosionY(4154)}H106V240H16z" class="f-huegel rand"/>${Skizze.text(61, 228, '4154 m')}</g>
+    <g data-teil="flaechig"><path d="M136 ${erosionY(4016)}H226V240H136z" class="f-huegel rand"/><path d="M136 ${erosionY(4154)}H226V${erosionY(4016)}H136z" class="f-weiss" opacity=".5"/>${Skizze.pfeil('M181 206V160', 'warm')}${Skizze.text(181, 228, '4016 m')}</g>
+    <g data-teil="taeler"><path d="M254 240V${erosionY(3016)}L270 ${erosionY(5016)}L286 ${erosionY(3016)}L300 ${erosionY(5016)}L315 ${erosionY(3016)}L330 ${erosionY(5016)}L346 ${erosionY(3016)}V240z" class="f-huegel rand"/>${Skizze.pfeil('M300 210V160', 'warm')}${Skizze.text(302, 228, 'Mittel 4016 m')}${Skizze.text(302, 58, '5016 m')}</g>
+    <path d="M4 ${erosionY(4154)}H356" class="l-kalt" stroke-width="1.4" stroke-dasharray="5 4"/>`,
+  teile: [
+    { id: 'plateau', name: 'Ausgangslage', x: 61, y: 160, text: 'Ein Plateau mit 60 km dicker Kruste liegt 4154 m hoch.' },
+    { id: 'flaechig', name: 'Gleichmäßige Erosion', x: 181, y: 92, text: '1000 m Gestein werden überall abgetragen. Die entlastete Kruste hebt sich um 862 m: Die Oberfläche sinkt nur um 138 m.' },
+    { id: 'taeler', name: 'Erosion nur in den Tälern', x: 336, y: 92, text: 'Gleich viel Gestein, aber nur aus den Tälern. Die mittlere Höhe sinkt um 138 m, die **Gipfel steigen um 862 m** auf 5016 m.' },
+  ],
+  schritte: [
+    { titel: 'Vorher', text: 'Das Plateau liegt im Schwimmgleichgewicht auf 4154 m.', zeigt: ['plateau'] },
+    { titel: 'Flächig abgetragen', text: '1000 m weg, 862 m Hebung: Es bleiben **138 m** Verlust.', zeigt: ['flaechig'] },
+    { titel: 'Täler eingeschnitten', text: 'Die Hebung wirkt auf den ganzen Block, auch auf die verschonten Gipfel. Sie **steigen**.', zeigt: ['taeler'] },
+  ],
+});
+
+Atlas.figur('differentiation', {
+  titel: 'Von der homogenen Urerde zum Schalenbau', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL02, S. 51–57',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-tinte" opacity=".16"/>
+    <circle cx="92" cy="120" r="70" class="f-boden rand"/><circle cx="268" cy="120" r="70" class="f-boden rand"/>
+    <g data-teil="einschlaege">${Skizze.pfeil('M10 24L44 62', 'warm')}${Skizze.pfeil('M52 8L70 44', 'warm')}<circle cx="8" cy="22" r="5" class="f-fels rand"/><circle cx="50" cy="8" r="4" class="f-fels rand"/></g>
+    <g data-teil="kompression">${Skizze.pfeil('M154 120H122', 'tinte')}${Skizze.pfeil('M92 182V152', 'tinte')}${Skizze.pfeil('M136 164L112 142', 'tinte')}</g>
+    <g data-teil="zerfall"><g class="f-glut a-pulst"><circle cx="62" cy="108" r="4"/><circle cx="82" cy="124" r="4"/><circle cx="58" cy="132" r="4"/><circle cx="86" cy="98" r="4"/><circle cx="74" cy="146" r="4"/></g></g>
+    <g data-teil="kruste"><circle cx="268" cy="120" r="68" class="l-tinte" stroke-width="5"/>${Skizze.pfeil('M252 100L232 74', 'kalt')}${Skizze.pfeil('M252 140L230 164', 'kalt')}</g>
+    <g data-teil="eisen">${Skizze.pfeil('M314 82L290 104', 'warm')}${Skizze.pfeil('M318 152L292 134', 'warm')}<circle cx="318" cy="78" r="5" class="f-glut"/><circle cx="322" cy="156" r="5" class="f-glut"/></g>
+    <g data-teil="kern"><circle cx="268" cy="120" r="22" class="f-glut rand"/></g>`,
+  teile: [
+    { id: 'einschlaege', name: 'Einschläge', x: 26, y: 62, text: 'Planetesimale schlagen auf der Urerde ein und geben ihre Energie als Wärme ab.' },
+    { id: 'kompression', name: 'Kompression', x: 128, y: 158, text: 'Der wachsende Planet wird durch sein Eigengewicht zusammengedrückt und erwärmt sich.' },
+    { id: 'zerfall', name: 'Radioaktiver Zerfall', x: 72, y: 116, text: 'Radioaktive Elemente im Inneren zerfallen und liefern Wärme.' },
+    { id: 'eisen', name: 'Absinkendes Eisen', x: 318, y: 116, text: 'Bei rund 2000 °C schmilzt das Eisen, sammelt sich in Tropfen und sinkt, weil es schwerer ist. Das betrifft etwa ein Drittel der Erdmaterie.' },
+    { id: 'kern', name: 'Eisenkern', x: 268, y: 120, text: 'Das Eisen sammelt sich im Zentrum.' },
+    { id: 'kruste', name: 'Aufsteigendes leichtes Material', x: 222, y: 78, text: 'Leichteres Material wird nach außen verdrängt und bildet Mantel und Kruste.' },
+  ],
+  schritte: [
+    { titel: 'Drei Heizungen', text: 'Einschläge, Kompression und radioaktiver Zerfall erwärmen die homogene Urerde.', zeigt: ['einschlaege', 'kompression', 'zerfall'] },
+    { titel: 'Das Eisen sinkt', text: 'Bei etwa **2000 °C** schmilzt Eisen. Die schweren Tropfen sinken zum Zentrum.', zeigt: ['eisen', 'kern'] },
+    { titel: 'Leichtes steigt auf', text: 'Leichteres Material wird verdrängt. So entsteht der **Schalenbau**.', zeigt: ['kruste'] },
+  ],
+});
+
+/* Anteil in % → x, Höhe in m → y */
+const hx = (p) => (26 + p * 3.2).toFixed(1), hy = (m) => (98 - m * 0.0095).toFixed(1);
+const hStueck = (p1, h1, p2, h2, k) => `<path d="M${hx(p1)} ${hy(h1)}L${hx(p2)} ${hy(h2)}V220H${hx(p1)}z" class="${k}"/>`;
+Atlas.figur('hypsographie', {
+  titel: 'Höhenverteilung der Erdoberfläche', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL02, S. 58 (Ahnert 2015)',
+  svg: `<rect width="360" height="240" class="f-himmel"/><path d="M26 98H346V220H26z" class="f-wasser"/>
+    <g data-teil="hochgebirge">${hStueck(0, 8800, 3, 2000, 'f-fels')}</g><g data-teil="plattform">${hStueck(3, 2000, 34, -200, 'f-land')}</g><g data-teil="abhang">${hStueck(34, -200, 54, -4000, 'f-huegel')}</g><g data-teil="ozeanboden">${hStueck(54, -4000, 95, -6000, 'f-boden')}</g><g data-teil="graben">${hStueck(95, -6000, 100, -11000, 'f-erde')}</g>
+    <path d="M${hx(0)} ${hy(8800)}L${hx(3)} ${hy(2000)}L${hx(34)} ${hy(-200)}L${hx(54)} ${hy(-4000)}L${hx(95)} ${hy(-6000)}L${hx(100)} ${hy(-11000)}" class="l-tinte" stroke-width="2.5"/>
+    <path d="M26 8V220H346" class="l-tinte" stroke-width="1"/>${Skizze.text(22, 101, '0', 't-klein', 'end')}${Skizze.text(340, 93, 'Meeresspiegel', 't-klein', 'end')}${[0, 20, 40, 60, 80, 100].map((p) => Skizze.text(hx(p), 233, p + (p === 100 ? ' %' : ''), 't-klein')).join('')}`,
+  teile: [
+    { id: 'hochgebirge', name: 'Hochgebirge (3 %)', x: 52, y: 34, text: 'Nur 3 % der Erdoberfläche.' },
+    { id: 'plattform', name: 'Kontinentalplattform (31 %)', x: 88, y: 130, text: 'Festland und Schelf bis −200 m: 31 %.' },
+    { id: 'abhang', name: 'Kontinentalabhang und Ozeanrücken (20 %)', x: 166, y: 168, text: 'Übergang in die Tiefsee, dazu die mittelozeanischen Rücken: 20 %.' },
+    { id: 'ozeanboden', name: 'Ozeanboden (41 %)', x: 262, y: 186, text: 'Der größte Anteil: 41 %, etwa 4000–6000 m tief.' },
+    { id: 'graben', name: 'Tiefseegräben (5 %)', x: 332, y: 146, text: 'Die tiefsten Stellen der Erde: 5 %.' },
+  ],
+});
+
+Atlas.kapitel({
+  id: 'k02', nr: 2, titel: 'Erdaufbau', untertitel: 'VL 2', farbe: 'gestein',
+  abschnitte: [
+    { id: 'schalen', titel: 'Der Schalenbau', figur: 'schalenbau',
+      text: `**Emil Wiechert** erkannte 1896: Die Dichte der ganzen Erde ist zu hoch, als dass sie nur aus „normalen“ Gesteinen bestehen könnte. Im Inneren muss etwas Schwereres liegen.
+
+Heute zeigen **Erdbebenwellen** den Aufbau: Ihre Laufzeiten verraten, wo sich Material und Zustand ändern.
+
+==Acht Elemente== bilden 99 % der Erdmasse. Im Kern dominiert Eisen, in Mantel und Kruste Sauerstoff und Silicium.`,
+      fragen: [
+        { id: 'k02-01', typ: 'offen', wichtig: 3, frage: 'Beschreibe den Schalenbau der Erde von außen nach innen mit Zustand und ungefährer Dichte.', bildLoesung: 'schalenbau', antwort: 'Erdkruste: fest, 2,8–3 g/cm³. Erdmantel: fest-plastisch, 3,4–6 g/cm³, bis 2890 km. Äußerer Kern: flüssig, 9–12 g/cm³, bis 5150 km. Innerer Kern: fest, über 12 g/cm³, bis 6370 km. Die Dichte nimmt nach innen zu.', kernpunkte: ['Kruste: fest, 2,8–3 g/cm³', 'Mantel: fest-plastisch, 3,4–6 g/cm³', 'Äußerer Kern: flüssig, 9–12 g/cm³', 'Innerer Kern: fest, über 12 g/cm³', 'Dichte steigt nach innen'], quelle: 'VL02, S. 27–30' },
+        { id: 'k02-02', typ: 'mc', frage: 'Welche Schale der Erde ist flüssig?', optionen: [{ t: 'Äußerer Kern', r: true }, { t: 'Innerer Kern', warum: 'Er ist fest.' }, { t: 'Unterer Mantel', warum: 'Er ist fest, höchstens plastisch.' }, { t: 'Erdkruste' }], quelle: 'VL02, S. 29' },
+        { id: 'k02-03', typ: 'offen', frage: 'Wie kam Emil Wiechert darauf, dass die Erde aus Schalen bestehen muss?', antwort: 'Er stellte 1896 fest, dass die Dichte der gesamten Erde zu hoch ist, als dass sie nur aus gewöhnlichen Gesteinen bestehen könnte. Im Inneren muss es also ein viel dichteres Material geben.', kernpunkte: ['Gesamtdichte der Erde ist zu hoch', 'Gewöhnliche Gesteine reichen als Erklärung nicht'], quelle: 'VL02, S. 27' },
+        { id: 'k02-04', typ: 'zahl', frage: 'In welcher Tiefe (km) beginnt der äußere Erdkern?', loesung: 2890, toleranz: 60, einheit: 'km', quelle: 'VL02, S. 57' },
+        { id: 'k02-05', typ: 'karte', frage: 'Woher wissen wir, wie das Erdinnere aufgebaut ist?', antwort: 'Aus **Erdbebenwellen**: Viele Stationen messen ihre Laufzeiten. Daraus entsteht ein dreidimensionales Bild (seismische Tomographie). S-Wellen laufen nicht durch den flüssigen äußeren Kern.', quelle: 'VL02, S. 28 und 32' },
+      ] },
+    { id: 'lithosphaere', titel: 'Lithosphäre und Asthenosphäre', figur: 'lithosphaere',
+      text: `Zwei Einteilungen überlagern sich:
+
+- nach dem **Stoff**: Kruste | Mantel, getrennt durch die ==Moho==
+- nach dem **Verhalten**: starre Lithosphäre | weiche Asthenosphäre
+
+Merke: Die Lithosphäre ist **mehr** als die Kruste. Der oberste Mantel gehört dazu.`,
+      fragen: [
+        { id: 'k02-06', typ: 'offen', wichtig: 3, frage: 'Erkläre den Unterschied zwischen **Lithosphäre** und **Asthenosphäre**.', bildLoesung: 'lithosphaere', antwort: 'Die Lithosphäre besteht aus der Kruste und dem obersten Teil des Mantels. Sie ist die feste, starre Außenschale der Erde. Die Asthenosphäre liegt darunter im oberen Mantel. Sie ist plastisch und teilweise geschmolzen, auf ihr schwimmt die Lithosphäre.', kernpunkte: ['Lithosphäre: Kruste + oberster Mantel', 'Lithosphäre: fest und starr', 'Asthenosphäre: Teil des oberen Mantels, plastisch', 'Lithosphäre schwimmt auf der Asthenosphäre'], quelle: 'VL02, S. 34' },
+        { id: 'k02-07', typ: 'offen', wichtig: 2, frage: 'Vergleiche **ozeanische** und **kontinentale** Kruste.', antwort: 'Ozeanische Kruste ist mit 5–10 km dünn und mit etwa 3,0 g/cm³ schwerer. Kontinentale Kruste ist mit 30–50 km (bis 80 km) dick und mit etwa 2,8 g/cm³ leichter. Darum ragt sie über die ozeanische Kruste hinaus.', kernpunkte: ['Dicke: 5–10 km gegen 30–50 km', 'Dichte: 3,0 gegen 2,8 g/cm³', 'Kontinentale Kruste ragt höher auf'], quelle: 'VL02, S. 33–34' },
+        { id: 'k02-08', typ: 'luecke', text: 'Die Grenze zwischen Kruste und Mantel heißt [[Moho|Mohorovičić-Diskontinuität|Moho-Diskontinuität|Mohorovicic-Diskontinuität]].', erklaerung: 'Seismische Moho: Laufzeitunterschiede der Wellen. Petrologische Moho: Gesteinswechsel.', quelle: 'VL02, S. 33' },
+        { id: 'k02-09', typ: 'wf', frage: 'Die Lithosphäre ist dasselbe wie die Erdkruste.', wahr: false, erklaerung: 'Zur Lithosphäre gehört auch der oberste, feste Teil des Mantels.', quelle: 'VL02, S. 34' },
+        { id: 'k02-10', typ: 'mc', frage: 'Wo liegt die Moho am tiefsten?', optionen: [{ t: 'Unter hohen Gebirgen', r: true }, { t: 'Unter mittelozeanischen Rücken', warum: 'Dort ist die Kruste besonders dünn.' }, { t: 'Unter Tiefseeebenen', warum: 'Ozeanische Kruste ist nur 5–10 km dick.' }, { t: 'Überall gleich tief' }], quelle: 'VL02, S. 33–34' },
+      ] },
+    { id: 'isostasie', titel: 'Isostasie', figur: 'isostasie',
+      text: `**Isostasie** ist ein ==Schwimmgleichgewicht==: Ein schwimmender Körper verdrängt so viel Masse des Mediums, wie er selbst hat.
+
+Schiebe den Regler: Verdoppelt sich die Kruste durch Gebirgsbildung von 30 auf 60 km, steigt die Oberfläche nur um rund **4150 m**. Der Rest taucht als Wurzel ab.
+
+Auch wenn schwerer lithosphärischer Mantel unten **abreißt** (Delamination), hebt sich die Oberfläche.`,
+      fragen: [
+        { id: 'k02-11', typ: 'offen', wichtig: 3, frage: 'Erkläre das Prinzip der **Isostasie** am Beispiel eines Gebirges.', bildLoesung: 'isostasie', antwort: 'Isostasie ist das Schwimmgleichgewicht der Lithosphäre auf der Asthenosphäre. Ein schwimmender Körper verdrängt so viel Masse, wie er selbst hat. Wird die leichte Kruste bei der Gebirgsbildung dicker, ragt sie höher auf und taucht zugleich mit einer Wurzel tiefer in den schwereren Mantel ein.', kernpunkte: ['Schwimmgleichgewicht der Lithosphäre auf der Asthenosphäre', 'Körper verdrängt ein Gleiches seiner Masse', 'Dickere leichte Kruste ragt höher auf', 'Gebirgswurzel taucht tiefer ein'], quelle: 'VL02, S. 35 und 42' },
+        { id: 'k02-12', typ: 'mc', frage: 'Was führt zu einer **Hebung** der Erdoberfläche?', optionen: [{ t: 'Verdickung der leichten Kruste', r: true }, { t: 'Ausdünnung des schweren lithosphärischen Mantels', r: true }, { t: 'Aufwachsen eines Eisschilds', warum: 'Die Last drückt die Kruste ein.' }, { t: 'Abschmelzen eines Eisschilds', r: true }], quelle: 'VL02, S. 36 und 42' },
+        { id: 'k02-13', typ: 'zahl', frage: 'Bei 30 km mehr Krustendicke steigt die Oberfläche um 4,154 km. Wie viel Prozent der zusätzlichen Kruste ragen damit heraus?', loesung: 13.8, toleranz: 0.6, einheit: '%', erklaerung: '4,154 km : 30 km = 0,138, also rund 14 %. Gut 86 % tauchen ab.', quelle: 'berechnet nach VL02, S. 42' },
+      ] },
+    { id: 'eis', titel: 'Hebung nach der Kaltzeit', figur: 'eis-isostasie',
+      text: `Der skandinavische Eisschild drückte die Kruste ein. Seit dem Abschmelzen hebt sie sich, im Zentrum noch heute mit ==bis zu 9 mm pro Jahr==.
+
+Das ist **Glazialisostasie**. Ebenso gibt es:
+
+- **Sedimentationsisostasie**: Last durch Ablagerung
+- **Denudationsisostasie**: Entlastung durch Abtragung
+- **Hydroisostasie**: Last durch Wasser`,
+      fragen: [
+        { id: 'k02-14', typ: 'offen', wichtig: 2, frage: 'Warum hebt sich Skandinavien heute noch, obwohl der Eisschild längst verschwunden ist?', antwort: 'Das Eis drückte die Kruste in die plastische Asthenosphäre. Nach dem Abschmelzen fehlt die Last und die Kruste strebt ins Schwimmgleichgewicht zurück. Der Ausgleich ist noch nicht abgeschlossen, im Zentrum hebt sie sich mit bis zu 9 mm pro Jahr.', kernpunkte: ['Eislast drückte die Kruste ein', 'Entlastung durch Abschmelzen, isostatischer Ausgleich', 'Ausgleich dauert an: bis 9 mm/a'], quelle: 'VL02, S. 36' },
+        { id: 'k02-15', typ: 'paare', frage: 'Welche Last oder Entlastung gehört wozu?', paare: [['Glazialisostasie', 'Gletschereis'], ['Hydroisostasie', 'Wasser'], ['Sedimentationsisostasie', 'Ablagerungen'], ['Denudationsisostasie', 'Abtragung']], quelle: 'VL02, S. 36' },
+        { id: 'k02-16', typ: 'mc', frage: 'Mit welcher Geschwindigkeit hebt sich das Zentrum Skandinaviens etwa?', optionen: [{ t: 'bis 9 mm pro Jahr', r: true }, { t: 'bis 9 cm pro Jahr' }, { t: 'bis 0,09 mm pro Jahr' }, { t: 'Es senkt sich wieder' }], quelle: 'VL02, S. 36' },
+      ] },
+    { id: 'erosion', titel: 'Erosion hebt Gipfel', figur: 'erosion-hebung',
+      text: `Abtragung entlastet die Kruste, sie steigt nach. Tragen Flüsse **nur die Täler** aus, hebt sich der ganze Block, und die Gipfel werden höher als vorher.
+
+Beispiel **Himalaya**: Der Monsun schneidet tiefe Täler ein. Die mittlere Höhe liegt rund 430 m **unter** der des Tibetplateaus, die Gipfel ragen aber weit darüber hinaus.`,
+      fragen: [
+        { id: 'k02-17', typ: 'offen', wichtig: 2, frage: 'Erkläre, warum Erosion Berggipfel höher machen kann.', bildLoesung: 'erosion-hebung', antwort: 'Durch die Abtragung wird die Kruste leichter und hebt sich isostatisch. Schneiden Flüsse vor allem Täler ein, bleiben die Gipfel verschont, werden aber mit dem ganzen Block gehoben. Im Rechenbeispiel steigen sie um 862 m, obwohl die mittlere Höhe um 138 m sinkt.', kernpunkte: ['Abtragung entlastet die Kruste', 'Isostatische Hebung des ganzen Blocks', 'Erosion in den Tälern, Gipfel verschont', 'Gipfel steigen, mittlere Höhe sinkt'], quelle: 'VL02, S. 43' },
+        { id: 'k02-18', typ: 'zahl', frage: 'Es werden 1000 m Gestein flächig abgetragen, die Kruste hebt sich um 862 m. Um wie viele Meter sinkt die Oberfläche?', loesung: 138, einheit: 'm', erklaerung: '1000 m − 862 m = 138 m', quelle: 'VL02, S. 43' },
+        { id: 'k02-19', typ: 'wf', frage: 'Der Hohe Himalaya hat im Mittel eine größere Höhe als das Tibetplateau.', wahr: false, erklaerung: 'Seine mittlere Höhe liegt rund 430 m niedriger (4570 m gegen 5000 m). Nur die Gipfel sind höher.', quelle: 'VL02, S. 45' },
+      ] },
+    { id: 'entstehung', titel: 'Wie der Schalenbau entstand', figur: 'differentiation',
+      text: `Am Anfang war die Erde **homogen**, also überall gleich zusammengesetzt. Erst als das Eisen schmolz, trennten sich die Stoffe nach ihrer Dichte (==Differentiation==).
+
+# Zeitleiste
+- 4560 Mio. Jahre: Entstehung der Erde und der Planeten
+- 4510: Entstehung des **Mondes** durch den Einschlag eines etwa marsgroßen Körpers
+- 4000: älteste Gesteine der kontinentalen Kruste
+- 3800: Hinweise auf Erosion durch Wasser
+- 3500: Hinweise auf ein Magnetfeld, Fossilien primitiver Bakterien
+- 2700: Sauerstoffgehalt der Atmosphäre beginnt zu steigen
+- 2500: Bildung der Kontinente weitgehend abgeschlossen`,
+      fragen: [
+        { id: 'k02-20', typ: 'offen', wichtig: 2, frage: 'Erkläre, wie aus der homogenen Urerde der Schalenbau entstand.', bildLoesung: 'differentiation', antwort: 'Einschläge, Kompression und radioaktiver Zerfall erwärmten die Urerde. Bei etwa 2000 °C schmolz das Eisen, sammelte sich in Tropfen und sank wegen seiner hohen Dichte ins Zentrum. Dort bildete es den Kern. Leichteres Material wurde nach außen verdrängt und bildete Mantel und Kruste.', kernpunkte: ['Erwärmung durch Einschläge, Kompression, radioaktiven Zerfall', 'Eisen schmilzt bei ca. 2000 °C', 'Schweres Eisen sinkt und bildet den Kern', 'Leichtes Material steigt auf'], quelle: 'VL02, S. 51–57' },
+        { id: 'k02-21', typ: 'reihe', frage: 'Bringe die Ereignisse der frühen Erde in die richtige Reihenfolge, das älteste zuerst.', schritte: ['Entstehung der Erde', 'Entstehung des Mondes', 'Älteste Krustengesteine', 'Erste Hinweise auf Bakterien', 'Sauerstoff in der Atmosphäre steigt'], quelle: 'VL02, S. 50' },
+        { id: 'k02-22', typ: 'karte', frage: 'Wie entstand der Mond und woher weiß man das?', antwort: 'Ein Himmelskörper von der Größe des Mars schlug auf der jungen Erde ein. Aus dem ausgeworfenen Material bildete sich der Mond. Belegt wird das durch **Mondgestein** der Apollo-Missionen, das rund 4,5 Mrd. Jahre alt ist.', quelle: 'VL02, S. 53–54' },
+      ] },
+    { id: 'hoehen', titel: 'Höhenverteilung der Erde', figur: 'hypsographie',
+      text: `Die Kurve zeigt, welcher Anteil der Erdoberfläche in welcher Höhe liegt. Es gibt **zwei bevorzugte Niveaus**: die Kontinente knapp über dem Meeresspiegel und den Ozeanboden in 4000–6000 m Tiefe.
+
+Der Grund ist die Isostasie: ==leichte, dicke== kontinentale Kruste schwimmt höher als ==schwere, dünne== ozeanische.`,
+      fragen: [
+        { id: 'k02-23', typ: 'offen', frage: 'Warum häufen sich die Höhen der Erdoberfläche in zwei Niveaus?', bildLoesung: 'hypsographie', antwort: 'Weil es zwei Arten von Kruste gibt. Die kontinentale Kruste ist dick und leicht und schwimmt hoch auf dem Mantel. Die ozeanische ist dünn und schwerer und liegt tiefer. So entstehen das Niveau der Kontinente und das des Ozeanbodens.', kernpunkte: ['Zwei Krustenarten', 'Kontinental: dick, leicht, hoch', 'Ozeanisch: dünn, schwer, tief', 'Isostasie als Ursache'], quelle: 'VL02, S. 58' },
+        { id: 'k02-24', typ: 'mc', frage: 'Welche Einheit nimmt den größten Teil der Erdoberfläche ein?', optionen: [{ t: 'Ozeanboden', r: true }, { t: 'Kontinentalplattform', warum: 'Sie folgt mit 31 %.' }, { t: 'Hochgebirge', warum: 'Nur 3 %.' }, { t: 'Tiefseegräben', warum: 'Nur 5 %.' }], quelle: 'VL02, S. 58' },
+      ] },
+  ],
+});
+//# sourceURL=content/k02-erdaufbau.js
+</script>
+<script>
+/* Kapitel 3: Erdgeschichte (VL03). Seitenangaben = Seite der PDF-Datei. */
+'use strict';
+
+const PERIODEN = [   // id, Name, Beginn in Mio. Jahren, Spalte, Zeile von unten, Farbe, Text
+  ['kambrium', 'Kambrium', '538,8', 0, 0, 'f-land', '538,8–485,4 Mio. Jahre. **Kambrische Explosion** des Lebens im Ozean, noch keine Landlebewesen.'],
+  ['ordovizium', 'Ordovizium', '485,4', 0, 1, 'f-wald', '485,4–443,8 Mio. Jahre. Am Ende das erste große Massenaussterben (Abkühlung, Vereisung).'],
+  ['silur', 'Silur', '443,8', 0, 2, 'f-eis', '443,8–419,2 Mio. Jahre. **Kaledonische Orogenese**, der Großkontinent Laurussia entsteht.'],
+  ['devon', 'Devon', '419,2', 0, 3, 'f-boden', '419,2–358,9 Mio. Jahre. Zweites Massenaussterben (Kellerwasser-Ereignis).'],
+  ['karbon', 'Karbon', '358,9', 0, 4, 'f-tief', '358,9–298,9 Mio. Jahre. **Variszische Orogenese**, Zeitalter der Steinkohle.'],
+  ['perm', 'Perm', '298,9', 0, 5, 'f-glut', '298,9–251,9 Mio. Jahre. Pangäa ist geformt. Am Ende das größte Massenaussterben.'],
+  ['trias', 'Trias', '251,9', 1, 0, 'f-huegel', '251,9–201,4 Mio. Jahre. Buntsandstein, Muschelkalk, Keuper: die Gesteine um Würzburg.'],
+  ['jura', 'Jura', '201,4', 1, 1, 'f-wasser', '201,4–145 Mio. Jahre. Pangäa zerbricht, der Zentralatlantik entsteht.'],
+  ['kreide', 'Kreide', '145', 1, 2, 'f-land', '145–66 Mio. Jahre. Schreibkreide. Am Ende sterben die Dinosaurier aus.'],
+  ['palaeogen', 'Paläogen', '66', 2, 0, 'f-boden', '66–23,03 Mio. Jahre. Warm-tropisch, der Oberrheingraben bildet sich.'],
+  ['neogen', 'Neogen', '23,03', 2, 1, 'f-huegel', '23,03–2,58 Mio. Jahre. Viel Vulkanismus in Mitteleuropa.'],
+  ['quartaer', 'Quartär', '2,58', 2, 2, 'f-eis', 'Seit 2,58 Mio. Jahren. Wechsel von Kalt- und Warmzeiten.'],
+];
+Atlas.figur('zeittafel', {
+  titel: 'Das Phanerozoikum: 3 Ären, 12 Perioden', breite: 360, hoehe: 300, quelle: 'eigene Darstellung nach VL03, S. 115–116',
+  svg: `<rect width="360" height="300" class="f-himmel"/>` + PERIODEN.map(([id, , alt, sp, z, f]) => { const x = 10 + sp * 118, y = 246 - z * 42; return `<g data-teil="${id}"><rect x="${x}" y="${y}" width="76" height="42" class="${f} rand"/></g>${Skizze.text(x + 79, y + 45, alt, 't-klein', 'start')}`; }).join('')
+    + `<path d="M88 24C130 24 160 70 166 138M160 130L166 140L171 129M202 150H248M240 145L249 150L240 155" class="l-tinte" stroke-width="1.4"/><g class="nur-schau">${Skizze.text(48, 28, 'Paläozoikum')}${Skizze.text(166, 154, 'Mesozoikum')}${Skizze.text(284, 154, 'Känozoikum')}</g>${Skizze.text(350, 20, 'Beginn in Mio. Jahren', 't-klein', 'end')}`,
+  teile: PERIODEN.map(([id, name, , sp, z, , text]) => ({ id, name, x: 48 + sp * 118, y: 267 - z * 42, text })),
+  schritte: [
+    { titel: 'Paläozoikum', text: 'Von unten (alt) nach oben (jung): Kambrium, Ordovizium, Silur, Devon, Karbon, Perm. Beginn vor **538,8 Mio. Jahren**.', zeigt: ['kambrium', 'ordovizium', 'silur', 'devon', 'karbon', 'perm'] },
+    { titel: 'Mesozoikum', text: 'Trias, Jura, Kreide. Beginn vor **251,9 Mio. Jahren**.', zeigt: ['trias', 'jura', 'kreide'] },
+    { titel: 'Känozoikum', text: 'Paläogen, Neogen, Quartär. Beginn vor **66 Mio. Jahren**.', zeigt: ['palaeogen', 'neogen', 'quartaer'] },
+  ],
+});
+
+/* Mio. Jahre → x; Anzahl Tierfamilien → y (aus VL03, S. 34 grob abgelesen) */
+const ex = (t) => (20 + (540 - t) * 0.6).toFixed(1), ey = (n) => (150 - n * 0.16).toFixed(1);
+const FAMILIEN = [[540, 60], [500, 130], [480, 300], [462, 470], [446, 480], [443, 370], [425, 440], [380, 490], [372, 480], [365, 380], [345, 460], [300, 440], [253, 430], [251, 200], [225, 270], [202, 270], [200, 240], [160, 390], [100, 520], [67, 610], [65, 490], [40, 680], [0, 750]];
+const stern = (x, y) => `<path transform="translate(${x} ${y})" d="M0-8L2.4-2.6L8-2.4L3.8 1.6L5 7.4L0 4.4L-5 7.4L-3.8 1.6L-8-2.4L-2.4-2.6z" class="f-glut rand"/>`;
+Atlas.figur('ereignisse', {
+  titel: 'Massenaussterben und Gebirgsbildungen', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL03, S. 34–48, 77 und 115–117; Kurve grob abgelesen',
+  svg: `<rect width="360" height="250" class="f-himmel"/><path d="M${ex(540)} 150${FAMILIEN.map(([t, n]) => 'L' + ex(t) + ' ' + ey(n)).join('')}L${ex(0)} 150z" class="f-wasser rand"/>
+    ${[['ordovizium', 444, 370], ['devon', 368, 380], ['perm', 252, 200], ['trias', 201, 240], ['kreide', 66, 490]].map(([id, t, n]) => `<g data-teil="a-${id}"><path d="M${ex(t)} 24V150" class="l-warm" stroke-width="1.6" stroke-dasharray="4 3"/>${stern(ex(t), +ey(n))}</g>`).join('')}
+    <g data-teil="kaledonisch"><rect x="${ex(450)}" y="172" width="${(38 * 0.6).toFixed(1)}" height="16" class="f-boden rand"/></g><g data-teil="variszisch"><rect x="${ex(365)}" y="172" width="${(103 * 0.6).toFixed(1)}" height="16" class="f-boden rand"/></g><g data-teil="alpidisch"><rect x="${ex(66)}" y="172" width="${(66 * 0.6).toFixed(1)}" height="16" class="f-boden rand"/></g>
+    <path d="M20 150H344M20 230H344" class="l-tinte" stroke-width="1"/>${[500, 400, 300, 200, 100, 0].map((t) => `<path d="M${ex(t)} 227V233" class="l-tinte" stroke-width="1"/>` + Skizze.text(ex(t), 245, t, 't-klein')).join('')}${Skizze.text(20, 14, 'Zahl der Tierfamilien (oben), Mio. Jahre vor heute (unten)', 't-klein', 'start')}`,
+  teile: [
+    { id: 'a-ordovizium', name: 'Aussterben im Ordovizium', x: 77, y: 40, text: 'Zweitgrößtes Massenaussterben. CO₂ nimmt stark ab → schwächerer Treibhauseffekt → Abkühlung → globale Vereisung.' },
+    { id: 'a-devon', name: 'Aussterben im Devon', x: 123, y: 40, text: 'Kellerwasser-Ereignis. Die Ursache ist noch nicht vollständig geklärt.' },
+    { id: 'a-perm', name: 'Aussterben Perm/Trias', x: 193, y: 40, text: '**Größtes** Massenaussterben. Sehr starker Vulkanismus in Sibirien (Siberian Traps) → CO₂ weit über 1000 ppm → massive Erwärmung.' },
+    { id: 'a-trias', name: 'Aussterben Trias/Jura', x: 236, y: 72, text: 'Vermutlich starker Vulkanismus beim Aufbrechen Pangäas (Zentralatlantische Magmenprovinz, CAMP).' },
+    { id: 'a-kreide', name: 'Aussterben Kreide/Paläogen', x: 304, y: 40, text: 'Asteroideneinschlag auf Yucatán (Chicxulub) und Flutbasalte in Indien (Dekkan-Traps). Ende der Dinosaurier.' },
+    { id: 'kaledonisch', name: 'Kaledonische Orogenese', x: 86, y: 206, text: 'Um das Silur. Bildet den Großkontinent **Laurussia**. Reste: Britische Inseln, Skandinavien.' },
+    { id: 'variszisch', name: 'Variszische Orogenese', x: 156, y: 206, text: 'Karbon bis Perm. Bildet den Superkontinent **Pangäa**. Basis weiter Teile Mitteleuropas, auch unter Würzburg.' },
+    { id: 'alpidisch', name: 'Alpidische Orogenese', x: 324, y: 206, text: 'Känozoikum. Alpen und andere junge Faltengebirge.' },
+  ],
+  schritte: [
+    { titel: 'Drei Gebirgsbildungen', text: 'Kaledonisch → **Laurussia**, variszisch → **Pangäa**, alpidisch → die Alpen.', zeigt: ['kaledonisch', 'variszisch', 'alpidisch'] },
+    { titel: 'Aussterben durch Kälte', text: 'Im Ordovizium sinkt das CO₂. Es wird kälter, die Erde vereist.', zeigt: ['a-ordovizium', 'a-devon'] },
+    { titel: 'Aussterben durch Vulkane', text: 'An der Perm-Trias- und an der Trias-Jura-Grenze gilt starker Vulkanismus als Auslöser.', zeigt: ['a-perm', 'a-trias'] },
+    { titel: 'Einschlag', text: 'Vor 66 Mio. Jahren treffen ein Asteroid und Flutbasalt-Vulkanismus zusammen.', zeigt: ['a-kreide'] },
+  ],
+});
+
+Atlas.figur('schichtstufen-franken', {
+  titel: 'Schnitt durch Franken von West nach Ost', breite: 360, hoehe: 220, quelle: 'eigene, stark überhöhte Skizze nach VL03, S. 75 (LfU Bayern)',
+  svg: `<rect width="360" height="220" class="f-himmel"/><rect y="150" width="360" height="70" class="f-glut" opacity=".35"/>
+    <g data-teil="kristallin"><path d="M0 128L30 116L54 122L360 214V220H0z" class="f-glut" opacity=".75"/></g>
+    <g data-teil="buntsandstein"><path d="M36 118L44 88L100 94L126 114L360 184V212L54 122z" class="f-boden rand"/></g>
+    <g data-teil="muschelkalk"><path d="M108 100L116 84L176 92L200 110L360 158V184L126 114z" class="f-eis rand"/></g>
+    <g data-teil="keuper"><path d="M178 98L188 70L250 82L272 104L360 130V158L200 110z" class="f-huegel rand"/></g>
+    <g data-teil="jura"><path d="M254 92L268 48L330 56L360 68V130L272 104z" class="f-wasser rand"/></g>
+    ${Skizze.text(10, 18, 'W', '', 'start')}${Skizze.text(350, 18, 'O', '', 'end')}`,
+  teile: [
+    { id: 'kristallin', name: 'Kristalliner Vorspessart', x: 24, y: 148, text: 'Alter kristalliner Sockel. Er ist das Älteste an der Oberfläche.' },
+    { id: 'buntsandstein', name: 'Buntsandstein (Spessart)', x: 74, y: 104, text: 'Untere Trias: rote Sandsteine aus wüstenhaftem Klima.' },
+    { id: 'muschelkalk', name: 'Muschelkalk (Platten)', x: 144, y: 102, text: 'Mittlere Trias: Kalke aus einem warmen Flachmeer. Gestein der Würzburger Hänge.' },
+    { id: 'keuper', name: 'Keuper (Bergland)', x: 218, y: 92, text: 'Obere Trias: bunte, tonige Gesteine, dazu Sandsteine. Wechsel von Land und Meer.' },
+    { id: 'jura', name: 'Jura (Fränkische Alb)', x: 304, y: 82, text: 'Jünger als die Trias. Bildet das Albvorland und die Fränkische Alb.' },
+  ],
+  schritte: [
+    { titel: 'Der Sockel', text: 'Im Westen kommt der alte kristalline Untergrund an die Oberfläche.', zeigt: ['kristallin'] },
+    { titel: 'Die Trias', text: 'Darüber liegen Buntsandstein, Muschelkalk und Keuper. Die Schichten fallen nach Osten ein.', zeigt: ['buntsandstein', 'muschelkalk', 'keuper'] },
+    { titel: 'Der Jura', text: 'Wer von West nach Ost fährt, kommt auf immer **jüngere** Gesteine.', zeigt: ['jura'] },
+  ],
+});
+
+const TRIAS = [['Buntsandstein (unten, alt)', 'b'], ['Muschelkalk', 'm'], ['Keuper (oben, jung)', 'k']];
+Atlas.figur('trias-umwelt', {
+  titel: 'Franken in der Trias', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL03, S. 53 und 64–73',
+  svg: `<rect width="360" height="230" class="f-himmel"/>${Skizze.sonne(320, 34, 13)}
+    <g data-rolle="b"><path d="M0 104Q90 92 180 102T360 98V230H0z" class="f-boden"/><path d="M40 100C90 120 60 140 130 158S180 200 260 230M150 102C120 130 190 138 170 168S90 200 80 230M250 99C230 124 290 140 262 164S210 196 260 230M130 158C160 150 200 160 262 164" class="l-wasser" stroke-width="4" stroke-dasharray="16 7"/><path d="M296 120q12-12 26 0M306 186q14-12 30 0M16 150q12-12 26 0" class="l-tinte" stroke-width="1.4"/></g>
+    <g data-rolle="m"><path d="M0 92H360V200H0z" class="f-wasser"/><path d="M0 200Q90 190 180 200T360 196V230H0z" class="f-eis"/><path d="M0 92L46 80L70 92zM310 92L340 78L360 82V92z" class="f-huegel"/>${[[60, 196], [120, 190], [178, 196], [236, 194], [300, 192]].map(([x, y]) => `<path d="M${x - 9} ${y}a9 9 0 0 1 18 0zM${x} ${y}v-9M${x - 4} ${y}l-3-7M${x + 4} ${y}l3-7" class="f-weiss rand"/>`).join('')}<g class="l-warm" stroke-width="2"><path class="a-steigt" d="M130 84v-14"/><path class="a-steigt" style="--v:-1s" d="M190 84v-14"/><path class="a-steigt" style="--v:-2s" d="M250 84v-14"/></g></g>
+    <g data-rolle="k"><path d="M0 104Q120 92 220 112L360 150V230H0z" class="f-land"/><path d="M210 112L360 150V230H140Q200 170 210 112z" class="f-wasser"/><path d="M20 102C70 130 110 120 146 150S180 180 200 176M108 128C130 140 170 130 206 140" class="l-wasser" stroke-width="4"/><path d="M0 196H140L132 212H0z" class="f-glut" opacity=".5"/><path d="M0 212H132L126 230H0z" class="f-eis"/>${Skizze.baum(40, 104)}${Skizze.baum(84, 100, 0.8)}</g>`,
+  regler: { name: 'Zeit', min: 0, max: 2, start: 0, male(svg, w) { TRIAS.forEach(([, r], i) => { svg.querySelector('[data-rolle=' + r + ']').style.display = i === +w ? '' : 'none'; }); return TRIAS[w][0]; } },
+  schritte: [
+    { titel: 'Buntsandstein: Wüste', text: 'Franken liegt im subtropischen Trockengürtel (25–30° N) im Inneren des Kontinents. Verzweigte Flüsse führen nur selten Wasser und lagern **Sand** ab.' },
+    { titel: 'Muschelkalk: Flachmeer', text: 'Ein warmes Flachmeer lagert **Kalk** ab. Reißt die Verbindung zur Tethys ab, verdunstet das Wasser und **Gips** bleibt zurück.' },
+    { titel: 'Keuper: Land und Meer', text: 'Festland und Meer wechseln sich ab. Es entstehen bunte, bröckelige, **tonige** Gesteine.' },
+  ],
+});
+
+const SUED = ['Eozän, vor 50 Mio. Jahren', 'Oligozän, vor 30 Mio. Jahren', 'Miozän, vor 16 Mio. Jahren', 'Würm-Kaltzeit, vor 21 000 Jahren'];
+Atlas.figur('sueddeutschland', {
+  titel: 'Süddeutschland im Känozoikum', breite: 360, hoehe: 270, quelle: 'eigene Skizze (Karte, stark vereinfacht) nach VL03, S. 98–112 (Eberle et al. 2023)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="270" class="f-land"/><rect data-rolle="kalt" width="360" height="270" class="f-huegel"/>
+    <path d="M52 30L86 30L74 186L40 186z" data-rolle="graben" class="rand"/><path d="M40 226Q180 158 360 176V226Q200 206 40 246z" data-rolle="molasse" class="rand"/>
+    <path d="M30 270Q190 208 360 222V270z" class="f-fels rand"/><path data-rolle="eis" d="M30 270Q90 236 130 214Q160 186 196 206Q236 178 268 200Q310 178 360 198V270z" class="f-schnee rand"/>
+    <g data-rolle="sued">${Skizze.pfeil('M140 40V130', 'wasser')}${Skizze.pfeil('M206 36V136', 'wasser')}${Skizze.pfeil('M276 40V140', 'wasser')}</g><g data-rolle="rhein">${Skizze.pfeil('M58 170L70 44', 'wasser')}</g>
+    <g data-rolle="vulkan">${[[112, 60], [50, 142], [150, 110], [100, 172]].map(([x, y]) => `<path d="M${x - 11} ${y + 8}L${x - 3} ${y - 7}H${x + 3}L${x + 11} ${y + 8}z" class="f-glut rand"/>`).join('')}</g>
+    <g data-rolle="wald">${Skizze.baum(180, 80)}${Skizze.baum(250, 100)}${Skizze.baum(316, 90)}${Skizze.baum(24, 90)}</g><g data-rolle="schotter">${Skizze.steine(52, 50, 26, 130, 26)}${Skizze.steine(120, 172, 220, 14, 30)}</g>
+    <path d="M336 44V18M330 26L336 16L342 26" class="l-tinte"/>${Skizze.text(336, 58, 'N')}<g class="nur-schau">${Skizze.text(200, 254, 'Alpen')}</g>`,
+  regler: { name: 'Zeit', min: 0, max: 3, start: 0, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), an = (r, b) => { q(r).style.display = b ? '' : 'none'; };
+    an('kalt', w === 3); an('eis', w === 3); an('schotter', w === 3); an('sued', w < 3); an('rhein', w >= 2); an('vulkan', w === 2); an('wald', w < 3);
+    q('graben').setAttribute('class', 'rand ' + (w === 1 ? 'f-wasser' : w === 0 ? 'f-huegel' : 'f-boden')); q('molasse').setAttribute('class', 'rand ' + (w === 1 ? 'f-wasser' : 'f-boden')); an('molasse', w > 0); return SUED[w]; } },
+  schritte: [
+    { titel: 'Eozän', text: 'Warm-tropisch. Die Landschaft ist leicht nach Süden geneigt, die Flüsse fließen nach **Süden**. Der **Oberrheingraben** beginnt sich zu bilden.' },
+    { titel: 'Oligozän', text: 'Das Meer überflutet Oberrheingraben und **Molassebecken**. Der Rest der Tethys schließt sich.' },
+    { titel: 'Miozän', text: 'Der Graben wird aufgefüllt. Der **Rhein** fließt nach Norden, die meisten anderen Flüsse noch nach Süden. Subtropische Wälder, starker **Vulkanismus**.' },
+    { titel: 'Würm-Kaltzeit', text: 'Die Alpengletscher erreichen das Alpenvorland. Flüsse schütten Schotter auf (**Terrassen**). Wälder gibt es nur noch südlich der Alpen.' },
+  ],
+});
+
+/* δ18O der Tiefsee über 500 000 Jahre, aus VL03, S. 110 grob abgelesen; oben = warm */
+const KALTWARM = [[500, 3.8], [490, 3.5], [470, 4.2], [450, 4.6], [432, 5.05], [420, 3.5], [410, 3.1], [395, 3.3], [380, 3.9], [360, 4.3], [342, 4.9], [332, 3.2], [320, 3.5], [300, 4], [285, 4.2], [270, 4.6], [250, 4.7], [240, 3.45], [228, 4.4], [215, 3.5], [200, 3.6], [185, 4.2], [160, 4.6], [140, 5], [125, 3.1], [110, 3.8], [90, 3.9], [70, 4.4], [40, 4.5], [20, 5], [10, 3.4], [0, 3.2]];
+const kx = (t) => 340 - t * 0.62, ky = (d) => 40 + (d - 3) * 78;
+Atlas.figur('kaltwarm', {
+  titel: 'Kalt- und Warmzeiten der letzten 500 000 Jahre', breite: 360, hoehe: 230, quelle: 'eigene Darstellung nach VL03, S. 110 (Lisiecki & Raymo 2005), Werte grob abgelesen',
+  svg: `<rect width="360" height="230" class="f-himmel"/><rect x="30" y="26" width="310" height="56" class="f-glut" opacity=".28"/><rect x="30" y="142" width="310" height="60" class="f-wasser" opacity=".5"/>
+    <path d="M${KALTWARM.map(([t, d]) => kx(t).toFixed(1) + ' ' + ky(d).toFixed(1)).join('L')}" class="l-tinte" stroke-width="2.4"/><path d="M30 202H340" class="l-tinte" stroke-width="1"/>
+    ${[500, 400, 300, 200, 100, 0].map((t) => Skizze.text(kx(t), 216, t, 't-klein')).join('')}${Skizze.text(186, 227, 'Tausend Jahre vor heute', 't-klein')}${Skizze.text(8, 58, 'warm', 't-klein t-warm', 'start')}${Skizze.text(8, 176, 'kalt', 't-klein t-wasser', 'start')}
+    <circle data-rolle="punkt" r="7" class="f-glut rand"/>`,
+  regler: { name: 'Zeit', min: 0, max: 500, schritt: 1, start: 380, male(svg, w) { const t = 500 - w; let i = 0; while (i < KALTWARM.length - 2 && KALTWARM[i + 1][0] > t) i++; const [a, b] = [KALTWARM[i], KALTWARM[i + 1]], d = a[1] + (b[1] - a[1]) * (a[0] - t) / (a[0] - b[0]); const p = svg.querySelector('[data-rolle=punkt]'); p.setAttribute('cx', kx(t)); p.setAttribute('cy', ky(d)); return (t ? 'vor ' + t + ' 000 Jahren' : 'heute') + ' · ' + (d < 3.6 ? 'Warmzeit' : d > 4.3 ? 'Kaltzeit' : 'Übergang'); } },
+});
+
+Atlas.figur('milankovic', {
+  titel: 'Milanković-Zyklen', breite: 360, hoehe: 210, quelle: 'eigene Skizze nach VL03, S. 111',
+  svg: `${Skizze.spitzen()}<rect width="360" height="210" class="f-tinte" opacity=".14"/>
+    <g data-teil="exzentrizitaet"><ellipse cx="66" cy="100" rx="54" ry="34" class="l-tinte" stroke-width="1.5"/><circle cx="56" cy="100" r="34" class="l-tinte" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="56" cy="100" r="10" class="f-glut"/><g transform="translate(66 100) scale(1 .63)"><g class="a-dreht" style="transform-origin:0 0;--d:9s"><circle cx="54" r="7" class="f-wasser rand"/></g></g></g>
+    <g data-teil="schiefe"><path d="M180 54V146" class="l-fein" stroke-width="1.2" stroke-dasharray="4 4"/><g transform="rotate(23 180 100)"><path d="M180 46V154" class="l-warm" stroke-width="3"/><circle cx="180" cy="100" r="28" class="f-wasser rand"/><path d="M152 100H208" class="l-tinte" stroke-width="1"/></g><path d="M186 42Q202 40 214 50" class="l-kalt" marker-start="url(#spitze-kalt)" marker-end="url(#spitze-kalt)" stroke-width="2.5"/></g>
+    <g data-teil="praezession"><ellipse cx="298" cy="54" rx="30" ry="9" class="l-warm" stroke-width="2" /><path d="M298 124L268 54M298 124L328 54" class="l-fein" stroke-width="1.2"/><circle cx="298" cy="116" r="26" class="f-wasser rand"/><g transform="translate(298 54) scale(1 .3)"><g class="a-dreht" style="transform-origin:0 0;--d:7s"><circle cx="30" r="7" class="f-glut rand"/></g></g></g>`,
+  teile: [
+    { id: 'exzentrizitaet', name: 'Exzentrizität', x: 66, y: 160, text: 'Die **Umlaufbahn** wechselt zwischen eher rund und eher elliptisch. Dauer: 100 000 (und 400 000) Jahre.' },
+    { id: 'schiefe', name: 'Schiefe der Erdachse', x: 180, y: 172, text: 'Die **Neigung** der Achse ändert sich. Dauer: 41 000 Jahre.' },
+    { id: 'praezession', name: 'Präzession', x: 298, y: 166, text: 'Die Achse **taumelt** wie ein Kreisel. Dauer: 21 000 Jahre.' },
+  ],
+  schritte: [
+    { titel: 'Form der Bahn', text: 'Exzentrizität: 100 000 (400 000) Jahre.', zeigt: ['exzentrizitaet'] },
+    { titel: 'Neigung der Achse', text: 'Schiefe: 41 000 Jahre.', zeigt: ['schiefe'] },
+    { titel: 'Taumeln der Achse', text: 'Präzession: 21 000 Jahre.', zeigt: ['praezession'] },
+  ],
+});
+
+Atlas.kapitel({
+  id: 'k03', nr: 3, titel: 'Erd­geschichte', untertitel: 'VL 3', farbe: 'klima',
+  abschnitte: [
+    { id: 'zeittafel', titel: 'Äonen, Ären, Perioden', figur: 'zeittafel',
+      text: `Die Erde ist rund **4,6 Milliarden Jahre** alt. Ihre Geschichte gliedert sich in Äonen, diese in Ären, diese in Perioden.
+
+- **Präkambrium**: Hadaikum (ab 4,6 Mrd.), Archaikum (ab 4 Mrd.), Proterozoikum (ab 2,5 Mrd.)
+- **Phanerozoikum** (ab 538,8 Mio.): ==Paläozoikum, Mesozoikum, Känozoikum==
+
+„Tertiär“ ist die alte Bezeichnung für Paläogen und Neogen.`,
+      fragen: [
+        { id: 'k03-01', typ: 'reihe', wichtig: 2, frage: 'Ordne die Perioden des **Paläozoikums**, die älteste zuerst.', schritte: ['Kambrium', 'Ordovizium', 'Silur', 'Devon', 'Karbon', 'Perm'], quelle: 'VL03, S. 27' },
+        { id: 'k03-02', typ: 'reihe', frage: 'Ordne die Perioden von Mesozoikum und Känozoikum, die älteste zuerst.', schritte: ['Trias', 'Jura', 'Kreide', 'Paläogen', 'Neogen', 'Quartär'], quelle: 'VL03, S. 115' },
+        { id: 'k03-03', typ: 'offen', wichtig: 2, frage: 'Nenne die drei Ären des Phanerozoikums mit ihrem ungefähren Beginn und je einem prägenden Ereignis.', antwort: 'Paläozoikum (ab 538,8 Mio. Jahren): z. B. kambrische Explosion oder Bildung Pangäas. Mesozoikum (ab 251,9 Mio.): z. B. Zerfall Pangäas, Dinosaurier. Känozoikum (ab 66 Mio.): z. B. alpidische Orogenese, Kaltzeiten des Quartärs.', kernpunkte: ['Paläozoikum, ab ca. 539 Mio. Jahren', 'Mesozoikum, ab ca. 252 Mio. Jahren', 'Känozoikum, ab 66 Mio. Jahren', 'Je ein passendes Ereignis'], quelle: 'VL03, S. 26 und 115–116' },
+        { id: 'k03-04', typ: 'luecke', text: 'Das Hadaikum, Archaikum und Proterozoikum fasst man als [[Präkambrium]] zusammen. Danach folgt das Äon [[Phanerozoikum]].', quelle: 'VL03, S. 26' },
+        { id: 'k03-05', typ: 'mc', frage: 'Was bezeichnet der alte Begriff **Tertiär**?', optionen: [{ t: 'Paläogen und Neogen', r: true }, { t: 'Pleistozän und Holozän', warum: 'Das ist das Quartär.' }, { t: 'Jura und Kreide' }, { t: 'Das ganze Känozoikum', warum: 'Das Quartär gehört auch dazu.' }], quelle: 'VL03, S. 104' },
+      ] },
+    { id: 'ereignisse', titel: 'Massenaussterben und Gebirge', figur: 'ereignisse',
+      text: `Im Phanerozoikum gab es ==fünf große Massenaussterben== und ==drei Gebirgsbildungen== (Orogenesen).
+
+**Landpflanzen** veränderten auch das Relief: Sie beeinflussen den pH-Wert und verstärken die chemische Verwitterung. Seit es sie gibt, laufen geomorphologische Prozesse intensiver.
+
+Um 300 Mio. Jahre vor heute sank das CO₂ erneut und führte zur **permokarbonischen Vereisung**, diesmal ohne Massenaussterben.`,
+      fragen: [
+        { id: 'k03-06', typ: 'offen', wichtig: 3, frage: 'Nenne die drei Orogenesen des Phanerozoikums in zeitlicher Reihenfolge und ihre Folgen.', antwort: 'Kaledonische Orogenese (um das Silur): Bildung des Großkontinents Laurussia. Variszische Orogenese (Karbon bis Perm): Bildung des Superkontinents Pangäa, Basis weiter Teile Mitteleuropas. Alpidische Orogenese (Känozoikum): Alpen.', kernpunkte: ['Kaledonisch, um das Silur: Laurussia', 'Variszisch, Karbon/Perm: Pangäa', 'Alpidisch, Känozoikum: Alpen', 'Richtige Reihenfolge'], quelle: 'VL03, S. 37–41, 93 und 117' },
+        { id: 'k03-07', typ: 'offen', wichtig: 2, frage: 'Erkläre die Ursachenkette des Massenaussterbens an der **Perm-Trias-Grenze**.', antwort: 'Im heutigen Sibirien kam es über mehrere 100 000 Jahre zu sehr starkem Vulkanismus (Siberian Traps). Dadurch stieg der CO₂-Gehalt der Atmosphäre auf weit über 1000 ppm. Das führte zu massiver Erwärmung und zum größten Massenaussterben der Erdgeschichte.', kernpunkte: ['Starker Vulkanismus in Sibirien', 'CO₂ steigt auf weit über 1000 ppm', 'Massive Erwärmung', 'Größtes Massenaussterben'], quelle: 'VL03, S. 48' },
+        { id: 'k03-08', typ: 'reihe', frage: 'Wie kam es zur Vereisung im Ordovizium? Bringe die Kette in die richtige Reihenfolge.', schritte: ['CO₂-Gehalt sinkt stark', 'Treibhauseffekt wird schwächer', 'Es wird kälter', 'Globale Vereisung'], quelle: 'VL03, S. 33' },
+        { id: 'k03-09', typ: 'paare', frage: 'Welche Ursache gehört zu welchem Massenaussterben?', paare: [['Perm/Trias', 'Siberian Traps'], ['Trias/Jura', 'Vulkanismus beim Zerbrechen Pangäas'], ['Kreide/Paläogen', 'Asteroid von Chicxulub'], ['Ordovizium', 'Abkühlung und Vereisung']], quelle: 'VL03, S. 33, 48, 77 und 88' },
+        { id: 'k03-10', typ: 'offen', frage: 'Wie veränderten Landpflanzen die geomorphologischen Prozesse?', antwort: 'Landpflanzen beeinflussen den pH-Wert und verstärken dadurch die chemische Verwitterung. Seit ihrer Entwicklung laufen geomorphologische Prozesse intensiver ab.', kernpunkte: ['Einfluss auf den pH-Wert', 'Stärkere chemische Verwitterung', 'Intensivere geomorphologische Prozesse'], quelle: 'VL03, S. 35' },
+      ] },
+    { id: 'franken', titel: 'Die Gesteine Frankens', figur: 'schichtstufen-franken',
+      text: `Für den Raum Würzburg ist die ==Trias== die wichtigste Zeit. Sie besteht von unten (alt) nach oben (jung) aus **Buntsandstein, Muschelkalk, Keuper**.
+
+Buntsandstein und Muschelkalk sind wichtige Bausteine der Region, z. B. am Neumünster in Würzburg. Bei Altertheim liegt **Gips** im Mittleren Muschelkalk.`,
+      fragen: [
+        { id: 'k03-11', typ: 'reihe', wichtig: 2, frage: 'Ordne die Gesteine von unten (alt) nach oben (jung).', schritte: ['Kristalliner Sockel', 'Buntsandstein', 'Muschelkalk', 'Keuper', 'Jura'], quelle: 'VL03, S. 53 und 75' },
+        { id: 'k03-12', typ: 'mc', frage: 'Du fährst von Würzburg nach Osten zur Fränkischen Alb. Was passiert mit dem Alter der Gesteine an der Oberfläche?', optionen: [{ t: 'Sie werden jünger', r: true }, { t: 'Sie werden älter', warum: 'Das passiert nach Westen, Richtung Spessart.' }, { t: 'Sie bleiben gleich alt' }], quelle: 'VL03, S. 75' },
+      ] },
+    { id: 'trias', titel: 'Wüste, Meer, Küste: die Trias', figur: 'trias-umwelt',
+      text: `Das Gestein verrät die Umwelt, in der es entstand. Schiebe den Regler durch die drei Abschnitte der Trias.
+
+Der **Buntsandstein** ist noch heute formbildend, z. B. der Teufelstisch im Pfälzer Wald oder die Lange Anna auf Helgoland.`,
+      fragen: [
+        { id: 'k03-13', typ: 'offen', wichtig: 3, frage: 'Beschreibe die Entstehungsbedingungen von **Buntsandstein, Muschelkalk und Keuper**.', antwort: 'Buntsandstein: wüstenhaftes Klima im Inneren Pangäas, verzweigte, meist trockene Flüsse lagern Sand ab. Muschelkalk: warmes, subtropisches Flachmeer mit kalkigen Sedimenten, bei Abschnürung von der Tethys Gips. Keuper: Wechsel von festländischen und marinen Bedingungen, bunte tonige Gesteine.', kernpunkte: ['Buntsandstein: wüstenhaft, episodische Flüsse, Sand', 'Muschelkalk: warmes Flachmeer, Kalk', 'Gips bei unterbrochener Verbindung zur Tethys', 'Keuper: Wechsel von Land und Meer, tonig'], quelle: 'VL03, S. 65, 70 und 73' },
+        { id: 'k03-14', typ: 'offen', frage: 'Warum kam im Mittleren Muschelkalk Gips zur Ablagerung?', antwort: 'Das Germanische Becken war nur über schmale Durchbrüche mit der Tethys verbunden. Wurden sie unterbrochen, fehlte der Zustrom. Im warmen Klima verdunstete das Wasser und es blieben Evaporite wie Gips zurück.', kernpunkte: ['Flachmeer nur schmal mit der Tethys verbunden', 'Verbindung unterbrochen', 'Verdunstung hinterlässt Evaporite (Gips)'], quelle: 'VL03, S. 70' },
+        { id: 'k03-15', typ: 'mc', frage: 'Warum herrschte in Franken zur Zeit des Buntsandsteins ein wüstenhaftes Klima?', optionen: [{ t: 'Lage im subtropischen Trockengürtel bei 25–30° N', r: true }, { t: 'Lage im Inneren des Kontinents', r: true }, { t: 'Lage direkt am Äquator' }, { t: 'Lage in großer Höhe' }], quelle: 'VL03, S. 65' },
+        { id: 'k03-16', typ: 'karte', frage: 'Woher kommt der Name **Keuper**?', antwort: 'Von den fränkischen Dialektwörtern „Keiper“ oder „Kieber“ für bunte, bröckelige, tonige Gesteine.', quelle: 'VL03, S. 73' },
+      ] },
+    { id: 'kaenozoikum', titel: 'Süddeutschland seit 50 Mio. Jahren', figur: 'sueddeutschland',
+      text: `Im Känozoikum bekommt Süddeutschland sein heutiges Gesicht: Oberrheingraben, Molassebecken, Alpen, Vulkane und Flussnetz.
+
+Der **Rhein** zapft dabei nach und nach das Gebiet der Donau an. Vor 8 Mio. Jahren gehörten Ur-Main und Aare noch zur Donau.`,
+      fragen: [
+        { id: 'k03-17', typ: 'offen', wichtig: 2, frage: 'Beschreibe die Landschaftsentwicklung Süddeutschlands vom Eozän bis zur Würm-Kaltzeit.', bildLoesung: 'sueddeutschland', antwort: 'Eozän: warm-tropisch, Flüsse nach Süden, der Oberrheingraben bildet sich. Oligozän: Meer überflutet Oberrheingraben und Molassebecken. Miozän: Graben wird aufgefüllt, Rhein fließt nach Norden, starker Vulkanismus. Würm: Alpengletscher im Vorland, Flüsse schottern auf, keine Wälder nördlich der Alpen.', kernpunkte: ['Eozän: Graben bildet sich, Flüsse nach Süden', 'Oligozän: Überflutung von Graben und Molassebecken', 'Miozän: Auffüllung, Rhein nach Norden, Vulkanismus', 'Würm: Gletscher im Vorland, Terrassen'], quelle: 'VL03, S. 98–112' },
+        { id: 'k03-18', typ: 'mc', frage: 'In welche Richtung flossen die meisten Flüsse Süddeutschlands im Eozän?', optionen: [{ t: 'Nach Süden', r: true }, { t: 'Nach Norden', warum: 'Erst im Miozän entwässert der Rhein nach Norden.' }, { t: 'Nach Osten' }, { t: 'Nach Westen' }], quelle: 'VL03, S. 98' },
+        { id: 'k03-19', typ: 'reihe', frage: 'Bringe in die richtige Reihenfolge, das Älteste zuerst.', schritte: ['Oberrheingraben beginnt sich zu bilden', 'Meer überflutet das Molassebecken', 'Rhein entwässert nach Norden', 'Alpengletscher erreichen das Vorland'], quelle: 'VL03, S. 98–112' },
+      ] },
+    { id: 'quartaer', titel: 'Quartär: Kalt- und Warmzeiten', figur: 'kaltwarm',
+      text: `Das **Quartär** begann vor ==2,58 Mio. Jahren==. Es gliedert sich in
+
+- **Pleistozän**: Wechsel von Kalt- und Warmzeiten
+- **Holozän**: die aktuelle Warmzeit, seit 11 700 Jahren
+
+Der CO₂-Gehalt lag vor 50 Mio. Jahren teils bei etwa 2000 ppm und sank bis ins Quartär auf rund 250 ppm. Der globale Durchschnitt 2025 beträgt 426,8 ppm.`,
+      fragen: [
+        { id: 'k03-20', typ: 'luecke', text: 'Das Quartär gliedert sich in [[Pleistozän]] und [[Holozän]]. Es begann vor [[2,58|2.58|2,6]] Mio. Jahren.', quelle: 'VL03, S. 113' },
+        { id: 'k03-21', typ: 'mc', frage: 'Vor wie vielen Jahren begann das Holozän?', optionen: [{ t: '11.700 Jahre', r: true }, { t: '21.000 Jahre', warum: 'Das war der Höhepunkt der Würm-Kaltzeit.' }, { t: '117.000 Jahre' }, { t: '2,58 Mio. Jahre', warum: 'Beginn des Quartärs.' }], quelle: 'VL03, S. 113' },
+        { id: 'k03-22', typ: 'offen', frage: 'Was kennzeichnet das Quartär klimatisch und wie wird es gegliedert?', antwort: 'Das Quartär begann vor 2,58 Mio. Jahren und ist durch den quasi-regelmäßigen Wechsel von Kalt- und Warmzeiten geprägt. Es gliedert sich in das Pleistozän und das Holozän, die aktuelle Warmzeit seit 11 700 Jahren.', kernpunkte: ['Beginn vor 2,58 Mio. Jahren', 'Regelmäßiger Wechsel von Kalt- und Warmzeiten', 'Pleistozän und Holozän', 'Holozän seit 11 700 Jahren, Warmzeit'], quelle: 'VL03, S. 108 und 113' },
+      ] },
+    { id: 'milankovic', titel: 'Warum wechseln Kalt- und Warmzeiten?', figur: 'milankovic',
+      text: `Taktgeber sind drei regelmäßige Änderungen der Erdbahn und der Erdachse, die ==Milanković-Zyklen==. Sie verändern, wie viel Sonnenenergie wann und wo ankommt.`,
+      fragen: [
+        { id: 'k03-23', typ: 'offen', wichtig: 3, frage: 'Nenne und erkläre die drei **Milanković-Zyklen** mit ihrer Dauer.', bildLoesung: 'milankovic', antwort: 'Exzentrizität: Die Form der Umlaufbahn ändert sich in 100 000 (400 000) Jahren. Schiefe: Die Neigung der Erdachse ändert sich in 41 000 Jahren. Präzession: Die Erdachse taumelt in 21 000 Jahren.', kernpunkte: ['Exzentrizität: Form der Bahn, 100 000 (400 000) Jahre', 'Schiefe: Neigung der Achse, 41 000 Jahre', 'Präzession: Taumeln der Achse, 21 000 Jahre'], quelle: 'VL03, S. 111' },
+        { id: 'k03-24', typ: 'paare', frage: 'Welche Dauer gehört zu welchem Zyklus?', paare: [['Exzentrizität', '100 000 Jahre'], ['Schiefe der Erdachse', '41 000 Jahre'], ['Präzession', '21 000 Jahre']], quelle: 'VL03, S. 111' },
+      ] },
+  ],
+});
+//# sourceURL=content/k03-erdgeschichte.js
+</script>
+<script>
+/* Klausur WS 26/27: 45 min, 75 % Geomorphologie (offene Fragen), 25 % Boden (Single Choice).
+   Termin laut VL01, S. 99: Mittwoch, 3. Februar 2027 (auf der Folie steht versehentlich 2026). Anzahl und Punkte sind angenommen. */
+'use strict';
+
+Atlas.pruefung({ titel: 'Klausur Geomorphologie und Boden', datum: '2027-02-03', minuten: 45, bestehen: 0.5, teile: [
+  { name: 'Exogene Dynamik: offene Fragen', gebiet: 'exo', typen: ['offen'], anzahl: 5, punkte: 5 },
+  { name: 'Exogene Dynamik: Skizze beschriften', gebiet: 'exo', typen: ['beschriften'], anzahl: 1, punkte: 5 },
+  { name: 'Boden: Single Choice', gebiet: 'boden', typen: ['mc'], anzahl: 10, punkte: 1 } ] });
+//# sourceURL=content/pruefung.js
 </script>
 <script>
 /* Bewertung aller Fragetypen – reine Funktionen ohne Oberfläche (tools/test.js).
@@ -1933,11 +2475,11 @@ const Lernlogik = {
     return out;
   },
 
-  /* Prüfung zusammenstellen: je Teil reihum aus allen Kapiteln, wichtige und schwache zuerst, sonst zufällig */
+  /* Prüfung zusammenstellen: je Teil reihum aus allen Kapiteln (oder nur aus einem gebiet), wichtige und schwache zuerst, sonst zufällig */
   pruefung(form = Atlas.pruefungsform, rnd = Math.random) {
     const weg = new Set();
     return form.teile.map((t) => {
-      const proKap = Atlas.kapitelListe.map((k) => k.alle.filter((f) => t.typen.includes(f.typ)).map((f) => [f.wichtig + this.dringend(f) + rnd() * 1.5, f]).sort((a, b) => b[0] - a[0]).map((x) => x[1])).filter((l) => l.length);
+      const proKap = Atlas.kapitelListe.filter((k) => !t.gebiet || (k.gebiet || 'exo') === t.gebiet).map((k) => k.alle.filter((f) => t.typen.includes(f.typ)).map((f) => [f.wichtig + this.dringend(f) + rnd() * 1.5, f]).sort((a, b) => b[0] - a[0]).map((x) => x[1])).filter((l) => l.length);
       const out = [];
       while (out.length < t.anzahl && proKap.some((l) => l.length)) for (const l of U.shuffle(proKap, rnd)) { const f = l.shift(); if (f && !weg.has(f.qid) && out.length < t.anzahl) { weg.add(f.qid); out.push(f); } }
       return { name: t.name, punkte: t.punkte, fragen: out };

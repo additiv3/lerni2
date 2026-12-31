@@ -19,7 +19,7 @@
   const $ = (q) => App.view.querySelector(q), $$ = (q) => [...App.view.querySelectorAll(q)], klick = (x) => { if (!x) throw new Error('Element fehlt'); x.click(); }, txt = (e) => (e ? e.textContent.replace(/\s+/g, ' ').trim() : '');
   const tipp = (x, wert) => { x.value = wert; x.dispatchEvent(new Event(x.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); };
   const text = (md) => { const d = document.createElement('div'); d.innerHTML = U.inline(U.esc(md)); return txt(d); };
-  const knopf = (liste, t) => { const k = liste.find((b) => txt(b).replace(/^\d+(?=\D)/, '').startsWith(text(t))); if (!k) throw new Error('Knopf „' + t + '“ fehlt'); return k; };
+  const knopf = (liste, t) => { const z = text(t), roh = (b) => txt(b), ohne = (b) => txt(b).replace(/^\d+(?=\D)/, ''), k = [(b) => roh(b) === z, (b) => ohne(b) === z, (b) => roh(b).startsWith(z), (b) => ohne(b).startsWith(z)].reduce((x, f) => x || liste.find(f), null); if (!k) throw new Error('Knopf „' + t + '“ fehlt'); return k; };
   const alle = Atlas.alle;
 
   fang('Inhalte', () => { const p = Atlas.pruefen(); ok(!p.fehler.length, 'Inhaltsfehler: ' + p.fehler.join(' | ')); ok(alle.length > 0, 'keine Fragen'); });
