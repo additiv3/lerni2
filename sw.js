@@ -1,6 +1,6 @@
 /* Service Worker: offline lernen, online immer die neueste Version.
    Vorlage: tools/build.py setzt Build-Kennung und Kürzel aus projekt.json ein und schreibt dist/sw.js. */
-const CACHE = 'lerni2-4fef50a-20261231122538';
+const CACHE = 'lerni2-36ada27-20261231123206';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

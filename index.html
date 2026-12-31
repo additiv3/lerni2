@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Gebaut 31.12.2026, 12:25. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
+<!-- Gebaut 31.12.2026, 12:32. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
@@ -190,7 +190,7 @@ summary { display: flex; align-items: center; gap: 12px; min-height: 44px; curso
 <body>
   <noscript>Lerni 2 braucht JavaScript.</noscript>
 <script>const APP = {"name": "Lerni 2", "kurzname": "Lerni 2", "kuerzel": "lerni2", "farbe": "#14607a", "url": "https://additiv3.github.io/lerni2/"};
-const BUILD = {"id": "4fef50a-20261231122538", "stamp": "31.12.2026, 12:25", "commit": "4fef50a"};</script>
+const BUILD = {"id": "36ada27-20261231123206", "stamp": "31.12.2026, 12:32", "commit": "36ada27"};</script>
 <script>
 /* Hilfsfunktionen: DOM, Datum, Text, Zufall, toleranter Textvergleich.
    Läuft auch in Node (tools/check.js): beim Laden nichts am DOM anfassen. */
@@ -5196,6 +5196,753 @@ Zu den zerstörten Küsten gehören außerdem:
   ],
 });
 //# sourceURL=content/k11-kuesten.js
+</script>
+<script>
+/* Kapitel 12: Glaziale Formen und Prozesse (VL12). Seitenangaben = Seite der PDF-Datei. */
+'use strict';
+
+const SCHNEE = [['Neuschnee', '0,08–0,1', 150, 26], ['Altschnee (Harsch)', '0,1–0,4', 84, 19], ['Firn', '0,4–0,7', 46, 12], ['Firneis', '0,7–0,9', 34, 8], ['Gletschereis', '0,92', 28, 6]];
+Atlas.figur('schnee-zu-eis', {
+  titel: 'Aus Schnee wird Eis', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL12, S. 12–13 (Ahnert 1996, Baumhauer & Winkler 2014)',
+  svg: `<rect width="360" height="220" class="f-himmel"/><g data-rolle="b"></g><path d="M20 190H340" class="l-tinte" stroke-width="2"/>${Skizze.text(90, 210, 'Höhe der Schicht', 't-klein')}${Skizze.text(260, 210, 'einzelnes Korn', 't-klein')}`,
+  regler: { name: 'Stufe', min: 1, max: 5, start: 1, male(svg, w) { const [n, d, h, r] = SCHNEE[w - 1], c = w > 3 ? 'f-wasser' : 'f-weiss'; let s = `<rect x="50" y="${190 - h}" width="80" height="${h}" class="${c} rand"/>`; if (w < 4) for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, x = 260 + r * 2 * Math.cos(a), y = 100 + r * 2 * Math.sin(a); s += `<path d="M260 100L${x.toFixed(1)} ${y.toFixed(1)}" class="l-kalt" stroke-width="${3 + w * 2}" stroke-linecap="round"/>`; } else s += `<circle cx="260" cy="100" r="${w === 4 ? 24 : 30}" class="f-wasser rand"/>`; svg.querySelector('[data-rolle=b]').innerHTML = s; return `${n}: ${d} g/cm³`; } },
+});
+
+const glBett = (x) => 62 + 126 * (1 - Math.exp(-x / 120));
+const glEis = (xf, von, bis) => { const o = [], u = []; for (let i = 0; i <= 24; i++) { const x = von + (bis - von) * i / 24, b = glBett(x); u.unshift(`${x.toFixed(1)} ${b.toFixed(1)}`); o.push(`${x.toFixed(1)} ${(b - 40 * Math.sqrt(Math.max(0, 1 - x / xf))).toFixed(1)}`); } return `M${o.join('L')}L${u.join('L')}z`; };
+const glOben = (xf, x) => glBett(x) - 40 * Math.sqrt(Math.max(0, 1 - x / xf));
+const GLFELS = `M0 220V${glBett(0)}L${Array.from({ length: 25 }, (_, i) => `${i * 15} ${glBett(i * 15).toFixed(1)}`).join('L')}V220z`;
+Atlas.figur('gletscher-aufbau', {
+  titel: 'Nährgebiet und Zehrgebiet', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL12, S. 11 und 15 (Grotzinger & Jordan 2017)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><path d="${GLFELS}" class="f-fels rand"/><g data-teil="naehr"><path d="${glEis(270, 0, 135)}" class="f-weiss rand"/></g><g data-teil="zehr"><path d="${glEis(270, 135, 270)}" class="f-wasser rand"/></g><g data-teil="linie"><path d="M135 ${(glOben(270, 135) - 34).toFixed(0)}V${glBett(135).toFixed(0)}" class="l-warm" stroke-width="3" stroke-dasharray="6 4"/></g>${Skizze.pfeil('M60 78L118 122', 'kalt')}${Skizze.pfeil('M160 146L214 166', 'kalt')}<g data-teil="front"><circle cx="268" cy="${glBett(268).toFixed(0)}" r="7" class="f-glut rand"/></g>${Skizze.regen(30, 6, 60, 26, 6)}`,
+  teile: [
+    { id: 'naehr', name: 'Nährgebiet', x: 48, y: 50, text: 'Mehr Schnee fällt, als schmilzt (**Akkumulation**).' },
+    { id: 'linie', name: 'Gleichgewichtslinie', x: 135, y: 62, text: 'Hier sind Gewinn und Verlust gleich groß.' },
+    { id: 'zehr', name: 'Zehrgebiet', x: 200, y: 116, text: 'Mehr Eis geht verloren, als dazukommt (**Ablation** = Abschmelzen und Sublimation).' },
+    { id: 'front', name: 'Gletscherfront', x: 296, y: 152, text: 'Bis hierher reicht der Nachschub an Eis.' },
+  ],
+});
+
+Atlas.figur('gletscher-haushalt', {
+  titel: 'Vorstoß oder Rückzug?', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL12, S. 15 (Grotzinger & Jordan 2017)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><path d="${GLFELS}" class="f-fels rand"/><g data-rolle="b"></g><path d="M240 130V184" class="l-tinte" stroke-width="2" stroke-dasharray="5 4"/>${Skizze.text(240, 122, 'früher', 't-klein')}`,
+  regler: { name: 'Massenbilanz', min: -100, max: 100, start: 0, male(svg, w) { w = +w; const xf = 240 + w * 0.8, e = xf / 2; svg.querySelector('[data-rolle=b]').innerHTML = `<path d="${glEis(xf, 0, e)}" class="f-weiss rand"/><path d="${glEis(xf, e, xf)}" class="f-wasser rand"/>` + (w > 10 ? Skizze.regen(20, 4, 100, 30, 9) + Skizze.pfeil(`M${xf - 34} ${glBett(xf) - 34}H${xf + 10}`, 'kalt') : w < -10 ? Skizze.sonne(300, 40, 16) + Skizze.pfeil(`M${xf + 44} ${glBett(xf) - 30}H${xf + 4}`, 'warm') : ''); return w > 10 ? 'Akkumulation > Ablation: Die Front stößt vor' : w < -10 ? 'Akkumulation < Ablation: Die Front zieht sich zurück' : 'Akkumulation = Ablation: Die Front bleibt stehen'; } },
+});
+
+/* Klimatische Schneegrenze (m) nach VL12, S. 18, grob abgelesen; Nord = plus */
+const SGR = [[80, 500], [70, 800], [60, 1800], [50, 2900], [40, 3800], [30, 5000], [23, 5450], [10, 4700], [0, 4500], [-10, 5200], [-17, 5600], [-28, 5100], [-40, 2900], [-50, 1200], [-60, 700], [-70, 0]];
+const sgx = (b) => 46 + (80 - b) * 1.98, sgy = (m) => 180 - m * 0.025;
+Atlas.figur('schneegrenze', {
+  titel: 'Die Schneegrenze von Pol zu Pol', breite: 360, hoehe: 230, quelle: 'eigenes Diagramm nach VL12, S. 18 (Hagg 2020); Werte grob abgelesen',
+  svg: `<rect width="360" height="230" class="f-himmel"/><path d="M${sgx(80)} 20L${SGR.map(([b, m]) => `${sgx(b).toFixed(1)} ${sgy(m).toFixed(1)}`).join('L')}V20z" class="f-weiss" opacity=".8"/><path d="M${SGR.map(([b, m]) => `${sgx(b).toFixed(1)} ${sgy(m).toFixed(1)}`).join('L')}" class="l-kalt" stroke-width="4"/><path d="M46 20V180H346" class="l-tinte" stroke-width="1.6"/>${[0, 2000, 4000, 6000].map((m) => Skizze.text(42, sgy(m) + 4, m.toLocaleString('de-DE'), 't-klein', 'end')).join('')}${[[80, '80° N'], [40, '40° N'], [0, '0°'], [-40, '40° S']].map(([b, t]) => Skizze.text(sgx(b), 198, t, 't-klein')).join('')}<path data-rolle="l" class="l-warm" stroke-width="2.4" stroke-dasharray="5 4"/><circle data-rolle="p" r="7" class="f-glut rand"/>${Skizze.text(196, 220, 'Höhe in Metern', 't-klein')}`,
+  regler: { name: 'Breite', min: -70, max: 80, start: 47, male(svg, w) { w = +w; let m = 0; for (let i = 1; i < SGR.length; i++) if (w >= SGR[i][0]) { const [a, b] = SGR[i - 1], [c, d] = SGR[i]; m = d + (b - d) * (w - c) / (a - c); break; } const x = sgx(w), y = sgy(m), p = svg.querySelector('[data-rolle=p]'); p.setAttribute('cx', x); p.setAttribute('cy', y); svg.querySelector('[data-rolle=l]').setAttribute('d', `M${x} 180V${y}`); return `${Math.abs(w)}° ${w >= 0 ? 'Nord' : 'Süd'}: etwa ${(Math.round(m / 100) * 100).toLocaleString('de-DE')} m` + (Math.abs(w) >= 15 && Math.abs(w) <= 32 ? ' · am höchsten in den trockenen Subtropen' : Math.abs(w) < 15 ? ' · viel Niederschlag drückt sie etwas nach unten' : Math.abs(w) > 60 ? ' · fast am Meeresspiegel' : ''); } },
+});
+
+Atlas.figur('eisbewegung', {
+  titel: 'Wie sich Eis bewegt', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL12, S. 23–24 (Siegert 2008, Grotzinger & Jordan 2017)',
+  svg: `<rect width="360" height="230" class="f-himmel"/><rect x="8" y="50" width="164" height="116" class="f-weiss rand"/><rect x="188" y="50" width="164" height="116" class="f-weiss rand"/><path d="M8 166H172V200H8zM188 166H352V200H188z" class="f-fels rand"/><path d="M8 166H172" class="l-wasser a-fliesst" stroke-width="6"/><path d="M40 50V163M220 50V166" class="l-tinte" stroke-width="2" stroke-dasharray="5 4"/><path data-rolle="w" class="l-warm" stroke-width="4"/><path data-rolle="k" class="l-warm" stroke-width="4"/>${Skizze.text(90, 24, 'warmbasal')}${Skizze.text(270, 24, 'kaltbasal')}${Skizze.text(90, 42, '(temperiert)', 't-klein')}${Skizze.text(270, 42, '(polar)', 't-klein')}${Skizze.text(90, 218, 'Schmelzwasser am Grund', 't-klein')}${Skizze.text(270, 218, 'am Grund festgefroren', 't-klein')}`,
+  regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { w = +w; const p = (x0, gleit, def) => 'M' + Array.from({ length: 13 }, (_, i) => { const z = i / 12; return `${(x0 + w * (gleit + def * (1 - Math.pow(1 - z, 4)))).toFixed(1)} ${(164 - z * 114).toFixed(1)}`; }).join('L'); svg.querySelector('[data-rolle=w]').setAttribute('d', p(40, 0.55, 0.45)); svg.querySelector('[data-rolle=k]').setAttribute('d', p(220, 0, 0.45)); return w < 5 ? 'Eine Stange steckt senkrecht im Eis' : 'Links gleitet das Eis am Grund und verformt sich. Rechts verformt es sich nur'; } },
+});
+
+Atlas.figur('gletscherspalten', {
+  titel: 'Gletscherspalten von oben', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL12, S. 26 (Baumhauer & Winkler 2014)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="200" class="f-fels"/><path d="M0 56H220Q252 56 270 34Q300 10 336 34Q358 60 358 98Q358 140 336 164Q300 186 270 164Q252 142 220 142H0z" class="f-weiss rand"/>
+    <g data-teil="quer"><path d="M40 62Q48 99 40 136M54 60Q62 99 54 138M68 60Q76 99 68 138M82 62Q90 99 82 136" class="l-kalt" stroke-width="3"/></g><g data-teil="rand">${[136, 158, 180, 202].map((x) => `<path d="M${x} 58L${x - 16} 80M${x} 140L${x - 16} 118" class="l-kalt" stroke-width="3"/>`).join('')}</g><g data-teil="laengs"><path d="M284 99H346M282 84Q310 74 336 54M282 114Q310 124 336 144" class="l-kalt" stroke-width="3"/></g>${Skizze.pfeil('M100 99H128', 'warm')}${Skizze.pfeil('M196 99H252', 'warm')}`,
+  teile: [
+    { id: 'quer', name: 'Querspalten', x: 62, y: 32, text: 'Das Eis wird **schneller**, zum Beispiel über einer Steilstufe, und reißt quer auf.' },
+    { id: 'rand', name: 'Randspalten', x: 168, y: 32, text: 'Am Rand bremst der Fels, in der Mitte fließt das Eis schneller.' },
+    { id: 'laengs', name: 'Längsspalten', x: 262, y: 99, text: 'Die Zunge **breitet sich seitlich aus** und reißt längs auf.' },
+  ],
+});
+
+const EISFL = [['Antarktis', 14.5, 12.3], ['Laurentisch (N-Amerika)', 13.4, 0], ['Skandinavisch', 6.6, 0], ['Kordilleren (N-Amerika)', 2.6, 0], ['Grönland', 2.35, 1.7], ['Britisch', 0.34, 0]];
+Atlas.figur('eisflaechen', {
+  titel: 'Eisschilde damals und heute', breite: 360, hoehe: 262, quelle: 'eigenes Diagramm nach VL12, S. 19 (Baumhauer & Winkler 2014)',
+  svg: `<rect width="360" height="262" class="f-himmel"/>${EISFL.map(([n], i) => Skizze.text(12, 22 + i * 42, n, 't-klein', 'start')).join('')}<g data-rolle="b"></g>`,
+  regler: { name: 'Zeit', min: 1, max: 2, start: 1, male(svg, w) { svg.querySelector('[data-rolle=b]').innerHTML = EISFL.map((e, i) => { const v = e[w], y = 28 + i * 42; return `<rect x="12" y="${y}" width="${(v * 18).toFixed(1)}" height="16" class="f-tief rand"/>` + Skizze.text(18 + v * 18, y + 13, v ? v.toLocaleString('de-DE') : 'verschwunden', 't-klein', 'start'); }).join(''); return +w === 1 ? 'Eiszeit: Fläche in Millionen km²' : 'Heute: Nur Antarktis und Grönland sind übrig'; } },
+});
+
+const gtK = (id, i, svg) => `<g data-teil="${id}" transform="translate(${6 + (i % 3) * 118} ${34 + Math.floor(i / 3) * 110})"><rect width="112" height="76" class="f-himmel rand"/>${svg}</g>`;
+const gtM = (i) => ({ x: 62 + (i % 3) * 118, y: 19 + Math.floor(i / 3) * 110 });
+Atlas.figur('gletschertypen', {
+  titel: 'Sieben Gletschertypen', breite: 360, hoehe: 336, quelle: 'eigene Skizze nach VL12, S. 30–47',
+  svg: `<rect width="360" height="336" class="f-himmel"/>${gtK('schild', 0, '<path d="M0 60L20 52L40 62L60 50L84 62L112 54V76H0z" class="f-fels"/><path d="M2 58Q20 12 56 10Q92 12 110 56L84 62L60 50L40 62L20 52z" class="f-weiss rand"/>')}${gtK('kappe', 1, '<path d="M0 76L20 40H92L112 76z" class="f-fels rand"/><path d="M16 42Q30 22 56 22Q82 22 96 42z" class="f-weiss rand"/>')}${gtK('kar', 2, '<path d="M0 76V60L30 14L40 8Q42 50 64 50L74 44L112 68V76z" class="f-fels rand"/><path d="M41 24Q44 50 64 50L72 46Q56 36 41 24z" class="f-weiss rand"/>')}
+    ${gtK('tal', 3, '<rect width="112" height="76" class="f-fels"/><path d="M12 6H44Q46 26 62 38Q82 52 84 70Q76 74 68 70Q64 54 46 44Q20 32 12 6z" class="f-weiss rand"/>')}${gtK('netz', 4, '<rect width="112" height="76" class="f-fels"/><path d="M6 10L34 34L56 38L80 18L104 8M56 38L62 74M34 34L12 58M80 18L98 46L104 70M62 58L98 46" stroke-width="11" style="stroke:var(--f-weiss);fill:none"/>')}${gtK('hang', 5, '<path d="M0 76L46 8L60 16L112 76z" class="f-fels rand"/><path d="M52 20L62 24L84 50L70 54L58 40z" class="f-weiss rand"/>')}
+    ${gtK('piedmont', 6, '<path d="M0 0H112V34H70V20H42V34H0z" class="f-fels rand"/><path d="M0 34H112V76H0z" class="f-land"/><path d="M44 0H68V30Q98 34 98 54Q94 70 56 70Q18 70 14 54Q14 34 44 30z" class="f-weiss rand"/>')}${Skizze.text(238, 290, 'Typen 1 und 2: Eis bedeckt', 't-klein')}${Skizze.text(238, 306, 'das Relief. Alle anderen', 't-klein')}${Skizze.text(238, 322, 'folgen dem Relief.', 't-klein')}`,
+  teile: [
+    { id: 'schild', name: 'Eisschild (Inlandeis)', ...gtM(0), text: 'Begräbt ganze Kontinente. Beispiele: Antarktis, Grönland.' }, { id: 'kappe', name: 'Eiskappe (Plateaugletscher)', ...gtM(1), text: 'Kleiner als ein Schild, auf Hochflächen. Beispiel: Vatnajökull (Island).' }, { id: 'kar', name: 'Kargletscher', ...gtM(2), text: 'Liegt in einer Felsmulde (Kar). Beispiel: Ötztaler Alpen.' },
+    { id: 'tal', name: 'Talgletscher', ...gtM(3), text: 'Fließt als Zunge ein Tal hinab. Beispiel: Tasman-Gletscher (Neuseeland).' }, { id: 'netz', name: 'Eisstromnetz', ...gtM(4), text: 'Viele Talgletscher hängen zusammen, nur Gipfel schauen heraus. Beispiel: Spitzbergen.' }, { id: 'hang', name: 'Hanggletscher', ...gtM(5), text: 'Kleine Eisfläche an einem steilen Hang.' },
+    { id: 'piedmont', name: 'Piedmontgletscher (Vorlandgletscher)', ...gtM(6), text: 'Fließt aus dem Gebirge und breitet sich im Vorland aus. Beispiel: Malaspina (Alaska).' },
+  ],
+});
+
+Atlas.figur('kar', {
+  titel: 'Ein Kar im Schnitt', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL12, S. 36–37 (Lexikon der Geowissenschaften)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M0 230V60L50 14L74 30Q84 150 160 166Q206 172 226 146Q236 136 250 146L360 206V230z" class="f-fels rand"/><g data-teil="wand"><path d="M54 18L74 30Q76 56 82 80" class="l-warm" stroke-width="5"/>${Skizze.steine(76, 52, 30, 16, 6, [2.5, 4])}</g><g data-teil="eis"><path d="M92 82Q104 150 160 166Q206 172 226 146Q236 136 250 146L300 174Q270 134 220 122Q150 110 92 82z" class="f-weiss rand"/></g><g data-teil="schrund"><path d="M82 82Q90 96 92 108L96 92L92 82z" class="f-dunkel rand"/></g>${Skizze.pfeil('M116 106Q140 146 196 142', 'kalt')}<g data-teil="boden"><path d="M124 154Q160 172 206 162" class="l-tinte" stroke-width="5"/></g><g data-teil="schwelle"><path d="M216 158Q226 146 232 142Q242 138 252 148" class="l-gruen" stroke-width="6"/></g>`,
+  teile: [
+    { id: 'wand', name: 'Karrückwand', x: 100, y: 36, text: 'Steil. Frost sprengt hier ständig Gestein ab.' },
+    { id: 'schrund', name: 'Bergschrund', x: 60, y: 104, text: 'Spalte zwischen Eis und Felswand.' },
+    { id: 'eis', name: 'Kargletscher', x: 190, y: 96, text: 'Das Eis rotiert und schürft die Mulde tiefer.' },
+    { id: 'boden', name: 'Karboden', x: 160, y: 192, text: 'Übertieft. Nach dem Schmelzen füllt ihn oft ein **Karsee**.' },
+    { id: 'schwelle', name: 'Karschwelle', x: 240, y: 178, text: 'Felsriegel am Ausgang.' },
+  ],
+});
+
+Atlas.figur('rundhoecker', {
+  titel: 'Schleifen und Herausbrechen', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL12, S. 51–55 (Baumhauer & Winkler 2014)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-weiss"/><path d="M0 164H50Q120 84 196 84L206 104H222L228 126H246L252 148H268L274 166H360V220H0z" class="f-fels rand"/>${Skizze.pfeil('M40 34H150', 'kalt')}${Skizze.pfeil('M190 34H300', 'kalt')}<g data-teil="detersion"><path d="M50 164Q120 84 196 84" class="l-warm" stroke-width="6"/>${Skizze.steine(66, 100, 70, 26, 7, [3, 6])}</g><g data-teil="schramme"><path d="M120 128L176 104M126 140L188 114M138 150L196 126" class="l-tinte" stroke-width="2"/></g><g data-teil="detraktion"><path d="M196 84L206 104H222L228 126H246L252 148H268L274 166" class="l-kalt" stroke-width="5"/><path d="M232 92L250 88L254 104L236 108zM262 116L278 112L282 128L266 130z" class="f-fels rand"/></g>`,
+  teile: [
+    { id: 'detersion', name: 'Detersion (Luvseite)', x: 76, y: 88, text: 'Das Eis **schleift** mit eingefrorenen Steinen: glatt und flach.' },
+    { id: 'schramme', name: 'Gletscherschrammen', x: 150, y: 176, text: 'Harte Steine ritzen den Fels und zeigen die **Fließrichtung**.' },
+    { id: 'detraktion', name: 'Detraktion (Leeseite)', x: 290, y: 86, text: 'Das Eis friert an und **bricht** gelockerte Blöcke heraus: steil und rau.' },
+  ],
+});
+
+const TROGV = 'M0 30L60 60L120 84L180 176L240 84L300 60L360 30V220H0z', TROGU = 'M0 20L40 62L60 74L112 88Q122 172 180 178Q238 172 248 88L300 74L320 62L360 20V220H0z';
+Atlas.figur('trogtal-entstehung', {
+  titel: 'Vom Kerbtal zum Trogtal', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL12, S. 59–62 (Strahler & Strahler 2000)',
+  svg: '<rect width="360" height="220" class="f-himmel"/><g data-rolle="b"></g>',
+  regler: { name: 'Phase', min: 1, max: 4, start: 1, male(svg, w) { w = +w; svg.querySelector('[data-rolle=b]').innerHTML = w === 1 ? `<path d="${TROGV}" class="f-fels rand"/><path d="M173 166H187L180 176z" class="f-wasser"/>` : `${w === 2 || w === 3 ? '<path d="M40 58Q180 44 320 58L300 180H60z" class="f-weiss rand"/>' : ''}<path d="${w === 2 ? TROGV : TROGU}" class="f-fels rand"/>` + (w === 4 ? `<path d="M128 146Q144 160 180 160Q216 160 232 146Q218 178 180 178Q142 178 128 146z" class="f-boden rand"/><path d="M166 160H194L188 166H172z" class="f-wasser"/><path d="M120 84L180 176L240 84" class="l-tinte" stroke-width="1.6" stroke-dasharray="5 4"/>` : ''); return ['Vorher: Ein Fluss hat ein enges Kerbtal geschnitten', 'Eis füllt das Tal bis hoch hinauf', 'Das Eis schürft in Breite und Tiefe', 'Danach: ein U-förmiges Trogtal, unten mit Schutt gefüllt'][w - 1]; } },
+});
+
+Atlas.figur('trogtal', {
+  titel: 'Die Teile eines Trogtals', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL12, S. 59 (Baumhauer & Winkler 2014)',
+  svg: `<rect width="360" height="230" class="f-himmel"/><path d="M0 4L30 40L46 62L62 76L116 90Q124 180 180 186Q236 180 244 90L300 76L316 60L334 30L360 10V230H0z" class="f-fels rand"/><g data-teil="eis"><path d="M46 60Q180 74 316 60" class="l-kalt" stroke-width="3" stroke-dasharray="7 5"/></g><g data-teil="grenze"><circle cx="46" cy="61" r="7" class="f-glut rand"/></g><g data-teil="schulter"><path d="M62 76L116 90" class="l-gruen" stroke-width="6"/></g><g data-teil="hang"><path d="M116 92Q121 150 140 170" class="l-warm" stroke-width="6"/></g><g data-teil="sohle"><path d="M136 166Q150 172 180 172Q210 172 224 166Q208 186 180 186Q152 186 136 166z" class="f-boden rand"/></g><g data-teil="haenge"><path d="M244 96Q254 128 282 116Q314 104 356 92V84L300 76L244 90z" class="f-huegel rand"/></g>`,
+  teile: [
+    { id: 'grenze', name: 'Schliffgrenze', x: 24, y: 84, text: 'So hoch reichte das Eis. Darunter ist der Fels geschliffen, darüber rau.' },
+    { id: 'eis', name: 'Frühere Eisoberfläche', x: 180, y: 40, text: 'Der Höchststand des Gletschers.' },
+    { id: 'schulter', name: 'Trogschulter', x: 76, y: 108, text: 'Flacher Absatz über dem Trog.' },
+    { id: 'hang', name: 'Trogwand', x: 100, y: 146, text: 'Steil, fast senkrecht.' },
+    { id: 'sohle', name: 'Trogsohle', x: 180, y: 206, text: 'Breit und flach, mit Schutt aufgefüllt.' },
+    { id: 'haenge', name: 'Hängetal', x: 300, y: 128, text: 'Seitental. Der kleinere Gletscher schürfte weniger tief, deshalb mündet es **hoch oben**, oft mit Wasserfall.' },
+  ],
+});
+
+Atlas.figur('hochgebirge', {
+  titel: 'Hochgebirge nach der Eiszeit', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL12, S. 61–62 (Strahler & Strahler 2000)',
+  svg: `<rect width="360" height="240" class="f-himmel"/><path d="M0 110L40 74L70 92L120 60L168 14L206 66L236 50L262 76L300 48L360 96V240H0z" class="f-fels rand"/><g data-teil="horn"><path d="M140 41L168 14L190 44L176 56L166 42L154 56z" class="f-weiss rand"/></g><g data-teil="grat"><path d="M190 46L206 66L236 50L262 76L300 48" class="l-warm" stroke-width="5"/></g><g data-teil="kar"><path d="M88 96Q92 134 122 134Q150 132 150 92Q122 106 88 96z" class="f-huegel rand"/><ellipse cx="120" cy="124" rx="16" ry="5" class="f-wasser rand"/></g><g data-teil="haenge"><path d="M252 96Q256 136 280 136Q304 134 308 92Q280 106 252 96z" class="f-huegel rand"/><path d="M280 136V186" class="l-wasser a-fliesst" stroke-width="5"/></g><g data-teil="trog"><path d="M0 164Q40 196 180 196Q320 196 360 164V240H0z" class="f-land rand"/><path d="M0 218Q90 204 180 216T360 212" class="l-wasser" stroke-width="6"/></g>`,
+  teile: [
+    { id: 'horn', name: 'Horn (Karling)', x: 128, y: 22, text: 'Spitzer Gipfel, von mehreren Karen angefressen. Beispiel: Matterhorn.' },
+    { id: 'grat', name: 'Grat', x: 248, y: 34, text: 'Scharfe Schneide zwischen zwei Karen oder Tälern.' },
+    { id: 'kar', name: 'Kar mit Karsee', x: 70, y: 124, text: 'Mulde eines kleinen Gletschers.' },
+    { id: 'haenge', name: 'Hängetal', x: 316, y: 150, text: 'Mündet hoch über dem Haupttal.' },
+    { id: 'trog', name: 'Trogtal', x: 60, y: 224, text: 'Das breite, U-förmige Haupttal.' },
+  ],
+});
+
+const geroell = (pts) => pts.map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="${4 + i % 3}" ry="${3.4 + i % 2}" class="f-fels rand"/>`).join('');
+Atlas.figur('schutt-wege', {
+  titel: 'Wie Schutt durchs Eis reist', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL12, S. 64 (Baumhauer & Winkler 2014)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><path d="M360 220V10L330 44Q270 126 150 158L30 186V220z" class="f-fels rand"/><rect y="186" width="60" height="34" class="f-fels"/><path d="M330 44Q270 126 150 158L48 184Q70 140 130 116Q240 92 316 44z" class="f-weiss rand"/><g data-teil="supra">${geroell([[120, 116], [134, 111], [148, 107], [162, 104], [178, 100], [194, 95], [212, 89], [230, 82], [248, 75]])}</g><g data-teil="en">${geroell([[176, 126], [192, 122], [208, 116], [224, 109], [240, 101]])}</g><g data-teil="sub">${geroell([[84, 172], [98, 169], [112, 165], [126, 162], [140, 159], [156, 154], [172, 149], [188, 143]])}</g><g data-teil="pro">${Skizze.steine(8, 164, 40, 24, 14, [3, 6])}</g>`,
+  teile: [
+    { id: 'supra', name: 'Supraglazial', x: 172, y: 66, text: '**Auf** dem Eis, zum Beispiel von Felswänden gefallen.' },
+    { id: 'en', name: 'Englazial', x: 262, y: 106, text: '**Im** Eis eingeschlossen.' },
+    { id: 'sub', name: 'Subglazial', x: 150, y: 190, text: '**Unter** dem Eis.' },
+    { id: 'pro', name: 'Proglazial', x: 28, y: 140, text: '**Vor** dem Eis abgelagert.' },
+  ],
+});
+
+Atlas.figur('moraenen', {
+  titel: 'Moränen eines Talgletschers', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL12, S. 61 und 66 (Leser 2009)',
+  svg: `<rect width="360" height="250" class="f-land"/><path d="M0 0H96L132 96L128 170L70 200H0zM360 0H264L228 96L232 170L290 200H360zM150 0H210L180 74z" class="f-fels rand"/><path d="M96 0H150L180 74L210 0H264L228 96L230 160Q226 196 180 200Q134 196 130 160L132 96z" class="f-weiss rand"/><g data-teil="seiten"><path d="M100 0L136 96L134 160M260 0L224 96L226 160" class="l-warm" stroke-width="7"/></g><g data-teil="mittel"><path d="M180 74V186" class="l-tinte" stroke-width="7"/></g><g data-teil="end"><path d="M124 176Q134 212 180 214Q226 212 236 176L250 184Q236 232 180 234Q124 232 110 184z" class="f-erde rand"/></g><g data-teil="grund">${Skizze.steine(144, 148, 26, 36, 14, [2, 4])}${Skizze.steine(192, 148, 26, 36, 14, [2, 4])}</g>`,
+  teile: [
+    { id: 'seiten', name: 'Seitenmoräne', x: 86, y: 84, text: 'Am Rand des Gletschers.' },
+    { id: 'mittel', name: 'Mittelmoräne', x: 180, y: 50, text: 'Zwei Gletscher fließen zusammen, ihre Seitenmoränen vereinen sich.' },
+    { id: 'end', name: 'Endmoräne', x: 262, y: 218, text: 'Wall vor der Front. Zeigt, wie weit das Eis reichte.' },
+    { id: 'grund', name: 'Grundmoräne', x: 206, y: 124, text: 'Unter dem Eis abgelagert.' },
+  ],
+});
+
+Atlas.figur('glof', {
+  titel: 'Ein Gletschersee bricht aus', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL12, S. 70–76 (Zhang et al. 2024)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><path d="M0 220V30L40 60L90 120L170 150L230 160L360 186V220z" class="f-fels rand"/>${Skizze.haus(300, 172, 1)}${Skizze.haus(332, 180, 1)}<g data-rolle="b"></g>`,
+  regler: { name: 'Phase', min: 1, max: 4, start: 1, male(svg, w) { w = +w; const eis = (x) => `<path d="M0 30L40 60L90 120L${x} 146Q${x - 10} 122 80 92Q40 40 0 16z" class="f-weiss rand"/>`; const damm = w < 4 ? '<path d="M176 152L200 112L230 160z" class="f-erde rand"/>' : '<path d="M176 152L188 138L204 146L230 160z" class="f-erde rand"/>'; const see = w === 2 || w === 3 ? `<path d="M${w === 3 ? 118 : 122} 126H194L178 151L132 138z" class="f-wasser rand"/>` : w === 4 ? '<path d="M150 146H186L178 151z" class="f-wasser"/>' : ''; svg.querySelector('[data-rolle=b]').innerHTML = see + eis(w === 1 ? 180 : 130) + damm + (w === 3 ? '<path d="M112 84L132 78L136 98L118 102z" class="f-weiss rand a-faellt"/>' + Skizze.pfeil('M124 60V76', 'warm') : '') + (w === 4 ? '<path d="M186 146Q240 150 360 180" class="l-wasser a-fliesst" stroke-width="12"/>' : ''); return ['Der Gletscher reicht bis an seine Endmoräne', 'Er schmilzt zurück, hinter der Moräne staut sich ein See', 'Eis oder Fels stürzt in den See, eine Welle läuft über den Damm', 'Der Damm bricht: Eine Flutwelle schießt talabwärts'][w - 1]; } },
+});
+
+Atlas.figur('os', {
+  titel: 'So entsteht ein Os (Esker)', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL12, S. 83 und 85 (Böse et al. 2018)',
+  svg: '<rect width="360" height="200" class="f-himmel"/><g data-rolle="b"></g><path d="M0 160H360V200H0z" class="f-boden rand"/>',
+  regler: { name: 'Phase', min: 1, max: 3, start: 1, male(svg, w) { w = +w; svg.querySelector('[data-rolle=b]').innerHTML = (w < 3 ? '<path d="M0 40Q180 20 360 40V160H226Q224 104 180 104Q136 104 134 160H0z" class="f-weiss rand"/><path d="M134 160Q136 104 180 104Q224 104 226 160z" class="f-wasser rand"/>' : Skizze.baum(60, 160, 1) + Skizze.baum(310, 160, 1.1)) + (w === 1 ? Skizze.steine(146, 142, 68, 16, 9, [3, 5]) : `<path d="M${w === 2 ? '138 160Q144 122 180 120Q216 122 222 160' : '120 160Q148 122 180 120Q212 122 240 160'}z" class="f-huegel rand"/>` + Skizze.steine(154, 132, 52, 24, 14, [2, 4])); return ['Schmelzwasser fließt in einem Tunnel unter dem Eis', 'Sand und Kies füllen den Tunnel', 'Das Eis ist weg: Ein langer, schmaler Damm bleibt'][w - 1]; } },
+});
+
+Atlas.figur('kames', {
+  titel: 'So entsteht ein Kame', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL12, S. 84–85 (Press & Siever 1996)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="200" class="f-himmel"/><path d="M0 160H360V200H0z" class="f-boden rand"/><g data-rolle="b"></g>`,
+  regler: { name: 'Phase', min: 1, max: 3, start: 1, male(svg, w) { w = +w; svg.querySelector('[data-rolle=b]').innerHTML = (w < 3 ? '<path d="M0 60Q80 40 130 90L146 160H0zM360 60Q280 40 230 90L214 160H360z" class="f-weiss rand"/>' : '') + (w === 1 ? Skizze.pfeil('M96 50L150 96', 'wasser') + Skizze.pfeil('M264 50L210 96', 'wasser') : w === 2 ? '<path d="M134 104H226L214 160H146z" class="f-huegel rand"/><path d="M138 118H222M141 132H219M144 146H216" class="l-tinte" stroke-width="1.4"/>' : '<path d="M104 160Q134 104 160 104H200Q226 104 256 160z" class="f-huegel rand"/><path d="M136 118H224M126 132H234M116 146H244" class="l-tinte" stroke-width="1.4"/>' + Skizze.baum(50, 160, 1)); return ['Zwischen zerfallendem Eis bleibt eine Lücke', 'Schmelzwasser füllt sie mit geschichtetem Sand und Kies', 'Das Eis taut: Ein flacher Hügel bleibt'][w - 1]; } },
+});
+
+Atlas.figur('soll', {
+  titel: 'So entsteht ein Soll (Toteisloch)', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL12, S. 89 (Press & Siever 1996)',
+  svg: '<rect width="360" height="200" class="f-himmel"/><path d="M0 170H360V200H0z" class="f-boden rand"/><g data-rolle="b"></g>',
+  regler: { name: 'Phase', min: 1, max: 3, start: 1, male(svg, w) { w = +w; svg.querySelector('[data-rolle=b]').innerHTML = w === 1 ? '<path d="M130 170Q134 116 180 112Q228 116 232 170z" class="f-weiss rand"/><path d="M0 60Q50 80 64 170H0z" class="f-weiss rand"/>' : w === 2 ? '<path d="M0 104H360V170H0z" class="f-huegel rand"/><path d="M130 170Q134 116 180 112Q228 116 232 170z" class="f-weiss rand"/>' : '<path d="M0 104H112Q136 108 146 142Q180 168 214 142Q224 108 248 104H360V170H0z" class="f-huegel rand"/><path d="M142 132H218Q208 154 180 156Q152 154 142 132z" class="f-wasser rand"/>' + Skizze.baum(50, 104, 1) + Skizze.baum(300, 104, 1.1); return ['Beim Rückzug bleibt ein Eisblock liegen (Toteis)', 'Schmelzwasser schüttet ihn mit Sand zu', 'Das Toteis taut, der Boden sackt ein: Es bleibt ein Loch, oft mit See'][w - 1]; } },
+});
+
+Atlas.figur('drumlin', {
+  titel: 'Ein Drumlin', breite: 360, hoehe: 190, quelle: 'eigene Skizze nach VL12, S. 86–88 (Press & Siever 1996)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="190" class="f-himmel"/><rect y="146" width="360" height="44" class="f-boden"/><path d="M60 146Q70 84 120 78Q210 82 316 146z" class="f-land rand"/><g data-teil="luv"><path d="M60 146Q70 84 120 78" class="l-warm" stroke-width="6"/></g><g data-teil="lee"><path d="M130 78Q214 84 316 146" class="l-kalt" stroke-width="6"/></g><g data-teil="eis">${Skizze.pfeil('M20 40H200', 'tinte')}</g>`,
+  teile: [
+    { id: 'eis', name: 'Fließrichtung des Eises', x: 224, y: 40, text: 'Der Hügel ist in Fließrichtung langgestreckt.' },
+    { id: 'luv', name: 'Luvseite: steil', x: 52, y: 92, text: 'Dem Eis zugewandt.' },
+    { id: 'lee', name: 'Leeseite: sanft', x: 256, y: 86, text: 'Vom Eis abgewandt, läuft flach aus.' },
+  ],
+});
+
+Atlas.figur('glaziale-serie-nord', {
+  titel: 'Glaziale Serie in Norddeutschland', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL12, S. 93 (Zepp 2002)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><path d="M0 150H26Q34 168 52 168Q70 168 78 150L176 118V220H0z" class="f-huegel rand"/><g data-teil="urstrom"><path d="M30 158H74Q66 168 52 168Q38 168 30 158z" class="f-wasser rand"/></g><g data-teil="sander"><path d="M80 149L176 118V134L80 164z" class="f-boden rand"/>${Skizze.steine(96, 132, 76, 14, 10, [1.5, 3])}</g><g data-teil="end"><path d="M164 134Q186 62 206 62Q224 64 236 138V220H164z" class="f-erde rand"/></g><g data-teil="grund"><path d="M234 134Q250 118 268 130Q286 144 304 128Q322 116 360 130V220H234z" class="f-land rand"/></g><path d="M262 128Q276 146 294 134z" class="f-wasser"/>${Skizze.pfeil('M350 50H262', 'kalt')}${Skizze.text(306, 40, 'Eis kam von Norden', 't-klein')}${Skizze.text(20, 212, 'Süd', 't-klein')}${Skizze.text(340, 212, 'Nord', 't-klein')}`,
+  teile: [
+    { id: 'grund', name: 'Grundmoräne', x: 316, y: 162, text: 'Wellige Landschaft mit Seen, lag **unter** dem Eis.' },
+    { id: 'end', name: 'Endmoräne', x: 206, y: 40, text: 'Wall am ehemaligen **Eisrand**.' },
+    { id: 'sander', name: 'Sander', x: 124, y: 104, text: 'Sand und Kies, vom **Schmelzwasser** vor dem Eis abgelagert.' },
+    { id: 'urstrom', name: 'Urstromtal', x: 52, y: 128, text: 'Sammelte das Schmelzwasser und führte es am Eisrand entlang zum Meer.' },
+  ],
+});
+
+Atlas.figur('glaziale-serie-alpen', {
+  titel: 'Glaziale Serie im Alpenvorland', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL12, S. 92 (Zepp 2002)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><path d="M0 156L170 112V220H0z" class="f-huegel rand"/><g data-teil="schotter"><path d="M0 156L170 112V130L0 174z" class="f-boden rand"/>${Skizze.steine(30, 132, 126, 26, 14, [2, 4])}</g><g data-teil="end"><path d="M156 134Q168 74 182 76Q192 80 198 98Q206 70 218 72Q234 80 242 150V220H156z" class="f-erde rand"/></g><g data-teil="becken"><path d="M238 142Q262 190 306 182Q340 170 360 96V220H238z" class="f-land rand"/><path d="M252 162H338Q322 182 300 183Q266 184 252 162z" class="f-wasser rand"/></g><path d="M334 160L360 60V220H320z" class="f-fels rand"/>${Skizze.pfeil('M346 40H258', 'kalt')}${Skizze.text(300, 28, 'Eis kam aus den Alpen', 't-klein')}${Skizze.text(20, 212, 'Nord', 't-klein')}${Skizze.text(344, 212, 'Süd', 't-klein')}`,
+  teile: [
+    { id: 'becken', name: 'Zungenbecken mit Grundmoräne', x: 284, y: 134, text: 'Vom Eis ausgeschürft, heute oft ein See. Auf der kuppigen Grundmoräne liegen Drumlins.' },
+    { id: 'end', name: 'Endmoräne', x: 200, y: 50, text: 'Hier oft als Doppelwall.' },
+    { id: 'schotter', name: 'Schotterfeld', x: 80, y: 108, text: 'Entspricht dem Sander, aber mit **grobem Kies**. Ein Urstromtal fehlt.' },
+  ],
+});
+
+/* Eisvolumen (δ18O) nach VL12, S. 97/98, grob abgelesen: [Tausend Jahre, Wert] */
+const LRK = [[0, 3.2], [10, 3.5], [18, 5], [30, 4.6], [45, 4.4], [62, 4.6], [75, 3.9], [82, 3.8], [88, 4.1], [96, 3.8], [109, 4.1], [118, 3.4], [123, 3.1], [130, 3.6], [136, 4.9], [150, 4.7], [165, 4.5], [186, 4.4], [193, 3.6], [203, 3.7], [215, 3.5], [226, 4.4], [238, 3.45], [246, 4.3], [253, 4.7], [268, 4.5], [285, 3.85], [296, 4.2], [312, 3.7], [329, 3.2], [336, 3.4], [343, 4.85], [356, 4.5], [372, 4.4], [395, 3.5], [405, 3.1], [416, 3.4], [426, 3.9], [433, 5.1], [446, 4.8], [462, 4.6], [476, 4.5], [490, 3.5], [500, 3.8]];
+const lrx = (k) => 20 + k * 0.64, lry = (d) => 30 + (d - 3) * 62;
+Atlas.figur('eiszeitkurve', {
+  titel: 'Eis der letzten 500.000 Jahre', breite: 360, hoehe: 220, quelle: 'eigenes Diagramm nach VL12, S. 98–105 (Lisiecki & Raymo 2005); Werte grob abgelesen',
+  svg: `<rect width="360" height="220" class="f-himmel"/><g data-teil="weichsel"><rect x="${lrx(14)}" y="22" width="${15 * 0.64}" height="148" class="f-tief" opacity=".45"/></g><g data-teil="saale"><rect x="${lrx(130)}" y="22" width="${170 * 0.64}" height="148" class="f-tief" opacity=".3"/></g><g data-teil="eem"><rect x="${lrx(114)}" y="22" width="${15 * 0.64}" height="148" class="f-glut" opacity=".4"/></g><path d="M${LRK.map(([k, d]) => `${lrx(k).toFixed(1)} ${lry(d).toFixed(1)}`).join('L')}" class="l-kalt" stroke-width="2.6"/><path d="M20 22V170H344" class="l-tinte" stroke-width="1.6"/><g data-teil="holozaen"><circle cx="${lrx(2)}" cy="${lry(3.2).toFixed(0)}" r="6" class="f-glut rand"/></g>${[0, 100, 200, 300, 400, 500].map((k) => Skizze.text(lrx(k), 186, k ? k + '.000' : 'heute', 't-klein')).join('')}${Skizze.text(180, 206, 'Jahre vor heute · oben wenig Eis, unten viel Eis', 't-klein')}`,
+  teile: [
+    { id: 'holozaen', name: 'Holozän', x: 46, y: 24, text: 'Die heutige Warmzeit.' },
+    { id: 'weichsel', name: 'Weichsel (Höhepunkt)', x: 46, y: 146, text: 'Letztes Glazialmaximum, MIS 2, vor rund 20.000 Jahren.' },
+    { id: 'eem', name: 'Letzte Warmzeit (MIS 5e)', x: lrx(121), y: 24, text: 'So wenig Eis wie heute.' },
+    { id: 'saale', name: 'Saale', x: lrx(215), y: 146, text: 'Mit 2–3 Vorstößen in Norddeutschland.' },
+  ],
+});
+
+const VD12 = Skizze.karte(360, [5, 47, 16, 55.5]);
+const EISR = { elster: [[5, 53], [7, 52.3], [8, 52.2], [9.3, 52], [10.3, 51.9], [10.9, 51.4], [11, 51], [12, 50.7], [13, 50.85], [14.3, 50.9], [16, 50.7]], saale: [[5, 52], [6.4, 51.4], [7.3, 51.4], [8.7, 51.7], [9.4, 52], [10.5, 51.9], [11.3, 51.6], [11.6, 51.2], [12.3, 51], [13.5, 51.1], [15, 51], [16, 50.9]], weichsel: [[9.3, 55.5], [9.5, 54.8], [9.8, 54.2], [10.3, 53.6], [11.2, 53.3], [12, 52.6], [12.4, 52.2], [13, 52], [14.5, 51.9], [16, 51.9]] };
+const vdStadt = (n, o, a, lage = 'start') => { const [x, y] = VD12.xy(o, a); return `<circle cx="${x}" cy="${y}" r="4" class="f-glut rand"/>` + Skizze.text(x + (lage === 'start' ? 8 : -8), y + 4, n, 't-klein', lage); };
+Atlas.figur('vereisungen', {
+  titel: 'Wie weit das Eis kam', breite: 360, hoehe: VD12.hoehe, quelle: 'eigene Karte nach VL12, S. 102–110 (Ehlers et al. 2011); Eisränder stark vereinfacht. Umrisse: Natural Earth',
+  svg: `<rect width="360" height="${VD12.hoehe}" class="f-wasser"/>${VD12.land}<g data-rolle="b"></g>${vdStadt('Berlin', 13.4, 52.5)}${vdStadt('Hamburg', 10, 53.55, 'end')}${vdStadt('München', 11.58, 48.14)}${vdStadt('Würzburg', 9.93, 49.79)}${vdStadt('Leipzig', 12.37, 51.34, 'end')}`,
+  regler: { name: 'Eiszeit', min: 1, max: 3, start: 1, male(svg, w) { const k = ['elster', 'saale', 'weichsel'][w - 1], l = EISR[k]; const nord = w === '3' || +w === 3 ? [[16, 55.5]] : [[16, 55.5], [5, 55.5]]; svg.querySelector('[data-rolle=b]').innerHTML = `<path d="${VD12.weg([...l, ...nord])}z" class="f-himmel" opacity=".8"/><path d="${VD12.weg(l)}" class="l-kalt" stroke-width="4"/><path d="${VD12.weg([[7, 47], [8.4, 47.7], [9.6, 48], [10.5, 47.8], [11.3, 47.95], [12.3, 48], [13, 47.8], [14.5, 47.6], [16, 47.2], [16, 47]])}z" class="f-himmel rand" opacity=".8"/>`; return ['Elster: die älteste der drei, im Osten am weitesten nach Süden', 'Saale: im Westen am weitesten, bis an den Niederrhein', 'Weichsel: die jüngste, nur der Nordosten'][w - 1]; } },
+});
+
+Atlas.figur('jung-alt', {
+  titel: 'Jung- und Altmoränenlandschaft', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL12, S. 107–108',
+  svg: `<rect width="360" height="200" class="f-himmel"/><g data-teil="alt"><path d="M0 130Q50 112 96 126T180 124V200H0z" class="f-huegel rand"/>${Skizze.baum(40, 122, 0.8)}</g><g data-teil="jung"><path d="M180 124Q196 70 214 76Q230 90 240 126Q256 136 270 112Q284 74 300 80Q318 96 326 124Q340 130 360 104V200H180z" class="f-land rand"/><path d="M234 122H262Q252 136 246 134zM322 122H346Q334 132 328 130z" class="f-wasser rand"/></g>`,
+  teile: [
+    { id: 'alt', name: 'Altmoränenlandschaft', x: 90, y: 160, text: 'Aus **Saale und Elster**. Ihre Formen sind stärker abgetragen und flacher.' },
+    { id: 'jung', name: 'Jungmoränenlandschaft', x: 280, y: 160, text: 'Aus der **Weichsel**-Eiszeit. Frische Formen, viele Hügel und Seen.' },
+  ],
+});
+
+Atlas.figur('eisanteil', {
+  titel: 'Deutschland vor 20.000 Jahren', breite: 360, hoehe: 190, quelle: 'eigenes Diagramm nach VL12, S. 110 (Institut für Länderkunde 2002)',
+  svg: `<rect width="360" height="190" class="f-himmel"/><g data-teil="nord"><rect x="20" y="70" width="${3.2 * 13.3}" height="60" class="f-tief rand"/></g><g data-teil="peri"><rect x="${20 + 3.2 * 13.3}" y="70" width="${3.2 * 83.2}" height="60" class="f-huegel rand"/></g><g data-teil="alpen"><rect x="${20 + 3.2 * 96.5}" y="70" width="${3.2 * 3.5}" height="60" class="f-glut rand"/></g>`,
+  teile: [
+    { id: 'nord', name: 'Inlandeis im Norden: 13,3 %', x: 41, y: 44, text: '47.450 km² lagen unter dem Eis aus Skandinavien.' },
+    { id: 'peri', name: 'Periglazialgebiet: 82,8 %', x: 186, y: 44, text: 'Eisfrei, aber mit Permafrost. Harz, Schwarzwald und Bayerischer Wald trugen kleine Gletscher (zusammen 0,4 %).' },
+    { id: 'alpen', name: 'Alpen und Alpenvorland: 3,5 %', x: 334, y: 44, text: '12.650 km² Eis aus den Alpen.' },
+  ],
+});
+
+Atlas.kapitel({
+  id: 'k12', nr: 12, titel: 'Gletscher', untertitel: 'VL 12', farbe: 'klima',
+  abschnitte: [
+    { id: 'eis', titel: 'Vom Schnee zum Eis', figur: 'schnee-zu-eis',
+      text: `==Gletscher== = Eismasse aus festem Niederschlag, die sich dem Gefälle folgend **bewegt**.
+
+Er entsteht, wo über lange Zeit mehr Schnee fällt, als schmilzt. Schmelzen, Wiedergefrieren und Druck pressen die Luft heraus.`,
+      fragen: [
+        { id: 'k12-01', typ: 'reihe', wichtig: 2, frage: 'Ordne von locker nach dicht.', schritte: ['Neuschnee', 'Altschnee (Harsch)', 'Firn', 'Firneis', 'Gletschereis'], quelle: 'VL12, S. 11–12' },
+        { id: 'k12-02', typ: 'offen', wichtig: 3, frage: 'Definiere **Gletscher** und erkläre, wie Gletschereis entsteht.', antwort: 'Ein Gletscher ist eine Eismasse aus festem Niederschlag, die sich dem Gefälle folgend bewegt. Er entsteht, wo langfristig mehr Schnee fällt als durch Ablation verloren geht. Durch Schmelzen, Wiedergefrieren und Druck wird aus Neuschnee Altschnee, Firn und schließlich dichtes Gletschereis.', kernpunkte: ['Bewegte Eismasse aus Schnee', 'Mehr Niederschlag als Ablation', 'Neuschnee, Altschnee, Firn, Eis', 'Dichte nimmt zu, Luft wird verdrängt'], quelle: 'VL12, S. 10–13' },
+      ] },
+    { id: 'aufbau', titel: 'Nähr- und Zehrgebiet', figur: 'gletscher-aufbau',
+      text: `==Ablation== = Verlust von Eis durch Abschmelzen und Sublimation.`,
+      fragen: [
+        { id: 'k12-03', typ: 'offen', wichtig: 3, frage: 'Skizziere einen Gletscher im Längsschnitt mit **Nährgebiet, Gleichgewichtslinie und Zehrgebiet**.', bildLoesung: 'gletscher-aufbau', antwort: 'Oben liegt das Nährgebiet: Es fällt mehr Schnee, als verloren geht. Unten liegt das Zehrgebiet: Die Ablation überwiegt. Dazwischen verläuft die Gleichgewichtslinie, an der Akkumulation und Ablation gleich groß sind.', kernpunkte: ['Nährgebiet oben: Akkumulation überwiegt', 'Zehrgebiet unten: Ablation überwiegt', 'Gleichgewichtslinie trennt beide'], quelle: 'VL12, S. 11 und 15' },
+      ] },
+    { id: 'haushalt', titel: 'Vorstoß und Rückzug', figur: 'gletscher-haushalt',
+      text: `Auch bei einem Rückzug fließt das Eis **weiter talabwärts**. Es schmilzt nur schneller, als es nachkommt.`,
+      fragen: [
+        { id: 'k12-04', typ: 'paare', wichtig: 2, frage: 'Was macht die Gletscherfront?', paare: [['Akkumulation > Ablation', 'Sie stößt vor'], ['Akkumulation = Ablation', 'Sie bleibt stehen'], ['Akkumulation < Ablation', 'Sie zieht sich zurück']], quelle: 'VL12, S. 15' },
+      ] },
+    { id: 'schneegrenze', titel: 'Die Schneegrenze', figur: 'schneegrenze',
+      text: `Oberhalb der ==klimatischen Schneegrenze== bleibt im langjährigen Mittel Schnee liegen. Sie hängt von **Temperatur und Niederschlag** ab.
+
+Daneben gibt es die temporäre (gerade jetzt) und die orographische (lokale) Schneegrenze.`,
+      fragen: [
+        { id: 'k12-05', typ: 'mc', wichtig: 2, frage: 'Wo liegt die klimatische Schneegrenze am höchsten?', optionen: [{ t: 'in den Subtropen', r: true }, { t: 'am Äquator', warum: 'Dort fällt mehr Niederschlag, die Grenze liegt etwas tiefer.' }, { t: 'in den mittleren Breiten' }, { t: 'an den Polen', warum: 'Dort liegt sie fast auf Meereshöhe.' }], quelle: 'VL12, S. 18' },
+      ] },
+    { id: 'bewegung', titel: 'Wie Eis fließt', figur: 'eisbewegung',
+      text: `- ==Warmbasal== (temperiert): basales Gleiten **und** interne Deformation
+- ==Kaltbasal== (polar): **nur** interne Deformation
+- ==Polybasal==: Mischform, meist subpolar`,
+      fragen: [
+        { id: 'k12-06', typ: 'offen', wichtig: 3, frage: 'Vergleiche die Bewegung **warmbasaler** und **kaltbasaler** Gletscher.', bildLoesung: 'eisbewegung', antwort: 'Warmbasale (temperierte) Gletscher haben Schmelzwasser am Grund. Sie gleiten auf ihrer Sohle und verformen sich zusätzlich im Inneren. Kaltbasale (polare) Gletscher sind am Untergrund festgefroren. Sie bewegen sich nur durch interne Deformation.', kernpunkte: ['Warmbasal: Schmelzwasser am Grund', 'Warmbasal: basales Gleiten und interne Deformation', 'Kaltbasal: am Grund festgefroren', 'Kaltbasal: nur interne Deformation'], quelle: 'VL12, S. 23–24' },
+      ] },
+    { id: 'spalten', titel: 'Gletscherspalten', figur: 'gletscherspalten',
+      text: `Spalten entstehen, wo das Eis **ungleich schnell** fließt oder gedehnt wird.`,
+      fragen: [
+        { id: 'k12-07', typ: 'paare', frage: 'Welche Spalten entstehen wo?', paare: [['Querspalten', 'Das Eis wird schneller'], ['Randspalten', 'Reibung am Talrand'], ['Längsspalten', 'Die Zunge breitet sich aus']], quelle: 'VL12, S. 26' },
+      ] },
+    { id: 'schilde', titel: 'Die großen Eisschilde', figur: 'eisflaechen',
+      text: `In der letzten Eiszeit lagen Eisschilde über Nordamerika und Nordeuropa.`,
+      fragen: [
+        { id: 'k12-08', typ: 'mc', frage: 'Welcher Eisschild der letzten Eiszeit ist heute verschwunden?', optionen: [{ t: 'der Laurentische', r: true }, { t: 'der Antarktische' }, { t: 'der Grönländische' }], quelle: 'VL12, S. 19–20' },
+      ] },
+    { id: 'typen', titel: 'Gletschertypen', figur: 'gletschertypen',
+      text: `Die wichtigste Frage: Bestimmt das **Eis** die Oberfläche oder das **Relief** die Form des Eises?`,
+      fragen: [
+        { id: 'k12-09', typ: 'offen', wichtig: 3, frage: 'Nenne die **morphologischen Gletschertypen** und ihre Einteilung.', bildLoesung: 'gletschertypen', antwort: 'Dem Relief übergeordnet: Eisschilde (Inlandeis) und Eiskappen (Plateaugletscher). Dem Relief untergeordnet: Kargletscher, Talgletscher, Eisstromnetze, Hanggletscher und Piedmontgletscher (Vorlandgletscher).', kernpunkte: ['Übergeordnet: Eisschild, Eiskappe', 'Untergeordnet: Kar- und Talgletscher', 'Eisstromnetz, Hanggletscher', 'Piedmontgletscher'], quelle: 'VL12, S. 30' },
+        { id: 'k12-10', typ: 'offen', frage: 'Was ist ein **Nunatak**?', antwort: 'Ein Berggipfel, der aus einer Gletscheroberfläche herausragt oder in einer früheren Eiszeit herausgeragt hat.', kernpunkte: ['Berggipfel', 'Ragt aus dem Eis heraus'], quelle: 'VL12, S. 49' },
+      ] },
+    { id: 'kar', titel: 'Das Kar', figur: 'kar',
+      text: `==Kar== = halbrunde Felsmulde, von einem kleinen Gletscher ausgeschürft.`,
+      fragen: [
+        { id: 'k12-11', typ: 'offen', wichtig: 2, frage: 'Skizziere ein **Kar** und benenne seine Teile.', bildLoesung: 'kar', antwort: 'Steile Karrückwand, übertiefter Karboden und Karschwelle am Ausgang. Zwischen Eis und Rückwand liegt der Bergschrund. Nach dem Abschmelzen bildet sich oft ein Karsee.', kernpunkte: ['Karrückwand', 'Karboden', 'Karschwelle', 'Karsee nach dem Abschmelzen'], quelle: 'VL12, S. 36–37' },
+      ] },
+    { id: 'erosion', titel: 'Wie Eis abträgt', figur: 'rundhoecker',
+      text: `- ==Detersion==: schleifen
+- ==Detraktion==: herausbrechen
+- ==Exaration==: Lockermaterial an der Stirn ausschürfen und zusammenschieben
+
+Beim Schleifen entsteht feines **Gletschermehl**. Es trübt das Schmelzwasser zur Gletschermilch.`,
+      fragen: [
+        { id: 'k12-12', typ: 'offen', wichtig: 3, frage: 'Erkläre **Detersion, Detraktion und Exaration**.', antwort: 'Detersion: Das Eis schleift mit eingefrorenen Steinen den Fels, Schrammen und Gletscherschliff entstehen. Detraktion: Das Eis bricht zuvor gelockertes Gestein heraus. Exaration: An der Gletscherstirn wird Lockermaterial ausgeschürft und zusammengeschoben.', kernpunkte: ['Detersion: schleifen', 'Detraktion: herausbrechen', 'Exaration: Lockermaterial ausschürfen', 'Spuren: Schliff und Schrammen'], quelle: 'VL12, S. 50–52 und 63' },
+        { id: 'k12-13', typ: 'offen', wichtig: 3, frage: 'Skizziere einen **Rundhöcker** und erkläre seine Form.', bildLoesung: 'rundhoecker', antwort: 'Die Luvseite, gegen die das Eis fließt, ist flach und glatt geschliffen (Detersion). Auf der Leeseite sinkt der Druck, das Eis friert an und bricht Blöcke heraus (Detraktion). Sie ist steil und rau.', kernpunkte: ['Luv: flach und glatt', 'Luv: Detersion', 'Lee: steil und rau', 'Lee: Detraktion'], quelle: 'VL12, S. 51–55 und 63' },
+      ] },
+    { id: 'vtal', titel: 'Vom Kerbtal zum Trogtal', figur: 'trogtal-entstehung',
+      text: `Ein Fluss schneidet nur an der Sohle. Ein Gletscher schürft auf der **ganzen Breite** des Tals.`,
+      fragen: [
+        { id: 'k12-14', typ: 'offen', wichtig: 3, frage: 'Wie wird aus einem Kerbtal ein **Trogtal**?', bildLoesung: 'trogtal-entstehung', antwort: 'Ein Gletscher füllt ein vorhandenes Kerbtal. Er schürft an Sohle und Wänden zugleich und macht das Tal breiter, tiefer und U-förmig. Nach dem Abschmelzen füllen glaziale und jüngere Sedimente die Sohle.', kernpunkte: ['Kerbtal war schon da', 'Eis füllt das Tal', 'Erosion an Sohle und Wänden', 'U-Form, später mit Sediment gefüllt'], quelle: 'VL12, S. 59–62' },
+      ] },
+    { id: 'trog', titel: 'Das Trogtal genau', figur: 'trogtal',
+      text: `Liegt der Trog unter dem Meeresspiegel, heißt er **Fjord**.`,
+      fragen: [
+        { id: 'k12-15', typ: 'offen', wichtig: 2, frage: 'Warum münden **Hängetäler** hoch über dem Haupttal?', antwort: 'Der kleinere Seitengletscher hatte weniger Eis und schürfte weniger tief als der Hauptgletscher. Nach dem Abschmelzen liegt der Boden des Seitentals deshalb höher. Oft stürzt dort ein Wasserfall hinab.', kernpunkte: ['Seitengletscher war kleiner', 'Schürfte weniger tief', 'Talboden liegt höher'], quelle: 'VL12, S. 59 und 62' },
+      ] },
+    { id: 'gebirge', titel: 'Hörner und Grate', figur: 'hochgebirge',
+      text: `Kare fressen sich von mehreren Seiten in einen Berg. Übrig bleiben **Grate** und **Hörner**.`,
+      fragen: [
+        { id: 'k12-16', typ: 'paare', frage: 'Was ist was?', paare: [['Horn', 'spitzer Gipfel zwischen Karen'], ['Grat', 'scharfe Schneide'], ['Kar', 'Mulde eines kleinen Gletschers'], ['Trogtal', 'U-förmiges Haupttal']], quelle: 'VL12, S. 59–62' },
+      ] },
+    { id: 'schutt', titel: 'Schutt im Eis', figur: 'schutt-wege',
+      text: `Die Vorsilbe sagt, **wo** der Schutt liegt.`,
+      fragen: [
+        { id: 'k12-17', typ: 'paare', wichtig: 2, frage: 'Wo liegt der Schutt?', paare: [['supraglazial', 'auf dem Eis'], ['englazial', 'im Eis'], ['subglazial', 'unter dem Eis'], ['proglazial', 'vor dem Eis']], quelle: 'VL12, S. 64' },
+      ] },
+    { id: 'moraenen', titel: 'Moränen', figur: 'moraenen',
+      text: `==Moräne== hat drei Bedeutungen:
+
+- Schutt, den das Eis gerade mitführt
+- Schutt, den es abgelagert hat
+- die **Form**, die daraus entsteht`,
+      fragen: [
+        { id: 'k12-18', typ: 'offen', wichtig: 3, frage: 'Was bedeutet **Moräne**? Nenne die wichtigsten Arten.', bildLoesung: 'moraenen', antwort: 'Moräne bezeichnet den vom Gletscher mitgeführten Schutt, das abgelagerte Material und die daraus entstandene Form. Arten: Grundmoräne unter dem Eis, Seitenmoräne am Rand, Mittelmoräne zwischen zwei Eisströmen und Endmoräne vor der Front.', kernpunkte: ['Mitgeführter und abgelagerter Schutt, auch die Form', 'Grundmoräne', 'Seiten- und Mittelmoräne', 'Endmoräne'], quelle: 'VL12, S. 65–66' },
+      ] },
+    { id: 'glof', titel: 'Gletscherseen brechen aus', figur: 'glof',
+      text: `==GLOF== (Glacial Lake Outburst Flood) = plötzlicher Ausbruch eines Gletschersees. Drei Arten von Seen: **moränengestaut, gletschergestaut, supraglazial**.
+
+Für die nächsten Jahrzehnte erwartet eine Studie zeitweise mehr davon.`,
+      fragen: [
+        { id: 'k12-19', typ: 'offen', wichtig: 2, frage: 'Was ist ein **GLOF** und wie kann er ausgelöst werden?', bildLoesung: 'glof', antwort: 'Ein GLOF ist der plötzliche Ausbruch eines Gletschersees. Auslöser sind Eis- oder Felslawinen in den See, Überlaufen, Durchsickern und Dammbruch, auch durch Starkregen oder Erdbeben. Die Flutwelle zerstört Straßen, Brücken und Siedlungen.', kernpunkte: ['Plötzlicher Ausbruch eines Gletschersees', 'Damm aus Moräne oder Eis', 'Auslöser: Lawine, Überlaufen, Dammbruch', 'Flutwelle talabwärts'], quelle: 'VL12, S. 70–76' },
+      ] },
+    { id: 'os', titel: 'Oser', figur: 'os',
+      text: `==Glazifluvial== = durch das **Schmelzwasser** eines Gletschers geformt.`,
+      fragen: [
+        { id: 'k12-20', typ: 'offen', wichtig: 2, frage: 'Wie entsteht ein **Os**?', bildLoesung: 'os', antwort: 'Schmelzwasser lagert in Rinnen oder Tunneln auf oder unter stagnierendem Eis Sand und Kies ab. Nach dem Abschmelzen bleibt ein langer, schmaler Damm zurück.', kernpunkte: ['Schmelzwasser in Rinnen oder Tunneln', 'Ablagerung von Sand und Kies', 'Nach dem Abschmelzen ein Damm'], quelle: 'VL12, S. 83–85' },
+      ] },
+    { id: 'kames', titel: 'Kames', figur: 'kames',
+      text: `Ein Kame ist ein **Hügel**, ein Os ein langer **Damm**.`,
+      fragen: [
+        { id: 'k12-21', typ: 'wf', frage: 'Kames bestehen aus geschichtetem Sand und Kies.', wahr: true, erklaerung: 'Schmelzwasser lagert das Material zwischen Eisresten schichtweise ab.', quelle: 'VL12, S. 84' },
+      ] },
+    { id: 'soll', titel: 'Sölle', figur: 'soll',
+      text: `==Toteis== = Eis, das keine Verbindung mehr zum Gletscher hat und sich nicht bewegt.`,
+      fragen: [
+        { id: 'k12-22', typ: 'offen', wichtig: 2, frage: 'Wie entsteht ein **Soll** (Toteisloch)?', bildLoesung: 'soll', antwort: 'Beim Rückzug bleibt ein Block Toteis liegen. Schmelzwasser überdeckt ihn mit Sandersedimenten. Taut er später, sackt die Oberfläche ein. Es bleibt ein Loch, oft mit einem See.', kernpunkte: ['Toteisblock bleibt zurück', 'Wird von Sander überdeckt', 'Taut, Oberfläche sackt ein', 'Hohlform, oft mit See'], quelle: 'VL12, S. 89' },
+      ] },
+    { id: 'drumlin', titel: 'Drumlins', figur: 'drumlin',
+      text: `Drumlins sehen aus wie halbe Eier und treten oft in **Schwärmen** auf.
+
+Vorsicht: Beim Rundhöcker ist die Luvseite flach, beim Drumlin **steil**.`,
+      fragen: [
+        { id: 'k12-23', typ: 'offen', wichtig: 2, frage: 'Vergleiche **Drumlin** und **Rundhöcker**.', antwort: 'Ein Drumlin besteht aus Lockermaterial (Geschiebemergel), ist stromlinienförmig, im Luv steil und im Lee sanft. Ein Rundhöcker besteht aus festem Fels, ist im Luv flach geschliffen und im Lee steil abgebrochen.', kernpunkte: ['Drumlin: Lockermaterial', 'Drumlin: Luv steil, Lee sanft', 'Rundhöcker: Fels', 'Rundhöcker: Luv flach, Lee steil'], quelle: 'VL12, S. 52–55 und 86' },
+      ] },
+    { id: 'serienord', titel: 'Glaziale Serie im Norden', figur: 'glaziale-serie-nord',
+      text: `==Glaziale Serie== = typische Abfolge der Formen am Rand einer Vereisung.
+
+Merkhilfe von Nord nach Süd: **G**rundmoräne, **E**ndmoräne, **S**ander, **U**rstromtal.
+
+Aus den Sanderflächen weht der Wind feines Material aus und lagert es als **Löss** ab.`,
+      fragen: [
+        { id: 'k12-24', typ: 'offen', wichtig: 3, frage: 'Skizziere und erkläre die **glaziale Serie Norddeutschlands**.', bildLoesung: 'glaziale-serie-nord', antwort: 'Von Nord nach Süd: Grundmoräne (unter dem Eis abgelagert), Endmoräne (Wall am Eisrand), Sander (Sand und Kies vom Schmelzwasser) und Urstromtal (Abfluss des Schmelzwassers entlang des Eisrands).', kernpunkte: ['Grundmoräne: unter dem Eis', 'Endmoräne: am Eisrand', 'Sander: vom Schmelzwasser', 'Urstromtal: Abfluss des Schmelzwassers'], quelle: 'VL12, S. 91–93' },
+        { id: 'k12-25', typ: 'reihe', wichtig: 2, frage: 'Ordne die glaziale Serie von Nord nach Süd (Norddeutschland).', schritte: ['Grundmoräne', 'Endmoräne', 'Sander', 'Urstromtal'], quelle: 'VL12, S. 93' },
+      ] },
+    { id: 'seriesued', titel: 'Glaziale Serie im Süden', figur: 'glaziale-serie-alpen',
+      text: `Im Alpenvorland kam das Eis von **Süden**.`,
+      fragen: [
+        { id: 'k12-26', typ: 'offen', wichtig: 3, frage: 'Wie unterscheidet sich die glaziale Serie im **Alpenvorland** von der in Norddeutschland?', bildLoesung: 'glaziale-serie-alpen', antwort: 'Im Alpenvorland folgen Zungenbecken mit kuppiger Grundmoräne, Endmoräne und Schotterfeld. Statt sandiger Sander gibt es Schotterfelder, und das Urstromtal fehlt. Das Eis kam aus den Alpen, in Norddeutschland aus Skandinavien.', kernpunkte: ['Zungenbecken und Grundmoräne', 'Endmoräne', 'Schotterfeld statt Sander', 'Kein Urstromtal'], quelle: 'VL12, S. 91–93' },
+      ] },
+    { id: 'kurve', titel: 'Kalt- und Warmzeiten', figur: 'eiszeitkurve',
+      text: `Sauerstoffisotope aus Tiefseesedimenten zeigen, wie viel Eis es gab. Die Abschnitte heißen ==Marine Isotopenstadien (MIS)==: **gerade** Zahl = kalt, **ungerade** = warm.`,
+      fragen: [
+        { id: 'k12-27', typ: 'wf', wichtig: 2, frage: 'MIS 6 war eine Warmzeit.', wahr: false, erklaerung: 'Gerade Nummern stehen für Kaltzeiten, ungerade für Warmzeiten.', quelle: 'VL12, S. 98' },
+        { id: 'k12-28', typ: 'wf', frage: 'Eiszeiten bauen sich langsam auf und enden schnell.', wahr: true, erklaerung: 'In der Kurve wächst das Eis über viele Jahrzehntausende und schmilzt dann in kurzer Zeit.', quelle: 'VL12, S. 97–100' },
+      ] },
+    { id: 'karte', titel: 'Eis in Deutschland', figur: 'vereisungen',
+      text: `Merkhilfe: **E**lster, **S**aale, **W**eichsel – im Alphabet und in der Zeit.`,
+      fragen: [
+        { id: 'k12-29', typ: 'reihe', wichtig: 3, frage: 'Ordne die Eiszeiten Norddeutschlands von alt nach jung.', schritte: ['Elster', 'Saale', 'Weichsel'], quelle: 'VL12, S. 103–107' },
+      ] },
+    { id: 'jungalt', titel: 'Jung und alt', figur: 'jung-alt',
+      text: `Je älter eine Moränenlandschaft, desto länger konnte sie **abgetragen** werden.`,
+      fragen: [
+        { id: 'k12-30', typ: 'offen', wichtig: 2, frage: 'Unterscheide **Jung-** und **Altmoränenlandschaft**.', bildLoesung: 'jung-alt', antwort: 'Die Jungmoränenlandschaft entstand in der Weichsel-Eiszeit. Ihre Formen sind frisch, mit Hügeln und vielen Seen. Die Altmoränenlandschaft stammt aus Saale und Elster. Sie wurde länger abgetragen und ist flacher.', kernpunkte: ['Jung: Weichsel', 'Jung: frische Formen, viele Seen', 'Alt: Saale und Elster', 'Alt: stärker abgetragen, flacher'], quelle: 'VL12, S. 107–108' },
+      ] },
+    { id: 'anteil', titel: 'Wie viel war vereist?', figur: 'eisanteil',
+      text: `Der größte Teil Deutschlands war **nie** unter dem Weichsel-Eis, aber dauerhaft gefroren.`,
+      fragen: [
+        { id: 'k12-31', typ: 'mc', frage: 'Wie viel Prozent Deutschlands waren im letzten Glazialmaximum Periglazialgebiet?', optionen: [{ t: 'rund 83 %', r: true }, { t: 'rund 13 %', warum: 'Das war der Anteil des Inlandeises im Norden.' }, { t: 'rund 50 %' }, { t: 'rund 4 %', warum: 'So viel trugen die Alpen und ihr Vorland.' }], quelle: 'VL12, S. 110' },
+      ] },
+  ],
+});
+//# sourceURL=content/k12-gletscher.js
+</script>
+<script>
+/* Kapitel 13: Äolische Formen und Prozesse (VL13). Seitenangaben = Seite der PDF-Datei. */
+'use strict';
+
+const WW = Skizze.karte(360, [-150, -56, 160, 72]);
+const wwOrt = (o, a, dx = 0, dy = 0) => { const [x, y] = WW.xy(o, a); return { x: Math.round(x + dx), y: Math.round(y + dy) }; };
+const wwP = (id, o, a, rx, ry) => { const [x, y] = WW.xy(o, a); return `<g data-teil="${id}"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" class="f-glut rand"/></g>`; };
+Atlas.figur('trockengebiete', {
+  titel: 'Wüsten der Erde', breite: 360, hoehe: WW.hoehe, quelle: 'eigene Karte nach VL13, S. 7 und 11 (Grotzinger & Jordan 2017); Flächen stark vereinfacht. Umrisse: Natural Earth',
+  svg: `<rect width="360" height="${WW.hoehe}" class="f-wasser"/>${WW.land}${wwP('sahara', 10, 23, 26, 9)}${wwP('arabien', 47, 23, 9, 8)}${wwP('gobi', 104, 42, 13, 6)}${wwP('namib', 15, -23, 3, 7)}${wwP('kalahari', 23, -23, 5, 6)}${wwP('australien', 131, -25, 15, 8)}${wwP('patagonien', -69, -45, 4, 9)}${wwP('nordamerika', -115, 34, 5, 9)}`,
+  teile: [
+    { id: 'sahara', name: 'Sahara', ...wwOrt(4, 23, 0, 28), text: 'Die größte Wüste im subtropischen Hochdruckgürtel. Nur rund 20 % sind Sand.' }, { id: 'arabien', name: 'Arabische Wüste', ...wwOrt(47, 23, 24, 14), text: 'Setzt die Trockenzone der Sahara nach Osten fort.' }, { id: 'gobi', name: 'Gobi', ...wwOrt(104, 42, 0, -24), text: 'Trocken, weil sie weit vom Meer entfernt liegt.' },
+    { id: 'namib', name: 'Namib', ...wwOrt(15, -23, -24), text: 'Trockenes Küstengebiet.' }, { id: 'kalahari', name: 'Kalahari', ...wwOrt(23, -23, 26), text: 'Im Inneren des südlichen Afrikas.' }, { id: 'australien', name: 'Australische Wüsten', ...wwOrt(131, -25, 0, -26), text: 'Zum Beispiel die Simpson-Wüste.' }, { id: 'patagonien', name: 'Patagonien', ...wwOrt(-69, -45, 26), text: 'Im Süden Südamerikas.' }, { id: 'nordamerika', name: 'Great Basin, Mojave, Sonora', ...wwOrt(-115, 34, -26), text: 'Im Westen Nordamerikas.' },
+  ],
+});
+
+const vK = (id, x, y, svg) => `<g data-teil="${id}" transform="translate(${x} ${y})"><rect width="166" height="84" class="f-himmel rand"/>${svg}</g>`;
+Atlas.figur('wind-voraussetzungen', {
+  titel: 'Wann der Wind formen kann', breite: 360, hoehe: 262, quelle: 'eigene Skizze nach VL13, S. 6',
+  svg: `${Skizze.spitzen()}<rect width="360" height="262" class="f-himmel"/>${vK('trocken', 8, 36, `<path d="M0 60H166V84H0z" class="f-huegel"/>${Skizze.sonne(83, 30, 13)}`)}${vK('kahl', 186, 36, `<path d="M0 60H166V84H0z" class="f-huegel"/>${Skizze.baum(136, 60, 0.6)}`)}${vK('wind', 8, 166, `${Skizze.pfeil('M16 24H140', 'tinte')}${Skizze.pfeil('M30 44H154', 'tinte')}${Skizze.pfeil('M16 64H140', 'tinte')}`)}${vK('fein', 186, 166, Skizze.steine(18, 16, 130, 54, 60, [1.5, 3], 'f-huegel'))}`,
+  teile: [
+    { id: 'trocken', name: 'Trockener Boden', x: 90, y: 20, text: 'Wasser hält die Körner zusammen (Kohäsion).' }, { id: 'kahl', name: 'Wenig Pflanzen', x: 268, y: 20, text: 'Pflanzen bremsen den Wind und halten den Boden fest.' },
+    { id: 'wind', name: 'Genug Wind', x: 90, y: 150, text: 'Nennenswerter Transport beginnt bei etwa 4,5 m/s (16 km/h).' }, { id: 'fein', name: 'Feines Material', x: 268, y: 150, text: 'Vor allem Schluff und Sand.' },
+  ],
+});
+
+Atlas.figur('sandfeuchte', {
+  titel: 'Wasser hält Sand zusammen', breite: 360, hoehe: 210, quelle: 'eigene Skizze nach VL13, S. 15 (Grotzinger & Jordan 2017)',
+  svg: '<rect width="360" height="210" class="f-himmel"/><g data-rolle="b"></g>',
+  regler: { name: 'Wasser', min: 1, max: 3, start: 1, male(svg, w) { w = +w; const k = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) k.push([216 + c * 32 + (r % 2) * 14, 44 + r * 30]); const form = w === 1 ? '<path d="M20 170L90 104L160 170z" class="f-huegel rand"/>' : w === 2 ? '<path d="M30 170V96H46V84H62V96H78V72H102V96H118V84H134V96H150V170z" class="f-boden rand"/>' : '<path d="M10 170Q90 138 170 170z" class="f-boden rand"/>'; svg.querySelector('[data-rolle=b]').innerHTML = `<path d="M0 170H180V190H0z" class="f-fels"/>${form}<rect x="200" y="28" width="146" height="124" class="${w === 3 ? 'f-wasser' : 'f-himmel'} rand"/>` + (w === 2 ? k.map(([x, y], i) => (i % 4 < 3 ? `<path d="M${x} ${y}h32" class="l-wasser" stroke-width="8"/>` : '')).join('') : '') + k.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" class="f-huegel rand"/>`).join(''); return ['Trocken: Nur Reibung hält die Körner. Der Wind trägt sie leicht fort', 'Feucht: Wasser zwischen den Körnern klebt sie zusammen. Der Wind schafft es kaum', 'Gesättigt: Alles fließt auseinander. Der Wind trägt nichts fort'][w - 1]; } },
+});
+
+Atlas.figur('windtransport', {
+  titel: 'Schweben, springen, rollen', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL13, S. 20–23 (Blümel 2015, Dikau et al. 2019)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><rect y="186" width="360" height="44" class="f-huegel"/>${Skizze.pfeil('M14 26H92', 'tinte')}${Skizze.text(52, 18, 'Wind', 't-klein')}<g data-teil="suspension"><path d="M30 182Q120 70 340 44" class="l-kalt a-fliesst" stroke-width="4"/>${Skizze.steine(150, 52, 190, 40, 40, [1, 2], 'f-tinte')}</g><g data-teil="saltation">${[70, 130, 190, 250].map((x) => `<path d="M${x} 184Q${x + 22} 116 ${x + 58} 184" class="l-warm a-fliesst" stroke-width="3.4"/>`).join('')}<circle cx="96" cy="150" r="4" class="f-glut rand"/><circle cx="216" cy="150" r="4" class="f-glut rand"/></g><g data-teil="reptation">${[40, 170, 320].map((x) => `<circle cx="${x}" cy="180" r="8" class="f-fels rand"/>`).join('')}${Skizze.pfeil('M178 200H214', 'tinte')}</g>`,
+  teile: [
+    { id: 'suspension', name: 'Suspension', x: 262, y: 34, text: 'Feiner Staub **schwebt**: 20–70 µm nur kurz, unter 20 µm sehr lange und weit.' },
+    { id: 'saltation', name: 'Saltation', x: 158, y: 122, text: 'Sand **springt** in Bögen, höchstens 1–3 m hoch. Der wichtigste Prozess für Dünen.' },
+    { id: 'reptation', name: 'Reptation', x: 296, y: 208, text: 'Grobe Körner (über 500 µm) **rollen und kriechen**, angestoßen von springenden Körnern.' },
+  ],
+});
+
+const wsM = (v) => v < 16 ? 0 : Math.pow((v - 16) / 42, 2.2);
+Atlas.figur('windstaerke', {
+  titel: 'Mehr Wind, viel mehr Sand', breite: 360, hoehe: 220, quelle: 'eigenes Diagramm nach VL13, S. 19 und 30 (Grotzinger & Jordan 2017); Kurve schematisch',
+  svg: `<rect width="360" height="220" class="f-himmel"/><path data-rolle="f" class="f-huegel"/><path d="M${Array.from({ length: 25 }, (_, i) => { const v = 10 + i * 2; return `${(50 + (v - 10) * 5.8).toFixed(1)} ${(180 - wsM(v) * 146).toFixed(1)}`; }).join('L')}" class="l-warm" stroke-width="4"/><path d="M50 24V180H344" class="l-tinte" stroke-width="1.6"/>${[10, 20, 30, 40, 50].map((v) => Skizze.text(50 + (v - 10) * 5.8, 196, v, 't-klein')).join('')}${Skizze.text(196, 212, 'Windgeschwindigkeit in km/h', 't-klein')}${Skizze.text(56, 20, 'Sandmenge', 't-klein', 'start')}<circle data-rolle="p" r="7" class="f-glut rand"/>`,
+  regler: { name: 'Wind (km/h)', min: 10, max: 58, start: 14, male(svg, w) { w = +w; const x = 50 + (w - 10) * 5.8, y = 180 - wsM(w) * 146, p = svg.querySelector('[data-rolle=p]'); p.setAttribute('cx', x); p.setAttribute('cy', y); svg.querySelector('[data-rolle=f]').setAttribute('d', `M50 180L${Array.from({ length: 13 }, (_, i) => { const v = 10 + (w - 10) * i / 12; return `${(50 + (v - 10) * 5.8).toFixed(1)} ${(180 - wsM(v) * 146).toFixed(1)}`; }).join('L')}V180z`); return `${w} km/h: ` + (w < 16 ? 'zu schwach, der Sand bleibt liegen' : w < 25 ? 'die ersten Körner springen' : w < 42 ? 'Sand wird bewegt' : 'sehr viel Sand: Die Menge steigt viel schneller als der Wind'); } },
+});
+
+Atlas.figur('wuestentypen', {
+  titel: 'Drei Wüstentypen', breite: 360, hoehe: 160, quelle: 'eigene Skizze nach VL13, S. 13 und 50',
+  svg: `<rect width="360" height="160" class="f-himmel"/><g data-teil="erg"><path d="M6 140V116Q30 88 54 112L62 118Q88 82 116 114V140z" class="f-huegel rand"/></g><g data-teil="hamada"><path d="M124 140V108H236V140z" class="f-fels rand"/><path d="M130 108L138 92L152 96L156 108zM160 108L166 88L184 86L190 108zM196 108L200 96L218 92L228 108z" class="f-fels rand"/></g><g data-teil="serir"><path d="M244 140V108H354V140z" class="f-boden rand"/>${Skizze.steine(250, 100, 98, 14, 30, [2.5, 4.5])}</g>`,
+  teile: [
+    { id: 'erg', name: 'Erg', x: 60, y: 60, text: '**Sandwüste**: großes Dünenmeer.' }, { id: 'hamada', name: 'Hamada', x: 180, y: 60, text: '**Fels- und Steinwüste** aus kantigem Schutt. Rund 70 % der Sahara.' }, { id: 'serir', name: 'Serir', x: 300, y: 60, text: '**Kieswüste** mit oft gut gerundeten Kiesen.' },
+  ],
+});
+
+const eK = (id, i, svg) => `<g data-teil="${id}" transform="translate(${6 + (i % 3) * 118} ${36 + Math.floor(i / 3) * 120})"><rect width="112" height="84" class="f-himmel rand"/><path d="M0 66H112V84H0z" class="f-huegel"/>${svg}</g>`;
+const eM = (i) => ({ x: 62 + (i % 3) * 118, y: 20 + Math.floor(i / 3) * 120 });
+Atlas.figur('wind-erosionsformen', {
+  titel: 'Was der Wind abträgt', breite: 360, hoehe: 246, quelle: 'eigene Skizze nach VL13, S. 35–51 (Dikau et al. 2019)',
+  svg: `<rect width="360" height="246" class="f-himmel"/>${eK('kanter', 0, '<path d="M26 68L38 44L60 30L88 50L92 68z" class="f-fels rand"/><path d="M60 30L56 68M38 44L56 68" class="l-tinte" stroke-width="2"/>')}${eK('pilz', 1, '<path d="M48 68Q54 50 46 40Q22 38 26 24Q54 8 86 24Q90 38 66 40Q58 50 66 68z" class="f-fels rand"/>')}${eK('yardang', 2, '<path d="M8 68Q14 36 34 34Q74 38 106 68z" class="f-boden rand"/><path d="M14 58Q50 50 90 62M20 48Q46 42 70 50" class="l-tinte" stroke-width="1.4"/>')}
+    ${eK('pflaster', 3, Skizze.steine(6, 60, 100, 12, 34, [3, 5]))}${eK('hamada2', 4, '<path d="M6 68L16 50L30 54L34 68zM40 68L46 42L68 40L74 68zM78 68L84 52L100 48L106 68z" class="f-fels rand"/>')}${eK('wanne', 5, '<path d="M0 60H22Q56 92 90 60H112V84H0z" class="f-huegel rand"/><path d="M0 40H112V60H90Q56 92 22 60H0z" class="f-himmel"/>')}`,
+  teile: [
+    { id: 'kanter', name: 'Windkanter', ...eM(0), text: '**Abrasion**: Ein Einzelstein, vom Sand zu Flächen und Kanten geschliffen.' }, { id: 'pilz', name: 'Pilzfelsen', ...eM(1), text: '**Abrasion**: Unten dünn geschliffen, oben bleibt die Kappe.' }, { id: 'yardang', name: 'Yardang', ...eM(2), text: '**Abrasion**: Stromlinienförmiger Rücken, oft in Sedimenten alter Seen.' },
+    { id: 'pflaster', name: 'Wüstenpflaster', ...eM(3), text: '**Deflation**: Dichte Decke aus Steinen.' }, { id: 'hamada2', name: 'Hamada', ...eM(4), text: '**Deflation**: Steinwüste aus kantigem Felsschutt.' }, { id: 'wanne', name: 'Deflationswanne', ...eM(5), text: '**Deflation**: Vom Wind ausgeblasene Mulde ohne Abfluss.' },
+  ],
+});
+
+Atlas.figur('pilzfelsen', {
+  titel: 'Ein Pilzfelsen entsteht', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL13, S. 36–38',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><rect y="180" width="360" height="40" class="f-huegel"/><g data-rolle="b"></g><path d="M0 116H360" class="l-warm" stroke-width="2" stroke-dasharray="6 5"/>${Skizze.text(354, 108, 'so hoch springt der Sand', 't-klein', 'end')}${[40, 84].map((x) => `<path d="M${x - 34} 178Q${x - 10} 112 ${x + 22} 176" class="l-warm a-fliesst" stroke-width="3"/>`).join('')}${Skizze.pfeil('M10 60H90', 'tinte')}`,
+  regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { const e = w * 0.4; svg.querySelector('[data-rolle=b]').innerHTML = `<path d="M140 44Q190 26 240 44V112H${240 - e * 0.4}Q${240 - e * 1.3} 150 ${240 - e * 0.5} 182H${140 + e * 0.5}Q${140 + e * 1.3} 150 ${140 + e * 0.4} 112H140z" class="f-fels rand"/>`; return w < 10 ? 'Ein Felsblock in der Wüste' : w < 70 ? 'Springender Sand schleift nur den unteren Teil' : 'Der Fuß ist dünn, die Kappe bleibt stehen'; } },
+});
+
+Atlas.figur('wuestenpflaster-eins', {
+  titel: 'Wüstenpflaster: Erklärung 1', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL13, S. 45 (Tarbuck & Lutgens 2009)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="200" class="f-himmel"/><g data-rolle="b"></g>`,
+  regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { const top = 70 + w * 0.6, z = U.rng(131); let s = `<path d="M40 ${top}H320V180H40z" class="f-huegel rand"/>`; for (let i = 0; i < 46; i++) { const x = 50 + z() * 260, y0 = 78 + z() * 96; s += `<ellipse cx="${x.toFixed(1)}" cy="${Math.max(y0, top - 2).toFixed(1)}" rx="7" ry="5" class="f-fels rand"/>`; } svg.querySelector('[data-rolle=b]').innerHTML = s + (w < 90 ? Skizze.pfeil(`M120 ${top - 22}H240`, 'tinte') : ''); return w < 10 ? 'Steine und feines Material sind gemischt' : w < 90 ? 'Der Wind bläst nur das Feine aus, die Steine sinken ab' : 'Die Steine liegen dicht und schützen den Rest'; } },
+});
+
+Atlas.figur('wuestenpflaster-zwei', {
+  titel: 'Wüstenpflaster: Erklärung 2', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL13, S. 47 (Grotzinger & Jordan 2017)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="200" class="f-himmel"/><g data-rolle="b"></g>`,
+  regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { const h = w * 0.55, top = 126 - h, z = U.rng(77); let s = `<path d="M40 130H320V180H40z" class="f-boden rand"/><path d="M40 ${130 - h}H320V130H40z" class="f-huegel rand"/>`; for (let i = 0; i < 34; i++) s += `<ellipse cx="${(48 + i * 8.1).toFixed(1)}" cy="${(top + z() * 7).toFixed(1)}" rx="7" ry="5" class="f-fels rand"/>`; svg.querySelector('[data-rolle=b]').innerHTML = s + (w > 5 && w < 95 ? Skizze.steine(60, 20, 240, 40, 24, [1, 1.8], 'f-tinte') + Skizze.regen(80, 24, 200, 30, 7) : ''); return w < 6 ? 'Steine liegen an der Oberfläche' : w < 95 ? 'Regen spült angewehten Staub zwischen den Steinen nach unten, die Steine steigen' : 'Unter dem Pflaster liegt eine dicke Schicht Feinmaterial'; } },
+});
+
+Atlas.figur('windrippel', {
+  titel: 'Windrippel', breite: 360, hoehe: 190, quelle: 'eigene Skizze nach VL13, S. 56–58 (Nordmeier 2006)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="190" class="f-himmel"/>${Skizze.pfeil('M20 26H130', 'tinte')}<path d="M0 140Q60 118 104 100Q116 132 134 138Q190 118 234 100Q246 132 264 138Q310 124 360 104V190H0z" class="f-huegel rand"/><g data-teil="luv"><path d="M134 138Q190 118 234 100" class="l-warm" stroke-width="6"/></g><g data-teil="lee"><path d="M234 100Q246 132 264 138" class="l-kalt" stroke-width="6"/></g><g data-teil="bahn"><path d="M104 98Q170 46 226 100" class="l-tinte a-fliesst" stroke-width="2.6"/></g><g data-teil="abstand"><path d="M104 164H234M104 156V172M234 156V172" class="l-tinte" stroke-width="2.4"/></g>`,
+  teile: [
+    { id: 'luv', name: 'Luvseite: flach', x: 184, y: 138, text: 'Hier prallen springende Körner auf.' }, { id: 'lee', name: 'Leeseite: steil', x: 274, y: 104, text: 'Liegt im Windschatten.' }, { id: 'bahn', name: 'Flugbahn der Körner', x: 166, y: 46, text: 'Saltation von Rippel zu Rippel.' }, { id: 'abstand', name: 'Abstand der Rippel', x: 84, y: 164, text: 'Hängt von der **Windstärke** ab.' },
+  ],
+});
+
+Atlas.figur('duene-aufbau', {
+  titel: 'Eine Düne im Schnitt', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL13, S. 53 und 62 (Gebhardt et al. 2020)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><rect y="180" width="360" height="40" class="f-fels"/><path d="M20 180Q130 120 226 76L292 180z" class="f-huegel rand"/><g data-teil="schichtung">${[60, 96, 132, 168, 204].map((x, i) => `<path d="M${x} ${164 - i * 19}L${x + 12 + i * 10} 180" class="l-tinte" stroke-width="1.8"/>`).join('')}</g><g data-teil="luv"><path d="M20 180Q130 120 226 76" class="l-warm" stroke-width="5"/></g>${Skizze.pfeil('M40 140Q110 104 186 68', 'tinte')}<g data-teil="lee"><path d="M226 76L292 180" class="l-kalt" stroke-width="5"/></g><g data-teil="wirbel"><path d="M252 76Q306 70 316 108Q314 142 284 134" class="l-tinte a-fliesst" stroke-width="3"/></g>`,
+  teile: [
+    { id: 'luv', name: 'Luvhang: flach (10–15°)', x: 90, y: 96, text: 'Der Wind treibt den Sand hinauf.' }, { id: 'lee', name: 'Leehang: steil (32–34°)', x: 306, y: 166, text: 'Sand rutscht ab, sobald der Hang zu steil wird.' }, { id: 'wirbel', name: 'Leewirbel', x: 332, y: 74, text: 'Hinter dem Kamm wird der Wind langsamer und wirbelt.' }, { id: 'schichtung', name: 'Schrägschichtung', x: 150, y: 200, text: 'Alte Leehänge bleiben im Inneren sichtbar.' },
+  ],
+});
+
+Atlas.figur('duene-wandert', {
+  titel: 'Eine Düne wandert', breite: 360, hoehe: 190, quelle: 'eigene Skizze nach VL13, S. 68 (Grotzinger & Jordan 2017)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="190" class="f-himmel"/><rect y="150" width="360" height="40" class="f-fels"/><path d="M10 150Q80 116 126 80L170 150z" class="l-tinte" stroke-width="2" stroke-dasharray="5 4"/>${Skizze.pfeil('M14 34H110', 'tinte')}<g data-rolle="b"></g>`,
+  regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { const x = w * 1.7; svg.querySelector('[data-rolle=b]').innerHTML = `<path d="M${10 + x} 150Q${80 + x} 116 ${126 + x} 80L${170 + x} 150z" class="f-huegel rand"/>` + (w < 98 ? `<path d="M${60 + x} 118Q${80 + x} 84 ${98 + x} 96Q${114 + x} 56 ${134 + x} 90" class="l-warm a-fliesst" stroke-width="3"/>` : ''); return w < 5 ? 'Der Wind weht von links' : 'Luv: Sand wird abgetragen. Lee: Sand wird abgelagert. Die ganze Düne rückt vor'; } },
+});
+
+const dK = (id, i, svg, winde) => `<g data-teil="${id}" transform="translate(${6 + (i % 3) * 118} ${36 + Math.floor(i / 3) * 128})"><rect width="112" height="92" class="f-boden rand"/>${svg}${winde.map((d) => Skizze.pfeil(d, 'kalt')).join('')}</g>`;
+const dM = (i) => ({ x: 62 + (i % 3) * 118, y: 20 + Math.floor(i / 3) * 128 });
+Atlas.figur('duenen-frei', {
+  titel: 'Freie Dünen von oben', breite: 360, hoehe: 264, quelle: 'eigene Skizze nach VL13, S. 59–77 und 88 (Gebhardt et al. 2020)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="264" class="f-himmel"/>${dK('barchan', 0, '<path d="M84 14Q22 46 84 78Q58 46 84 14z" class="f-huegel rand"/>', ['M6 46H38'])}${dK('quer', 1, '<path d="M34 4Q42 24 34 46Q28 68 36 88H50Q42 68 48 46Q56 24 48 4zM78 4Q86 24 78 46Q72 68 80 88H94Q86 68 92 46Q100 24 92 4z" class="f-huegel rand"/>', ['M4 46H28'])}${dK('akle', 2, '<path d="M34 2Q52 14 36 28Q22 40 40 52Q56 66 40 90H52Q70 66 54 50Q38 40 50 28Q66 14 46 2z" class="f-huegel rand"/>', ['M4 46H26', 'M108 46H78'])}
+    ${dK('laengs', 3, '<path d="M4 26Q56 18 108 26Q56 34 4 26zM4 66Q56 58 108 66Q56 74 4 66z" class="f-huegel rand"/>', ['M12 6L44 18', 'M12 48L44 58'])}${dK('stern', 4, '<path d="M56 46L48 6L62 34L104 22L70 48L96 84L58 58L22 86L42 50L6 30z" class="f-huegel rand"/>', ['M4 8L26 24', 'M108 60L88 54', 'M56 90V72'])}`,
+  teile: [
+    { id: 'barchan', name: 'Barchan', ...dM(0), text: 'Sichel. Die Spitzen zeigen **mit** dem Wind. Braucht wenig bis mäßig Sand, konstanten Wind und festen, kahlen Untergrund.' }, { id: 'quer', name: 'Transversaldüne (Querdüne)', ...dM(1), text: 'Kamm **quer** zum Wind. Braucht viel Sand und konstanten Wind.' }, { id: 'akle', name: 'Aklé', ...dM(2), text: 'Gewellt und quer zum Wind. Die Windrichtung wechselt mit der Jahreszeit.' },
+    { id: 'laengs', name: 'Longitudinaldüne (Längsdüne)', ...dM(3), text: 'Kamm **längs** zum Wind. Meist fegen zwei Windrichtungen den Sand zusammen. Klein: Seif.' }, { id: 'stern', name: 'Sterndüne', ...dM(4), text: 'Mehrere Arme, viele Windrichtungen. Bleibt fast am Ort und wird sehr hoch.' },
+  ],
+});
+
+Atlas.figur('barchan-parabel', {
+  titel: 'Barchan oder Parabeldüne?', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL13, S. 82 (Lexikon der Geographie)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-boden"/>${Skizze.pfeil('M130 24H230', 'kalt')}${Skizze.text(180, 16, 'Wind', 't-klein')}<g data-teil="barchan"><path d="M144 56Q30 124 144 192Q92 124 144 56z" class="f-huegel rand"/></g><g data-teil="parabel"><path d="M206 56Q376 124 206 192Q316 124 206 56z" class="f-huegel rand"/></g><g data-teil="pflanzen">${Skizze.baum(214, 66, 0.9)}${Skizze.baum(214, 200, 0.9)}${Skizze.baum(238, 74, 0.7)}${Skizze.baum(238, 190, 0.7)}</g>`,
+  teile: [
+    { id: 'barchan', name: 'Barchan', x: 60, y: 124, text: 'Die Arme zeigen **mit** dem Wind (nach Lee), denn die dünnen Ränder wandern schneller. Kein Bewuchs.' },
+    { id: 'parabel', name: 'Parabeldüne', x: 322, y: 124, text: 'Die Arme zeigen **gegen** den Wind (nach Luv). Nur die Mitte wandert weiter.' },
+    { id: 'pflanzen', name: 'Pflanzen', x: 262, y: 56, text: 'Halten die niedrigen Seiten der Parabeldüne fest.' },
+  ],
+});
+
+const gK = (id, i, svg) => `<g data-teil="${id}" transform="translate(${8 + (i % 2) * 178} ${36 + Math.floor(i / 2) * 124})"><rect width="166" height="88" class="f-himmel rand"/><path d="M0 72H166V88H0z" class="f-boden"/>${svg}</g>`;
+const gM = (i) => ({ x: 91 + (i % 2) * 178, y: 20 + Math.floor(i / 2) * 124 });
+Atlas.figur('duenen-gebunden', {
+  titel: 'Gebundene Dünen', breite: 360, hoehe: 256, quelle: 'eigene Skizze nach VL13, S. 77–85 (Gebhardt et al. 2020)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="256" class="f-himmel"/>${gK('kupste', 0, `<path d="M36 72Q60 44 92 50Q124 58 142 72z" class="f-huegel rand"/>${Skizze.baum(68, 54, 0.8)}${Skizze.baum(82, 52, 0.7)}`)}${gK('rampe', 1, '<path d="M96 72L122 10L166 4V72z" class="f-fels rand"/><path d="M14 72Q70 62 114 28L104 72z" class="f-huegel rand"/>')}${gK('parabel', 2, `<path d="M20 72Q80 62 112 34L136 72z" class="f-huegel rand"/>${Skizze.baum(30, 72, 0.7)}${Skizze.baum(46, 70, 0.7)}`)}${gK('lee', 3, '<path d="M50 72Q80 40 160 72z" class="f-huegel rand"/><path d="M26 72L34 34L54 28L64 72z" class="f-fels rand"/>')}`,
+  teile: [
+    { id: 'kupste', name: 'Kupste (Nebka)', ...gM(0), text: 'Sand sammelt sich an einer **Pflanze**. Oft an Küsten.' }, { id: 'rampe', name: 'Sandrampe', ...gM(1), text: 'Sand wird an einen **Berghang** geweht.' }, { id: 'parabel', name: 'Parabeldüne', ...gM(2), text: 'Die Seiten sind durch **Vegetation** festgehalten.' }, { id: 'lee', name: 'Leedüne', ...gM(3), text: 'Liegt im **Windschatten** eines Hindernisses, oft mehrere hundert Meter lang.' },
+  ],
+});
+
+Atlas.figur('duenendreieck', {
+  titel: 'Welche Düne entsteht wann?', breite: 360, hoehe: 270, quelle: 'eigene Skizze nach VL13, S. 86 (Zepp 2017); Grenzen vereinfacht',
+  svg: `<rect width="360" height="270" class="f-himmel"/><g data-teil="laengs"><path d="M180 30L130 100Q180 116 222 90z" class="f-glut rand"/></g><g data-teil="barchan"><path d="M130 100L88 158Q112 170 134 178Q158 140 150 106z" class="f-huegel rand"/></g><g data-teil="quer"><path d="M88 158L46 216H112Q128 196 134 178Q112 170 88 158z" class="f-boden rand"/></g><g data-teil="parabel"><path d="M150 106Q158 140 134 178Q128 196 112 216H222Q250 170 248 126L222 90Q190 112 150 106z" class="f-land rand"/></g><g data-teil="keine"><path d="M248 126Q250 170 222 216H314z" class="f-wolke rand"/></g>${Skizze.text(180, 20, 'wenig Sand, starker Wind', 't-klein')}${Skizze.text(8, 236, 'viel Sand,', 't-klein', 'start')}${Skizze.text(8, 250, 'keine Pflanzen', 't-klein', 'start')}${Skizze.text(352, 236, 'schwacher Wind,', 't-klein', 'end')}${Skizze.text(352, 250, 'dichte Pflanzen', 't-klein', 'end')}`,
+  teile: [
+    { id: 'laengs', name: 'Längsdünen', x: 178, y: 76, text: 'Starker Wind, wenig Sand.' }, { id: 'barchan', name: 'Barchane', x: 122, y: 140, text: 'Mäßig Sand, kaum Pflanzen.' }, { id: 'quer', name: 'Transversaldünen', x: 90, y: 194, text: 'Sehr viel Sand, kahler Boden.' }, { id: 'parabel', name: 'Parabeldünen', x: 194, y: 160, text: 'Mäßige Pflanzendecke.' }, { id: 'keine', name: 'Keine Dünen', x: 262, y: 192, text: 'Zu viele Pflanzen oder zu wenig Wind.' },
+  ],
+});
+
+Atlas.figur('duenenhoehe', {
+  titel: 'Warum Dünen nicht ewig wachsen', breite: 360, hoehe: 210, quelle: 'eigene Skizze nach VL13, S. 93 (Press & Siever 1995)',
+  svg: '<rect width="360" height="210" class="f-himmel"/><g data-rolle="b"></g><path d="M0 186H360V210H0z" class="f-fels rand"/>',
+  regler: { name: 'Höhe', min: 10, max: 100, start: 20, male(svg, w) { const h = w * 1.2; let s = `<path d="M50 186Q130 180 190 ${186 - h}Q214 ${186 - h * 0.7} 270 186z" class="f-huegel rand"/>`; for (let i = 0; i < 5; i++) { const y0 = 164 - i * 34, k = Math.min(y0, 176 - h - i * (156 - h) / 5); s += `<path d="M0 ${y0}C90 ${y0} 130 ${k.toFixed(1)} 190 ${k.toFixed(1)}S280 ${y0} 360 ${y0}" class="${w > 80 ? 'l-warm' : 'l-kalt'} a-fliesst" stroke-width="2.6"/>`; } svg.querySelector('[data-rolle=b]').innerHTML = s; return w < 45 ? 'Kleine Düne: Der Wind strömt fast ungestört, Sand lagert sich an' : w <= 80 ? 'Die Stromlinien rücken über dem Kamm zusammen: Der Wind wird schneller' : 'Am Kamm ist der Wind so schnell, dass er allen Sand mitnimmt: Die Düne wächst nicht weiter'; } },
+});
+
+Atlas.figur('aeolische-groessen', {
+  titel: 'Rippel, Düne, Draa', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL13, S. 54 (Dikau et al. 2019); nicht maßstäblich',
+  svg: `<rect width="360" height="200" class="f-himmel"/><g data-teil="rippel"><path d="M8 170Q20 160 28 158L32 166Q44 158 52 156L56 164Q68 156 78 154L84 170z" class="f-huegel rand"/></g><g data-teil="duene"><path d="M96 170Q140 140 164 112L192 170z" class="f-huegel rand"/></g><g data-teil="draa"><path d="M196 170Q236 130 254 96L262 102Q284 60 300 42L356 170z" class="f-huegel rand"/></g><path d="M0 170H360V200H0z" class="f-fels"/>`,
+  teile: [
+    { id: 'rippel', name: 'Windrippel', x: 46, y: 124, text: 'Bis 1 m hoch, Abstand meist unter 5 m.' }, { id: 'duene', name: 'Düne', x: 150, y: 86, text: 'Bis 100 m hoch, Abstand unter 500 m.' }, { id: 'draa', name: 'Draa (Megadüne)', x: 262, y: 44, text: 'Bis 450 m hoch, Abstand 500–7000 m. Oft schon im Pleistozän entstanden.' },
+  ],
+});
+
+Atlas.figur('loess-entstehung', {
+  titel: 'Woher der Löss kommt', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL13, S. 121–122 (BGR 2021)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><path d="M0 220V96Q30 74 62 100L104 158H130Q140 170 150 158L236 150Q252 112 268 146H360V220z" class="f-fels rand"/><g data-teil="loess"><path d="M22 86Q44 82 62 100L104 158H84Q50 118 22 98z" class="f-glut rand"/></g><g data-teil="urstrom"><path d="M126 158H154Q148 170 140 170Q132 170 126 158z" class="f-wasser rand"/></g><g data-teil="sander"><path d="M156 157L236 150V162L156 168z" class="f-huegel rand"/></g><g data-teil="eis"><path d="M266 146Q278 90 360 62V146z" class="f-weiss rand"/></g><g data-teil="wind">${Skizze.pfeil('M330 48Q240 86 200 118', 'kalt')}${Skizze.pfeil('M190 112Q140 90 84 84', 'kalt')}</g>${Skizze.steine(90, 72, 110, 40, 30, [1, 1.8], 'f-tinte')}${Skizze.text(20, 212, 'Süd', 't-klein')}${Skizze.text(340, 212, 'Nord', 't-klein')}`,
+  teile: [
+    { id: 'eis', name: 'Inlandeis', x: 326, y: 112, text: 'Kalte Luft fließt als **Fallwind** vom Eis herab.' }, { id: 'wind', name: 'Wind', x: 236, y: 60, text: 'Bläst das Feine aus dem kahlen Vorland aus.' }, { id: 'sander', name: 'Sander', x: 200, y: 190, text: 'Quelle des Staubs: Schmelzwassersand fast ohne Pflanzen.' }, { id: 'urstrom', name: 'Urstromtal', x: 140, y: 190, text: 'Auch trockene Flussbetten liefern Staub.' }, { id: 'loess', name: 'Lössablagerung', x: 34, y: 58, text: 'Vor den Mittelgebirgen wird der Wind schwächer. Niedrige Pflanzen fangen den Staub.' },
+  ],
+});
+
+Atlas.figur('sand-und-loess', {
+  titel: 'Sand bleibt nah, Löss fliegt weiter', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL13, S. 118 und 124–125',
+  svg: `${Skizze.spitzen()}<rect width="360" height="200" class="f-himmel"/><path d="M0 110H26L44 150H110L128 112L360 96V200H0z" class="f-fels rand"/><g data-teil="fluss"><path d="M44 150H110L114 141H40z" class="f-huegel rand"/><path d="M66 143H88L84 148H70z" class="f-wasser"/></g><g data-teil="sand"><path d="M126 113Q144 84 164 98Q176 86 194 107z" class="f-boden rand"/></g><g data-teil="loess"><path d="M206 106L360 96V80Q280 80 206 96z" class="f-glut rand"/></g>${Skizze.pfeil('M20 40H120', 'tinte')}${Skizze.steine(150, 30, 190, 36, 34, [1, 1.8], 'f-tinte')}`,
+  teile: [
+    { id: 'fluss', name: 'Trockenes Flussbett', x: 76, y: 174, text: 'In der Kaltzeit führten die Flüsse zeitweise wenig Wasser. Der Wind blies Sand und Staub aus.' }, { id: 'sand', name: 'Flugsand', x: 158, y: 64, text: 'Schwer, bleibt **nahe** am Fluss liegen, meist östlich davon. Beispiel: Hubland in Würzburg.' }, { id: 'loess', name: 'Löss', x: 288, y: 118, text: 'Leicht, fliegt **weiter**. Beispiel: Hochflächen um Würzburg.' },
+  ],
+});
+
+Atlas.figur('loessprofil', {
+  titel: 'Löss als Klimaarchiv', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL13, S. 128–135 (Rahimzadeh et al. 2021); schematisch',
+  svg: `<rect width="360" height="250" class="f-himmel"/><g data-teil="heute"><rect x="90" y="14" width="110" height="28" class="f-erde rand"/></g><g data-teil="loess"><rect x="90" y="42" width="110" height="84" class="f-huegel rand"/></g><g data-teil="boden"><rect x="90" y="126" width="110" height="40" class="f-glut rand"/></g><g data-teil="alt"><rect x="90" y="166" width="110" height="70" class="f-huegel rand"/></g>${Skizze.text(80, 32, 'warm', 't-klein', 'end')}${Skizze.text(80, 88, 'kalt', 't-klein', 'end')}${Skizze.text(80, 150, 'warm', 't-klein', 'end')}${Skizze.text(80, 204, 'kalt', 't-klein', 'end')}`,
+  teile: [
+    { id: 'heute', name: 'Heutiger Boden', x: 228, y: 28, text: 'Holozän: Es ist warm, Pflanzen wachsen, ein Boden bildet sich.' }, { id: 'loess', name: 'Jüngerer Löss', x: 228, y: 84, text: 'Letzte Kaltzeit: Viel Staub wird abgelagert, kein richtiger Boden.' }, { id: 'boden', name: 'Alter Boden (Paläoboden)', x: 228, y: 146, text: 'Letzte Warmzeit (Eem): brauner, verlehmter Boden.' }, { id: 'alt', name: 'Älterer Löss', x: 228, y: 202, text: 'Vorletzte Kaltzeit.' },
+  ],
+});
+
+const CLP = (km) => 31 * Math.exp(-km / 330);
+Atlas.figur('loessplateau', {
+  titel: 'Das Lössplateau in China', breite: 360, hoehe: 210, quelle: 'eigenes Diagramm nach VL13, S. 130 (Maher et al. 2016); Kurve vereinfacht',
+  svg: `${Skizze.spitzen()}<rect width="360" height="210" class="f-himmel"/><path d="M40 170L${Array.from({ length: 27 }, (_, i) => `${40 + i * 11.5} ${(170 - CLP(i * 25) * 4.2).toFixed(1)}`).join('L')}V170z" class="f-huegel rand"/><path d="M40 170H346" class="l-tinte" stroke-width="2"/>${Skizze.pfeil('M120 26H240', 'tinte')}${Skizze.text(180, 18, 'Wind', 't-klein')}${Skizze.text(44, 200, 'Nordwest (Wüste)', 't-klein', 'start')}${Skizze.text(346, 200, 'Südost', 't-klein', 'end')}<path data-rolle="l" class="l-warm" stroke-width="4"/><g data-rolle="k"></g>`,
+  regler: { name: 'Abstand (km)', min: 40, max: 640, schritt: 20, start: 60, male(svg, w) { const x = 40 + w * 0.46, m = CLP(+w); svg.querySelector('[data-rolle=l]').setAttribute('d', `M${x} 170V${170 - m * 4.2}`); svg.querySelector('[data-rolle=k]').innerHTML = `<circle cx="${x}" cy="${(150 - m * 4.2).toFixed(1)}" r="${(3 + m * 0.3).toFixed(1)}" class="f-boden rand"/>`; return `${w} km: oberste Lösslage etwa ${Math.round(m)} m dick, das Korn wird mit der Entfernung feiner`; } },
+});
+
+Atlas.kapitel({
+  id: 'k13', nr: 13, titel: 'Wind und Wüste', untertitel: 'VL 13', farbe: 'mensch',
+  abschnitte: [
+    { id: 'wuesten', titel: 'Wo der Wind formt', figur: 'trockengebiete',
+      text: `==Äolisch== = durch den **Wind** bedingt.
+
+Trockengebiete bedecken rund **41 %** der Landfläche. Der Wind formt aber auch an Stränden, in trockenen Flussbetten, vor Gletschern und auf kahlen Äckern.`,
+      fragen: [
+        { id: 'k13-01', typ: 'offen', wichtig: 2, frage: 'Was bedeutet **äolische Morphodynamik** und wo kommt sie vor?', antwort: 'Sie umfasst alle durch Wind bedingten Prozesse: Abtragung, Transport und Ablagerung. Sie wirkt vor allem in ariden und semiariden Gebieten, aber auch an Sandstränden, in trockenen Flussbetten, im Vorland von Gletschern und auf vom Menschen entblößten Flächen.', kernpunkte: ['Alle durch Wind bedingten Prozesse', 'Aride und semiaride Gebiete', 'Auch Strände, Flussbetten, Gletschervorland', 'Auch durch Ackerbau oder Überweidung'], quelle: 'VL13, S. 5' },
+      ] },
+    { id: 'bedingungen', titel: 'Vier Voraussetzungen', figur: 'wind-voraussetzungen',
+      text: `Fehlt eine davon, passiert fast nichts.`,
+      fragen: [
+        { id: 'k13-02', typ: 'offen', wichtig: 3, frage: 'Nenne die vier **Voraussetzungen** für äolische Prozesse.', bildLoesung: 'wind-voraussetzungen', antwort: 'Geringe Bodenfeuchte (wenig Kohäsion), wenig Vegetation, ausreichend Wind und feines Sediment.', kernpunkte: ['Geringe Bodenfeuchte', 'Wenig Vegetation', 'Ausreichend Wind', 'Feines Sediment'], quelle: 'VL13, S. 6' },
+      ] },
+    { id: 'feuchte', titel: 'Sand und Wasser', figur: 'sandfeuchte',
+      text: `Kennst du von der Sandburg: Nur **feuchter** Sand hält.`,
+      fragen: [
+        { id: 'k13-03', typ: 'mc', wichtig: 2, frage: 'Welchen Sand trägt der Wind am leichtesten fort?', optionen: [{ t: 'trockenen', r: true }, { t: 'feuchten', warum: 'Die Oberflächenspannung des Wassers hält die Körner zusammen.' }, { t: 'wassergesättigten' }], quelle: 'VL13, S. 15' },
+      ] },
+    { id: 'transport', titel: 'Drei Arten zu reisen', figur: 'windtransport',
+      text: `Je **gröber** das Korn, desto näher bleibt es am Boden.`,
+      fragen: [
+        { id: 'k13-04', typ: 'offen', wichtig: 3, frage: 'Skizziere und erkläre die drei **Transportarten** des Windes.', bildLoesung: 'windtransport', antwort: 'Suspension: Feiner Staub (unter 70 µm) schwebt in der Luft. Saltation: Sandkörner springen in Bögen und stoßen andere an; Hauptprozess der Dünenbildung. Reptation: Grobe Körner (über 500 µm) rollen oder kriechen, angestoßen durch springende Körner.', kernpunkte: ['Suspension: Staub schwebt', 'Saltation: Sand springt', 'Reptation: grobe Körner rollen', 'Saltation ist wichtig für Dünen'], quelle: 'VL13, S. 20–23' },
+        { id: 'k13-05', typ: 'reihe', frage: 'Ordne nach Korngröße, von fein nach grob.', schritte: ['Suspension', 'Saltation', 'Reptation'], quelle: 'VL13, S. 20' },
+      ] },
+    { id: 'staerke', titel: 'Wie stark muss der Wind sein?', figur: 'windstaerke',
+      text: `Ab etwa **4,5 m/s** (gemessen in 2 m Höhe) wird nennenswert Sand bewegt.`,
+      fragen: [
+        { id: 'k13-06', typ: 'zahl', frage: 'Ab welcher Windgeschwindigkeit (in 2 m Höhe) setzt nennenswerter Sedimenttransport ein?', loesung: 4.5, einheit: 'm/s', toleranz: 0.5, erklaerung: 'Das sind rund 16 km/h.', quelle: 'VL13, S. 30' },
+      ] },
+    { id: 'typen', titel: 'Wüste ist nicht gleich Sand', figur: 'wuestentypen',
+      text: `In der Sahara sind nur rund 20 % Sand.`,
+      fragen: [
+        { id: 'k13-07', typ: 'paare', wichtig: 2, frage: 'Welche Wüste ist welche?', paare: [['Erg', 'Sandwüste'], ['Hamada', 'Fels- und Steinwüste'], ['Serir', 'Kieswüste']], quelle: 'VL13, S. 13' },
+      ] },
+    { id: 'erosion', titel: 'Abrasion und Deflation', figur: 'wind-erosionsformen',
+      text: `- ==Abrasion== (Korrasion, Windschliff): Sandkörner **schleifen** das Gestein.
+- ==Deflation==: Der Wind **bläst** lockeres Feinmaterial aus.`,
+      fragen: [
+        { id: 'k13-08', typ: 'offen', wichtig: 3, frage: 'Unterscheide **Abrasion** und **Deflation** und nenne je zwei Formen.', bildLoesung: 'wind-erosionsformen', antwort: 'Abrasion ist das Abschleifen durch Sandkörner im Wind. Formen: Windkanter, Pilzfelsen, Yardangs. Deflation ist das Ausblasen von lockerem Feinmaterial. Formen: Wüstenpflaster, Hamada, Deflationswanne.', kernpunkte: ['Abrasion: Schleifen durch Sandkörner', 'Windkanter, Pilzfelsen, Yardang', 'Deflation: Ausblasen von Feinmaterial', 'Wüstenpflaster, Hamada, Deflationswanne'], quelle: 'VL13, S. 34–51' },
+      ] },
+    { id: 'pilz', titel: 'Der Pilzfelsen', figur: 'pilzfelsen',
+      text: `Sand springt nur knietief bis mannshoch. Darüber wird kaum geschliffen.`,
+      fragen: [
+        { id: 'k13-09', typ: 'offen', wichtig: 2, frage: 'Warum hat ein **Pilzfelsen** einen dünnen Fuß?', bildLoesung: 'pilzfelsen', antwort: 'Der Windschliff wirkt nur in der Höhe der Saltation. Dort schleifen springende Sandkörner den Fels ab. Darüber fehlt der Sand, die Kappe bleibt erhalten. Oft besteht sie aus dem gleichen Gestein.', kernpunkte: ['Schliff durch springenden Sand', 'Nur in der Höhe der Saltation', 'Kappe bleibt erhalten'], quelle: 'VL13, S. 37' },
+      ] },
+    { id: 'pflaster1', titel: 'Wüstenpflaster: Ausblasung', figur: 'wuestenpflaster-eins',
+      text: `**Problem:** Unter dem Pflaster liegt oft eine Schicht Feinmaterial. Die Ausblasung allein erklärt das nicht.`,
+      fragen: [
+        { id: 'k13-10', typ: 'wf', frage: 'Unter einem Wüstenpflaster findet man häufig feines Material.', wahr: true, erklaerung: 'Deshalb gibt es eine zweite Erklärung: Staub wandert zwischen den Steinen nach unten.', quelle: 'VL13, S. 46–47' },
+      ] },
+    { id: 'pflaster2', titel: 'Wüstenpflaster: Staub von oben', figur: 'wuestenpflaster-zwei',
+      text: `Gasblasen von Bodenorganismen helfen mit, die Steine zu heben.
+
+==Wüstenlack== = dunkler, glänzender Überzug auf Steinen aus Tonmineralen, Mangan- und Eisenoxiden.`,
+      fragen: [
+        { id: 'k13-11', typ: 'offen', wichtig: 3, frage: 'Erkläre die zwei Ansätze zur Entstehung von **Wüstenpflaster**.', antwort: 'Ansatz 1: Die Deflation bläst feines Material aus, die groben Steine bleiben zurück. Ansatz 2: Angewehter Staub wird vom Regen zwischen die Steine gespült und sammelt sich darunter, die Steine steigen auf. Der zweite Ansatz erklärt das Feinmaterial unter dem Pflaster.', kernpunkte: ['Ansatz 1: Feines wird ausgeblasen', 'Grobes bleibt zurück', 'Ansatz 2: Staub wird eingespült', 'Steine steigen, Feinmaterial darunter'], quelle: 'VL13, S. 45–47' },
+      ] },
+    { id: 'rippel', titel: 'Windrippel', figur: 'windrippel',
+      text: `Die **kleinste** Form der Ablagerung, immer quer zum Wind.`,
+      fragen: [
+        { id: 'k13-12', typ: 'wf', frage: 'Bei Windrippeln ist die Luvseite steiler als die Leeseite.', wahr: false, erklaerung: 'Umgekehrt: Die Leeseite ist steiler. Das gilt auch für Dünen.', quelle: 'VL13, S. 56' },
+      ] },
+    { id: 'duene', titel: 'Aufbau einer Düne', figur: 'duene-aufbau',
+      text: `==Düne== = vom Wind aufgehäufter Sandhügel.
+
+==Luv== = dem Wind zugewandt. ==Lee== = vom Wind abgewandt.`,
+      fragen: [
+        { id: 'k13-13', typ: 'offen', wichtig: 3, frage: 'Skizziere eine **Düne** im Querschnitt und erkläre Luv- und Leehang.', bildLoesung: 'duene-aufbau', antwort: 'Der Luvhang ist flach (etwa 10–15°), dort treibt der Wind den Sand durch Saltation hinauf. Hinter dem Kamm lässt der Wind nach, der Sand lagert sich ab und rutscht den steilen Leehang (etwa 32–34°) hinunter. So entsteht die Schrägschichtung.', kernpunkte: ['Luvhang flach: Transport nach oben', 'Leehang steil, 32–34°', 'Sand rutscht am Leehang ab', 'Schrägschichtung'], quelle: 'VL13, S. 53 und 62' },
+      ] },
+    { id: 'wandern', titel: 'Warum Dünen wandern', figur: 'duene-wandert',
+      text: `Es wandert nicht der Hügel als Ganzes, sondern **Korn für Korn**.`,
+      fragen: [
+        { id: 'k13-14', typ: 'offen', wichtig: 2, frage: 'Wie **wandert** eine Düne?', bildLoesung: 'duene-wandert', antwort: 'Der Wind trägt Sand am Luvhang ab, transportiert ihn über den Kamm und lagert ihn am Leehang ab. Dadurch verschiebt sich die ganze Düne langsam in Windrichtung.', kernpunkte: ['Abtragung im Luv', 'Transport über den Kamm', 'Ablagerung im Lee', 'Bewegung in Windrichtung'], quelle: 'VL13, S. 68' },
+      ] },
+    { id: 'frei', titel: 'Freie Dünen', figur: 'duenen-frei',
+      text: `Freie Dünen wandern oder wachsen, ohne dass Pflanzen oder Felsen sie festhalten. Die Form hängt von **Sandmenge und Windrichtung** ab.`,
+      fragen: [
+        { id: 'k13-15', typ: 'paare', wichtig: 3, frage: 'Welche Düne passt?', paare: [['Barchan', 'mäßig Sand, konstanter Wind'], ['Transversaldüne', 'viel Sand, konstanter Wind'], ['Longitudinaldüne', 'zwei Windrichtungen, Kamm längs'], ['Sterndüne', 'viele Windrichtungen']], quelle: 'VL13, S. 59–77' },
+        { id: 'k13-16', typ: 'offen', wichtig: 2, frage: 'Unterscheide **Transversal-** und **Longitudinaldünen**.', antwort: 'Transversaldünen haben einen Kamm quer zur Windrichtung, wandern mit dem Wind und brauchen viel Sand und konstanten Wind. Longitudinaldünen verlaufen in der vorherrschenden Windrichtung. Meist wehen zwei Windrichtungen den Sand zusammen.', kernpunkte: ['Transversal: quer zum Wind', 'Viel Sand, konstanter Wind', 'Longitudinal: längs zum Wind', 'Meist zwei Windrichtungen'], quelle: 'VL13, S. 71–75' },
+      ] },
+    { id: 'vergleich', titel: 'Barchan und Parabeldüne', figur: 'barchan-parabel',
+      text: `Der Trick: Schau, **wohin die Arme zeigen**.`,
+      fragen: [
+        { id: 'k13-17', typ: 'offen', wichtig: 3, frage: 'Skizziere **Barchan** und **Parabeldüne** mit Windrichtung und erkläre den Unterschied.', bildLoesung: 'barchan-parabel', antwort: 'Beim Barchan zeigen die Arme nach Lee, er ist nach Lee geöffnet und entsteht auf kahlem, festem Untergrund. Die Parabeldüne ist nach Luv geöffnet. Pflanzen halten ihre niedrigen Seiten fest, nur die Mitte wandert weiter.', kernpunkte: ['Barchan: nach Lee geöffnet', 'Barchan: kein Bewuchs', 'Parabeldüne: nach Luv geöffnet', 'Pflanzen halten die Seiten fest'], quelle: 'VL13, S. 62 und 82' },
+      ] },
+    { id: 'gebunden', titel: 'Gebundene Dünen', figur: 'duenen-gebunden',
+      text: `==Gebundene Dünen== hängen an einem Hindernis: **Pflanze oder Relief**.`,
+      fragen: [
+        { id: 'k13-18', typ: 'paare', wichtig: 2, frage: 'Woran ist die Düne gebunden?', paare: [['Kupste (Nebka)', 'einzelne Pflanze'], ['Sandrampe', 'Berghang'], ['Leedüne', 'Windschatten eines Hindernisses'], ['Parabeldüne', 'bewachsener Boden']], quelle: 'VL13, S. 77–85' },
+      ] },
+    { id: 'dreieck', titel: 'Sand, Wind, Pflanzen', figur: 'duenendreieck',
+      text: `Drei Größen entscheiden über die Dünenform.`,
+      fragen: [
+        { id: 'k13-19', typ: 'offen', wichtig: 2, frage: 'Welche drei **Faktoren** bestimmen den Dünentyp? Gib zwei Beispiele.', bildLoesung: 'duenendreieck', antwort: 'Sandzufuhr, Windstärke und Vegetationsdecke. Viel Sand ohne Pflanzen ergibt Transversaldünen, wenig Sand bei starkem Wind Längsdünen, eine mäßige Pflanzendecke Parabeldünen. Bei dichter Vegetation entstehen keine Dünen.', kernpunkte: ['Sandzufuhr', 'Windstärke', 'Vegetationsdecke', 'Zwei passende Beispiele'], quelle: 'VL13, S. 86' },
+      ] },
+    { id: 'hoehe', titel: 'Grenzen des Wachstums', figur: 'duenenhoehe',
+      text: `Beispiele: Die Dune du Pilat ist mit rund 100 m die höchste Düne Europas.`,
+      fragen: [
+        { id: 'k13-20', typ: 'offen', frage: 'Warum kann eine Düne nicht unbegrenzt **in die Höhe** wachsen?', bildLoesung: 'duenenhoehe', antwort: 'Je höher die Düne, desto stärker werden die Stromlinien über dem Kamm zusammengedrückt. Der Wind wird schneller und kann mehr Sand tragen. Irgendwann transportiert er den gesamten Sand weiter.', kernpunkte: ['Stromlinien werden zusammengedrückt', 'Windgeschwindigkeit steigt am Kamm', 'Aller Sand wird weitertransportiert'], quelle: 'VL13, S. 93' },
+      ] },
+    { id: 'groesse', titel: 'Klein bis riesig', figur: 'aeolische-groessen',
+      text: `Ein Dünenmeer (Erg) ist größer als 30.000 km².`,
+      fragen: [
+        { id: 'k13-21', typ: 'reihe', frage: 'Ordne von klein nach groß.', schritte: ['Windrippel', 'Düne', 'Draa', 'Erg'], quelle: 'VL13, S. 54' },
+      ] },
+    { id: 'loess', titel: 'Löss: Staub der Eiszeit', figur: 'loess-entstehung',
+      text: `==Löss== = vom Wind abgelagertes Sediment, hauptsächlich **Schluff**. Meist ungeschichtet, porös, kalkhaltig, gelblich.
+
+Er speichert viel Wasser und lässt sich gut bearbeiten: einer der **fruchtbarsten** Böden.`,
+      fragen: [
+        { id: 'k13-22', typ: 'offen', wichtig: 3, frage: 'Definiere **Löss** und erkläre seine Entstehung in Mitteleuropa.', bildLoesung: 'loess-entstehung', antwort: 'Löss ist ein äolisches Sediment, überwiegend aus Schluff, porös, kalkhaltig und meist ungeschichtet. In den Kaltzeiten blies der Wind Staub aus Gletschervorländern, trockenen Flussbetten und Hangschutt aus. Niedrige Vegetation hielt ihn fest.', kernpunkte: ['Äolisches Sediment, vor allem Schluff', 'Porös, kalkhaltig, meist ungeschichtet', 'In Kaltzeiten ausgeblasen', 'Quellen: Gletschervorland, Flussbetten, Hangschutt'], quelle: 'VL13, S. 113 und 121' },
+        { id: 'k13-23', typ: 'mc', frage: 'Welche Korngröße herrscht im Löss vor?', optionen: [{ t: 'Schluff', r: true }, { t: 'Sand' }, { t: 'Kies' }, { t: 'Ton' }], quelle: 'VL13, S. 113' },
+      ] },
+    { id: 'franken', titel: 'Sand und Löss in Franken', figur: 'sand-und-loess',
+      text: `Schwerer Sand bleibt nahe an der Quelle, leichter Staub fliegt weiter. Darum liegen die Sande meist **östlich** der Flüsse.`,
+      fragen: [
+        { id: 'k13-24', typ: 'offen', wichtig: 2, frage: 'Warum liegt **Flugsand** nahe an Flüssen und **Löss** weiter entfernt?', bildLoesung: 'sand-und-loess', antwort: 'In der Kaltzeit blies der Wind Material aus Flussbetten aus. Sand ist schwerer, wandert springend und bleibt nahe am Fluss. Löss ist feiner, wird in Suspension getragen und weiter entfernt abgelagert.', kernpunkte: ['Quelle: trockene Flussbetten', 'Sand: schwer, Saltation, nah', 'Löss: fein, Suspension, weiter weg'], quelle: 'VL13, S. 118 und 124–125' },
+      ] },
+    { id: 'archiv', titel: 'Löss erzählt vom Klima', figur: 'loessprofil',
+      text: `**Löss** = Kaltzeit mit viel Staub. **Boden im Löss** = Warmzeit.`,
+      fragen: [
+        { id: 'k13-25', typ: 'offen', wichtig: 3, frage: 'Warum ist Löss ein **Klimaarchiv**?', bildLoesung: 'loessprofil', antwort: 'In Kaltzeiten wird viel Staub abgelagert und es bildet sich kein Boden. In Warmzeiten gibt es wenig Staub, dafür entstehen Böden. Der Wechsel von Löss und alten Böden zeigt deshalb den Wechsel von Kalt- und Warmzeiten.', kernpunkte: ['Kaltzeit: viel Staub, Löss', 'Warmzeit: Bodenbildung', 'Schichtfolge zeigt Klimawechsel'], quelle: 'VL13, S. 128–132' },
+      ] },
+    { id: 'china', titel: 'Das chinesische Lössplateau', figur: 'loessplateau',
+      text: `Bis zu **350 m** mächtig. Es deckt das ganze Quartär ab (2,58 Mio. Jahre).
+
+In Mitteleuropa wird Löss bis zu 40 m mächtig.`,
+      fragen: [
+        { id: 'k13-26', typ: 'mc', wichtig: 2, frage: 'Woran erkennt man auf dem Lössplateau die Hauptwindrichtung?', optionen: [{ t: 'Der Löss wird nach Südosten dünner und feiner', r: true }, { t: 'Der Löss wird nach Südosten dicker', warum: 'Er wird mit der Entfernung von der Quelle dünner.' }, { t: 'Der Löss ist überall gleich dick' }], quelle: 'VL13, S. 130' },
+      ] },
+  ],
+});
+//# sourceURL=content/k13-wind.js
 </script>
 <script>
 /* Klausur WS 26/27: 45 min, 75 % Geomorphologie (offene Fragen), 25 % Boden (Single Choice).
