@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Gebaut 31.12.2026, 12:39. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
+<!-- Gebaut 31.12.2026, 12:40. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
@@ -190,7 +190,7 @@ summary { display: flex; align-items: center; gap: 12px; min-height: 44px; curso
 <body>
   <noscript>Lerni 2 braucht JavaScript.</noscript>
 <script>const APP = {"name": "Lerni 2", "kurzname": "Lerni 2", "kuerzel": "lerni2", "farbe": "#14607a", "url": "https://additiv3.github.io/lerni2/"};
-const BUILD = {"id": "73bd192-20261231123912", "stamp": "31.12.2026, 12:39", "commit": "73bd192"};</script>
+const BUILD = {"id": "3cc5a1e-20261231124103", "stamp": "31.12.2026, 12:40", "commit": "3cc5a1e"};</script>
 <script>
 /* Hilfsfunktionen: DOM, Datum, Text, Zufall, toleranter Textvergleich.
    Läuft auch in Node (tools/check.js): beim Laden nichts am DOM anfassen. */
@@ -1664,6 +1664,244 @@ const Skizze = {
   },
 };
 //# sourceURL=js/bild/skizze.js
+</script>
+<script>
+/* Bodenteil 1: Einführung und Horizontsymbole (Boden 01, Blatt „Häufige Bodenhorizontsymbole“, Infomaterial Flächenverbrauch).
+   Klausurteil Single Choice: Jede mc-Frage hat genau eine richtige Antwort. */
+'use strict';
+
+Atlas.figur('boden-sphaeren', {
+  titel: 'Wo sich alle Sphären treffen', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach Boden 01, S. 4 (Schröder 1992)',
+  svg: `<g data-teil="atmo"><rect width="360" height="110" class="f-himmel"/></g><g data-teil="litho"><path d="M0 116H190Q240 126 280 180H360V230H0z" class="f-fels"/></g><g data-teil="hydro"><path d="M250 142H360V182H282Q266 160 250 142z" class="f-wasser rand"/></g><g data-teil="pedo"><path d="M0 104H186Q226 110 250 142L262 158Q226 134 186 130H0z" class="f-erde rand"/></g><g data-teil="bio">${Skizze.baum(56, 104, 1.5)}${Skizze.baum(100, 104, 1.1)}${Skizze.baum(150, 104, 1.4)}</g>`,
+  teile: [
+    { id: 'atmo', name: 'Atmosphäre', x: 290, y: 40, text: 'Liefert Luft, Wärme und Niederschlag.' }, { id: 'bio', name: 'Biosphäre', x: 126, y: 56, text: 'Pflanzen, Tiere und Mikroorganismen.' }, { id: 'pedo', name: 'Pedosphäre (Boden)', x: 212, y: 90, text: 'Die **Schnittstelle**: Hier durchdringen sich alle anderen Sphären.' }, { id: 'hydro', name: 'Hydrosphäre', x: 322, y: 158, text: 'Das Wasser.' }, { id: 'litho', name: 'Lithosphäre', x: 110, y: 180, text: 'Das Gestein, aus dem Boden entsteht.' },
+  ],
+});
+
+const boS = (x, b, liste) => liste.map(([y, h, klasse]) => `<rect x="${x}" y="${y}" width="${b}" height="${h}" class="${klasse} rand"/>`).join('');
+const boGras = (x, b, y) => { let d = ''; for (let i = 4; i < b; i += 9) d += `M${x + i} ${y}l-3 -9M${x + i} ${y}l3 -8`; return `<path d="${d}" class="l-gruen" stroke-width="2"/>`; };
+Atlas.figur('boden-entsteht', {
+  titel: 'Aus Fels wird Boden', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach Boden 01, S. 6 und 8; Mächtigkeiten schematisch',
+  svg: '<rect width="360" height="230" class="f-himmel"/><g data-rolle="b"></g>',
+  regler: { name: 'Zeit', min: 1, max: 4, start: 1, male(svg, w) { w = +w; const p = [[], [['Ai', 12, 'f-huegel'], ['Cv', 34, 'f-fels']], [['Ah', 30, 'f-erde'], ['Cv', 46, 'f-fels']], [['Ah', 36, 'f-erde'], ['Bv', 60, 'f-boden'], ['Cv', 34, 'f-fels']]][w - 1]; let y = 60, s = `<rect x="70" y="60" width="180" height="170" class="f-fels rand"/>`; for (const [n, h, k] of p) { s += `<rect x="70" y="${y}" width="180" height="${h}" class="${k} rand"/>` + (n === 'Cv' ? Skizze.steine(76, y + 3, 168, h - 6, 26, [4, 7]) : '') + Skizze.text(262, y + h / 2 + 5, n, 't-klein', 'start'); y += h; } s += Skizze.text(262, Math.min(220, y + 26), w === 1 ? 'Gestein' : 'C', 't-klein', 'start') + (w > 1 ? boGras(70, 180, 60) : '') + (w > 3 ? Skizze.baum(130, 60, 1.4) : ''); svg.querySelector('[data-rolle=b]').innerHTML = s; return ['Blankes Gestein', 'Rohboden: Der Fels verwittert, erste Pflanzen siedeln (Ai über Cv)', 'Humus sammelt sich: Ah über Cv', 'Der Unterboden verwittert, wird braun und lehmig: Ah, Bv, Cv'][w - 1]; } },
+});
+
+Atlas.figur('bodenprofil', {
+  titel: 'Ein Bodenprofil', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach Boden 01, S. 7 (Schröder 1992) und Horizontsymbole, S. 1–2',
+  svg: `<rect width="360" height="240" class="f-himmel"/>${boGras(90, 150, 44)}<g data-teil="a"><rect x="90" y="44" width="150" height="50" class="f-erde rand"/></g><g data-teil="b"><rect x="90" y="94" width="150" height="70" class="f-boden rand"/></g><g data-teil="c"><rect x="90" y="164" width="150" height="70" class="f-fels rand"/>${Skizze.steine(96, 168, 138, 60, 34, [5, 9])}</g>`,
+  teile: [
+    { id: 'a', name: 'A: Oberboden', x: 276, y: 68, text: 'Mineralisch, meist mit viel **Humus**, deshalb dunkel.' }, { id: 'b', name: 'B: Unterboden', x: 276, y: 128, text: 'Mineralisch, **verwittert**, von der Bodenbildung geprägt.' }, { id: 'c', name: 'C: Untergrund', x: 276, y: 198, text: 'Meist das **Ausgangsgestein**, nur teilweise verwittert.' },
+  ],
+});
+
+const bfK = (id, i, svg) => `<g data-teil="${id}" transform="translate(${6 + (i % 3) * 118} ${36 + Math.floor(i / 3) * 120})"><rect width="112" height="84" class="f-himmel rand"/><path d="M0 54H112V84H0z" class="f-erde rand"/>${svg}</g>`;
+const bfM = (i) => ({ x: 62 + (i % 3) * 118, y: 20 + Math.floor(i / 3) * 120 });
+Atlas.figur('bodenfunktionen', {
+  titel: 'Was der Boden leistet', breite: 360, hoehe: 246, quelle: 'eigene Skizze nach Boden 01, S. 11–12 (Bundes-Bodenschutzgesetz)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="246" class="f-himmel"/>${bfK('leben', 0, `${Skizze.baum(30, 54, 1.2)}<path d="M52 68Q62 58 72 68T92 68" class="l-warm" stroke-width="6"/>`)}${bfK('regel', 1, `${Skizze.regen(30, 14, 52, 26, 6)}${Skizze.pfeil('M40 46V80', 'wasser')}${Skizze.pfeil('M72 46V80', 'wasser')}`)}${bfK('traeger', 2, `${Skizze.haus(34, 54, 1.3)}${Skizze.haus(76, 54, 1.3)}`)}${bfK('kultur', 3, '<path d="M38 64H62L58 80H42z" class="f-glut rand"/><path d="M74 66L88 76M88 66L74 76" class="l-tinte" stroke-width="4" style="stroke:var(--f-weiss)"/>')}${bfK('produktion', 4, `<path d="${[16, 32, 48, 64, 80, 96].map((x) => `M${x} 54V24M${x} 32l-6 -8M${x} 32l6 -8M${x} 42l-6 -8M${x} 42l6 -8`).join('')}" class="l-gruen" stroke-width="3"/>`)}`,
+  teile: [
+    { id: 'leben', name: 'Lebensraumfunktion', ...bfM(0), text: 'Lebensgrundlage und Lebensraum für Menschen, Pflanzen und Tiere.' }, { id: 'regel', name: 'Regelungsfunktion', ...bfM(1), text: 'Boden **filtert, puffert** und wandelt Stoffe um.' }, { id: 'traeger', name: 'Trägerfunktion', ...bfM(2), text: 'Fläche für Siedlung und Verkehr, auch Lager für Abfälle.' }, { id: 'kultur', name: 'Kulturfunktion', ...bfM(3), text: 'Grundlage menschlicher Geschichte und Kultur.' }, { id: 'produktion', name: 'Produktionsfunktion', ...bfM(4), text: 'Land- und Forstwirtschaft, Gartenbau, Rohstoffe.' },
+  ],
+});
+
+Atlas.figur('boden-kreislauf', {
+  titel: 'Der Boden im Stoffkreislauf', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach Boden 01, S. 10 (Scheffer/Schachtschabel 1998)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="240" class="f-himmel"/>${Skizze.sonne(40, 34, 14)}<rect y="104" width="360" height="66" class="f-erde rand"/><rect y="170" width="360" height="34" class="f-huegel rand"/><g data-teil="grund"><rect y="204" width="360" height="36" class="f-wasser rand"/></g>${Skizze.baum(180, 104, 2.4)}<g data-teil="gas">${Skizze.pfeil('M104 72H156', 'tinte')}${Skizze.pfeil('M204 72H256', 'tinte')}</g><g data-teil="naehr"><circle cx="156" cy="132" r="8" class="f-glut rand"/><circle cx="180" cy="142" r="8" class="f-land rand"/><circle cx="204" cy="132" r="8" class="f-schnee rand"/>${Skizze.pfeil('M180 130V108', 'warm')}</g><g data-teil="sicker">${Skizze.pfeil('M70 112V198', 'wasser')}${Skizze.pfeil('M92 112V198', 'wasser')}</g><g data-teil="trink">${Skizze.haus(320, 104, 1.4)}${Skizze.pfeil('M300 214V112', 'wasser')}</g>`,
+  teile: [
+    { id: 'gas', name: 'CO₂ hinein, O₂ heraus', x: 284, y: 60, text: 'Pflanzen tauschen Gase mit der Luft aus.' }, { id: 'naehr', name: 'Nährstoffe', x: 236, y: 144, text: 'Der Boden liefert zum Beispiel Stickstoff, Kalium, Phosphor, Magnesium und Kalzium.' }, { id: 'sicker', name: 'Sickerwasser', x: 40, y: 146, text: 'Der Boden filtert es auf dem Weg nach unten.' }, { id: 'grund', name: 'Grundwasser', x: 180, y: 222, text: 'Wird vom Sickerwasser gespeist.' }, { id: 'trink', name: 'Trinkwasser', x: 330, y: 146, text: 'Kommt als gefiltertes Grundwasser zurück zum Menschen.' },
+  ],
+});
+
+Atlas.figur('flaechenverbrauch', {
+  titel: 'Flächenverbrauch in Deutschland', breite: 360, hoehe: 230, quelle: 'eigenes Diagramm nach Infomaterial Flächenverbrauch (Umweltbundesamt 2021: Umweltmonitor 2020); nur die dort beschrifteten Werte',
+  svg: `<rect width="360" height="230" class="f-himmel"/><path d="M40 186H346" class="l-tinte" stroke-width="2"/><path d="M40 ${186 - 36}H346" class="l-gruen" stroke-width="2.4" stroke-dasharray="6 5"/>${[['1993–96', 120], ['2000', 129], ['2018', 56], ['Ziel 2020', 30]].map(([n, v], i) => `<rect x="${58 + i * 74}" y="${186 - v * 1.2}" width="46" height="${v * 1.2}" class="${i === 3 ? 'f-land' : 'f-glut'} rand"/>${Skizze.text(81 + i * 74, 180 - v * 1.2, v, 't-klein')}${Skizze.text(81 + i * 74, 202, n, 't-klein')}`).join('')}${Skizze.text(196, 222, 'Hektar pro Tag (gleitender Durchschnitt)', 't-klein')}`,
+});
+
+Atlas.figur('versiegelung', {
+  titel: 'Verbraucht heißt nicht versiegelt', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach Boden 01, S. 14 und 16; Aufteilung nur Beispiel',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><g data-rolle="b"></g>`,
+  regler: { name: 'Bebauung', min: 0, max: 100, start: 0, male(svg, w) { const n = Math.round(w / 25), b = n * 72; let s = `<rect y="110" width="360" height="110" class="f-erde rand"/>${boGras(0, 360, 110)}`; if (n) s += `<rect y="102" width="${b}" height="14" class="f-dunkel rand"/>`; for (let i = 0; i < 5; i++) { const x = 36 + i * 72; s += i < n ? Skizze.haus(x, 102, 1.5) + `<path d="M${x - 20} 96H${x + 26}" class="l-wasser a-fliesst" stroke-width="3"/>` : Skizze.pfeil(`M${x} 78V160`, 'wasser'); } svg.querySelector('[data-rolle=b]').innerHTML = s; return w < 13 ? 'Acker: Regen versickert, der Boden erfüllt alle Funktionen' : w < 88 ? 'Siedlungsfläche: Nur unter Straßen und Häusern ist der Boden versiegelt' : 'Stark versiegelt: Regen läuft ab, die Bodenfunktionen gehen verloren'; } },
+});
+
+Atlas.figur('bodendegradation', {
+  titel: 'Wie Böden Schaden nehmen', breite: 360, hoehe: 262, quelle: 'eigene Skizze nach Boden 01, S. 16',
+  svg: `${Skizze.spitzen()}<rect width="360" height="262" class="f-himmel"/>${[['versiegelt', 8, 36, `<path d="M0 54H166V84H0z" class="f-erde rand"/><rect y="46" width="166" height="10" class="f-dunkel"/>${Skizze.haus(56, 46, 1.3)}${Skizze.haus(108, 46, 1.3)}`], ['stoffe', 186, 36, `<path d="M0 54H166V84H0z" class="f-erde rand"/><path d="M34 54V22H48V54z" class="f-dunkel rand"/>${Skizze.wolke(74, 18, 0.5, 'f-wolke')}${Skizze.steine(66, 34, 84, 44, 24, [1.6, 2.6], 'f-glut')}`], ['erosion', 8, 166, `<path d="M0 22Q80 40 166 72V84H0z" class="f-erde rand"/>${Skizze.pfeil('M30 20Q90 34 142 56', 'wasser')}${Skizze.steine(120, 54, 40, 14, 12, [2, 3.4], 'f-boden')}`], ['dicht', 186, 166, `<path d="M0 54H166V84H0z" class="f-erde rand"/><path d="M0 72H166V80H0z" class="f-dunkel"/><circle cx="60" cy="40" r="14" class="f-dunkel rand"/><circle cx="104" cy="44" r="10" class="f-dunkel rand"/><path d="M50 30V14H84V30H112V38H74z" class="f-glut rand"/>`]].map(([id, x, y, s]) => `<g data-teil="${id}" transform="translate(${x} ${y})"><rect width="166" height="84" class="f-himmel rand"/>${s}</g>`).join('')}`,
+  teile: [
+    { id: 'versiegelt', name: 'Versiegelung', x: 91, y: 20, text: 'Boden verschwindet unter Asphalt und Gebäuden.' }, { id: 'stoffe', name: 'Stoffliche Belastung', x: 269, y: 20, text: 'Schadstoffe reichern sich an, zum Beispiel Schwermetalle.' }, { id: 'erosion', name: 'Bodenerosion', x: 91, y: 150, text: 'Wasser oder Wind tragen Bodenmaterial ab.' }, { id: 'dicht', name: 'Verdichtung', x: 269, y: 150, text: 'Weitere Veränderungen: Versauerung, Versalzung, Abbau von Humus und Nährstoffen.' },
+  ],
+});
+
+Atlas.figur('auflagehorizonte', {
+  titel: 'Auf dem Waldboden', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach Horizontsymbole, S. 1',
+  svg: `<rect width="360" height="240" class="f-himmel"/>${Skizze.baum(110, 40, 1.6)}${Skizze.baum(200, 40, 1.3)}<g data-teil="l"><rect x="70" y="40" width="180" height="34" class="f-huegel rand"/><path d="M82 60l12 -8l10 8zM120 58l14 -8l8 10zM160 62l12 -10l10 8zM204 58l14 -6l8 10z" class="f-glut rand"/></g><g data-teil="of"><rect x="70" y="74" width="180" height="40" class="f-boden rand"/><path d="M88 92l8 -4M124 100l8 -4M168 90l8 -4M210 100l8 -4" class="l-tinte" stroke-width="3"/></g><g data-teil="oh"><rect x="70" y="114" width="180" height="42" class="f-dunkel rand"/></g><g data-teil="ah"><rect x="70" y="156" width="180" height="76" class="f-erde rand"/></g>`,
+  teile: [
+    { id: 'l', name: 'L: Streu', x: 288, y: 48, text: 'Pflanzenreste, **nicht oder kaum** zersetzt.' }, { id: 'of', name: 'Of: teilweise zersetzt', x: 288, y: 94, text: 'Fermentiert (f): noch wenig Huminstoffe.' }, { id: 'oh', name: 'Oh: weitgehend zersetzt', x: 288, y: 138, text: 'Humifiziert (h): überwiegend Huminstoffe.' }, { id: 'ah', name: 'Ah: humoser Oberboden', x: 288, y: 196, text: 'Hier beginnt der **mineralische** Boden: weniger als 30 % organische Substanz.' },
+  ],
+});
+
+const boK = (id, i, n, b, svg) => `<g data-teil="${id}"><g transform="translate(${8 + i * (344 / n)} 40)">${svg(344 / n - 10)}</g></g>`;
+const boT = (i, n) => ({ x: Math.round(8 + i * (344 / n) + (344 / n - 10) / 2), y: 22 });
+Atlas.figur('oberboden', {
+  titel: 'Fünf Gesichter des Oberbodens', breite: 360, hoehe: 170, quelle: 'eigene Skizze nach Horizontsymbole, S. 1',
+  svg: `${Skizze.spitzen()}<rect width="360" height="170" class="f-himmel"/>${boK('ai', 0, 5, 0, (b) => `<rect width="${b}" height="120" class="f-fels rand"/><rect width="${b}" height="22" class="f-huegel rand"/>`)}${boK('ah', 1, 5, 0, (b) => `<rect width="${b}" height="120" class="f-boden rand"/><rect width="${b}" height="60" class="f-erde rand"/>`)}${boK('ap', 2, 5, 0, (b) => `<rect width="${b}" height="120" class="f-boden rand"/><path d="M0 0H${b}V64H0z" class="f-erde rand"/><path d="M4 56Q16 20 26 56M28 56Q40 20 50 56" class="l-tinte" stroke-width="2.4"/>`)}${boK('al', 3, 5, 0, (b) => `<rect width="${b}" height="120" class="f-boden rand"/><rect width="${b}" height="64" class="f-huegel rand"/>${Skizze.pfeil('M18 30V92', 'warm')}${Skizze.pfeil('M40 30V92', 'warm')}`)}${boK('ae', 4, 5, 0, (b) => `<rect width="${b}" height="120" class="f-glut rand"/><rect width="${b}" height="64" class="f-wolke rand"/>${Skizze.pfeil('M18 30V92', 'tinte')}${Skizze.pfeil('M40 30V92', 'tinte')}`)}`,
+  teile: [
+    { id: 'ai', name: 'Ai: initial', ...boT(0, 5), text: 'Anfang der Bodenbildung: belebt, aber noch **kein sichtbarer Humus**.' }, { id: 'ah', name: 'Ah: humos', ...boT(1, 5), text: 'Humoser Oberboden.' }, { id: 'ap', name: 'Ap: gepflügt', ...boT(2, 5), text: 'Mischhorizont durch regelmäßiges **Pflügen**.' }, { id: 'al', name: 'Al: tonverarmt', ...boT(3, 5), text: '**Ton** wurde ausgewaschen (lessiviert). Darunter liegt meist ein Bt.' }, { id: 'ae', name: 'Ae: ausgebleicht', ...boT(4, 5), text: '**Humusstoffe, Eisen und Aluminium** wurden ausgewaschen, sauer gebleicht.' },
+  ],
+});
+
+Atlas.figur('unterboden', {
+  titel: 'Vier Unterböden', breite: 360, hoehe: 170, quelle: 'eigene Skizze nach Horizontsymbole, S. 1–2',
+  svg: `<rect width="360" height="170" class="f-himmel"/>${boK('bv', 0, 4, 0, (b) => `<rect width="${b}" height="34" class="f-erde rand"/><rect y="34" width="${b}" height="86" class="f-boden rand"/>`)}${boK('bt', 1, 4, 0, (b) => `<rect width="${b}" height="34" class="f-huegel rand"/><rect y="34" width="${b}" height="86" class="f-boden rand"/><path d="M12 46Q22 60 14 78T18 112M40 46Q50 64 42 82T48 112M62 50Q68 70 62 90" class="l-warm" stroke-width="4"/>`)}${boK('bs', 2, 4, 0, (b) => `<rect width="${b}" height="34" class="f-wolke rand"/><rect y="34" width="${b}" height="86" class="f-glut rand"/>`)}${boK('bh', 3, 4, 0, (b) => `<rect width="${b}" height="34" class="f-wolke rand"/><rect y="34" width="${b}" height="86" class="f-dunkel rand"/>`)}`,
+  teile: [
+    { id: 'bv', name: 'Bv: verwittert', ...boT(0, 4), text: 'Durch Verwitterung **verbraunt und verlehmt**.' }, { id: 'bt', name: 'Bt: tonangereichert', ...boT(1, 4), text: '**Ton** wurde eingewaschen. Er überzieht die Hohlräume wie eine Tapete.' }, { id: 'bs', name: 'Bs: Eisen und Aluminium', ...boT(2, 4), text: 'Eingewaschene **Sesquioxide** (Fe, Al) färben ihn rötlich.' }, { id: 'bh', name: 'Bh: Humusstoffe', ...boT(3, 4), text: 'Eingewaschene **Humusstoffe**, mehr organische Substanz als im Ae darüber.' },
+  ],
+});
+
+Atlas.figur('bodenverlagerung', {
+  titel: 'Oben ausgewaschen, unten angereichert', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach Horizontsymbole, S. 1–2',
+  svg: '<rect width="360" height="230" class="f-himmel"/><g data-rolle="b"></g>',
+  regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { const z = U.rng(21); let s = ''; for (const [x, k, kopf] of [[30, 'f-glut', 'Ton'], [200, 'f-tinte', 'Eisen, Humus']]) { s += `<rect x="${x}" y="40" width="130" height="70" class="f-huegel rand"/><rect x="${x}" y="110" width="130" height="80" class="f-boden rand"/>` + Skizze.text(x + 65, 28, kopf, 't-klein'); for (let i = 0; i < 46; i++) { const a = x + 8 + z() * 114, y0 = 46 + z() * 58, y1 = 116 + z() * 44; const f = Math.max(0, Math.min(1, w / 60 - z() * 0.65)); s += `<circle cx="${a.toFixed(1)}" cy="${(y0 + (y1 - y0) * f).toFixed(1)}" r="3.4" class="${k}"/>`; } } s += Skizze.text(95, 212, w > 70 ? 'Al über Bt' : '', 't-klein') + Skizze.text(265, 212, w > 70 ? 'Ae über Bh oder Bs' : '', 't-klein'); svg.querySelector('[data-rolle=b]').innerHTML = s; return w < 10 ? 'Alle Stoffe sind noch gleichmäßig verteilt' : w <= 70 ? 'Sickerwasser nimmt Stoffe mit nach unten' : 'Oben verarmt, unten angereichert: Zwei Horizonte sind entstanden'; } },
+});
+
+Atlas.figur('wasserhorizonte', {
+  titel: 'Wenn Wasser den Boden prägt', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach Horizontsymbole, S. 2',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><rect x="20" y="40" width="140" height="50" class="f-erde rand"/><rect x="200" y="40" width="140" height="50" class="f-erde rand"/><g data-teil="g"><rect x="20" y="90" width="140" height="120" class="f-wasser rand"/>${Skizze.pfeil('M60 200V108', 'tinte')}${Skizze.pfeil('M120 200V108', 'tinte')}</g><g data-teil="s"><rect x="200" y="90" width="140" height="70" class="f-wolke rand"/>${Skizze.pfeil('M240 50V146', 'wasser')}${Skizze.pfeil('M300 50V146', 'wasser')}</g><g data-teil="stau"><rect x="200" y="160" width="140" height="50" class="f-dunkel rand"/></g>`,
+  teile: [
+    { id: 'g', name: 'G: Grundwasser', x: 90, y: 150, text: 'Das Wasser kommt von **unten**.' }, { id: 's', name: 'S: Stauwasser', x: 270, y: 124, text: 'Das Wasser kommt von **oben** und staut sich. Zeitweilig oder ständig luftarm.' }, { id: 'stau', name: 'Dichte Schicht (d)', x: 270, y: 186, text: 'Staut das Wasser.' },
+  ],
+});
+
+Atlas.figur('sonderhorizonte', {
+  titel: 'Horizonte mit besonderer Geschichte', breite: 360, hoehe: 170, quelle: 'eigene Skizze nach Horizontsymbole, S. 2',
+  svg: `${Skizze.spitzen()}<rect width="360" height="170" class="f-himmel"/>${boK('m', 0, 5, 0, (b) => `<path d="M0 20L${b} 70V120H0z" class="f-boden rand"/><path d="M${b * 0.35} 37L${b} 40V72L${b * 0.35} 40z" class="f-erde rand"/>${Skizze.pfeil(`M6 10L${b - 8} 34`, 'tinte')}`)}${boK('e', 1, 5, 0, (b) => `<rect width="${b}" height="120" class="f-huegel rand"/><rect width="${b}" height="84" class="f-erde rand"/><path d="M10 30h10v8h-10zM34 56h9v7h-9z" class="f-glut rand"/>`)}${boK('h', 2, 5, 0, (b) => `<rect width="${b}" height="120" class="f-dunkel rand"/><path d="M8 20h18M30 44h20M10 70h20M34 96h16" class="l-warm" stroke-width="3"/>`)}${boK('r', 3, 5, 0, (b) => `<rect width="${b}" height="120" class="f-boden rand"/><path d="M0 10L${b} 40V60L0 30zM0 60L${b} 90V110L0 80z" class="f-erde rand"/>`)}${boK('y', 4, 5, 0, (b) => `<rect width="${b}" height="120" class="f-boden rand"/><rect width="${b}" height="74" class="f-wolke rand"/>${Skizze.steine(6, 10, b - 12, 56, 12, [4, 7], 'f-glut')}`)}`,
+  teile: [
+    { id: 'm', name: 'M: umgelagert', ...boT(0, 5), text: 'Bodenmaterial, das am Hang **abgeschwemmt** und unten abgelagert wurde (Kolluvium).' }, { id: 'e', name: 'E: Plaggen (Esch)', ...boT(1, 5), text: 'Aufgetragenes **Plaggenmaterial**, tief humos, mit Kulturresten.' }, { id: 'h', name: 'H: Torf', ...boT(2, 5), text: 'Organisch, aus Pflanzenresten, die **Torf** bilden.' }, { id: 'r', name: 'R: Mischhorizont', ...boT(3, 5), text: 'Vom Menschen durchmischt.' }, { id: 'y', name: 'Y: Aufschüttung', ...boT(4, 5), text: 'Aus künstlichen Aufschüttungen oder Aufspülungen.' },
+  ],
+});
+
+Atlas.figur('gestein-boden', {
+  titel: 'Das Gestein entscheidet mit', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach Boden 01, S. 17; Tiefen nach den Maßstäben der Fotos',
+  svg: `<rect width="360" height="230" class="f-himmel"/><g data-teil="ton"><rect x="30" y="40" width="120" height="56" class="f-erde rand"/><rect x="30" y="96" width="120" height="62" class="f-boden rand"/><rect x="30" y="158" width="120" height="50" class="f-fels rand"/></g><g data-teil="gips"><rect x="210" y="40" width="120" height="22" class="f-erde rand"/><rect x="210" y="62" width="120" height="146" class="f-wolke rand"/><path d="M214 80H326M214 98H326M214 116H326M214 134H326M214 152H326M214 170H326M214 188H326" class="l-fein" stroke-width="2"/></g>${Skizze.text(40, 72, 'A', 't-klein')}${Skizze.text(40, 132, 'B', 't-klein')}${Skizze.text(40, 188, 'C', 't-klein')}${Skizze.text(222, 56, 'A', 't-klein')}${Skizze.text(90, 224, 'gut 1 m', 't-klein')}${Skizze.text(270, 224, 'rund 20 cm', 't-klein')}`,
+  teile: [
+    { id: 'ton', name: 'Boden auf Tonstein', x: 90, y: 20, text: 'Tiefgründig, mit A-, B- und C-Horizont.' }, { id: 'gips', name: 'Boden auf Gips', x: 270, y: 20, text: 'Flachgründig: Der A-Horizont liegt direkt auf dem Gestein, ein **B fehlt**.' },
+  ],
+});
+
+Atlas.kapitel({
+  id: 'b01', nr: 21, titel: 'Boden: Einführung', untertitel: 'Bodenteil 1', farbe: 'boden', gebiet: 'boden',
+  abschnitte: [
+    { id: 'schnittstelle', titel: 'Boden als Schnittstelle', figur: 'boden-sphaeren',
+      text: `==Pedosphäre== = die Bodenhülle der Erde. Hier treffen Gestein, Wasser, Luft und Leben zusammen.
+
+- ==Bodenkunde== untersucht Eigenschaften, Entwicklung, Verbreitung und Nutzung der Böden.
+- ==Bodengeographie== fragt nach ihrer **räumlichen** Verteilung und den Ursachen.`,
+      fragen: [
+        { id: 'b01-01', typ: 'mc', wichtig: 2, frage: 'Womit befasst sich die **Bodengeographie** vor allem?', optionen: [{ t: 'mit der räumlichen Differenzierung der Böden und deren Ursachen', r: true }, { t: 'nur mit der chemischen Analyse von Bodenproben' }, { t: 'mit dem Aufbau des Erdmantels' }, { t: 'mit der Züchtung von Nutzpflanzen' }], quelle: 'Boden 01, S. 3' },
+        { id: 'b01-02', typ: 'mc', wichtig: 3, frage: 'Wie heißt die Sphäre, in der sich Atmo-, Bio-, Hydro- und Lithosphäre durchdringen?', optionen: [{ t: 'Pedosphäre', r: true }, { t: 'Kryosphäre', warum: 'Das ist der Bereich des Eises.' }, { t: 'Asthenosphäre', warum: 'Sie liegt im oberen Erdmantel.' }, { t: 'Stratosphäre' }], quelle: 'Boden 01, S. 4' },
+      ] },
+    { id: 'definition', titel: 'Was ist Boden?', figur: 'boden-entsteht',
+      text: `==Boden== = belebter, oberster Teil der Erdkruste. Nach **unten** begrenzt ihn das Gestein, nach **oben** Pflanzendecke oder Luft.
+
+Er ist ein **Umwandlungsprodukt** aus mineralischen und organischen Stoffen. Das braucht Zeit.`,
+      fragen: [
+        { id: 'b01-03', typ: 'mc', wichtig: 3, frage: 'Was begrenzt den Boden nach unten?', optionen: [{ t: 'festes oder lockeres Gestein', r: true }, { t: 'der Grundwasserspiegel' }, { t: 'die Moho', warum: 'Das ist die Grenze zwischen Kruste und Mantel.' }, { t: 'der Ah-Horizont', warum: 'Er ist der humose Oberboden.' }], quelle: 'Boden 01, S. 5' },
+        { id: 'b01-04', typ: 'mc', wichtig: 2, frage: 'In welcher Reihenfolge entwickelt sich ein Boden auf Festgestein?', optionen: [{ t: 'Ai–Cv, dann Ah–Cv, dann Ah–Bv–Cv', r: true }, { t: 'Ah–Bv–Cv, dann Ai–Cv', warum: 'Der Rohboden (Ai) steht am Anfang.' }, { t: 'Bv–Cv, dann Ai–Bv' }, { t: 'Cn–Ah, dann Ai–Cv' }], quelle: 'Boden 01, S. 8' },
+        { id: 'b01-05', typ: 'mc', frage: 'Welche Aussage passt zur Definition von Boden nach Schröder (1992)?', optionen: [{ t: 'Boden kann höheren Pflanzen als Standort dienen', r: true }, { t: 'Boden besteht nur aus Mineralen', warum: 'Er enthält auch organische Stoffe, Wasser, Luft und Lebewesen.' }, { t: 'Boden entsteht ohne Einfluss der Umwelt' }, { t: 'Boden ist unverwittertes Gestein' }], quelle: 'Boden 01, S. 5' },
+      ] },
+    { id: 'profil', titel: 'Profil, Horizont, Pedon', figur: 'bodenprofil',
+      text: `- ==Horizont== = Bodenlage mit einheitlichen Merkmalen
+- ==Bodenprofil== = Abfolge der Horizonte von oben nach unten
+- ==Pedon== = Bodensäule als Baustein der Landschaft (Mehrzahl: Peda)`,
+      fragen: [
+        { id: 'b01-06', typ: 'mc', wichtig: 3, frage: 'Wofür steht der **B-Horizont**?', optionen: [{ t: 'mineralischer, verwitterter Unterboden', r: true }, { t: 'mineralischer Oberboden mit Humus', warum: 'Das ist der A-Horizont.' }, { t: 'Ausgangsgestein', warum: 'Das ist der C-Horizont.' }, { t: 'organische Auflage', warum: 'Das sind L und O.' }], quelle: 'Horizontsymbole, S. 1' },
+        { id: 'b01-07', typ: 'mc', frage: 'Was ist ein **Pedon**?', optionen: [{ t: 'eine Bodensäule mit ihren Horizonten, ein Baustein der Landschaft', r: true }, { t: 'ein einzelnes Bodentier' }, { t: 'ein Gerät zur Bodenentnahme' }, { t: 'eine Schicht aus Torf', warum: 'Das ist der H-Horizont.' }], quelle: 'Boden 01, S. 7' },
+      ] },
+    { id: 'gestein', titel: 'Tonstein oder Gips?', figur: 'gestein-boden',
+      text: `Zwei Böden aus der Vorlesung: Auf unterschiedlichem Gestein entsteht unterschiedlich **viel** Boden.`,
+      fragen: [
+        { id: 'b01-08', typ: 'mc', frage: 'Welche Horizontfolge zeigt der flachgründige Boden auf Gips?', optionen: [{ t: 'A–C', r: true }, { t: 'A–B–C', warum: 'So sieht der Boden auf Tonstein aus.' }, { t: 'B–C' }, { t: 'L–O–B' }], quelle: 'Boden 01, S. 17' },
+      ] },
+    { id: 'funktionen', titel: 'Fünf Bodenfunktionen', figur: 'bodenfunktionen',
+      text: `So nennt sie die Vorlesung zum **Bundes-Bodenschutzgesetz** (1998).
+
+Böden sind außerdem **Archive** der Natur- und Kulturgeschichte.`,
+      fragen: [
+        { id: 'b01-09', typ: 'mc', wichtig: 3, frage: 'Boden filtert Schadstoffe aus dem Sickerwasser. Welche Funktion ist das?', optionen: [{ t: 'Regelungsfunktion', r: true }, { t: 'Trägerfunktion', warum: 'Sie meint Flächen für Siedlung und Verkehr.' }, { t: 'Kulturfunktion' }, { t: 'Produktionsfunktion', warum: 'Sie meint Land- und Forstwirtschaft und Rohstoffe.' }], quelle: 'Boden 01, S. 11' },
+        { id: 'b01-10', typ: 'mc', wichtig: 3, frage: 'Ein Wohngebiet wird gebaut. Welche Bodenfunktion wird genutzt?', optionen: [{ t: 'Trägerfunktion', r: true }, { t: 'Regelungsfunktion' }, { t: 'Lebensraumfunktion für Pflanzen' }, { t: 'Produktionsfunktion' }], quelle: 'Boden 01, S. 11' },
+        { id: 'b01-11', typ: 'mc', wichtig: 2, frage: 'Was zählt nach dem Bodenschutzgesetz **nicht** zum Boden?', optionen: [{ t: 'das Grundwasser', r: true }, { t: 'die flüssigen Bestandteile', warum: 'Bodenwasser gehört dazu, Grundwasser nicht.' }, { t: 'die gasförmigen Bestandteile' }, { t: 'die obere Schicht der Erdkruste' }], quelle: 'Boden 01, S. 11' },
+      ] },
+    { id: 'kreislauf', titel: 'Boden im Kreislauf', figur: 'boden-kreislauf',
+      text: `Der Boden verbindet Pflanzen, Wasser, Luft und Menschen.`,
+      fragen: [
+        { id: 'b01-12', typ: 'mc', frage: 'Welche Rolle spielt der Boden für das Trinkwasser?', optionen: [{ t: 'Er filtert das Sickerwasser auf dem Weg ins Grundwasser', r: true }, { t: 'Er verhindert jede Versickerung' }, { t: 'Er erzeugt Wasser aus Mineralen' }, { t: 'Er hat keinen Einfluss' }], quelle: 'Boden 01, S. 10' },
+      ] },
+    { id: 'verbrauch', titel: 'Flächenverbrauch', figur: 'flaechenverbrauch',
+      text: `==Flächenverbrauch== = Umwandlung von Acker oder Natur in **Siedlungs- und Verkehrsfläche**.
+
+Ziel für 2020 waren 30 Hektar pro Tag, für 2030 „30 minus X“.`,
+      fragen: [
+        { id: 'b01-13', typ: 'mc', wichtig: 2, frage: 'Wie hoch war der Flächenverbrauch in Deutschland 2018 (gleitender Durchschnitt)?', optionen: [{ t: '56 Hektar pro Tag', r: true }, { t: '129 Hektar pro Tag', warum: 'Das war der Wert für das Jahr 2000.' }, { t: '30 Hektar pro Tag', warum: 'Das war das Ziel für 2020.' }, { t: '5 Hektar pro Tag' }], quelle: 'Infomaterial Flächenverbrauch, S. 1' },
+      ] },
+    { id: 'versiegelung', titel: 'Verbraucht oder versiegelt?', figur: 'versiegelung',
+      text: `Zur Siedlungsfläche gehören auch Gärten und Parks. Versiegelt ist nur der **bedeckte** Teil.`,
+      fragen: [
+        { id: 'b01-14', typ: 'mc', wichtig: 3, frage: 'Welche Aussage zum Flächenverbrauch stimmt?', optionen: [{ t: 'Verbrauchte Fläche wird umgewandelt, aber nur teilweise versiegelt', r: true }, { t: 'Verbrauchte Fläche ist immer vollständig versiegelt', warum: 'Das ist das häufigste Missverständnis.' }, { t: 'Flächenverbrauch meint nur Bodenerosion' }, { t: 'Flächenverbrauch betrifft nur Wälder' }], quelle: 'Boden 01, S. 14' },
+      ] },
+    { id: 'degradation', titel: 'Bodendegradation', figur: 'bodendegradation',
+      text: `==Bodendegradation== = Verringerung oder Verlust von **Produktivität und Vielfalt**, verursacht durch den **Menschen**.`,
+      fragen: [
+        { id: 'b01-15', typ: 'mc', wichtig: 3, frage: 'Wodurch wird Bodendegradation verursacht?', optionen: [{ t: 'durch Eingriffe des Menschen', r: true }, { t: 'nur durch Vulkanausbrüche' }, { t: 'durch Plattentektonik' }, { t: 'durch natürliche Bodenbildung' }], quelle: 'Boden 01, S. 15' },
+        { id: 'b01-16', typ: 'mc', wichtig: 2, frage: 'Was ist **Bodenerosion**?', optionen: [{ t: 'Abtrag und Transport von Bodenmaterial durch Wasser oder Wind', r: true }, { t: 'Anreicherung von Schwermetallen', warum: 'Das ist eine stoffliche Belastung.' }, { t: 'Bedeckung mit Asphalt', warum: 'Das ist Versiegelung.' }, { t: 'Auswaschung von Ton in den Unterboden', warum: 'Das ist ein Prozess im Boden (Al und Bt).' }], quelle: 'Boden 01, S. 16' },
+        { id: 'b01-17', typ: 'mc', frage: 'Was gehört **nicht** zu den genannten Formen der Bodendegradation?', optionen: [{ t: 'Humusanreicherung', r: true }, { t: 'Versalzung' }, { t: 'Versauerung' }, { t: 'Verdichtung' }], quelle: 'Boden 01, S. 16' },
+      ] },
+    { id: 'auflage', titel: 'L und O: die Auflage', figur: 'auflagehorizonte',
+      text: `Die Grenze liegt bei **30 %** organischer Substanz: darüber O-Horizont, darunter A-Horizont.`,
+      fragen: [
+        { id: 'b01-18', typ: 'mc', wichtig: 3, frage: 'Ein Horizont liegt auf dem Mineralboden, ist weitgehend zersetzt und besteht überwiegend aus Huminstoffen. Welcher ist es?', optionen: [{ t: 'Oh', r: true }, { t: 'Of', warum: 'Of ist nur teilweise zersetzt.' }, { t: 'L', warum: 'L ist kaum zersetzte Streu.' }, { t: 'Ah', warum: 'Ah ist mineralisch, mit weniger als 30 % organischer Substanz.' }], quelle: 'Horizontsymbole, S. 1' },
+        { id: 'b01-19', typ: 'mc', wichtig: 2, frage: 'Ab welchem Anteil organischer Substanz spricht man von einem O-Horizont?', optionen: [{ t: 'ab 30 %', r: true }, { t: 'ab 1 %' }, { t: 'ab 10 %' }, { t: 'ab 75 %' }], quelle: 'Horizontsymbole, S. 1' },
+      ] },
+    { id: 'oberboden', titel: 'A: der Oberboden', figur: 'oberboden',
+      text: `Der **kleine** Buchstabe sagt, was passiert ist: h = humos, p = gepflügt, l = lessiviert (tonverarmt), e = eluvial (ausgewaschen), i = initial.`,
+      fragen: [
+        { id: 'b01-20', typ: 'mc', wichtig: 3, frage: 'Welcher Horizont entsteht durch regelmäßiges Pflügen?', optionen: [{ t: 'Ap', r: true }, { t: 'Ah' }, { t: 'Ae' }, { t: 'Al' }], quelle: 'Horizontsymbole, S. 1' },
+        { id: 'b01-21', typ: 'mc', wichtig: 3, frage: 'Ein Oberboden ist sauer gebleicht, Humusstoffe, Eisen und Aluminium sind ausgewaschen. Welches Symbol?', optionen: [{ t: 'Ae', r: true }, { t: 'Al', warum: 'Aus dem Al wurde Ton ausgewaschen.' }, { t: 'Ai' }, { t: 'Bs', warum: 'Dort wird Eisen und Aluminium angereichert.' }], quelle: 'Horizontsymbole, S. 1' },
+        { id: 'b01-22', typ: 'mc', wichtig: 2, frage: 'Welche Bodenbildung zeigt ein **Ai**-Horizont an?', optionen: [{ t: 'ein Anfangsstadium ohne sichtbaren Humus', r: true }, { t: 'einen alten, tief verwitterten Boden' }, { t: 'einen Boden mit Grundwasser' }, { t: 'einen gepflügten Acker' }], quelle: 'Horizontsymbole, S. 1' },
+      ] },
+    { id: 'unterboden', titel: 'B: der Unterboden', figur: 'unterboden',
+      text: `v = verwittert, t = tonangereichert, s = Sesquioxide (Eisen, Aluminium), h = Humusstoffe.`,
+      fragen: [
+        { id: 'b01-23', typ: 'mc', wichtig: 3, frage: 'Woran erkennt man einen **Bt**-Horizont?', optionen: [{ t: 'an kräftig braunen Tonüberzügen auf den Hohlräumen', r: true }, { t: 'an gebleichter, heller Farbe', warum: 'Das passt zum Ae.' }, { t: 'an unzersetzter Streu' }, { t: 'an frischem, massivem Fels', warum: 'Das ist Cn.' }], quelle: 'Horizontsymbole, S. 1' },
+        { id: 'b01-24', typ: 'mc', wichtig: 3, frage: 'Welcher Horizont ist durch Verwitterung verbraunt und verlehmt?', optionen: [{ t: 'Bv', r: true }, { t: 'Bh' }, { t: 'Cn' }, { t: 'Ap' }], quelle: 'Horizontsymbole, S. 1' },
+        { id: 'b01-25', typ: 'mc', wichtig: 2, frage: 'Warum ist ein **Bs**-Horizont rötlicher als seine Nachbarn?', optionen: [{ t: 'Eisen- und Aluminiumoxide wurden eingewaschen', r: true }, { t: 'Humusstoffe wurden eingewaschen', warum: 'Das ist der Bh.' }, { t: 'Ton wurde ausgewaschen' }, { t: 'Er wurde gepflügt' }], quelle: 'Horizontsymbole, S. 2' },
+      ] },
+    { id: 'verlagerung', titel: 'Stoffe wandern nach unten', figur: 'bodenverlagerung',
+      text: `Horizonte treten oft als **Paar** auf: oben verarmt (eluvial), unten angereichert (illuvial).`,
+      fragen: [
+        { id: 'b01-26', typ: 'mc', wichtig: 3, frage: 'Welches Horizontpaar zeigt eine **Tonverlagerung** an?', optionen: [{ t: 'Al über Bt', r: true }, { t: 'Ae über Bs', warum: 'Hier wandern Eisen und Aluminium.' }, { t: 'Ah über Bv', warum: 'Bv entsteht durch Verwitterung an Ort und Stelle.' }, { t: 'Of über Oh' }], quelle: 'Horizontsymbole, S. 1' },
+      ] },
+    { id: 'untergrund', titel: 'C: der Untergrund',
+      text: `- ==Cv== = schwach verwittert, Übergang zum frischen Gestein
+- ==Cn== = unverwittert, zum Beispiel massiver Fels (n = novus, frisch)`,
+      fragen: [
+        { id: 'b01-27', typ: 'mc', wichtig: 2, frage: 'Welches Symbol steht für unverwittertes Gestein?', optionen: [{ t: 'Cn', r: true }, { t: 'Cv', warum: 'Das v steht für verwittert.' }, { t: 'Bv' }, { t: 'Ai' }], quelle: 'Horizontsymbole, S. 2' },
+      ] },
+    { id: 'wasser', titel: 'G und S: nasse Böden', figur: 'wasserhorizonte',
+      text: `==G== = **G**rundwasser. ==S== = **S**tauwasser.
+
+Zusatzzeichen: o = oxidiert, r = reduziert, g = haftnässebeeinflusst, w = wasserleitend, d = dicht.`,
+      fragen: [
+        { id: 'b01-28', typ: 'mc', wichtig: 3, frage: 'Ein Unterboden ist durch gestautes Wasser zeitweilig luftarm. Welches Hauptsymbol passt?', optionen: [{ t: 'S', r: true }, { t: 'G', warum: 'G steht für Grundwassereinfluss.' }, { t: 'H', warum: 'H steht für Torf.' }, { t: 'M', warum: 'M steht für umgelagertes Bodenmaterial.' }], quelle: 'Horizontsymbole, S. 2' },
+        { id: 'b01-29', typ: 'paare', frage: 'Was bedeutet das Zusatzzeichen?', paare: [['o', 'oxidiert'], ['r', 'reduziert'], ['d', 'dicht'], ['w', 'wasserleitend'], ['x', 'biologisch gemixt']], quelle: 'Horizontsymbole, S. 3' },
+      ] },
+    { id: 'sonder', titel: 'M, E, H, R, Y', figur: 'sonderhorizonte',
+      text: `Bei vier davon hatte meist der **Mensch** die Hand im Spiel. Nur der Torf (H) entsteht von selbst.`,
+      fragen: [
+        { id: 'b01-30', typ: 'mc', wichtig: 3, frage: 'Bodenmaterial wurde am Hang abgeschwemmt und unten abgelagert. Welcher Horizont entsteht?', optionen: [{ t: 'M', r: true }, { t: 'E', warum: 'E entsteht aus aufgetragenem Plaggenmaterial.' }, { t: 'Y', warum: 'Y entsteht aus künstlichen Aufschüttungen.' }, { t: 'G' }], quelle: 'Horizontsymbole, S. 2' },
+        { id: 'b01-31', typ: 'mc', wichtig: 2, frage: 'Welches Symbol steht für **Torf**?', optionen: [{ t: 'H', r: true }, { t: 'Oh', warum: 'Oh ist die humifizierte Auflage auf dem Mineralboden.' }, { t: 'R' }, { t: 'E' }], quelle: 'Horizontsymbole, S. 2' },
+      ] },
+  ],
+});
+//# sourceURL=content/b01-boden.js
 </script>
 <script>
 /* Kapitel 1: Einführung in die Geomorphologie (VL01). Seitenangaben = Seite der PDF-Datei. */
