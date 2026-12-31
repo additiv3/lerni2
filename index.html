@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Gebaut 31.12.2026, 14:00. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
+<!-- Gebaut 31.12.2026, 15:29. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
@@ -123,9 +123,19 @@ input[type=date], input[type=search], textarea, .zahl { min-height: 46px; paddin
 .inseln { position: relative; width: 100%; } .inseln canvas { display: block; width: 100%; height: 100%; }
 .insel { position: absolute; transform: translate(-50%, -50%); width: 42%; min-height: 72px; padding: 4px; border: 0; background: none; color: var(--k-tinte); line-height: 1.15; text-shadow: 0 0 3px var(--k-halo), 0 0 3px var(--k-halo), 0 0 6px var(--k-halo), 0 0 8px var(--k-halo); }
 .insel b { display: block; font: 700 19px/1.1 var(--schrift-titel); hyphens: auto; } .insel small { font: italic 14px var(--schrift-wasser); }
+.eng .insel { width: 32%; min-height: 64px; } .eng .insel b { font-size: 15.5px; } .eng .insel small { font-size: 12.5px; }
 .massstab { display: flex; margin-top: 8px; } .massstab span { flex: 1; font-size: 11.5px; line-height: 1.25; color: var(--leise); } .massstab i { display: block; height: 7px; margin-bottom: 4px; }
 .kalender { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 10px; } .kalender small { text-align: center; color: var(--leise); } .kalender i { height: 26px; border-radius: 3px; } .kalender .leer { opacity: .35; } .kalender .heute { margin: 0; outline: 2px solid var(--tinte); }
 .quoten > div { display: grid; grid-template-columns: 1.3fr 1.5fr auto; gap: 12px; align-items: center; padding: 5px 0; font-size: 15px; } .quoten b { min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; } .balken, .fortschritt { height: 8px; border-radius: 4px; background: var(--linie); overflow: hidden; } .balken i, .fortschritt i { display: block; height: 100%; background: var(--haupt); }
+
+/* ---------- Lernmodi, roter Faden ---------- */
+.zeitwahl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .zeitwahl button { min-height: 58px; padding: 6px 2px; border: 1.5px solid var(--linie); border-radius: var(--r); background: var(--blatt); line-height: 1.25; } .zeitwahl b, .zeitwahl small { display: block; } .zeitwahl small { color: var(--leise); } .zeitwahl .on { background: var(--haupt); border-color: var(--haupt); color: var(--auf-haupt); } .zeitwahl .on small { color: inherit; }
+.ueben h2:first-child { margin-top: 8px; } .zahlr small { display: block; font-weight: 400; } .ueben .zahlr { text-align: right; line-height: 1.2; } .trenn { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--linie); }
+.schnell { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; } .schnell .btn { flex-direction: column; gap: 0; padding: 7px 8px; line-height: 1.25; } .schnell small { font-weight: 400; color: var(--leise); } .weiter { margin-bottom: 18px; } .teilsatz { margin-top: -6px; }
+.hak { flex: none; width: 28px; height: 28px; border: 2px solid var(--thema); border-radius: var(--r); display: grid; place-items: center; color: transparent; } .hak svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } .thema.an .hak { background: var(--thema); color: var(--papier); }
+.leitfrage { font: italic 18px/1.45 var(--schrift-wasser); margin: 10px 0 14px; } .kapknoepfe { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; } .kapknoepfe .btn { padding: 8px 10px; }
+.uebergang { margin-top: 26px; } .uebergang > p { padding-left: 14px; border-left: 3px solid var(--thema); margin-bottom: 12px; } .uebergang .zeile { border-top: 1px solid var(--linie); }
+.siehe { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; } .siehe .zm { width: 100%; } .siehe .chip i, .treffer .chip i { background: var(--thema); } .nachlesen { margin-top: 16px; border-top: 1px solid var(--linie); }
 
 /* ---------- Abbildungen ---------- */
 .figur { margin: 0; } figcaption { margin-top: 10px; font-size: 12.5px; color: var(--leise); }
@@ -139,15 +149,16 @@ input[type=date], input[type=search], textarea, .zahl { min-height: 46px; paddin
 .bildtext { margin-top: 12px; padding: 2px 0 2px 14px; border-left: 3px solid var(--thema); min-height: 48px; } .bildtext p { margin: 2px 0 0; }
 .schritte { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; } .punkte { display: flex; gap: 6px; } .punkte i { width: 20px; height: 5px; border-radius: 3px; background: var(--linie); } .punkte i.an { background: var(--thema); }
 .legende { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 0 12px; margin-top: 10px; } .legende button { min-height: 44px; display: flex; align-items: center; gap: 9px; padding: 4px 0; border: 0; background: none; text-align: left; font-size: 15px; line-height: 1.2; } .legende .an { font-weight: 700; } .legende .an i { background: var(--k-ziel); color: #fff; }
-.regler { margin-top: 12px; } .regler label { display: flex; justify-content: space-between; gap: 14px; font-weight: 600; } .regler output { font-variant-numeric: tabular-nums; text-align: right; } .regler input { width: 100%; height: 44px; margin: 0; accent-color: var(--haupt); touch-action: pan-y; }
+.regler { margin-top: 12px; } .regler label { display: flex; justify-content: space-between; gap: 14px; font-weight: 600; } .regler output { font-variant-numeric: tabular-nums; text-align: right; } .reglerzeile { display: flex; align-items: center; gap: 4px; } .reglerzeile .ib { margin-left: -10px; color: var(--thema); } .regler input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--haupt); touch-action: pan-y; }
 .mini { flex: none; width: 104px; pointer-events: none; } .kugel { height: 72px; display: grid; place-items: center; border: 1px solid var(--k-rand); border-radius: 3px; background: var(--k-meer); color: var(--k-fluss); } .kugel svg { width: 40px; height: 40px; }
+.klappe { border-bottom: 1px solid var(--linie); } .klappe summary { min-height: 56px; } .klappe summary::after { content: ''; width: 9px; height: 9px; margin: 0 6px; border: solid var(--leise); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; } .klappe[open] summary::after { transform: rotate(225deg); } .klappe[open] { padding-bottom: 18px; }
 .galerie { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .galerie button { border: 0; padding: 0; background: none; text-align: left; font-size: 14px; line-height: 1.25; } .galerie .mini { width: 100%; margin-bottom: 6px; }
 
 .f-himmel { fill: var(--f-himmel); } .f-dunkel { fill: var(--f-dunkel); } .f-wasser { fill: var(--f-wasser); } .f-tief { fill: var(--f-tief); } .f-land { fill: var(--f-land); } .f-huegel { fill: var(--f-huegel); } .f-fels { fill: var(--f-fels); } .f-schnee { fill: var(--f-schnee); } .f-boden { fill: var(--f-boden); } .f-erde { fill: var(--f-erde); } .f-glut { fill: var(--f-glut); } .f-eis { fill: var(--f-eis); } .f-weiss { fill: var(--f-weiss); } .f-wolke { fill: var(--f-wolke); } .f-wald { fill: var(--f-wald); } .f-tinte { fill: var(--f-tinte); }
-.l-wasser, .l-warm, .l-kalt, .l-tinte, .l-gruen, .l-fein { fill: none; stroke-linecap: round; stroke-linejoin: round; } :is(.l-wasser, .l-warm, .l-kalt, .l-tinte, .l-gruen):not([stroke-width]) { stroke-width: 2; } .l-wasser { stroke: var(--l-wasser); } .l-warm { stroke: var(--l-warm); } .l-kalt { stroke: var(--l-kalt); } .l-tinte { stroke: var(--l-tinte); } .l-gruen { stroke: var(--l-gruen); } .l-fein { stroke: var(--k-grenze); } .l-fein:not([stroke-width]) { stroke-width: .6; }
+.l-dunkel { fill: none; stroke: var(--f-dunkel); stroke-linecap: round; } .l-wasser, .l-warm, .l-kalt, .l-tinte, .l-gruen, .l-fein { fill: none; stroke-linecap: round; stroke-linejoin: round; } :is(.l-wasser, .l-warm, .l-kalt, .l-tinte, .l-gruen):not([stroke-width]) { stroke-width: 2; } .l-wasser { stroke: var(--l-wasser); } .l-warm { stroke: var(--l-warm); } .l-kalt { stroke: var(--l-kalt); } .l-tinte { stroke: var(--l-tinte); } .l-gruen { stroke: var(--l-gruen); } .l-fein { stroke: var(--k-grenze); } .l-fein:not([stroke-width]) { stroke-width: .6; }
 .m-wasser { fill: var(--l-wasser); } .m-warm { fill: var(--l-warm); } .m-kalt { fill: var(--l-kalt); } .m-tinte { fill: var(--l-tinte); } .m-gruen { fill: var(--l-gruen); }
 .pfeil:not([stroke-width]) { stroke-width: 3; } .rand { stroke: var(--l-tinte); stroke-width: .8; }
-.t { font: 600 11px var(--schrift); fill: var(--f-tinte); } .t-klein { font-size: 10px; font-weight: 500; } .t-gross { font-size: 14px; } .t-wasser { fill: var(--l-wasser); } .t-warm { fill: var(--l-warm); }
+.t { font: 600 11px var(--schrift); fill: var(--f-tinte); } .t-klein { font-size: 10px; font-weight: 500; } .t-gross { font-size: 14px; } .t-dunkel { fill: var(--f-dunkel); } .t-hell { fill: var(--f-weiss); } .t-wasser { fill: var(--l-wasser); } .t-warm { fill: var(--l-warm); }
 .abfrage .nur-schau { display: none; }
 .a-fliesst { stroke-dasharray: 9 6; animation: fliesst var(--d, 1.1s) linear infinite var(--v, 0s); } @keyframes fliesst { to { stroke-dashoffset: -15; } }
 .a-steigt { animation: steigt var(--d, 3s) ease-in-out infinite var(--v, 0s); } @keyframes steigt { from { transform: translateY(var(--h, 14px)); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: 0; } }
@@ -195,7 +206,7 @@ summary { display: flex; align-items: center; gap: 12px; min-height: 44px; curso
 <body>
   <noscript>Lerni 2 braucht JavaScript.</noscript>
 <script>const APP = {"name": "Lerni 2", "kurzname": "Lerni 2", "kuerzel": "lerni2", "farbe": "#14607a", "url": "https://additiv3.github.io/lerni2/"};
-const BUILD = {"id": "4b67b5c-20261231140042", "stamp": "31.12.2026, 14:00", "commit": "4b67b5c"};</script>
+const BUILD = {"id": "22cb861-20261231152928", "stamp": "31.12.2026, 15:29", "commit": "22cb861"};</script>
 <script>
 /* Hilfsfunktionen: DOM, Datum, Text, Zufall, toleranter Textvergleich.
    Läuft auch in Node (tools/check.js): beim Laden nichts am DOM anfassen. */
@@ -1482,6 +1493,7 @@ const Atlas = {
     { name: 'Abbildungen und Karte', typen: ['beschriften', 'antippen', 'ort'], anzahl: 5, punkte: 2 },
     { name: 'Wissen', typen: ['mc', 'wf', 'paare', 'reihe', 'luecke', 'zahl'], anzahl: 8, punkte: 1 },
     { name: 'Erklären', typen: ['offen'], anzahl: 2, punkte: 5 }] },
+  faden: { teile: [], kapitel: {}, siehe: [] },                    // roter Faden (Atlas.leitfaden), docs/INHALTE.md
   _entfernt: [], _doppelt: [],
 
   kapitel(def) { this.kapitelListe.push(def); },
@@ -1490,6 +1502,7 @@ const Atlas = {
   klima(id, def) { this.figur(id, Object.assign({ art: 'klima', breite: 360, hoehe: 300, titel: 'Klimadiagramm ' + def.ort }, def)); },
   kartenset(id, def) { if (this.sets[id]) this._doppelt.push('Kartenset ' + id); def.id = id; this.sets[id] = def; },
   pruefung(def) { Object.assign(this.pruefungsform, def); },
+  leitfaden(def) { Object.assign(this.faden, def); },
   entfernt(...ids) { this._entfernt.push(...ids); },
 
   /* ---------- Nach dem Laden: Reihenfolge, Verknüpfungen, erzeugte Fragen ---------- */
@@ -1539,6 +1552,23 @@ const Atlas = {
     }
     return out;
   },
+  /* ---------- Roter Faden ---------- */
+  /* Teile mit ihren vorhandenen Kapiteln; was in keinem Teil steht, kommt ans Ende */
+  teileListe() {
+    const da = new Set(), T = this.faden.teile.map((t) => { const K = this.kapitelListe.filter((k) => t.kapitel.includes(k.id)); K.forEach((k) => da.add(k.id)); return { id: t.id, titel: t.titel, satz: t.satz, kapitel: K }; }).filter((t) => t.kapitel.length);
+    const rest = this.kapitelListe.filter((k) => !da.has(k.id)); if (rest.length) T.push({ id: 'rest', titel: T.length ? 'Weitere Kapitel' : 'Kapitel', satz: '', kapitel: rest });
+    return T;
+  },
+  leit(kid) { return this.faden.kapitel[kid] || {}; },
+  /* Abschnitte eines Kapitels unter Zwischenüberschriften: [{ titel, abschnitte }] */
+  gruppen(k) {
+    const G = this.leit(k.id).gruppen || [], out = [{ titel: '', abschnitte: [] }];
+    for (const a of k.abschnitte) { const g = G.find((x) => x[1] === a.id); if (g) out.push({ titel: g[0], abschnitte: [] }); out[out.length - 1].abschnitte.push(a); }
+    return out.filter((g) => g.abschnitte.length);
+  },
+  ort(pfad) { const [k, a] = pfad.split('/'), K = this.kapitelById[k], A = K && K.abschnitte.find((x) => x.id === a); return A ? { k: K, a: A } : null; },
+  verwandt(kid, aid) { const p = kid + '/' + aid; return this.faden.siehe.filter((s) => s.includes(p)).map((s) => this.ort(s[0] === p ? s[1] : s[0])).filter(Boolean); },
+
   /* Ist die Frage visuell (Abbildung oder Karte im Mittelpunkt)? */
   mitBild: (f) => !!(f.figur || f.bild), mitKarte: (f) => !!(f.ziel || f.ort),
   /* Teile, die bei „Beschriften“ gefragt sind */
@@ -1578,6 +1608,7 @@ const Atlas = {
       for (const m of String(x.svg || '').matchAll(/data-teil="([^"]+)"/g)) if (!tIds.has(m[1])) F.push(w + ': data-teil="' + m[1] + '" steht nicht in teile');
       (x.schritte || []).forEach((s, i) => { if (!s.text) F.push(w + ', Schritt ' + (i + 1) + ': text fehlt'); for (const t of s.zeigt || []) if (!tIds.has(t)) F.push(w + ', Schritt ' + (i + 1) + ': Teil ' + t + ' gibt es nicht'); });
       if (x.regler && typeof x.regler.male !== 'function') F.push(w + ': regler.male fehlt');
+      (x.schritte || []).forEach((s, i) => { const ws = w + ', Schritt ' + (i + 1); if (s.wert != null) { if (!x.regler) F.push(ws + ': wert ohne regler'); else if ([].concat(s.wert).some((v) => typeof v !== 'number' || v < x.regler.min || v > x.regler.max)) F.push(ws + ': wert liegt außerhalb des Reglers'); } else if (x.regler && !(s.zeigt || []).length) F.push(ws + ': mit Regler braucht ein Schritt wert (oder zeigt), sonst passt das Bild nicht zum Text'); });
     }
     for (const id in this.sets) {
       const S = this.sets[id], w = 'Kartenset ' + id;
@@ -1607,6 +1638,11 @@ const Atlas = {
     for (const t of this.pruefungsform.teile) for (const y of t.typen) if (!TYPEN[y] || y === 'karte') F.push('Prüfung, Teil ' + t.name + ': Typ ' + y + ' geht nicht');
     for (const t of this.pruefungsform.teile) if (t.gebiet && !this.kapitelListe.some((k) => (k.gebiet || 'exo') === t.gebiet)) H.push('Prüfung, Teil ' + t.name + ': kein Kapitel im Gebiet ' + t.gebiet);
     if (this.pruefungsform.datum && !/^\d{4}-\d{2}-\d{2}$/.test(this.pruefungsform.datum)) F.push('Prüfung: datum als JJJJ-MM-TT');
+    const inTeil = new Set(); for (const t of this.faden.teile) for (const k of t.kapitel) { if (inTeil.has(k)) F.push('Leitfaden: Kapitel ' + k + ' steht in zwei Teilen'); inTeil.add(k); }
+    if (this.faden.teile.length) for (const k of this.kapitelListe) { if (!inTeil.has(k.id)) H.push('Leitfaden: Kapitel ' + k.id + ' steht in keinem Teil'); if (!this.leit(k.id).frage) H.push('Leitfaden: Kapitel ' + k.id + ' ohne Leitfrage'); }
+    for (const id in this.faden.kapitel) { const k = this.kapitelById[id], G = this.leit(id).gruppen || []; if (!k) { H.push('Leitfaden: Kapitel ' + id + ' gibt es nicht'); continue; } const i = G.map((g) => k.abschnitte.findIndex((a) => a.id === g[1])); if (i.some((x, j) => x < 0 || (j && x <= i[j - 1])) || (i.length && i[0] !== 0)) F.push('Leitfaden: gruppen von ' + id + ' passen nicht zu den Abschnitten (erste beginnt beim ersten, Reihenfolge wie im Kapitel)'); }
+    const paare = new Set(); for (const s of this.faden.siehe) { for (const p of s) if (!this.ort(p)) F.push('Leitfaden, siehe: Abschnitt ' + p + ' gibt es nicht'); const q = s.slice().sort().join(' '); if (s.length !== 2 || s[0] === s[1] || paare.has(q)) F.push('Leitfaden, siehe: ' + s.join(' – ') + ' ist doppelt oder kein Paar'); paare.add(q); }
+    const mini = this.pruefungsform.mini; if (mini && mini.anzahl && mini.anzahl.length !== this.pruefungsform.teile.length) F.push('Prüfung: mini.anzahl braucht je Teil eine Zahl');
     return { fehler: F, hinweise: H };
   },
   _frage(f, wo, F, H, weg, genutzt) {
@@ -1632,8 +1668,8 @@ const Atlas = {
 /* Bausteine für eigene SVG-Skizzen – geben Text zurück und werden in content/ mit `${…}` eingesetzt.
    Farben nur über Klassen (css/style.css, Abschnitt „Abbildungen“), damit Hell und Dunkel stimmen:
      f-himmel f-wasser f-tief f-land f-huegel f-fels f-schnee f-boden f-erde f-glut f-eis f-weiss f-tinte   Flächen
-     l-wasser l-warm l-kalt l-tinte l-fein l-gruen                                       Linien (ohne Füllung)
-     t (Text) t-klein t-wasser                                                 Beschriftung, die nichts verrät
+     l-wasser l-warm l-kalt l-tinte l-fein l-gruen l-dunkel   Linien (ohne Füllung); l-dunkel bleibt auch nachts dunkel: Linien auf Eis und Schnee
+     t (Text) t-klein t-wasser · t-dunkel auf Eis, Schnee, Glut · t-hell auf f-erde    Beschriftung, die nichts verrät
      nur-schau        wird in Abfragen ausgeblendet (z. B. Namen im Bild)
    Bewegung: a-fliesst (Strichlinie wandert), a-steigt, a-faellt, a-weht, a-pulst, a-dreht; --d Dauer, --v Verzögerung. */
 'use strict';
@@ -1786,7 +1822,7 @@ Atlas.figur('sonderhorizonte', {
 
 Atlas.figur('gestein-boden', {
   titel: 'Das Gestein entscheidet mit', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach Boden 01, S. 17; Tiefen nach den Maßstäben der Fotos',
-  svg: `<rect width="360" height="230" class="f-himmel"/><g data-teil="ton"><rect x="30" y="40" width="120" height="56" class="f-erde rand"/><rect x="30" y="96" width="120" height="62" class="f-boden rand"/><rect x="30" y="158" width="120" height="50" class="f-fels rand"/></g><g data-teil="gips"><rect x="210" y="40" width="120" height="22" class="f-erde rand"/><rect x="210" y="62" width="120" height="146" class="f-wolke rand"/><path d="M214 80H326M214 98H326M214 116H326M214 134H326M214 152H326M214 170H326M214 188H326" class="l-fein" stroke-width="2"/></g>${Skizze.text(40, 72, 'A', 't-klein')}${Skizze.text(40, 132, 'B', 't-klein')}${Skizze.text(40, 188, 'C', 't-klein')}${Skizze.text(222, 56, 'A', 't-klein')}${Skizze.text(90, 224, 'gut 1 m', 't-klein')}${Skizze.text(270, 224, 'rund 20 cm', 't-klein')}`,
+  svg: `<rect width="360" height="230" class="f-himmel"/><g data-teil="ton"><rect x="30" y="40" width="120" height="56" class="f-erde rand"/><rect x="30" y="96" width="120" height="62" class="f-boden rand"/><rect x="30" y="158" width="120" height="50" class="f-fels rand"/></g><g data-teil="gips"><rect x="210" y="40" width="120" height="22" class="f-erde rand"/><rect x="210" y="62" width="120" height="146" class="f-wolke rand"/><path d="M214 80H326M214 98H326M214 116H326M214 134H326M214 152H326M214 170H326M214 188H326" class="l-fein" stroke-width="2"/></g>${Skizze.text(40, 72, 'A', 't-klein t-hell')}${Skizze.text(40, 132, 'B', 't-klein')}${Skizze.text(40, 188, 'C', 't-klein')}${Skizze.text(222, 56, 'A', 't-klein t-hell')}${Skizze.text(90, 224, 'gut 1 m', 't-klein')}${Skizze.text(270, 224, 'rund 20 cm', 't-klein')}`,
   teile: [
     { id: 'ton', name: 'Boden auf Tonstein', x: 90, y: 20, text: 'Tiefgründig, mit A-, B- und C-Horizont.' }, { id: 'gips', name: 'Boden auf Gips', x: 270, y: 20, text: 'Flachgründig: Der A-Horizont liegt direkt auf dem Gestein, ein **B fehlt**.' },
   ],
@@ -2037,9 +2073,9 @@ Atlas.figur('groesse-dauer', {
     <g data-rolle="g2"><path d="M0 176L40 126L76 148L120 82L158 132L196 70L236 128L276 96L318 150L360 170V240H0z" class="f-huegel"/><path d="M0 206H360V240H0z" class="f-land"/><path d="M158 132L172 206M236 128L226 206" class="l-wasser"/></g>`,
   regler: { name: 'Hineinzoomen und herauszoomen', min: 0, max: 2, start: 1, male(svg, w) { for (let i = 0; i < 3; i++) svg.querySelector('[data-rolle=g' + i + ']').style.display = i === +w ? '' : 'none'; const r = RELIEFSTUFEN[w]; return r[3] + ': ' + r[0]; } },
   schritte: [
-    { titel: 'Klein und kurzlebig', text: 'Eine **Erosionsrille** (Nanorelief): 3 cm breit, sie besteht etwa 100 Tage. Schiebe den Regler ganz nach links.' },
-    { titel: 'Mittelgroß', text: 'Ein **Hang** (Mesorelief): 300 m breit, er besteht etwa 100 000 Jahre. Regler in die Mitte.' },
-    { titel: 'Groß und langlebig', text: 'Ein **Mittelgebirge** (Makrorelief): 40 km breit, es besteht etwa 3 Millionen Jahre. Regler nach rechts.' },
+    { wert: 0, titel: 'Klein und kurzlebig', text: 'Eine **Erosionsrille** (Nanorelief): 3 cm breit, sie besteht etwa 100 Tage.' },
+    { wert: 1, titel: 'Mittelgroß', text: 'Ein **Hang** (Mesorelief): 300 m breit, er besteht etwa 100 000 Jahre.' },
+    { wert: 2, titel: 'Groß und langlebig', text: 'Ein **Mittelgebirge** (Makrorelief): 40 km breit, es besteht etwa 3 Millionen Jahre.' },
   ],
 });
 
@@ -2447,13 +2483,13 @@ Atlas.figur('trias-umwelt', {
   titel: 'Franken in der Trias', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL03, S. 53 und 64–73',
   svg: `<rect width="360" height="230" class="f-himmel"/>${Skizze.sonne(320, 34, 13)}
     <g data-rolle="b"><path d="M0 104Q90 92 180 102T360 98V230H0z" class="f-boden"/><path d="M40 100C90 120 60 140 130 158S180 200 260 230M150 102C120 130 190 138 170 168S90 200 80 230M250 99C230 124 290 140 262 164S210 196 260 230M130 158C160 150 200 160 262 164" class="l-wasser" stroke-width="4" stroke-dasharray="16 7"/><path d="M296 120q12-12 26 0M306 186q14-12 30 0M16 150q12-12 26 0" class="l-tinte" stroke-width="1.4"/></g>
-    <g data-rolle="m"><path d="M0 92H360V200H0z" class="f-wasser"/><path d="M0 200Q90 190 180 200T360 196V230H0z" class="f-eis"/><path d="M0 92L46 80L70 92zM310 92L340 78L360 82V92z" class="f-huegel"/>${[[60, 196], [120, 190], [178, 196], [236, 194], [300, 192]].map(([x, y]) => `<path d="M${x - 9} ${y}a9 9 0 0 1 18 0zM${x} ${y}v-9M${x - 4} ${y}l-3-7M${x + 4} ${y}l3-7" class="f-weiss rand"/>`).join('')}<g class="l-warm" stroke-width="2"><path class="a-steigt" d="M130 84v-14"/><path class="a-steigt" style="--v:-1s" d="M190 84v-14"/><path class="a-steigt" style="--v:-2s" d="M250 84v-14"/></g></g>
+    <g data-rolle="m"><path d="M0 92H360V210H0z" class="f-wasser"/><path d="M0 200Q90 190 180 200T360 196V230H0z" class="f-eis"/><path d="M0 92L46 80L70 92zM310 92L340 78L360 82V92z" class="f-huegel"/>${[[60, 196], [120, 190], [178, 196], [236, 194], [300, 192]].map(([x, y]) => `<path d="M${x - 9} ${y}a9 9 0 0 1 18 0zM${x} ${y}v-9M${x - 4} ${y}l-3-7M${x + 4} ${y}l3-7" class="f-weiss rand"/>`).join('')}<g class="l-warm" stroke-width="2"><path class="a-steigt" d="M130 84v-14"/><path class="a-steigt" style="--v:-1s" d="M190 84v-14"/><path class="a-steigt" style="--v:-2s" d="M250 84v-14"/></g></g>
     <g data-rolle="k"><path d="M0 104Q120 92 220 112L360 150V230H0z" class="f-land"/><path d="M210 112L360 150V230H140Q200 170 210 112z" class="f-wasser"/><path d="M20 102C70 130 110 120 146 150S180 180 200 176M108 128C130 140 170 130 206 140" class="l-wasser" stroke-width="4"/><path d="M0 196H140L132 212H0z" class="f-glut" opacity=".5"/><path d="M0 212H132L126 230H0z" class="f-eis"/>${Skizze.baum(40, 104)}${Skizze.baum(84, 100, 0.8)}</g>`,
   regler: { name: 'Zeit', min: 0, max: 2, start: 0, male(svg, w) { TRIAS.forEach(([, r], i) => { svg.querySelector('[data-rolle=' + r + ']').style.display = i === +w ? '' : 'none'; }); return TRIAS[w][0]; } },
   schritte: [
-    { titel: 'Buntsandstein: Wüste', text: 'Franken liegt im subtropischen Trockengürtel (25–30° N) im Inneren des Kontinents. Verzweigte Flüsse führen nur selten Wasser und lagern **Sand** ab.' },
-    { titel: 'Muschelkalk: Flachmeer', text: 'Ein warmes Flachmeer lagert **Kalk** ab. Reißt die Verbindung zur Tethys ab, verdunstet das Wasser und **Gips** bleibt zurück.' },
-    { titel: 'Keuper: Land und Meer', text: 'Festland und Meer wechseln sich ab. Es entstehen bunte, bröckelige, **tonige** Gesteine.' },
+    { wert: 0, titel: 'Buntsandstein: Wüste', text: 'Franken liegt im subtropischen Trockengürtel (25–30° N) im Inneren des Kontinents. Verzweigte Flüsse führen nur selten Wasser und lagern **Sand** ab.' },
+    { wert: 1, titel: 'Muschelkalk: Flachmeer', text: 'Ein warmes Flachmeer lagert **Kalk** ab. Reißt die Verbindung zur Tethys ab, verdunstet das Wasser und **Gips** bleibt zurück.' },
+    { wert: 2, titel: 'Keuper: Land und Meer', text: 'Festland und Meer wechseln sich ab. Es entstehen bunte, bröckelige, **tonige** Gesteine.' },
   ],
 });
 
@@ -2466,15 +2502,15 @@ Atlas.figur('sueddeutschland', {
     <g data-rolle="sued">${Skizze.pfeil('M140 40V130', 'wasser')}${Skizze.pfeil('M206 36V136', 'wasser')}${Skizze.pfeil('M276 40V140', 'wasser')}</g><g data-rolle="rhein">${Skizze.pfeil('M58 170L70 44', 'wasser')}</g>
     <g data-rolle="vulkan">${[[112, 60], [50, 142], [150, 110], [100, 172]].map(([x, y]) => `<path d="M${x - 11} ${y + 8}L${x - 3} ${y - 7}H${x + 3}L${x + 11} ${y + 8}z" class="f-glut rand"/>`).join('')}</g>
     <g data-rolle="wald">${Skizze.baum(180, 80)}${Skizze.baum(250, 100)}${Skizze.baum(316, 90)}${Skizze.baum(24, 90)}</g><g data-rolle="schotter">${Skizze.steine(52, 50, 26, 130, 26)}${Skizze.steine(120, 172, 220, 14, 30)}</g>
-    <path d="M336 44V18M330 26L336 16L342 26" class="l-tinte"/>${Skizze.text(336, 58, 'N')}<g class="nur-schau">${Skizze.text(200, 254, 'Alpen')}</g>`,
+    <path d="M336 44V18M330 26L336 16L342 26" class="l-tinte"/>${Skizze.text(336, 58, 'N')}<g data-rolle="alpen" class="nur-schau">${Skizze.text(200, 254, 'Alpen')}</g>`,
   regler: { name: 'Zeit', min: 0, max: 3, start: 0, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), an = (r, b) => { q(r).style.display = b ? '' : 'none'; };
     an('kalt', w === 3); an('eis', w === 3); an('schotter', w === 3); an('sued', w < 3); an('rhein', w >= 2); an('vulkan', w === 2); an('wald', w < 3);
-    q('graben').setAttribute('class', 'rand ' + (w === 1 ? 'f-wasser' : w === 0 ? 'f-huegel' : 'f-boden')); q('molasse').setAttribute('class', 'rand ' + (w === 1 ? 'f-wasser' : 'f-boden')); an('molasse', w > 0); return SUED[w]; } },
+    q('graben').setAttribute('class', 'rand ' + (w === 1 ? 'f-wasser' : w === 0 ? 'f-huegel' : 'f-boden')); q('molasse').setAttribute('class', 'rand ' + (w === 1 ? 'f-wasser' : 'f-boden')); an('molasse', w > 0); q('alpen').firstElementChild.classList.toggle('t-dunkel', w === 3); return SUED[w]; } },
   schritte: [
-    { titel: 'Eozän', text: 'Warm-tropisch. Die Landschaft ist leicht nach Süden geneigt, die Flüsse fließen nach **Süden**. Der **Oberrheingraben** beginnt sich zu bilden.' },
-    { titel: 'Oligozän', text: 'Das Meer überflutet Oberrheingraben und **Molassebecken**. Der Rest der Tethys schließt sich.' },
-    { titel: 'Miozän', text: 'Der Graben wird aufgefüllt. Der **Rhein** fließt nach Norden, die meisten anderen Flüsse noch nach Süden. Subtropische Wälder, starker **Vulkanismus**.' },
-    { titel: 'Würm-Kaltzeit', text: 'Die Alpengletscher erreichen das Alpenvorland. Flüsse schütten Schotter auf (**Terrassen**). Wälder gibt es nur noch südlich der Alpen.' },
+    { wert: 0, titel: 'Eozän', text: 'Warm-tropisch. Die Landschaft ist leicht nach Süden geneigt, die Flüsse fließen nach **Süden**. Der **Oberrheingraben** beginnt sich zu bilden.' },
+    { wert: 1, titel: 'Oligozän', text: 'Das Meer überflutet Oberrheingraben und **Molassebecken**. Der Rest der Tethys schließt sich.' },
+    { wert: 2, titel: 'Miozän', text: 'Der Graben wird aufgefüllt. Der **Rhein** fließt nach Norden, die meisten anderen Flüsse noch nach Süden. Subtropische Wälder, starker **Vulkanismus**.' },
+    { wert: 3, titel: 'Würm-Kaltzeit', text: 'Die Alpengletscher erreichen das Alpenvorland. Flüsse schütten Schotter auf (**Terrassen**). Wälder gibt es nur noch südlich der Alpen.' },
   ],
 });
 
@@ -2680,9 +2716,9 @@ Atlas.figur('ozeanboden', {
     for (const [, a, b, normal] of CHRONE) { const von = Math.max(0, a - vor), bis = b - vor; if (bis <= 0) continue; for (const v of [-1, 1]) { const x1 = 180 + v * von * 34, x2 = 180 + v * bis * 34; s += `<path d="M${x1} ${94 + von * 3}L${x2} ${94 + bis * 3}V150H${x1}z" class="${normal ? 'f-tief' : 'f-huegel'} rand"/>`; } }
     svg.querySelector('[data-rolle=streifen]').innerHTML = s; const c = CHRONE.find((k) => vor >= k[1] && vor < k[2]) || CHRONE[3]; return (vor ? 'vor ' + String(vor.toFixed(1)).replace('.', ',') + ' Mio. Jahren' : 'heute') + ' · Magnetfeld ' + (c[3] ? 'normal' : 'umgekehrt'); } },
   schritte: [
-    { titel: 'Neue Kruste in der Mitte', text: 'Am Rücken dringt Magma auf und erstarrt. Die Platten rücken zur Seite, in der Mitte ist Platz für Neues.' },
-    { titel: 'Der Boden merkt sich das Magnetfeld', text: 'Das Erdmagnetfeld polt sich immer wieder um. Das erstarrende Gestein speichert die jeweilige Richtung.' },
-    { titel: 'Spiegelbildliche Streifen', text: 'Links und rechts entstehen gleiche Streifen. Je weiter weg vom Rücken, desto **älter** ist der Boden.' },
+    { wert: [0, 20], titel: 'Neue Kruste in der Mitte', text: 'Am Rücken dringt Magma auf und erstarrt. Die Platten rücken zur Seite, in der Mitte ist Platz für Neues.' },
+    { wert: [20, 50], titel: 'Der Boden merkt sich das Magnetfeld', text: 'Das Erdmagnetfeld polt sich immer wieder um. Das erstarrende Gestein speichert die jeweilige Richtung.' },
+    { wert: 50, titel: 'Spiegelbildliche Streifen', text: 'Links und rechts entstehen gleiche Streifen. Je weiter weg vom Rücken, desto **älter** ist der Boden.' },
   ],
 });
 
@@ -2748,9 +2784,9 @@ Atlas.figur('konvergenz-arten', {
     <g data-rolle="kk"><path d="M0 74H120L150 50L166 30L182 44L200 20L218 46L240 40L360 48V130H270L230 156L180 160L130 128H0z" class="f-huegel rand"/><path d="M0 128H130L180 160L230 156L270 130H360V160L240 190L170 190L110 156H0z" class="f-fels rand"/><path d="M132 96L196 140M156 66L220 122M186 50L246 104" class="l-tinte" stroke-width="1.6"/>${Skizze.pfeil('M24 100H84', 'tinte')}${Skizze.pfeil('M340 90H290', 'tinte')}</g>`,
   regler: { name: 'Fall', min: 0, max: 2, start: 0, male(svg, w) { KONV.forEach(([, r], i) => { svg.querySelector('[data-rolle=' + r + ']').style.display = i === +w ? '' : 'none'; }); return KONV[w][0]; } },
   schritte: [
-    { titel: 'Ozean gegen Ozean', text: 'Eine Platte taucht ab. Es entstehen Tiefseerinne und vulkanischer **Inselbogen auf ozeanischer Kruste** (ensimatisch), z. B. Marianen.' },
-    { titel: 'Ozean gegen Kontinent', text: 'Die dichtere ozeanische Platte taucht ab. Am Kontinentrand wächst ein **Vulkangebirge**, z. B. die Anden. Liegt der Bogen als Insel auf kontinentaler Kruste, heißt er **ensialisch**, z. B. Japan.' },
-    { titel: 'Kontinent gegen Kontinent', text: 'Beide sind zu leicht zum Abtauchen. Die Kruste wird gefaltet, übereinandergeschoben und **verdickt**: Himalaya und Hochland von Tibet.' },
+    { wert: 0, titel: 'Ozean gegen Ozean', text: 'Eine Platte taucht ab. Es entstehen Tiefseerinne und vulkanischer **Inselbogen auf ozeanischer Kruste** (ensimatisch), z. B. Marianen.' },
+    { wert: 1, titel: 'Ozean gegen Kontinent', text: 'Die dichtere ozeanische Platte taucht ab. Am Kontinentrand wächst ein **Vulkangebirge**, z. B. die Anden. Liegt der Bogen als Insel auf kontinentaler Kruste, heißt er **ensialisch**, z. B. Japan.' },
+    { wert: 2, titel: 'Kontinent gegen Kontinent', text: 'Beide sind zu leicht zum Abtauchen. Die Kruste wird gefaltet, übereinandergeschoben und **verdickt**: Himalaya und Hochland von Tibet.' },
   ],
 });
 
@@ -2807,9 +2843,9 @@ Atlas.figur('hotspot', {
   regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { let s = ''; for (let i = 0; i < 5; i++) { const alter = w - i * 22; if (alter < 0) continue; const x = 300 - alter * 2.6, wachs = Math.min(1, 0.35 + alter / 14), sink = Math.max(0, alter - 20) * 0.5, h = 66 * wachs - sink; s += `<path d="M${x - 40} 110L${x - 10} ${110 - h}H${x + 10}L${x + 40} 110z" class="${alter < 20 ? 'f-glut' : 'f-boden'} rand"/>`; }
     svg.querySelector('[data-rolle=inseln]').innerHTML = s; const n = 1 + Math.floor(w / 22); return n === 1 ? 'Der erste Vulkan wächst' : n + ' Vulkane: links der älteste'; } },
   schritte: [
-    { titel: 'Ein Vulkan wächst', text: 'Über einer ortsfesten heißen Stelle im Mantel entsteht ein Vulkan, mitten auf der Platte.' },
-    { titel: 'Er wird weggetragen', text: 'Die Platte wandert weiter. Der Vulkan verliert seinen Nachschub und erlischt, daneben wächst ein neuer.' },
-    { titel: 'Eine Kette', text: 'Je weiter vom Hot Spot entfernt, desto **älter** die Insel. Die Kette zeigt Richtung und Tempo der Platte.' },
+    { wert: [0, 18], titel: 'Ein Vulkan wächst', text: 'Über einer ortsfesten heißen Stelle im Mantel entsteht ein Vulkan, mitten auf der Platte.' },
+    { wert: [18, 50], titel: 'Er wird weggetragen', text: 'Die Platte wandert weiter. Der Vulkan verliert seinen Nachschub und erlischt, daneben wächst ein neuer.' },
+    { wert: [50, 100], titel: 'Eine Kette', text: 'Je weiter vom Hot Spot entfernt, desto **älter** die Insel. Die Kette zeigt Richtung und Tempo der Platte.' },
   ],
 });
 
@@ -2831,9 +2867,9 @@ Atlas.figur('wilson-zyklus', {
   svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><rect y="118" width="360" height="112" class="f-glut" opacity=".55"/>${W_BILD.map((s, i) => `<g data-rolle="w${i}">${s}${W_PFEIL[i].split('|').filter(Boolean).map((p) => Skizze.pfeil(p, 'tinte')).join('')}</g>`).join('')}`,
   regler: { name: 'Stadium', min: 1, max: 7, start: 1, male(svg, w) { WILSON.forEach((_, i) => { svg.querySelector('[data-rolle=w' + i + ']').style.display = i === w - 1 ? '' : 'none'; }); return WILSON[w - 1][0]; } },
   schritte: [
-    { titel: '1–3: Öffnen', text: '**Grabenbruch** (Oberrheingraben) → **Rift** mit erstem Ozeanboden (Rotes Meer) → **Ozean** (Atlantik).' },
-    { titel: '4–5: Schließen', text: '**Subduktion** (Pazifik) → **Endstadium**, der Ozean ist fast verschwunden (Mittelmeer).' },
-    { titel: '6–7: Gebirge und Ruhe', text: '**Gebirgsbildung** (Himalaya, Alpen) → das Gebirge wird abgetragen, es bleibt ein **stabiler Kraton** (Afrika). Dann kann der Zyklus neu beginnen.' },
+    { wert: [1, 3], titel: '1–3: Öffnen', text: '**Grabenbruch** (Oberrheingraben) → **Rift** mit erstem Ozeanboden (Rotes Meer) → **Ozean** (Atlantik).' },
+    { wert: [4, 5], titel: '4–5: Schließen', text: '**Subduktion** (Pazifik) → **Endstadium**, der Ozean ist fast verschwunden (Mittelmeer).' },
+    { wert: [6, 7], titel: '6–7: Gebirge und Ruhe', text: '**Gebirgsbildung** (Himalaya, Alpen) → das Gebirge wird abgetragen, es bleibt ein **stabiler Kraton** (Afrika). Dann kann der Zyklus neu beginnen.' },
   ],
 });
 
@@ -3071,13 +3107,13 @@ Atlas.figur('maar-entstehung', {
   svg: `<rect width="360" height="260" class="f-himmel"/><path d="M0 100H360V260H0z" class="f-huegel"/><g data-rolle="wasserleiter"><path d="M0 170H360V196H0z" class="f-wasser"/><path d="M0 178Q45 172 90 178T180 178T270 178T360 178M0 188Q45 182 90 188T180 188T270 188T360 188" class="l-wasser a-fliesst"/></g>
     <path data-rolle="trichter" d="M118 100L176 214H184L242 100z" class="f-boden rand"/><path data-rolle="see" d="M128 112H232L214 132Q180 142 146 132z" class="f-wasser rand"/><path data-rolle="wall" d="M84 100L112 88L122 102zM276 100L248 88L238 102z" class="f-erde rand"/>
     <path data-rolle="magma" class="l-warm" stroke-width="8"/><g data-rolle="knall"><path d="M180 152l8 16l18-8l-8 18l16 8l-18 6l6 18l-16-8l-10 16l-4-18l-18 4l10-14l-14-12l18-2z" class="f-glut rand a-pulst"/></g>
-    <g data-rolle="auswurf">${Skizze.wolke(180, 34, 1.7, 'f-wolke')}<path d="M170 100Q164 70 146 52M180 100V46M190 100Q196 70 214 52" class="l-warm a-fliesst" stroke-width="4"/>${Skizze.steine(120, 46, 120, 40, 16, [2, 4])}</g>`,
+    <g data-rolle="auswurf">${Skizze.wolke(180, 38, 1.2, 'f-wolke')}<path d="M170 100Q164 70 146 52M180 100V46M190 100Q196 70 214 52" class="l-warm a-fliesst" stroke-width="4"/>${Skizze.steine(120, 46, 120, 40, 16, [2, 4])}</g>`,
   regler: { name: 'Phase', min: 1, max: 5, start: 1, male(svg, w) { w = +w; const an = (r, b) => { svg.querySelector('[data-rolle=' + r + ']').style.display = b ? '' : 'none'; };
     an('trichter', w >= 3); an('see', w === 5); an('wall', w >= 3); an('knall', w === 2); an('auswurf', w === 3); svg.querySelector('[data-rolle=magma]').setAttribute('d', w === 1 ? 'M180 260V216' : w === 5 ? 'M180 260V250' : w === 4 ? 'M180 260V222' : 'M180 260V200'); return MAAR[w - 1]; } },
   schritte: [
-    { titel: 'Magma trifft Wasser', text: 'Aufsteigendes Magma erreicht das Grundwasser. Das Wasser verdampft schlagartig: **phreatomagmatische** Explosion.' },
-    { titel: 'Ein Trichter', text: 'Das Gestein zerbricht und wird ausgeworfen. Rund um den Trichter bleibt ein niedriger **Tephraring**.' },
-    { titel: 'Ein See', text: 'Der Trichter füllt sich mit Wasser, z. B. bei den Maaren der Eifel.' },
+    { wert: [1, 2], titel: 'Magma trifft Wasser', text: 'Aufsteigendes Magma erreicht das Grundwasser. Das Wasser verdampft schlagartig: **phreatomagmatische** Explosion.' },
+    { wert: [3, 4], titel: 'Ein Trichter', text: 'Das Gestein zerbricht und wird ausgeworfen. Rund um den Trichter bleibt ein niedriger **Tephraring**.' },
+    { wert: 5, titel: 'Ein See', text: 'Der Trichter füllt sich mit Wasser, z. B. bei den Maaren der Eifel.' },
   ],
 });
 
@@ -3088,7 +3124,7 @@ Atlas.figur('caldera-entstehung', {
     <g data-rolle="berg"><path d="M30 150Q130 124 160 64H200Q230 124 330 150z" class="f-boden rand"/><path d="M180 196V64" class="l-warm" stroke-width="7"/></g>
     <path data-rolle="kammer" d="M96 210Q110 178 180 178Q250 178 264 210Q250 240 180 240Q110 240 96 210z" class="f-glut rand"/>
     <g data-rolle="einbruch"><path d="M30 150Q90 134 112 108L122 190H238L248 108Q270 134 330 150z" class="f-boden rand"/><path d="M112 106L124 206M248 106L236 206" class="l-warm" stroke-width="2.4"/><path d="M122 176L150 166L170 178L196 164L238 176V206Q180 214 122 206z" class="f-erde rand"/></g>
-    <path data-rolle="see" d="M117 142H243L239 176L196 164L170 178L150 166L122 176z" class="f-wasser rand"/><g data-rolle="wolke">${Skizze.wolke(180, 32, 1.8, 'f-wolke')}<path d="M180 64V44" class="l-warm a-steigt" stroke-width="8"/></g>`,
+    <path data-rolle="see" d="M117 142H243L239 176L196 164L170 178L150 166L122 176z" class="f-wasser rand"/><g data-rolle="wolke">${Skizze.wolke(180, 40, 1.2, 'f-wolke')}<path d="M180 64V44" class="l-warm a-steigt" stroke-width="8"/></g>`,
   regler: { name: 'Phase', min: 1, max: 4, start: 1, male(svg, w) { w = +w; const an = (r, b) => { svg.querySelector('[data-rolle=' + r + ']').style.display = b ? '' : 'none'; }; an('berg', w < 3); an('wolke', w === 2); an('einbruch', w > 2); an('see', w === 4); const k = svg.querySelector('[data-rolle=kammer]'); k.style.opacity = w === 1 ? 1 : w === 2 ? 0.5 : 0.25; return CALD[w - 1]; } },
 });
 
@@ -3130,15 +3166,15 @@ const VEI = [['Hawaiianisch', 0.1, 'unter 0,00001 km³', 'Kīlauea'], ['Hawaiian
 Atlas.figur('vei', {
   titel: 'Der Vulkanexplosivitätsindex (VEI)', breite: 360, hoehe: 260, quelle: 'eigene Darstellung nach VL05, S. 86; über 25 km Säulenhöhe nur schematisch',
   svg: `<rect width="360" height="260" class="f-himmel"/><path d="M0 99H360" class="l-kalt" stroke-width="1.2" stroke-dasharray="5 5"/>${Skizze.text(8, 95, '25 km', 't-klein', 'start')}<path d="M0 214H360V260H0z" class="f-huegel"/><path d="M50 214L104 186H116L170 214z" class="f-boden rand"/>
-    <path data-rolle="saeule" class="f-wolke"/><circle data-rolle="kugel" cx="276" class="f-glut rand"/>${Skizze.text(276, 232, 'Tephra (Volumen)', 't-klein')}${Skizze.text(110, 232, 'Höhe der Säule', 't-klein')}<text data-rolle="zahl" x="24" y="40" class="t t-gross"></text>`,
-  regler: { name: 'VEI-Stufe', min: 0, max: 8, start: 4, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), [typ, h, v, bsp] = VEI[w], y = 186 - h * 3.5, b = 3 + w * 6; q('saeule').setAttribute('d', `M106 186L${108 - w} ${y + 8}Q${110 - b * 1.4} ${y + 8} ${110 - b} ${y}Q110 ${y - w * 3} ${110 + b} ${y}Q${110 + b * 1.4} ${y + 8} ${112 + w} ${y + 8}L114 186z`); const r = Math.max(1.2, 84 * Math.pow(10, (w - 8) / 3)); q('kugel').setAttribute('r', r); q('kugel').setAttribute('cy', 212 - r); q('zahl').textContent = 'VEI ' + w; return typ + ' · Tephra ' + v + ' · z. B. ' + bsp; } },
+    <path data-rolle="saeule" class="f-wolke"/><circle data-rolle="kugel" cx="276" class="f-glut rand"/>${Skizze.text(276, 232, 'Tephra (Volumen)', 't-klein')}${Skizze.text(110, 232, 'Höhe der Säule', 't-klein')}<text data-rolle="zahl" x="348" y="26" text-anchor="end" class="t t-gross"></text>`,
+  regler: { name: 'VEI-Stufe', min: 0, max: 8, start: 4, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), [typ, h, v, bsp] = VEI[w], y = 186 - h * 3.5, b = 3 + w * 6; q('saeule').setAttribute('d', `M106 186L${108 - w} ${y + 8}Q${110 - b * 1.4} ${y + 8} ${110 - b} ${y}Q110 ${y - w * 3} ${110 + b} ${y}Q${110 + b * 1.4} ${y + 8} ${112 + w} ${y + 8}L114 186z`); const r = Math.max(1.2, 74 * Math.pow(10, (w - 8) / 3)); q('kugel').setAttribute('r', r); q('kugel').setAttribute('cy', 212 - r); q('zahl').textContent = 'VEI ' + w; return typ + ' · Tephra ' + v + ' · z. B. ' + bsp; } },
 });
 
 /* ---------- Gefahren ---------- */
 Atlas.figur('vulkangefahren', {
   titel: 'Sechs vulkanische Gefahren', breite: 360, hoehe: 280, quelle: 'eigene Skizze nach VL05, S. 94–104',
   svg: `${Skizze.spitzen()}<rect width="360" height="280" class="f-himmel"/><path d="M0 230Q110 210 150 104H186Q214 190 300 216H360V280H0z" class="f-boden"/><path d="M300 216H360V280H262Q290 240 300 216z" class="f-wasser"/>
-    <g data-teil="fern"><path d="M30 30H330" class="l-fein" stroke-width="8" stroke-dasharray="2 5"/>${Skizze.pfeil('M300 4L282 24L304 10', 'warm', false)}${Skizze.sonne(338, 14, 7)}</g>
+    <g data-teil="fern"><path d="M30 30H330" class="l-fein" stroke-width="8" stroke-dasharray="2 5"/>${Skizze.pfeil('M300 4L282 24L304 10', 'warm', false)}${Skizze.sonne(338, 18, 6)}</g>
     <g data-teil="tephrafall">${Skizze.wolke(170, 62, 1.6, 'f-wolke')}${Skizze.wolke(250, 66, 1.3, 'f-wolke')}${Skizze.steine(214, 90, 96, 60, 20, [1, 2.4], 'f-tinte')}</g>
     <g data-teil="glut"><path d="M150 106Q128 160 84 200Q58 196 46 212Q28 208 22 226L104 224Q140 180 162 108z" class="f-glut rand"/>${Skizze.pfeil('M134 152L96 204', 'tinte')}</g>
     <g data-teil="lavastrom"><path d="M172 104Q176 150 184 186Q190 206 180 222" class="l-warm" stroke-width="9"/></g>
@@ -3183,7 +3219,7 @@ Atlas.figur('laacher-see', {
 
 Atlas.figur('vulkan-klima', {
   titel: 'Wie ein Vulkan das Klima kühlt', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL05, S. 104',
-  svg: `${Skizze.spitzen()}<rect width="360" height="250" class="f-himmel"/><rect width="360" height="96" class="f-eis"/><path d="M0 96H360" class="l-tinte" stroke-width="1" stroke-dasharray="4 5"/><rect y="210" width="360" height="40" class="f-land"/>${Skizze.text(8, 90, 'Stratosphäre', 't-klein', 'start')}${Skizze.text(8, 110, 'Troposphäre', 't-klein', 'start')}
+  svg: `${Skizze.spitzen()}<rect width="360" height="250" class="f-himmel"/><rect width="360" height="96" class="f-eis"/><path d="M0 96H360" class="l-tinte" stroke-width="1" stroke-dasharray="4 5"/><rect y="210" width="360" height="40" class="f-land"/>${Skizze.text(8, 90, 'Stratosphäre', 't-klein t-dunkel', 'start')}${Skizze.text(8, 110, 'Troposphäre', 't-klein', 'start')}
     <g data-teil="saeule"><path d="M56 210L88 168H102L134 210z" class="f-boden rand"/><path d="M92 168Q84 110 88 66H104Q106 110 98 168z" class="f-wolke"/>${Skizze.pfeil('M95 160V72', 'warm')}</g>
     <g data-teil="aerosol">${Skizze.steine(70, 46, 280, 26, 60, [1.6, 3], 'f-huegel')}${Skizze.pfeil('M130 40H190', 'tinte')}</g>
     <g data-teil="reflexion">${Skizze.sonne(330, 22, 10)}${Skizze.pfeil('M306 20L262 54', 'warm')}${Skizze.pfeil('M250 50L236 12', 'warm')}</g>
@@ -3213,10 +3249,10 @@ Atlas.figur('ries', {
     q('boden').setAttribute('d', w === 1 ? 'M0 124H360V240H0z' : w === 2 ? 'M0 124H48L66 112Q90 196 180 200Q270 196 294 112L312 124H360V240H0z' : 'M0 124H48L66 112L84 160L122 168L134 150L148 172H212L226 150L238 168L276 160L294 112L312 124H360V240H0z');
     an('stein', w === 1); an('truemmer', w === 2); an('riss', w > 1); an('decke', w > 2); an('see', w === 4); return RIES[w - 1]; } },
   schritte: [
-    { titel: 'Einschlag', text: 'Ein Asteroid von etwa 1,5 km Durchmesser trifft im Miozän auf Süddeutschland.' },
-    { titel: 'Krater', text: 'Der Krater misst heute 24 km. Die Landschaft wird im Umkreis von mehreren 100 km verwüstet, der Untergrund tief zerrüttet.' },
-    { titel: 'Zweiter Ring', text: 'Das Gestein federt zurück und bildet einen zweiten Ringwall.' },
-    { titel: 'Seen', text: 'Im Krater liegt rund 2 Mio. Jahre der salzige **Riessee**. Auswurfmassen stauen außerdem den **Rezat-Altmühl-See**.' },
+    { wert: 1, titel: 'Einschlag', text: 'Ein Asteroid von etwa 1,5 km Durchmesser trifft im Miozän auf Süddeutschland.' },
+    { wert: 2, titel: 'Krater', text: 'Der Krater misst heute 24 km. Die Landschaft wird im Umkreis von mehreren 100 km verwüstet, der Untergrund tief zerrüttet.' },
+    { wert: 3, titel: 'Zweiter Ring', text: 'Das Gestein federt zurück und bildet einen zweiten Ringwall.' },
+    { wert: 4, titel: 'Seen', text: 'Im Krater liegt rund 2 Mio. Jahre der salzige **Riessee**. Auswurfmassen stauen außerdem den **Rezat-Altmühl-See**.' },
   ],
 });
 
@@ -3454,9 +3490,9 @@ Atlas.figur('korngroessen', {
   svg: `<rect width="360" height="210" class="f-himmel"/>${[[-4, -2.7, 'f-boden'], [-2.7, -1.2, 'f-huegel'], [-1.2, 0.3, 'f-glut'], [0.3, 1.8, 'f-fels'], [1.8, 2.6, 'f-dunkel']].map(([a, b, k]) => `<rect x="${16 + (a + 4) * 50}" y="150" width="${(b - a) * 50}" height="18" class="${k} rand"/>`).join('')}${[[-2.7, '2 µm'], [-1.2, '63 µm'], [0.3, '2 mm'], [1.8, '63 mm']].map(([a, t]) => `<path d="M${16 + (a + 4) * 50} 146V174" class="l-tinte" stroke-width="1.6"/>` + Skizze.text(16 + (a + 4) * 50, 188, t, 't-klein')).join('')}<g data-rolle="koerner"></g><path data-rolle="zeiger" d="M-7-11H7L0 0z" class="f-glut rand"/>`,
   regler: { name: 'Korngröße', min: -39, max: 25, start: 0, male(svg, w) { const l = w / 10, mm = Math.pow(10, l), k = KORN.find((x) => mm < x[1]); svg.querySelector('[data-rolle=zeiger]').setAttribute('transform', `translate(${16 + (l + 4) * 50} 148)`); const g = 3 + (l + 4) * 7; svg.querySelector('[data-rolle=koerner]').innerHTML = Skizze.steine(40, 24, 280, 88, Math.round(2600 / (g * g) + 3), [g * 0.42, g * 0.6], k[3]); const t = mm < 0.1 ? (mm * 1000).toPrecision(2) * 1 + ' µm' : mm.toPrecision(2) * 1 + ' mm'; return t.replace('.', ',') + ' · ' + k[0] + ' → ' + k[2]; } },
   schritte: [
-    { titel: 'Die Grenzen', text: 'Ton **2 µm** Schluff **63 µm** Sand **2 mm** Kies **63 mm** Steine und Blöcke.' },
-    { titel: 'Feinere Unterteilung', text: 'Jede Klasse wird in fein, mittel und grob geteilt. Die Grenzen folgen immer dem Muster **2 – 6,3 – 20 – 63**.' },
-    { titel: 'Eckig oder rund?', text: 'Verfestigter, **gerundeter** Kies heißt **Konglomerat**, **eckiger** heißt **Brekzie**.' },
+    { wert: [-39, 25], titel: 'Die Grenzen', text: 'Ton **2 µm** Schluff **63 µm** Sand **2 mm** Kies **63 mm** Steine und Blöcke.' },
+    { wert: [-27, -12], titel: 'Feinere Unterteilung', text: 'Jede Klasse wird in fein, mittel und grob geteilt. Die Grenzen folgen immer dem Muster **2 – 6,3 – 20 – 63**.' },
+    { wert: 10, titel: 'Eckig oder rund?', text: 'Verfestigter, **gerundeter** Kies heißt **Konglomerat**, **eckiger** heißt **Brekzie**.' },
   ],
 });
 
@@ -3703,17 +3739,17 @@ Atlas.figur('hang-kraefte', {
     q('kraefte').innerHTML = Skizze.pfeil(`M${mx} ${my}V${my + G}`, 'tinte', false) + Skizze.pfeil(`M${mx} ${my}L${tx} ${ty}`, 'warm', false) + Skizze.pfeil(`M${mx} ${my}L${nx} ${ny}`, 'kalt', false) + `<path d="M${tx} ${ty}L${mx} ${my + G}L${nx} ${ny}" class="l-tinte" stroke-width="1" stroke-dasharray="4 4"/>` + Skizze.text(tx - 8, ty + 4, 'τ', 't-gross') + Skizze.text(nx + 10, ny + 4, 'σ', 't-gross') + Skizze.text(mx + 10, my + G - 6, 'g', 't-gross');
     q('tau').setAttribute('width', 100 * Math.sin(a)); q('sigma').setAttribute('width', 100 * Math.cos(a)); return w + '° · ' + (rutscht ? 'Scherspannung größer als Scherfestigkeit: Der Block rutscht' : 'Scherfestigkeit hält den Block'); } },
   schritte: [
-    { titel: 'Die Schwerkraft zerlegen', text: 'Die Schwerkraft **g** wirkt senkrecht nach unten. Am Hang teilt man sie in zwei Teile.' },
-    { titel: 'Scherspannung τ', text: 'Wirkt **hangparallel** abwärts und treibt an: τ = m · g · sin α. Sie wächst mit der Neigung.' },
-    { titel: 'Normalspannung σ', text: 'Wirkt **senkrecht zum Hang** und drückt den Block an: σ = m · g · cos α. Sie sinkt mit der Neigung.' },
-    { titel: 'Wann bewegt sich etwas?', text: 'Sobald die ==Scherspannung größer ist als die Scherfestigkeit==.' },
+    { wert: 20, titel: 'Die Schwerkraft zerlegen', text: 'Die Schwerkraft **g** wirkt senkrecht nach unten. Am Hang teilt man sie in zwei Teile.' },
+    { wert: [15, 50], titel: 'Scherspannung τ', text: 'Wirkt **hangparallel** abwärts und treibt an: τ = m · g · sin α. Sie wächst mit der Neigung.' },
+    { wert: [15, 50], titel: 'Normalspannung σ', text: 'Wirkt **senkrecht zum Hang** und drückt den Block an: σ = m · g · cos α. Sie sinkt mit der Neigung.' },
+    { wert: [30, 40], titel: 'Wann bewegt sich etwas?', text: 'Sobald die ==Scherspannung größer ist als die Scherfestigkeit==.' },
   ],
 });
 
 const BOESCH = [['fein', 'Feiner Sand', 35, 68, 'Etwa 35°. Fein und gut gerundet: flache Böschung.', 'f-huegel', [0.8, 1.6]], ['grob', 'Grober Sand', 40, 184, 'Etwa 40°.', 'f-boden', [1.6, 2.8]], ['kantig', 'Ungerundetes Material', 45, 298, 'Etwa 45°. Die Kanten verhaken sich: steile Böschung.', 'f-fels', [3, 5]]];
 Atlas.figur('boeschungswinkel', {
   titel: 'Der natürliche Böschungswinkel', breite: 360, hoehe: 170, quelle: 'eigene Skizze nach VL07, S. 21',
-  svg: `<rect width="360" height="170" class="f-himmel"/><rect y="140" width="360" height="30" class="f-erde"/>${BOESCH.map(([id, , w, x, , k, r]) => { const h = 50 * Math.tan(GM_ROT(w)); return `<g data-teil="${id}"><path d="M${x - 50} 140L${x} ${140 - h}L${x + 50} 140z" class="${k} rand"/>${Skizze.steine(x - 24, 140 - h * 0.42, 48, h * 0.4, id === 'kantig' ? 9 : 22, r, 'f-weiss')}<path d="M${x + 28} 140A22 22 0 0 1 ${x + 50 - 22 * Math.cos(GM_ROT(w))} ${140 - 22 * Math.sin(GM_ROT(w))}" class="l-warm" stroke-width="2.4"/></g>${Skizze.text(x, 158, w + '°')}`; }).join('')}`,
+  svg: `<rect width="360" height="170" class="f-himmel"/><rect y="140" width="360" height="30" class="f-erde"/>${BOESCH.map(([id, , w, x, , k, r]) => { const h = 50 * Math.tan(GM_ROT(w)); return `<g data-teil="${id}"><path d="M${x - 50} 140L${x} ${140 - h}L${x + 50} 140z" class="${k} rand"/>${Skizze.steine(x - 24, 140 - h * 0.42, 48, h * 0.4, id === 'kantig' ? 9 : 22, r, 'f-weiss')}<path d="M${x + 28} 140A22 22 0 0 1 ${x + 50 - 22 * Math.cos(GM_ROT(w))} ${140 - 22 * Math.sin(GM_ROT(w))}" class="l-warm" stroke-width="2.4"/></g>${Skizze.text(x, 158, w + '°', 't-hell')}`; }).join('')}`,
   teile: BOESCH.map(([id, name, w, x, text]) => ({ id, name, x, y: 140 - 50 * Math.tan(GM_ROT(w)) - 24, text })),
 });
 
@@ -3741,7 +3777,7 @@ Atlas.figur('ausloeser', {
 
 Atlas.figur('disposition', {
   titel: 'Vom stabilen Hang zur Bewegung', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL07, S. 46–48 (Dikau et al. 2019)',
-  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/>${[['stabil', 18, 'f-land'], ['instabil', 134, 'f-huegel'], ['aktiv instabil', 250, 'f-glut']].map(([t, x, k]) => `<rect x="${x}" y="100" width="92" height="32" rx="6" class="${k} rand"/>${Skizze.text(x + 46, 120, t)}`).join('')}${Skizze.pfeil('M112 116H130', 'tinte')}${Skizze.pfeil('M228 116H246', 'tinte')}
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/>${[['stabil', 18, 'f-land'], ['instabil', 134, 'f-huegel'], ['aktiv instabil', 250, 'f-glut']].map(([t, x, k]) => `<rect x="${x}" y="100" width="92" height="32" rx="6" class="${k} rand"/>${Skizze.text(x + 46, 120, t, k === 'f-glut' ? 't-dunkel' : '')}`).join('')}${Skizze.pfeil('M112 116H130', 'tinte')}${Skizze.pfeil('M228 116H246', 'tinte')}
     <g data-teil="disposition"><rect x="70" y="20" width="104" height="44" rx="6" class="f-boden rand"/>${Skizze.pfeil('M122 66V108', 'tinte')}<path d="M92 50L104 32L112 44L122 30L134 50L148 36" class="l-tinte" stroke-width="2"/></g>
     <g data-teil="ausloeser"><rect x="244" y="20" width="104" height="44" rx="6" class="f-wasser rand"/>${Skizze.pfeil('M296 66V96', 'tinte')}${Skizze.regen(256, 28, 80, 16, 6)}</g>
     <g data-teil="kontrolle"><rect x="244" y="168" width="104" height="44" rx="6" class="f-land rand"/>${Skizze.pfeil('M296 166V136', 'tinte')}${[262, 278, 314, 330].map((x) => Skizze.baum(x, 206, 0.9)).join('')}</g>`,
@@ -4477,12 +4513,12 @@ Atlas.figur('wasserkreislauf', {
 Atlas.figur('wasserbilanz', {
   titel: 'Wohin geht der Niederschlag?', breite: 360, hoehe: 220, quelle: 'eigene Skizze zur Gleichung aus VL09, S. 25; Werte des Beispiels frei gewählt, Endwerte schematisch',
   svg: `<rect width="360" height="220" class="f-himmel"/><g data-rolle="b"></g><path d="M30 180H330" class="l-tinte" stroke-width="2"/>${Skizze.text(80, 200, 'Niederschlag')}${Skizze.text(240, 200, 'Verdunstung, Speicher, Abfluss')}`,
-  regler: { name: 'Verdunstung', min: 100, max: 700, schritt: 50, start: 500, male(svg, w) { w = +w; const f = 0.18, n = 800, s = 50, q = n - w - s; const r = (x, a, b, k, t) => `<rect x="${x}" y="${180 - b * f}" width="90" height="${(b - a) * f}" class="${k} rand"/>` + ((b - a) * f > 14 ? Skizze.text(x + 45, 180 - (a + b) / 2 * f + 4, t) : ''); svg.querySelector('[data-rolle=b]').innerHTML = r(35, 0, n, 'f-wolke', 'N ' + n) + r(195, 0, q, 'f-wasser', 'Q ' + q) + r(195, q, q + s, 'f-huegel', '') + r(195, q + s, n, 'f-glut', 'V ' + w) + Skizze.text(292, 180 - (q + s / 2) * f + 4, 'ΔS 50', '', 'start'); return `Q = N − V − ΔS = ${n} − ${w} − ${s} = ${q} mm`; } },
+  regler: { name: 'Verdunstung', min: 100, max: 700, schritt: 50, start: 500, male(svg, w) { w = +w; const f = 0.18, n = 800, s = 50, q = n - w - s; const r = (x, a, b, k, t) => `<rect x="${x}" y="${180 - b * f}" width="90" height="${(b - a) * f}" class="${k} rand"/>` + ((b - a) * f > 14 ? Skizze.text(x + 45, 180 - (a + b) / 2 * f + 4, t, k === 'f-glut' ? 't-dunkel' : '') : ''); svg.querySelector('[data-rolle=b]').innerHTML = r(35, 0, n, 'f-wolke', 'N ' + n) + r(195, 0, q, 'f-wasser', 'Q ' + q) + r(195, q, q + s, 'f-huegel', '') + r(195, q + s, n, 'f-glut', 'V ' + w) + Skizze.text(292, 180 - (q + s / 2) * f + 4, 'ΔS 50', '', 'start'); return `Q = N − V − ΔS = ${n} − ${w} − ${s} = ${q} mm`; } },
 });
 
 Atlas.figur('abflussbildung', {
   titel: 'Drei Wege in den Fluss', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL09, S. 29–35 (Zepp 2017)',
-  svg: `${Skizze.spitzen()}<rect width="360" height="240" class="f-himmel"/>${Skizze.wolke(70, 26, 0.9, 'f-wolke')}${Skizze.regen(42, 42, 60, 24, 6)}<path d="M0 74L120 104Q170 118 200 142H266Q276 168 290 168Q304 168 314 142H360V240H0z" class="f-boden rand"/><path d="M0 160Q170 160 276 158Q284 168 290 168Q304 168 312 156L360 152V240H0z" class="f-wasser" opacity=".55"/><path d="M269 150H311Q302 168 290 168Q276 168 269 150z" class="f-wasser rand"/>
+  svg: `${Skizze.spitzen()}<rect width="360" height="240" class="f-himmel"/>${Skizze.wolke(70, 31, 0.9, 'f-wolke')}${Skizze.regen(42, 46, 60, 24, 6)}<path d="M0 74L120 104Q170 118 200 142H266Q276 168 290 168Q304 168 314 142H360V240H0z" class="f-boden rand"/><path d="M0 160Q170 160 276 158Q284 168 290 168Q304 168 312 156L360 152V240H0z" class="f-wasser" opacity=".55"/><path d="M269 150H311Q302 168 290 168Q276 168 269 150z" class="f-wasser rand"/>
     <g data-teil="oberflaeche">${Skizze.pfeil('M50 80L120 97Q172 110 204 136H262', 'wasser')}</g><g data-teil="zwischen">${Skizze.pfeil('M60 96V108L130 126Q180 140 262 152', 'warm')}</g><g data-teil="grund">${Skizze.pfeil('M30 92V184Q170 200 278 172', 'kalt')}</g><g data-teil="aue"><path d="M200 142H266" class="l-gruen" stroke-width="6"/></g><g class="nur-schau">${Skizze.text(334, 134, 'Fluss')}</g>`,
   teile: [
     { id: 'oberflaeche', name: 'Oberflächenabfluss', x: 146, y: 82, text: 'Am **schnellsten**. Entsteht, wo Wasser nicht versickern kann.' },
@@ -4494,7 +4530,7 @@ Atlas.figur('abflussbildung', {
 
 Atlas.figur('horton-saettigung', {
   titel: 'Zwei Arten von Oberflächenabfluss', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL09, S. 30 (Zepp 2017)',
-  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/>${Skizze.wolke(90, 26, 1, 'f-tief')}${Skizze.wolke(270, 26, 0.8, 'f-wolke')}<g data-teil="horton">${Skizze.regen(34, 44, 116, 44, 16)}<path d="M10 90L170 120V210H10z" class="f-boden rand"/><path d="M10 90L170 120V130L10 100z" class="f-wasser"/>${Skizze.pfeil('M40 86L150 107', 'wasser')}</g>
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/>${Skizze.wolke(90, 33, 1, 'f-tief')}${Skizze.wolke(270, 26, 0.8, 'f-wolke')}<g data-teil="horton">${Skizze.regen(34, 48, 116, 40, 16)}<path d="M10 90L170 120V210H10z" class="f-boden rand"/><path d="M10 90L170 120V130L10 100z" class="f-wasser"/>${Skizze.pfeil('M40 86L150 107', 'wasser')}</g>
     <g data-teil="saettigung">${Skizze.regen(230, 44, 80, 44, 6)}<path d="M190 90L350 120V210H190z" class="f-wasser rand"/>${Skizze.steine(196, 128, 146, 76, 40, [3, 6], 'f-boden')}${Skizze.pfeil('M220 86L330 107', 'wasser')}</g>`,
   teile: [
     { id: 'horton', name: 'Horton-Abfluss', x: 54, y: 170, text: 'Es regnet **stärker**, als der Boden aufnehmen kann. Darunter kann er noch trocken sein.' },
@@ -4554,7 +4590,7 @@ Atlas.figur('grundwasserzonen', {
 Atlas.figur('grundwasser-jahreszeit', {
   titel: 'Fluss und Grundwasser', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL09, S. 45 (Jordan & Grotzinger 2017)',
   svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M0 70L110 92Q150 100 160 130H200Q210 100 250 92L360 70V230H0z" class="f-boden rand"/><path data-rolle="gw" class="f-wasser" opacity=".8"/><path data-rolle="fluss" class="f-tief rand"/><g data-rolle="p"></g><g data-rolle="w"></g><rect x="52" y="70" width="12" height="76" class="f-weiss rand"/><rect x="50" y="62" width="16" height="16" class="f-fels rand"/>${Skizze.haus(292, 82, 1.2)}${Skizze.text(58, 54, 'Brunnen', 't-klein')}`,
-  regler: { name: 'Niederschlag', min: 0, max: 100, start: 40, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), y = 188 - w * 0.9, f = 122 - w * 0.06, m = w > 45 ? f + 4 : f + 12; q('gw').setAttribute('d', `M0 ${y}Q120 ${y + 4} 164 ${m}H196Q240 ${y + 4} 360 ${y}V230H0z`); q('fluss').setAttribute('d', `M157 ${f}H203L200 130H160z`); const nass = y < f; q('p').innerHTML = nass ? Skizze.pfeil(`M70 ${y + 26}L148 134`, 'wasser') + Skizze.pfeil(`M290 ${y + 26}L212 134`, 'wasser') : Skizze.pfeil('M164 136L110 176', 'wasser') + Skizze.pfeil('M196 136L250 176', 'wasser'); q('w').innerHTML = nass ? Skizze.wolke(180, 26, 0.9, 'f-wolke') + Skizze.regen(150, 42, 60, 24, 6) : Skizze.sonne(180, 30, 12); return nass ? 'Feuchte Zeit: Das Grundwasser speist den Fluss' : 'Trockenzeit: Der Fluss verliert Wasser an den Untergrund' + (y > 146 ? ', der Brunnen fällt trocken' : ''); } },
+  regler: { name: 'Niederschlag', min: 0, max: 100, start: 40, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), y = 188 - w * 0.9, f = 122 - w * 0.06, m = w > 45 ? f + 4 : f + 12; q('gw').setAttribute('d', `M0 ${y}Q120 ${y + 4} 164 ${m}H196Q240 ${y + 4} 360 ${y}V230H0z`); q('fluss').setAttribute('d', `M157 ${f}H203L200 130H160z`); const nass = y < f; q('p').innerHTML = nass ? Skizze.pfeil(`M70 ${y + 26}L148 134`, 'wasser') + Skizze.pfeil(`M290 ${y + 26}L212 134`, 'wasser') : Skizze.pfeil('M164 136L110 176', 'wasser') + Skizze.pfeil('M196 136L250 176', 'wasser'); q('w').innerHTML = nass ? Skizze.wolke(180, 31, 0.9, 'f-wolke') + Skizze.regen(150, 46, 60, 24, 6) : Skizze.sonne(180, 30, 12); return nass ? 'Feuchte Zeit: Das Grundwasser speist den Fluss' : 'Trockenzeit: Der Fluss verliert Wasser an den Untergrund' + (y > 146 ? ', der Brunnen fällt trocken' : ''); } },
 });
 
 Atlas.figur('darcy', {
@@ -4601,7 +4637,7 @@ const gangKurve = (s, h, x0, b, basis = 176) => { let d = ''; for (let x = 40; x
 const gangAchsen = `${Skizze.pfeil('M40 190V20', 'tinte', false)}${Skizze.pfeil('M40 190H344', 'tinte', false)}${Skizze.text(50, 16, 'Abfluss', '', 'start')}${Skizze.text(330, 208, 'Zeit')}`;
 Atlas.figur('ganglinie', {
   titel: 'Abflussganglinie vor und nach der Bebauung', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL09, S. 73 (Christopherson 1994); schematisch',
-  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M50 190V150H60V110H70V140H80V166H90V190z" class="f-tief rand"/><path data-rolle="f" class="f-wasser" opacity=".7"/><path data-rolle="k" class="l-wasser" stroke-width="4"/><path d="M40 176Q180 166 330 174" class="l-gruen" stroke-width="3"/><path data-rolle="z" class="l-warm" stroke-width="2.4"/>${gangAchsen}${Skizze.text(70, 104, 'Regen', 't-klein')}${Skizze.text(300, 166, 'Basisabfluss', 't-klein')}<g data-rolle="t"></g>`,
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M50 190V150H60V110H70V140H80V166H90V190z" class="f-tief rand"/><path data-rolle="f" class="f-wasser" opacity=".7"/><path data-rolle="k" class="l-wasser" stroke-width="4"/><path d="M40 176Q180 166 330 174" class="l-gruen" stroke-width="3"/><path data-rolle="z" class="l-warm" stroke-width="2.4"/>${gangAchsen}${Skizze.text(62, 104, 'Regen', 't-klein')}${Skizze.text(296, 187, 'Basisabfluss', 't-klein')}<g data-rolle="t"></g>`,
   regler: { name: 'Bebaute Fläche', min: 0, max: 100, start: 0, male(svg, w) { const a = w / 100, q = (r) => svg.querySelector('[data-rolle=' + r + ']'), h = 54 + a * 84, b = 118 - a * 66, d = gangKurve('', h, 60, b), s = 60 + b; q('k').setAttribute('d', d); q('f').setAttribute('d', d + 'V190H40z'); q('z').setAttribute('d', `M65 ${168 - h}H${s}M65 ${162 - h}v12M${s} ${162 - h}v12`); q('t').innerHTML = Skizze.text(s + 8, 172 - h, 'Verzögerung', 't-klein', 'start'); return w < 30 ? 'Wald und Wiesen: niedriger, später Scheitel' : w < 70 ? 'Mehr Straßen und Dächer: Wasser fließt schneller ab' : 'Stark versiegelt: hoher, früher Scheitel'; } },
 });
 
@@ -4926,7 +4962,12 @@ const UMLAUF = ['Der Fluss pendelt leicht', 'Prallhänge weichen zurück, die Sc
 Atlas.figur('maeanderdurchbruch', {
   titel: 'Vom Mäander zum Umlaufberg', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL10, S. 75–81; Beispiel Lauffen am Neckar',
   svg: `<rect width="360" height="230" class="f-land"/><g data-rolle="b"></g>`,
-  regler: { name: 'Zeit', min: 1, max: 5, start: 1, male(svg, w) { w = +w; const h = [30, 74, 116, 124, 124][w - 1], e = [70, 50, 24, 12, 12][w - 1], y = 192, o = y - h; const schl = `M${180 - e} ${y}Q${180 - e} ${y - h * 0.3} ${180 - 40 - h * 0.35} ${y - h * 0.55}Q${180 - 40 - h * 0.3} ${o} 180 ${o}Q${220 + h * 0.3} ${o} ${220 + h * 0.35} ${y - h * 0.55}Q${180 + e} ${y - h * 0.3} ${180 + e} ${y}`; let s = ''; if (w >= 3) s += `<ellipse cx="180" cy="${y - h * 0.58}" rx="42" ry="26" class="f-huegel rand"/>`; s += w < 5 ? `<path d="M-10 200Q${120 - e} 214 ${180 - e} ${y}${schl.slice(schl.indexOf('Q'))}Q${240 + e} 214 370 200" class="l-kalt" stroke-width="16"/>` : `<path d="${schl}" class="l-wasser" stroke-width="9" stroke-dasharray="18 7"/>`; if (w >= 4) s += `<path d="M-10 200Q100 214 170 200H190Q260 214 370 200" class="l-kalt a-fliesst" stroke-width="16"/>`; if (w === 5) s += Skizze.text(180, y - h * 0.58 + 4, 'Umlaufberg', 't-klein') + Skizze.text(286, 104, 'Altarm', 't-klein'); svg.querySelector('[data-rolle=b]').innerHTML = s; return UMLAUF[w - 1]; } },
+  regler: { name: 'Zeit', min: 1, max: 5, start: 1, male(svg, w) { w = +w; const h = [0, 74, 116, 124, 124][w - 1], e = [0, 46, 24, 12, 12][w - 1], b = [0, 66, 84, 88, 88][w - 1], y = 192, o = y - h, m = y - h * 0.55, l = 180 - e, r = 180 + e;
+    const schl = `C${l} ${y - h * 0.22} ${180 - b} ${y - h * 0.24} ${180 - b} ${m}C${180 - b} ${o + h * 0.12} ${180 - b * 0.55} ${o} 180 ${o}C${180 + b * 0.55} ${o} ${180 + b} ${o + h * 0.12} ${180 + b} ${m}C${180 + b} ${y - h * 0.24} ${r} ${y - h * 0.22} ${r} ${y}`; let s = '';
+    if (w >= 3) s += `<ellipse cx="180" cy="${y - h * 0.58}" rx="42" ry="26" class="f-huegel rand"/>`;
+    s += w === 1 ? '<path d="M-10 200C60 214 92 198 122 176S158 154 180 154S208 154 238 176S300 214 370 200" class="l-kalt" stroke-width="16"/>' : w < 5 ? `<path d="M-10 200C${l * 0.5} 212 ${l} 224 ${l} ${y}${schl}C${r} 224 ${360 - l * 0.5} 212 370 200" class="l-kalt" stroke-width="16"/>` : `<path d="M${l} ${y - 8}${schl}" class="l-wasser" stroke-width="9" stroke-dasharray="18 7"/>`;
+    if (w >= 4) s += `<path d="M-10 200Q100 214 170 204H190Q260 214 370 200" class="l-kalt" stroke-width="16"/><path d="M-10 200Q100 214 170 204H190Q260 214 370 200" class="l-wasser a-fliesst" stroke-width="2.5"/>`;
+    if (w === 5) s += Skizze.text(180, y - h * 0.58 + 4, 'Umlaufberg', 't-klein') + Skizze.text(290, 104, 'Altarm', 't-klein'); svg.querySelector('[data-rolle=b]').innerHTML = s; return UMLAUF[w - 1]; } },
 });
 
 const nKachel = (id, i, d, extra = '') => { const x = 8 + (i % 3) * 117, y = 20 + Math.floor(i / 3) * 122; return `<g data-teil="${id}" transform="translate(${x} ${y})"><rect width="110" height="106" class="f-land rand"/>${extra}<path d="${d}" class="l-kalt" stroke-width="3"/></g>`; };
@@ -5341,7 +5382,7 @@ const NEHR = [['Hinter einer Landspitze wächst ein Haken aus Sand', 0.3], ['Der
 Atlas.figur('nehrung', {
   titel: 'Vom Haken zum Strandsee', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL11, S. 58 (Leser 2003)',
   svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-wasser"/><g data-rolle="s"></g><path d="M0 84Q60 78 84 92Q92 170 180 176Q270 172 284 92Q310 78 360 84V230H0z" class="f-land rand"/><g data-rolle="n"></g>${Skizze.pfeil('M20 50H120', 'warm')}${Skizze.pfeil('M160 44H260', 'warm')}${Skizze.text(70, 36, 'Sand wandert', 't-klein')}`,
-  regler: { name: 'Phase', min: 1, max: 5, start: 1, male(svg, w) { w = +w; const [t, l] = NEHR[w - 1], x = 80 + l * 208; svg.querySelector('[data-rolle=s]').innerHTML = w >= 4 ? '<path d="M80 90H288Q280 176 180 180Q88 176 80 90z" class="f-eis"/>' : ''; svg.querySelector('[data-rolle=n]').innerHTML = `<path d="M70 80Q${(80 + x) / 2} 74 ${x} ${w < 4 ? 92 : 82}Q${x + 6} ${w < 4 ? 104 : 92} ${x - 8} ${w < 4 ? 104 : 94}Q${(80 + x) / 2} 92 80 96z" class="f-huegel rand"/>` + (w === 5 ? '<path d="M94 100Q104 166 180 170Q262 166 274 100Q250 126 220 122Q180 104 150 124Q116 130 94 100z" class="f-wald" opacity=".75"/>' : '') + (w === 3 ? Skizze.text(180, 142, 'Haff', 't-klein') : w === 4 ? Skizze.text(180, 142, 'Strandsee', 't-klein') : ''); return t; } },
+  regler: { name: 'Phase', min: 1, max: 5, start: 1, male(svg, w) { w = +w; const [t, l] = NEHR[w - 1], x = 80 + l * 208; svg.querySelector('[data-rolle=s]').innerHTML = w >= 4 ? '<path d="M80 90H288Q280 176 180 180Q88 176 80 90z" class="f-eis"/>' : ''; svg.querySelector('[data-rolle=n]').innerHTML = `<path d="M70 80Q${(80 + x) / 2} 74 ${x} ${w < 4 ? 92 : 82}Q${x + 6} ${w < 4 ? 104 : 92} ${x - 8} ${w < 4 ? 104 : 94}Q${(80 + x) / 2} 92 80 96z" class="f-huegel rand"/>` + (w === 5 ? '<path d="M94 100Q104 166 180 170Q262 166 274 100Q250 126 220 122Q180 104 150 124Q116 130 94 100z" class="f-wald" opacity=".75"/>' : '') + (w === 3 ? Skizze.text(180, 142, 'Haff', 't-klein') : w === 4 ? Skizze.text(180, 142, 'Strandsee', 't-klein t-dunkel') : ''); return t; } },
 });
 
 Atlas.figur('steilkueste', {
@@ -5579,20 +5620,20 @@ const SGR = [[80, 500], [70, 800], [60, 1800], [50, 2900], [40, 3800], [30, 5000
 const sgx = (b) => 46 + (80 - b) * 1.98, sgy = (m) => 180 - m * 0.025;
 Atlas.figur('schneegrenze', {
   titel: 'Die Schneegrenze von Pol zu Pol', breite: 360, hoehe: 230, quelle: 'eigenes Diagramm nach VL12, S. 18 (Hagg 2020); Werte grob abgelesen',
-  svg: `<rect width="360" height="230" class="f-himmel"/><path d="M${sgx(80)} 20L${SGR.map(([b, m]) => `${sgx(b).toFixed(1)} ${sgy(m).toFixed(1)}`).join('L')}V20z" class="f-weiss" opacity=".8"/><path d="M${SGR.map(([b, m]) => `${sgx(b).toFixed(1)} ${sgy(m).toFixed(1)}`).join('L')}" class="l-kalt" stroke-width="4"/><path d="M46 20V180H346" class="l-tinte" stroke-width="1.6"/>${[0, 2000, 4000, 6000].map((m) => Skizze.text(42, sgy(m) + 4, m.toLocaleString('de-DE'), 't-klein', 'end')).join('')}${[[80, '80° N'], [40, '40° N'], [0, '0°'], [-40, '40° S']].map(([b, t]) => Skizze.text(sgx(b), 198, t, 't-klein')).join('')}<path data-rolle="l" class="l-warm" stroke-width="2.4" stroke-dasharray="5 4"/><circle data-rolle="p" r="7" class="f-glut rand"/>${Skizze.text(196, 220, 'Höhe in Metern', 't-klein')}`,
-  regler: { name: 'Breite', min: -70, max: 80, start: 47, male(svg, w) { w = +w; let m = 0; for (let i = 1; i < SGR.length; i++) if (w >= SGR[i][0]) { const [a, b] = SGR[i - 1], [c, d] = SGR[i]; m = d + (b - d) * (w - c) / (a - c); break; } const x = sgx(w), y = sgy(m), p = svg.querySelector('[data-rolle=p]'); p.setAttribute('cx', x); p.setAttribute('cy', y); svg.querySelector('[data-rolle=l]').setAttribute('d', `M${x} 180V${y}`); return `${Math.abs(w)}° ${w >= 0 ? 'Nord' : 'Süd'}: etwa ${(Math.round(m / 100) * 100).toLocaleString('de-DE')} m` + (Math.abs(w) >= 15 && Math.abs(w) <= 32 ? ' · am höchsten in den trockenen Subtropen' : Math.abs(w) < 15 ? ' · viel Niederschlag drückt sie etwas nach unten' : Math.abs(w) > 60 ? ' · fast am Meeresspiegel' : ''); } },
+  svg: `<rect width="360" height="230" class="f-himmel"/><path d="M${sgx(80)} 20L${SGR.map(([b, m]) => `${sgx(b).toFixed(1)} ${sgy(m).toFixed(1)}`).join('L')}V20z" class="f-weiss" opacity=".8"/><path d="M${SGR.map(([b, m]) => `${sgx(b).toFixed(1)} ${sgy(m).toFixed(1)}`).join('L')}" class="l-kalt" stroke-width="4"/><path d="M46 20V180H346" class="l-tinte" stroke-width="1.6"/>${[0, 2000, 4000, 6000].map((m) => Skizze.text(42, sgy(m) + 4, m.toLocaleString('de-DE'), 't-klein', 'end')).join('')}${[[80, '80° N'], [40, '40° N'], [0, '0°'], [-40, '40° S']].map(([b, t]) => Skizze.text(sgx(b), 198, t, 't-klein')).join('')}<path data-rolle="l" class="l-warm" stroke-width="2.4" stroke-dasharray="5 4"/><circle data-rolle="p" r="7" class="f-glut rand"/>${Skizze.text(50, 14, 'Höhe in Metern', 't-klein', 'start')}${Skizze.text(196, 220, 'Geographische Breite', 't-klein')}`,
+  regler: { name: 'Von Nord nach Süd', min: -80, max: 70, start: -47, male(svg, w) { w = -w; let m = 0; for (let i = 1; i < SGR.length; i++) if (w >= SGR[i][0]) { const [a, b] = SGR[i - 1], [c, d] = SGR[i]; m = d + (b - d) * (w - c) / (a - c); break; } const x = sgx(w), y = sgy(m), p = svg.querySelector('[data-rolle=p]'); p.setAttribute('cx', x); p.setAttribute('cy', y); svg.querySelector('[data-rolle=l]').setAttribute('d', `M${x} 180V${y}`); return `${Math.abs(w)}° ${w >= 0 ? 'Nord' : 'Süd'}: etwa ${(Math.round(m / 100) * 100).toLocaleString('de-DE')} m` + (Math.abs(w) >= 15 && Math.abs(w) <= 32 ? ' · am höchsten in den trockenen Subtropen' : Math.abs(w) < 15 ? ' · viel Niederschlag drückt sie etwas nach unten' : Math.abs(w) > 60 ? ' · fast am Meeresspiegel' : ''); } },
 });
 
 Atlas.figur('eisbewegung', {
   titel: 'Wie sich Eis bewegt', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL12, S. 23–24 (Siegert 2008, Grotzinger & Jordan 2017)',
-  svg: `<rect width="360" height="230" class="f-himmel"/><rect x="8" y="50" width="164" height="116" class="f-weiss rand"/><rect x="188" y="50" width="164" height="116" class="f-weiss rand"/><path d="M8 166H172V200H8zM188 166H352V200H188z" class="f-fels rand"/><path d="M8 166H172" class="l-wasser a-fliesst" stroke-width="6"/><path d="M40 50V163M220 50V166" class="l-tinte" stroke-width="2" stroke-dasharray="5 4"/><path data-rolle="w" class="l-warm" stroke-width="4"/><path data-rolle="k" class="l-warm" stroke-width="4"/>${Skizze.text(90, 24, 'warmbasal')}${Skizze.text(270, 24, 'kaltbasal')}${Skizze.text(90, 42, '(temperiert)', 't-klein')}${Skizze.text(270, 42, '(polar)', 't-klein')}${Skizze.text(90, 218, 'Schmelzwasser am Grund', 't-klein')}${Skizze.text(270, 218, 'am Grund festgefroren', 't-klein')}`,
+  svg: `<rect width="360" height="230" class="f-himmel"/><rect x="8" y="50" width="164" height="116" class="f-weiss rand"/><rect x="188" y="50" width="164" height="116" class="f-weiss rand"/><path d="M8 166H172V200H8zM188 166H352V200H188z" class="f-fels rand"/><path d="M8 166H172" class="l-wasser a-fliesst" stroke-width="6"/><path d="M40 50V163M220 50V166" class="l-dunkel" stroke-width="2" stroke-dasharray="5 4"/><path data-rolle="w" class="l-warm" stroke-width="4"/><path data-rolle="k" class="l-warm" stroke-width="4"/>${Skizze.text(90, 24, 'warmbasal')}${Skizze.text(270, 24, 'kaltbasal')}${Skizze.text(90, 42, '(temperiert)', 't-klein')}${Skizze.text(270, 42, '(polar)', 't-klein')}${Skizze.text(90, 218, 'Schmelzwasser am Grund', 't-klein')}${Skizze.text(270, 218, 'am Grund festgefroren', 't-klein')}`,
   regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { w = +w; const p = (x0, gleit, def) => 'M' + Array.from({ length: 13 }, (_, i) => { const z = i / 12; return `${(x0 + w * (gleit + def * (1 - Math.pow(1 - z, 4)))).toFixed(1)} ${(164 - z * 114).toFixed(1)}`; }).join('L'); svg.querySelector('[data-rolle=w]').setAttribute('d', p(40, 0.55, 0.45)); svg.querySelector('[data-rolle=k]').setAttribute('d', p(220, 0, 0.45)); return w < 5 ? 'Eine Stange steckt senkrecht im Eis' : 'Links gleitet das Eis am Grund und verformt sich. Rechts verformt es sich nur'; } },
 });
 
 Atlas.figur('gletscherspalten', {
   titel: 'Gletscherspalten von oben', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL12, S. 26 (Baumhauer & Winkler 2014)',
   svg: `${Skizze.spitzen()}<rect width="360" height="200" class="f-fels"/><path d="M0 56H220Q252 56 270 34Q300 10 336 34Q358 60 358 98Q358 140 336 164Q300 186 270 164Q252 142 220 142H0z" class="f-weiss rand"/>
-    <g data-teil="quer"><path d="M40 62Q48 99 40 136M54 60Q62 99 54 138M68 60Q76 99 68 138M82 62Q90 99 82 136" class="l-kalt" stroke-width="3"/></g><g data-teil="rand">${[136, 158, 180, 202].map((x) => `<path d="M${x} 58L${x - 16} 80M${x} 140L${x - 16} 118" class="l-kalt" stroke-width="3"/>`).join('')}</g><g data-teil="laengs"><path d="M284 99H346M282 84Q310 74 336 54M282 114Q310 124 336 144" class="l-kalt" stroke-width="3"/></g>${Skizze.pfeil('M100 99H128', 'warm')}${Skizze.pfeil('M196 99H252', 'warm')}`,
+    <g data-teil="quer"><path d="M40 62Q48 99 40 136M54 60Q62 99 54 138M68 60Q76 99 68 138M82 62Q90 99 82 136" class="l-kalt" stroke-width="3"/></g><g data-teil="rand">${[136, 158, 180, 202].map((x) => `<path d="M${x} 58L${x - 16} 80M${x} 140L${x - 16} 118" class="l-kalt" stroke-width="3"/>`).join('')}</g><g data-teil="laengs"><path d="M284 99H346M282 84Q310 74 336 54M282 114Q310 124 336 144" class="l-kalt" stroke-width="3"/></g>${Skizze.pfeil('M100 99H128', 'warm')}${Skizze.pfeil('M196 99H238', 'warm')}`,
   teile: [
     { id: 'quer', name: 'Querspalten', x: 62, y: 32, text: 'Das Eis wird **schneller**, zum Beispiel über einer Steilstufe, und reißt quer auf.' },
     { id: 'rand', name: 'Randspalten', x: 168, y: 32, text: 'Am Rand bremst der Fels, in der Mitte fließt das Eis schneller.' },
@@ -5689,7 +5730,7 @@ Atlas.figur('schutt-wege', {
 
 Atlas.figur('moraenen', {
   titel: 'Moränen eines Talgletschers', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL12, S. 61 und 66 (Leser 2009)',
-  svg: `<rect width="360" height="250" class="f-land"/><path d="M0 0H96L132 96L128 170L70 200H0zM360 0H264L228 96L232 170L290 200H360zM150 0H210L180 74z" class="f-fels rand"/><path d="M96 0H150L180 74L210 0H264L228 96L230 160Q226 196 180 200Q134 196 130 160L132 96z" class="f-weiss rand"/><g data-teil="seiten"><path d="M100 0L136 96L134 160M260 0L224 96L226 160" class="l-warm" stroke-width="7"/></g><g data-teil="mittel"><path d="M180 74V186" class="l-tinte" stroke-width="7"/></g><g data-teil="end"><path d="M124 176Q134 212 180 214Q226 212 236 176L250 184Q236 232 180 234Q124 232 110 184z" class="f-erde rand"/></g><g data-teil="grund">${Skizze.steine(144, 148, 26, 36, 14, [2, 4])}${Skizze.steine(192, 148, 26, 36, 14, [2, 4])}</g>`,
+  svg: `<rect width="360" height="250" class="f-land"/><path d="M0 0H96L132 96L128 170L70 200H0zM360 0H264L228 96L232 170L290 200H360zM150 0H210L180 74z" class="f-fels rand"/><path d="M96 0H150L180 74L210 0H264L228 96L230 160Q226 196 180 200Q134 196 130 160L132 96z" class="f-weiss rand"/><g data-teil="seiten"><path d="M100 0L136 96L134 160M260 0L224 96L226 160" class="l-warm" stroke-width="7"/></g><g data-teil="mittel"><path d="M180 74V186" class="l-dunkel" stroke-width="7"/></g><g data-teil="end"><path d="M124 176Q134 212 180 214Q226 212 236 176L250 184Q236 232 180 234Q124 232 110 184z" class="f-erde rand"/></g><g data-teil="grund">${Skizze.steine(144, 148, 26, 36, 14, [2, 4])}${Skizze.steine(192, 148, 26, 36, 14, [2, 4])}</g>`,
   teile: [
     { id: 'seiten', name: 'Seitenmoräne', x: 86, y: 84, text: 'Am Rand des Gletschers.' },
     { id: 'mittel', name: 'Mittelmoräne', x: 180, y: 50, text: 'Zwei Gletscher fließen zusammen, ihre Seitenmoränen vereinen sich.' },
@@ -5772,7 +5813,7 @@ const EISR = { elster: [[5, 53], [7, 52.3], [8, 52.2], [9.3, 52], [10.3, 51.9], 
 const vdStadt = (n, o, a, lage = 'start') => { const [x, y] = VD12.xy(o, a); return `<circle cx="${x}" cy="${y}" r="4" class="f-glut rand"/>` + Skizze.text(x + (lage === 'start' ? 8 : -8), y + 4, n, 't-klein', lage); };
 Atlas.figur('vereisungen', {
   titel: 'Wie weit das Eis kam', breite: 360, hoehe: VD12.hoehe, quelle: 'eigene Karte nach VL12, S. 102–110 (Ehlers et al. 2011); Eisränder stark vereinfacht. Umrisse: Natural Earth',
-  svg: `<rect width="360" height="${VD12.hoehe}" class="f-wasser"/>${VD12.land}<g data-rolle="b"></g>${vdStadt('Berlin', 13.4, 52.5)}${vdStadt('Hamburg', 10, 53.55, 'end')}${vdStadt('München', 11.58, 48.14)}${vdStadt('Würzburg', 9.93, 49.79)}${vdStadt('Leipzig', 12.37, 51.34, 'end')}`,
+  svg: `<rect width="360" height="${VD12.hoehe}" class="f-wasser"/>${VD12.land}<g data-rolle="b"></g>${vdStadt('Berlin', 13.4, 52.5)}${vdStadt('Hamburg', 10, 53.55, 'end')}${vdStadt('München', 11.58, 48.14)}${vdStadt('Würzburg', 9.93, 49.79)}${vdStadt('Leipzig', 12.37, 51.34)}`,
   regler: { name: 'Eiszeit', min: 1, max: 3, start: 1, male(svg, w) { const k = ['elster', 'saale', 'weichsel'][w - 1], l = EISR[k]; const nord = w === '3' || +w === 3 ? [[16, 55.5]] : [[16, 55.5], [5, 55.5]]; svg.querySelector('[data-rolle=b]').innerHTML = `<path d="${VD12.weg([...l, ...nord])}z" class="f-himmel" opacity=".8"/><path d="${VD12.weg(l)}" class="l-kalt" stroke-width="4"/><path d="${VD12.weg([[7, 47], [8.4, 47.7], [9.6, 48], [10.5, 47.8], [11.3, 47.95], [12.3, 48], [13, 47.8], [14.5, 47.6], [16, 47.2], [16, 47]])}z" class="f-himmel rand" opacity=".8"/>`; return ['Elster: die älteste der drei, im Osten am weitesten nach Süden', 'Saale: im Westen am weitesten, bis an den Niederrhein', 'Weichsel: die jüngste, nur der Nordosten'][w - 1]; } },
 });
 
@@ -6430,7 +6471,7 @@ Atlas.figur('doline-uvala-polje', {
 Atlas.figur('polje', {
   titel: 'Wasser in einer Polje', breite: 360, hoehe: 210, quelle: 'eigene Skizze nach VL16, S. 39 und 42 (Lexikon der Geowissenschaften)',
   svg: `<rect width="360" height="210" class="f-himmel"/><path d="M0 60H40L78 142H148L160 104Q172 92 184 104L196 142H286L322 60H360V210H0z" class="f-fels rand"/>${ksKluft(0, 166, 360, 44)}<g data-rolle="b"></g><g data-teil="quelle"><path d="M0 116Q40 118 66 122" class="l-wasser" stroke-width="6"/></g><g data-teil="boden"><path d="M78 142H148M196 142H286" class="l-warm" stroke-width="7"/></g><g data-teil="hum"><path d="M148 142L160 104Q172 92 184 104L196 142" class="l-gruen" stroke-width="5"/></g><g data-teil="ponor"><path d="M270 142Q266 172 280 208" class="l-wasser" stroke-width="7"/></g>`,
-  regler: { name: 'Niederschlag', min: 0, max: 100, start: 20, male(svg, w) { const h = w < 50 ? 0 : (w - 50) * 0.8; svg.querySelector('[data-rolle=b]').innerHTML = h > 2 ? `<path d="M${78 - h * 0.46} ${142 - h}H${286 + h * 0.44}L286 142H196L184 104Q172 92 160 104L148 142H78z" class="f-wasser"/>` : '<path d="M66 122L82 136H268" class="l-wasser" stroke-width="4"/>'; return w < 50 ? 'Der Bach kommt aus der Quelle und verschwindet im Ponor' : 'Der Ponor schafft die Menge nicht: Die Polje wird überflutet'; } },
+  regler: { name: 'Niederschlag', min: 0, max: 100, start: 20, male(svg, w) { const h = w < 50 ? 0 : (w - 50) * 0.8; svg.querySelector('[data-rolle=b]').innerHTML = h > 2 ? `<path d="M${78 - h * 0.46} ${142 - h}H${286 + h * 0.44}L286 142H78z" class="f-wasser"/><path d="M148 143L160 104Q172 92 184 104L196 143z" class="f-fels"/>` : '<path d="M66 122L82 136H268" class="l-wasser" stroke-width="4"/>'; return w < 50 ? 'Der Bach kommt aus der Quelle und verschwindet im Ponor' : 'Der Ponor schafft die Menge nicht: Die Polje wird überflutet'; } },
   teile: [
     { id: 'quelle', name: 'Karstquelle', x: 24, y: 92, text: 'Am Rand tritt Wasser aus.' }, { id: 'boden', name: 'Ebener Poljenboden', x: 226, y: 172, text: 'Bedeckt mit unlöslichen Verwitterungsresten. Oft Ackerland.' }, { id: 'hum', name: 'Hum', x: 172, y: 72, text: 'Ein Restberg aus Kalk.' }, { id: 'ponor', name: 'Ponor', x: 300, y: 178, text: 'Schluckloch an der tiefsten Stelle.' },
   ],
@@ -6645,11 +6686,55 @@ Dazwischen schwankt der **Karstwasserspiegel**.`,
 //# sourceURL=content/k16-karst.js
 </script>
 <script>
+/* Roter Faden durch die Vorlesung: Teile, je Kapitel eine Leitfrage, Zwischenüberschriften für lange Kapitel,
+   der Übergang zum nächsten Kapitel und Querverweise zwischen Abschnitten (gelten in beide Richtungen).
+   Gliederung endogen/exogen nach VL01, S. 76–84. Format: docs/INHALTE.md, Abschnitt „Roter Faden“. */
+'use strict';
+
+Atlas.leitfaden({
+  teile: [
+    { id: 'endogen', titel: 'Von innen: Relief entsteht', satz: 'Endogene Kräfte aus dem Erdinneren heben, falten und brechen.', kapitel: ['k01', 'k02', 'k03', 'k04', 'k05', 'k06'] },
+    { id: 'exogen', titel: 'Von außen: Relief wird geformt', satz: 'Exogene Kräfte tragen ab, transportieren und lagern ab.', kapitel: ['k07', 'k08', 'k09', 'k10', 'k11', 'k12', 'k13', 'k14', 'k15', 'k16'] },
+    { id: 'boden', titel: 'Boden', satz: 'Wo Gestein, Wasser, Luft und Leben zusammentreffen.', kapitel: ['b01', 'b02', 'b03'] },
+  ],
+  kapitel: {
+    k01: { frage: 'Welche Kräfte formen die Landschaft, und wie beschreibt man ihre Formen?', weiter: 'Endogene Kräfte kommen aus dem Erdinneren. Also zuerst: Wie sieht es dort aus?' },
+    k02: { frage: 'Wie ist die Erde aufgebaut, und warum ragen Gebirge auf?', weiter: 'Der Aufbau steht. Jetzt die Zeit: Was ist seit der Entstehung der Erde passiert?' },
+    k03: { frage: 'Was erzählen Gesteine über die Vergangenheit, auch in Franken?', weiter: 'Gebirge und Meere kommen und gehen. Den Motor dahinter erklärt die Plattentektonik.', gruppen: [['Die große Zeittafel', 'zeittafel'], ['Franken und Süddeutschland', 'franken'], ['Das Eiszeitalter', 'quartaer']] },
+    k04: { frage: 'Warum bewegen sich Platten, und was entsteht an ihren Grenzen?', weiter: 'An Plattengrenzen und über Hot Spots steigt Magma auf: Es entstehen Vulkane.', gruppen: [['Idee und Antrieb', 'idee'], ['Platten gehen auseinander', 'ozeanboden'], ['Platten stoßen zusammen', 'subduktion'], ['Seitwärts und mitten auf der Platte', 'transform'], ['Der große Kreislauf', 'raender']] },
+    k05: { frage: 'Warum ist kein Vulkan wie der andere, und was macht ihn gefährlich?', weiter: 'Erstarrt Magma, wird daraus Gestein. Welche Gesteine gibt es sonst noch?', gruppen: [['Aufbau und Formen', 'aufbau'], ['Vulkane bei uns', 'europa'], ['Stärke, Gefahr, Klima', 'vei'], ['Zum Vergleich', 'ries']] },
+    k06: { frage: 'Wie entstehen Gesteine, und wie wird eines zum anderen?', weiter: 'Das Material liegt bereit. Ab jetzt greifen die Kräfte von außen an, zuerst die Schwerkraft.', gruppen: [['Kreislauf und Minerale', 'kreislauf'], ['Aus Schmelze: Magmatite', 'magmatite'], ['Aus Ablagerung: Sedimente', 'sedimente'], ['Durch Druck und Hitze: Metamorphite', 'metamorphose']] },
+    k07: { frage: 'Wann kommt ein Hang in Bewegung, und wie bewegt er sich?', weiter: 'Am Hang wirkt oft noch eine zweite Kraft mit: der Frost.', gruppen: [['Warum ein Hang hält oder rutscht', 'begriff'], ['Vom Anstoß zum Ereignis', 'ausloeser'], ['Die Bewegungsarten', 'fallen'], ['Unter Wasser', 'submarin']] },
+    k08: { frage: 'Was macht Frost mit dem Boden, heute und in der Eiszeit?', weiter: 'Taut das Eis, fließt Wasser. Wie viel davon kommt im Fluss an?', gruppen: [['Permafrost verstehen', 'begriff'], ['Formen aus Eis und Frost', 'frost'], ['Bewegung am Hang', 'solifluktion'], ['Permafrost taut', 'thermokarst']] },
+    k09: { frage: 'Welchen Weg nimmt das Wasser vom Regen bis in den Fluss?', weiter: 'Das Wasser ist im Fluss. Jetzt schneidet es ein, trägt weg und lagert ab.', gruppen: [['Der Wasserhaushalt', 'speicher'], ['Vom Hang in den Fluss', 'abflussbildung'], ['Grundwasser und Quellen', 'grundwasser'], ['Abfluss und Hochwasser', 'messung'], ['Abfluss übers Jahr', 'regime']] },
+    k10: { frage: 'Wie formen Flüsse ihre Täler, und warum entstehen Terrassen?', weiter: 'Am Ende mündet der Fluss ins Meer. Dort übernehmen Wellen und Gezeiten.', gruppen: [['Strömung und Erosion', 'stroemung'], ['Transport und Ablagerung', 'belastung'], ['Der Fluss von oben', 'grundriss'], ['Täler und Längsprofil', 'talformen'], ['Terrassen', 'felsterrasse']] },
+    k11: { frage: 'Wie bauen Wellen, Gezeiten und Meeresspiegel die Küste um?', weiter: 'Fjorde, Schären und Förden sind überflutete Eisformen. Was also macht ein Gletscher?', gruppen: [['Küste und Meeresspiegel', 'begriff'], ['Gezeiten und Wellen', 'tiden'], ['Flachküste und Steilküste', 'flachkueste'], ['Küstentypen', 'valentin']] },
+    k12: { frage: 'Wie entsteht ein Gletscher, und welche Formen lässt er zurück?', weiter: 'Vor dem Eis liegt lockeres Material ohne Pflanzen: ideal für den Wind.', gruppen: [['Eis entsteht und fließt', 'eis'], ['Eis trägt ab', 'kar'], ['Eis lagert ab', 'schutt'], ['Schmelzwasser und Eiszerfall', 'os'], ['Die Eiszeiten in Deutschland', 'serienord']] },
+    k13: { frage: 'Was kann der Wind bewegen, und was baut er daraus?', weiter: 'Bisher wurde Gestein zerkleinert und bewegt. Kalk kann aber auch einfach verschwinden: gelöst im Wasser.', gruppen: [['Wo und wie Wind wirkt', 'wuesten'], ['Der Wind trägt ab', 'typen'], ['Rippel und Dünen', 'rippel'], ['Löss und Klima', 'klimaanzeiger']] },
+    k16: { frage: 'Was passiert, wenn Wasser Gestein auflöst?', weiter: 'Beim Lösen bleiben Reste liegen. Aus Verwitterung und Leben entsteht der Boden.', gruppen: [['Wie Lösung funktioniert', 'grundlagen'], ['Formen an der Oberfläche', 'karren'], ['Karst in den Tropen', 'tropen'], ['Unter der Erde', 'sinter'], ['Nutzen, Archiv, Sonderfall', 'zell']] },
+    b01: { frage: 'Was ist Boden, was leistet er, und wie liest man ein Profil?', gruppen: [['Was Boden ist', 'schnittstelle'], ['Was Boden leistet und was ihm schadet', 'funktionen'], ['Horizonte lesen', 'auflage']] },
+  },
+  siehe: [
+    ['k01/energie', 'k04/antrieb'], ['k02/lithosphaere', 'k04/idee'], ['k02/eis', 'k12/schilde'], ['k02/isostasie', 'k04/konvergenz'],
+    ['k03/quartaer', 'k12/kurve'], ['k03/quartaer', 'k08/eiszeit'], ['k03/kaenozoikum', 'k05/ries'], ['k03/kaenozoikum', 'k04/graben'], ['k03/franken', 'k16/verbreitung'], ['k03/trias', 'k06/salz'],
+    ['k04/hotspot', 'k05/formen'], ['k04/subduktion', 'k05/lava'], ['k05/lava', 'k06/lava'], ['k05/lava', 'k06/sauer'], ['k05/klima', 'k03/milankovic'],
+    ['k06/rundung', 'k10/fracht'], ['k06/korn', 'k10/hjulstroem'], ['k06/korn', 'k13/transport'],
+    ['k07/kriechen', 'k08/solifluktion'], ['k07/versatz', 'k08/frosthub'], ['k07/mure', 'k10/faecher'], ['k07/wasser', 'k13/feuchte'], ['k07/storegga', 'k11/doggerland'],
+    ['k08/lagen', 'k13/loess'], ['k08/eiszeit', 'k12/karte'], ['k08/thermokarst', 'k12/soll'],
+    ['k09/grundwasser', 'k16/zonen'], ['k09/quellen', 'k16/system'], ['k09/oberflaeche', 'b01/versiegelung'], ['k09/regime', 'k12/haushalt'],
+    ['k10/delta', 'k11/gewinn'], ['k10/talformen', 'k12/vtal'], ['k10/basis', 'k11/meeresspiegel'],
+    ['k11/fjordria', 'k12/trog'], ['k11/kliff', 'k07/fallen'],
+    ['k12/serienord', 'k13/loess'], ['k13/franken', 'k03/kaenozoikum'], ['k13/archiv', 'k16/archiv'], ['k16/poljebildung', 'b01/untergrund'],
+  ],
+});
+//# sourceURL=content/leitfaden.js
+</script>
+<script>
 /* Klausur WS 26/27: 45 min, 75 % Geomorphologie (offene Fragen), 25 % Boden (Single Choice).
    Termin laut VL01, S. 99: Mittwoch, 3. Februar 2027 (auf der Folie steht versehentlich 2026). Anzahl und Punkte sind angenommen. */
 'use strict';
 
-Atlas.pruefung({ titel: 'Klausur Geomorphologie und Boden', datum: '2027-02-03', minuten: 45, bestehen: 0.5, teile: [
+Atlas.pruefung({ titel: 'Klausur Geomorphologie und Boden', datum: '2027-02-03', minuten: 45, bestehen: 0.5, mini: { minuten: 15, anzahl: [1, 1, 3] }, teile: [
   { name: 'Exogene Dynamik: offene Fragen', gebiet: 'exo', typen: ['offen'], anzahl: 5, punkte: 5 },
   { name: 'Exogene Dynamik: Skizze beschriften', gebiet: 'exo', typen: ['beschriften'], anzahl: 1, punkte: 5 },
   { name: 'Boden: Single Choice', gebiet: 'boden', typen: ['mc'], anzahl: 10, punkte: 1 } ] });
@@ -6718,6 +6803,7 @@ const Bewerter = {
 
    Karteikasten mit 7 Fächern: gewusst → ein Fach weiter, gewusst aber unsicher → Fach bleibt, teilweise → eins zurück,
    falsch → Fach 0 (heute nochmal). Vor dem Prüfungstermin höchstens die halbe Restzeit Abstand, damit alles nochmal drankommt.
+   Runden richten sich nach der Lernzeit (DAUER), nicht nach einer Anzahl. Der Tagesplan verteilt den Stoff bis zur Prüfung.
    Aus dem Fach folgt die Höhenstufe einer Frage – die Farben des Atlas zeigen damit überall den Lernstand. */
 'use strict';
 
@@ -6729,14 +6815,28 @@ const STUFEN = [
   { id: 'gebirge', name: 'Sitzt', desc: 'über Tage sicher gewusst' },
   { id: 'gipfel', name: 'Langzeit', desc: 'über Wochen sicher gewusst' },
 ];
+/* Lernmodi (Reiter „Üben“). sek: feste Dauer statt der gewählten Lernzeit. min: erst ab so vielen passenden Fragen anzeigen. */
 const MODI = {
-  heute: { name: 'Heute lernen', desc: 'Fällige Wiederholungen und ein paar neue Fragen' },
+  heute: { name: 'Heute lernen', desc: 'Wiederholungen, die fällig sind, und neue Kernfragen' },
+  mix: { name: 'Bunt gemischt', desc: 'Quer durch die Themen: Bilder, Wissen und offene Fragen im Wechsel' },
+  blitz: { name: 'Blitzrunde', desc: 'Drei Minuten, nur antippen, nichts schreiben', sek: 180 },
   bild: { name: 'Abbildungen', desc: 'Beschriften und im Bild finden' },
-  karte: { name: 'Weltkarte', desc: 'Orte finden und benennen' },
+  offen: { name: 'Erklären', desc: 'Offene Fragen wie in der Klausur' },
   schwach: { name: 'Schwachstellen', desc: 'Was zuletzt oder oft falsch war' },
-  offen: { name: 'Erklären', desc: 'Offene Fragen in eigenen Worten' },
-  mix: { name: 'Alles gemischt', desc: 'Zufällig aus allen Kapiteln' },
+  karte: { name: 'Weltkarte', desc: 'Orte finden und benennen', min: 12 },
 };
+/* Lernzeit für eine Runde in Sekunden; geschätzt über die übliche Dauer je Fragetyp (mit Auflösung lesen) */
+const DAUER = {
+  kurz: { name: 'Kurz', text: '5 min', sek: 300 },
+  mittel: { name: 'Mittel', text: '15 min', sek: 900 },
+  lang: { name: 'Lang', text: '30 min', sek: 1800 },
+  endlos: { name: 'Endlos', text: 'bis Stopp', sek: Infinity },
+};
+const SEKUNDEN = { antippen: 10, wf: 14, ort: 15, mc: 22, luecke: 28, karte: 28, paare: 45, reihe: 45, beschriften: 50, zahl: 70, offen: 100 };
+/* Drei Arten von Fragen; „Bunt gemischt“ wechselt in dieser Reihenfolge zwischen ihnen */
+const ARTEN = { antippen: 'bild', beschriften: 'bild', ort: 'bild', offen: 'offen', karte: 'offen' };
+const WECHSEL = ['wissen', 'bild', 'offen', 'bild', 'wissen', 'bild'];
+const PUFFER = 7;                                 // so viele Tage vor der Prüfung soll alles Neue einmal dran gewesen sein
 
 const Lernlogik = {
   tageBisPruefung() { const k = U.keyToNum(Store.termin()); return k == null ? null : k - U.dayNum(); },
@@ -6772,22 +6872,63 @@ const Lernlogik = {
       case 'bild': return fragen.filter((f) => f.figur);
       case 'karte': return fragen.filter(Atlas.mitKarte);
       case 'offen': return fragen.filter((f) => f.typ === 'offen' || f.typ === 'karte');
+      case 'blitz': return fragen.filter((f) => ['antippen', 'wf', 'mc', 'ort'].includes(f.typ));
       default: return fragen;
     }
   },
-  neuHeute() { const h = U.dayNum(); return Atlas.alle.filter((f) => { const r = Store.rec(f.qid); return r && r.t0 && U.dayNum(r.t0 * 1000) === h; }).length; },
 
-  /* Runde zusammenstellen. fragen: Vorrat (Standard: alle), n: Länge */
-  plan(modus, fragen = Atlas.alle, n = Store.data.set.laenge) {
+  /* ---------- Zeit ---------- */
+  sekunden(l) { return l.reduce((s, f) => s + (SEKUNDEN[f.typ] || 30), 0); },
+  minuten(l) { return Math.max(1, Math.round(this.sekunden(l) / 60)); },
+  /* So viele Fragen vom Anfang der Liste, wie in die Zeit passen */
+  nimm(l, sek) { const out = []; let t = 0; for (const f of l) { if (t >= sek) break; out.push(f); t += SEKUNDEN[f.typ] || 30; } return out; },
+  budget(modus) { return (MODI[modus] && MODI[modus].sek) || (DAUER[Store.data.set.dauer] || DAUER.mittel).sek; },
+
+  /* ---------- Tagesplan ----------
+     Kernfragen (von Hand geschrieben oder Beschriften) kommen zuerst; „Im Bild finden“ steckt im Beschriften schon mit drin
+     und folgt erst, wenn der Kern durch ist. neuProTag 0 = automatisch: Rest gleichmäßig auf die Tage bis kurz vor der Prüfung. */
+  kern: (f) => !f.auto || f.typ === 'beschriften',
+  neuPlan(fragen = Atlas.alle) { const n = this.neu(fragen), k = n.filter(this.kern); return k.length ? k : n; },
+  neuHeute(kern) { const h = U.dayNum(); return Atlas.alle.filter((f) => { const r = Store.rec(f.qid); return r && r.t0 && U.dayNum(r.t0 * 1000) === h && (!kern || this.kern(f)); }).length; },
+  neuZiel() {
+    const fest = Store.data.set.neuProTag; if (fest > 0) return fest;
+    const t = this.tageBisPruefung(); if (t == null || t <= 0) return 15;
+    const l = this.neuPlan(), rest = l.length + (l.length && this.kern(l[0]) ? this.neuHeute(true) : 0);
+    return U.clamp(Math.ceil(rest / Math.max(1, t - Math.min(PUFFER, Math.floor(t / 4)))), 5, 60);
+  },
+  neuFrei() { return Math.max(0, this.neuZiel() - this.neuHeute(true)); },
+  /* Alles, was heute ansteht: { faellig, neu } */
+  heute(fragen = Atlas.alle) { return { faellig: this.faellig(fragen), neu: this.neuPlan(fragen).slice(0, this.neuFrei()) }; },
+
+  /* ---------- Runde zusammenstellen ----------
+     fragen: Vorrat (Standard: alle), sek: Lernzeit. 'abschnitt' fragt den ganzen Abschnitt ab, 'kapitel' geht der Reihe nach,
+     alle anderen Modi mischen Themen und Fragearten. */
+  plan(modus, fragen = Atlas.alle, sek = this.budget(modus), rnd = Math.random) {
     const V = this.filter(modus, fragen);
-    if (modus === 'mix') return this.mischen(U.shuffle(V).slice(0, n));
-    if (modus === 'schwach') return this.mischen(this.schwach(V).slice(0, n));
-    const due = this.faellig(V), neu = this.neu(V);
-    const frei = modus === 'heute' ? Math.max(0, Store.data.set.neuProTag - this.neuHeute()) : n;
-    const nNeu = Math.min(neu.length, frei, Math.max(n - due.length, Math.floor(n * 0.4)));
-    let out = this.verzahnen(due.slice(0, n - nNeu), neu.slice(0, nNeu));
-    if (modus !== 'heute' && out.length < n) out = out.concat(U.shuffle(V.filter((f) => !out.includes(f))).slice(0, n - out.length));
+    if (modus === 'abschnitt') return V.slice().sort((a, b) => a.ord - b.ord);
+    if (modus === 'schwach') return this.mischen(this.nimm(this.schwach(V), sek));
+    if (modus !== 'heute' && modus !== 'kapitel') return this.gemischt(V, sek, rnd);
+    const H = modus === 'heute' ? this.heute(V) : { faellig: this.faellig(V), neu: this.neu(V) };
+    let alt = this.nimm(H.faellig, H.neu.length ? sek * 0.6 : sek);
+    const neu = this.nimm(H.neu, sek - this.sekunden(alt)); alt = this.nimm(H.faellig, sek - this.sekunden(neu));
+    let out = this.verzahnen(alt, neu);
+    if (modus === 'kapitel') out = out.concat(this.nimm(U.shuffle(V.filter((f) => !out.includes(f)), rnd), sek - this.sekunden(out)));
     return this.mischen(out);
+  },
+  /* Ausgewogen quer durch den Vorrat: reihum durch die Kapitel, Bild – Wissen – Offen im Wechsel, nie zweimal hintereinander
+     dasselbe Kapitel (wenn es anders geht), möglichst jeder Abschnitt nur einmal. Schwaches, Fälliges und Wichtiges zuerst. */
+  gemischt(V, sek, rnd = Math.random) {
+    const h = U.dayNum(), rang = (f) => { const r = Store.rec(f.qid); return (r && r.n ? this.dringend(f) + (r.due <= h ? 0.4 : 0) : 0.45) + 0.12 * (f.wichtig - 1) + (this.kern(f) ? 0.2 : 0) + rnd() * 0.6; };
+    const kap = {}; for (const [, f] of V.map((f) => [rang(f), f]).sort((a, b) => b[0] - a[0])) { const k = kap[f.kapitel] || (kap[f.kapitel] = { id: f.kapitel, z: rnd(), l: { bild: [], wissen: [], offen: [] } }); k.l[ARTEN[f.typ] || 'wissen'].push(f); }
+    const K = Object.values(kap), oft = {}, out = []; let t = 0, w = 0, rest = V.length;
+    while (t < sek && rest) {
+      const art = WECHSEL[w++ % WECHSEL.length], vor = out.length && out[out.length - 1].kapitel;
+      const mit = K.filter((k) => k.l[art].length); if (!mit.length) continue;                 // diese Art ist aufgebraucht: nächste
+      const frei = mit.filter((k) => k.id !== vor), k = (frei.length ? frei : mit).sort((a, b) => a.z - b.z)[0], l = k.l[art];
+      let i = 0; l.forEach((f, j) => { if ((oft[f.abschnitt + f.kapitel] || 0) < (oft[l[i].abschnitt + l[i].kapitel] || 0)) i = j; });
+      const f = l.splice(i, 1)[0]; oft[f.abschnitt + f.kapitel] = (oft[f.abschnitt + f.kapitel] || 0) + 1; k.z += 1; t += SEKUNDEN[f.typ] || 30; rest--; out.push(f);
+    }
+    return out;
   },
   verzahnen(alt, neu) {
     if (!neu.length || !alt.length) return alt.concat(neu);
@@ -6812,6 +6953,17 @@ const Lernlogik = {
     }).filter((t) => t.fragen.length);
   },
 
+  /* Kurze Fassung der Prüfung (Atlas.pruefung({ mini: { minuten, anzahl: [je Teil] } })); ohne Angabe ein Drittel */
+  miniForm(form = Atlas.pruefungsform) { const m = form.mini || {}; return Object.assign({}, form, { titel: 'Mini-Prüfung', minuten: m.minuten || Math.ceil(form.minuten / 3), teile: form.teile.map((t, i) => Object.assign({}, t, { anzahl: m.anzahl ? m.anzahl[i] : Math.max(1, Math.round(t.anzahl / 3)) })) }); },
+
+  /* Roter Faden: der nächste Abschnitt ohne Antwort – nach dem zuletzt gelernten, sonst von vorn. { k, a } oder null */
+  weiter() {
+    const L = Atlas.kapitelListe.flatMap((k) => k.abschnitte.map((a) => ({ k, a }))).filter((x) => x.a.alle.length); let zuletzt = -1, t = 0;
+    const offen = L.map((x, i) => { let n = 0; for (const f of x.a.alle) { const r = Store.rec(f.qid); if (r && r.n) { n++; if (r.t >= t) { t = r.t; zuletzt = i; } } } return !n; });
+    const i = offen.findIndex((o, j) => o && j > zuletzt), j = i >= 0 ? i : offen.indexOf(true);
+    return j < 0 ? null : L[j];
+  },
+
   serie() { const T = Store.data.tage; let n = 0, d = U.dayNum(); if (!T[U.numToKey(d)]) d--; while (T[U.numToKey(d)]) { n++; d--; } return n; },
 };
 
@@ -6826,6 +6978,8 @@ class Runde {
     if (s < RICHTIG && !this.wieder.has(f.qid)) { this.wieder.add(f.qid); this.folge.splice(Math.min(this.i + 4, this.folge.length), 0, f); }
   }
   weiter() { this.i++; this.tFrage = Date.now(); return this.i < this.folge.length; }
+  /* Vorzeitig aufhören: Die Runde endet hier, das Ergebnis zählt nur Beantwortetes */
+  beenden() { this.folge.length = Math.min(this.folge.length, this.i); this.abgebrochen = true; }
   get erste() { return this.erg.filter((e) => !e.wdh); }
 }
 //# sourceURL=js/kern/lernlogik.js
@@ -6841,19 +6995,21 @@ class Runde {
    k[qid]   = { n: Versuche, r: gewusst, t0: erste, t: letzte Antwort (Sek.), box: Fach 0–6, due: fällig (Tageszahl),
                 h: [[zeitSek, Prozent, unsicher 0/1], … letzte 20] }
    tage[JJJJ-MM-TT] = [Antworten, gewusst, Millisekunden]
-   pruef    = [{ t, punkte, von, ms }]          abgeschlossene Prüfungen
-   set      = Einstellungen, sich = { zuletzt: letzte Sicherung, seit: Antworten seitdem } */
+   pruef    = [{ t, punkte, von, ms, mini? }]   abgeschlossene Prüfungen
+   set      = Einstellungen (dauer: kurz | mittel | lang | endlos, neuProTag: 0 = automatisch), sich = { zuletzt: letzte Sicherung, seit: Antworten seitdem } */
 'use strict';
 
 const SAVE_KEY = APP.kuerzel + '.save';
 const BACKUP_KEY = APP.kuerzel + '.vorImport';
 const PRUEFUNG_KEY = APP.kuerzel + '.pruefung';      // laufende Prüfung (übersteht einen Neustart)
-const SCHEMA = 1;
+const SCHEMA = 2;
 const H_MAX = 20;
 
 /* Übergänge: MIGRATIONEN[n] macht aus Schema n das Schema n+1. Beispiel für später:
    1: (d) => { for (const id in d.k) d.k[id].neu = 0; },      // neues Feld für alle Fragen */
 const MIGRATIONEN = {
+  /* Rundenlänge in Fragen → Lernzeit; „15 neue pro Tag“ war die Vorgabe und wird zu 0 = automatisch bis zur Prüfung */
+  1: (d) => { const s = d.set; if (!s || typeof s !== 'object') return; if (s.laenge) s.dauer = s.laenge <= 8 ? 'kurz' : s.laenge >= 20 ? 'lang' : 'mittel'; delete s.laenge; if (s.neuProTag === 15) s.neuProTag = 0; },
 };
 
 const Store = {
@@ -6863,7 +7019,7 @@ const Store = {
   defaults() {
     return {
       schema: SCHEMA, erstellt: Date.now(), geaendert: 0,
-      set: { theme: 'auto', laenge: 12, neuProTag: 15, termin: '', bewegung: 'auto' },
+      set: { theme: 'auto', dauer: 'mittel', neuProTag: 0, termin: '', bewegung: 'auto' },
       k: {}, tage: {}, pruef: [],
       sich: { zuletzt: 0, seit: 0 },
     };
@@ -7045,7 +7201,9 @@ const Klima = {
 <script>
 /* Abbildung anzeigen: Bildfeld mit SVG, Klimadiagramm oder Foto, darüber nummerierte Marken (HTML, bleiben gut antippbar).
    Figur.feld(id, opt)     nacktes Bildfeld → { el, svg, fokus(teile), marken(…), teilAn(ev) } – Grundlage auch der Abfragen
-   Figur.schau(id)         Lernansicht: Bewegung an/aus, Schritt für Schritt, Regler, Legende, Quelle, Vergrößern */
+   Figur.schau(id)         Lernansicht: Bewegung an/aus, Schritt für Schritt, Regler, Legende, Quelle
+   Regler: ▶ spielt den Vorgang einmal ab. schritte[].wert stellt den Regler beim Weiterblättern: 3 = dorthin fahren,
+   [1, 3] = bei 1 beginnen und bis 3 laufen. Von Hand geschoben, springt der Text zum passenden Schritt. */
 'use strict';
 
 const Figur = {
@@ -7058,6 +7216,7 @@ const Figur = {
     if (F.foto) box.appendChild(el('img', { src: 'bilder/' + F.foto, alt: abfrage ? 'Abbildung' : F.titel, draggable: 'false' }));
     else box.innerHTML = `<svg viewBox="0 0 ${F.breite} ${F.hoehe}" role="img" aria-label="${abfrage ? 'Abbildung' : U.esc(F.titel)}">${Figur.inhalt(F)}</svg>`;
     const svg = box.querySelector('svg'), teile = svg ? [...svg.querySelectorAll('[data-teil]')] : [];
+    if (svg && F.regler) F.regler.male(svg, F.regler.start);                       // auch ohne Regler (Fragen, Vorschau) ein fertiges Bild
     return {
       el: box, svg, F,
       /* aktiv: hervorgehoben, gesehen: normal, alles andere tritt zurück; null = alles normal */
@@ -7078,7 +7237,7 @@ const Figur = {
 
   schau(id) {
     const F = Atlas.figuren[id], fd = this.feld(id), T = F.teile || [], S = F.schritte || [];
-    let schritt = -1, teil = null;                                  // -1 = ganzes Bild
+    let schritt = -1, teil = null, R = null;                        // -1 = ganzes Bild; R = Regler, falls vorhanden
     const text = el('div', { class: 'bildtext', 'aria-live': 'polite' }), leiste = el('div', { class: 'schritte' }), legende = el('div', { class: 'legende' });
     const wurzel = el('figure', { class: 'figur' }, [fd.el]);
     const bewegt = F.svg && /class="[^"]*\ba-/.test(F.svg);
@@ -7096,19 +7255,20 @@ const Figur = {
       text.classList.toggle('hidden', !text.innerHTML);
       if (S.length) {
         leiste.innerHTML = ''; if (spiel) leiste.append(spiel);
-        leiste.append(el('button', { class: 'ib', 'aria-label': 'Schritt zurück', html: ICON.zurueck, disabled: schritt < 0, onclick: () => { teil = null; schritt--; zeichne(); } }),
+        leiste.append(el('button', { class: 'ib', 'aria-label': 'Schritt zurück', html: ICON.zurueck, disabled: schritt < 0, onclick: () => { teil = null; schritt--; zeichne(); if (R) R.zuSchritt(); } }),
           el('div', { class: 'punkte' }, S.map((_, i) => el('i', { class: i <= schritt ? 'an' : '' }))),
-          el('button', { class: 'btn klein haupt', text: schritt < 0 ? 'Schritte' : schritt < S.length - 1 ? 'Weiter' : 'Ganzes Bild', onclick: () => { teil = null; schritt = schritt < S.length - 1 ? schritt + 1 : -1; zeichne(); } }));
+          el('button', { class: 'btn klein haupt', text: schritt < 0 ? 'Schritte' : schritt < S.length - 1 ? 'Weiter' : T.length ? 'Ganzes Bild' : 'Von vorn', onclick: () => { teil = null; schritt = schritt < S.length - 1 ? schritt + 1 : -1; zeichne(); if (R) R.zuSchritt(); } }));
       }
     };
     const waehle = (x) => { teil = teil === x ? null : x; zeichne(); };
     if (T.length) { T.forEach((t, i) => legende.appendChild(el('button', { onclick: () => waehle(t.id) }, [el('i', { text: String(i + 1) }), el('span', { text: t.name })]))); }
 
     if (F.regler) {
-      const R = F.regler, aus = el('output', {}), inp = el('input', { type: 'range', min: R.min, max: R.max, step: R.schritt || 1, value: R.start, 'aria-label': R.name });
-      const setz = () => { aus.textContent = R.male(fd.svg, +inp.value) || inp.value + (R.einheit ? ' ' + R.einheit : ''); };
-      inp.addEventListener('input', setz); setz();
-      wurzel.appendChild(el('div', { class: 'regler' }, [el('label', {}, [el('span', { text: R.name }), aus]), inp]));
+      R = this._regler(F, fd, wurzel, {
+        ziel: () => (schritt < 0 ? F.regler.start : S[schritt].wert),
+        geschoben: (v) => { if (schritt < 0) return; const p = S.map((s, i) => [s.wert == null ? 1e9 : Math.min(...[].concat(s.wert).map((x) => Math.abs(x - v))), i, [].concat(s.wert)]).map(([d, i, w]) => [w.length > 1 && v >= w[0] && v <= w[1] ? 0 : d, i]).sort((a, b) => a[0] - b[0])[0]; if (p[0] < 1e9 && p[1] !== schritt) { schritt = p[1]; teil = null; zeichne(); } },
+      });
+      wurzel.appendChild(R.el);
     }
     if (spiel && !S.length) leiste.append(spiel);
     if (S.length || spiel) wurzel.appendChild(leiste);
@@ -7119,12 +7279,43 @@ const Figur = {
     zeichne();
     return wurzel;
   },
+  /* Regler mit Abspielknopf. o.ziel(): Wert des aktuellen Schritts (Zahl, [von, bis] oder undefined = stehen lassen) */
+  _regler(F, fd, wurzel, o) {
+    const G = F.regler, schritt = G.schritt || 1, stufen = (G.max - G.min) / schritt, aus = el('output', {}), inp = el('input', { type: 'range', min: G.min, max: G.max, step: schritt, value: G.start, 'aria-label': G.name });
+    let lauf = 0;
+    const setz = () => { aus.textContent = G.male(fd.svg, +inp.value) || inp.value + (G.einheit ? ' ' + G.einheit : ''); };
+    const zeig = () => { knopf.innerHTML = lauf ? ICON.pause : ICON.spiel; knopf.setAttribute('aria-label', lauf ? 'Anhalten' : 'Abspielen'); };
+    const halt = () => { if (lauf) cancelAnimationFrame(lauf); lauf = 0; zeig(); };
+    /* von → bis in ms; endet von selbst, wenn die Seite verlassen wird */
+    const fahre = (von, bis, ms, danach) => {
+      halt(); inp.value = von; setz(); if (von === bis) { if (danach) danach(); return; }
+      const t0 = performance.now(), bild = (t) => { if (!wurzel.isConnected) { lauf = 0; return; } const p = U.clamp((t - t0) / ms, 0, 1), alt = inp.value; inp.value = von + (bis - von) * p; if (inp.value !== alt) { setz(); if (danach) danach(); } if (p < 1) lauf = requestAnimationFrame(bild); else halt(); };
+      lauf = requestAnimationFrame(bild); zeig();
+    };
+    /* Wenige Stufen brauchen Lesezeit je Stufe, ein stufenloser Ablauf läuft gleichmäßig */
+    const dauer = (von, bis) => (stufen <= 10 ? Math.abs(bis - von) / schritt * 1900 : Math.max(900, Math.abs(bis - von) / (G.max - G.min) * 6500));
+    const knopf = el('button', { class: 'ib', onclick: () => { if (lauf) { halt(); return; } const v = +inp.value >= G.max ? G.min : +inp.value; fahre(v, G.max, dauer(v, G.max), () => o.geschoben(+inp.value)); } });
+    inp.addEventListener('input', () => { halt(); setz(); o.geschoben(+inp.value); }); setz(); zeig();
+    return {
+      el: el('div', { class: 'regler' }, [el('label', {}, [el('span', { text: G.name }), aus]), el('div', { class: 'reglerzeile' }, [knopf, inp])]),
+      zuSchritt() {
+        const z = o.ziel(); if (z == null) return; const [von, bis] = Array.isArray(z) ? z : [stufen <= 10 ? z : +inp.value, z];
+        if (Figur.ruhig()) { halt(); inp.value = bis; setz(); } else fahre(von, bis, Array.isArray(z) ? dauer(von, bis) : 700);
+      },
+    };
+  },
   nachweis(F) {
     if (!F.foto) return F.quelle ? 'Quelle: ' + U.esc(F.quelle) : '';
     return `Foto: ${U.esc(F.urheber)}, <a href="${U.esc(F.link)}" target="_blank" rel="noopener">${U.esc(F.lizenz)}</a>`;
   },
+  /* Vorschau eines Abschnitts (Abbildung oder Kartensymbol) */
+  klein(a) { return a.figur ? this.mini(a.figur) : el('div', { class: 'mini kugel', html: ICON.atlas }); },
   /* Kleine Vorschau ohne Bedienung */
-  mini(id) { return el('div', { class: 'mini', 'aria-hidden': 'true' }, [this.feld(id, { abfrage: true, steht: true }).el]); },
+  mini(id) {
+    const fd = this.feld(id, { abfrage: true, steht: true }), R = Atlas.figuren[id].regler;
+    if (R) R.male(fd.svg, R.vorschau != null ? R.vorschau : U.clamp(R.min + Math.round((R.max - R.min) * 0.7 / (R.schritt || 1)) * (R.schritt || 1), R.min, R.max));      // ohne Reglerstand wäre das Bild leer
+    return el('div', { class: 'mini', 'aria-hidden': 'true' }, [fd.el]);
+  },
 };
 //# sourceURL=js/bild/figur.js
 </script>
@@ -7312,9 +7503,9 @@ class Weltkarte {
 'use strict';
 
 const Gelaende = {
-  /* Lage der Inseln in einem Feld der Breite 1: zwei versetzte Spalten; ein einzelnes letztes Kapitel steht mittig */
-  plaetze(n) { const S = n < 2 ? 1 : 2; return Array.from({ length: n }, (_, i) => { const r = Math.floor(i / S), sp = i % S; const allein = S === 1 || (n % 2 && i === n - 1); return { x: allein ? 0.5 : sp ? 0.73 : 0.27, y: r * 0.4 + (allein ? (S === 1 ? 0.25 : 0.3) : sp ? 0.33 : 0.23) }; }); },
-  hoeheVon(n) { return n < 1 ? 0.4 : this.plaetze(n)[n - 1].y + 0.24; },
+  /* Lage der Inseln in einem Feld der Breite 1: zwei versetzte Spalten, ab neun Kapiteln drei; eine unvollständige letzte Reihe steht mittig */
+  plaetze(n) { if (n > 8) return Array.from({ length: n }, (_, i) => { const r = Math.floor(i / 3), sp = i % 3, da = Math.min(3, n - r * 3); return { x: da === 3 ? [0.18, 0.5, 0.82][sp] : da === 2 ? [0.32, 0.68][sp] : 0.5, y: r * 0.29 + (sp === 1 && da === 3 ? 0.21 : 0.155) }; }); const S = n < 2 ? 1 : 2; return Array.from({ length: n }, (_, i) => { const r = Math.floor(i / S), sp = i % S; const allein = S === 1 || (n % 2 && i === n - 1); return { x: allein ? 0.5 : sp ? 0.73 : 0.27, y: r * 0.4 + (allein ? (S === 1 ? 0.25 : 0.3) : sp ? 0.33 : 0.23) }; }); },
+  hoeheVon(n) { return n < 1 ? 0.4 : n > 8 ? Math.max(...this.plaetze(n).map((p) => p.y)) + 0.15 : this.plaetze(n)[n - 1].y + 0.24; },
   /* Weiches Rauschen −1…1 */
   rauschen(saat) {
     const r = U.rng(saat), T = Float32Array.from({ length: 4096 }, () => r() * 2 - 1), v = (x, y) => T[(x & 63) + (y & 63) * 64], s = (t) => t * t * (3 - 2 * t);
@@ -7325,12 +7516,12 @@ const Gelaende = {
   male(canvas, hoehen, b, h) {
     const d = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(b * d), H = Math.round(h * d); canvas.width = W; canvas.height = H;
     const s = getComputedStyle(document.documentElement), rgb = (k) => { const x = s.getPropertyValue(k).trim(); return [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)); };
-    const F = ['--h-tief', '--h-0', '--h-1', '--h-2', '--h-3', '--h-4'].map(rgb), L = rgb('--h-linie'), P = this.plaetze(hoehen.length), R = this.rauschen(7), Q = 4;
+    const F = ['--h-tief', '--h-0', '--h-1', '--h-2', '--h-3', '--h-4'].map(rgb), L = rgb('--h-linie'), P = this.plaetze(hoehen.length), R = this.rauschen(7), Q = 4, gr = hoehen.length > 8 ? 0.205 : 0.3;
     /* Grobes Höhengitter (alle Q Pixel), dazwischen linear – schnell genug fürs Telefon */
     const gw = Math.ceil(W / Q) + 2, gh = Math.ceil(H / Q) + 2, G = new Float32Array(gw * gh);
     for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
       const u = x * Q / W, w = y * Q / W; let z = -0.62;
-      P.forEach((p, i) => { const e = Math.hypot((u - p.x) * 1.0, (w - p.y) * 1.22) + R(u * 7 + i * 3, w * 7) * 0.045; const k = Math.max(0, 1 - e / 0.3); z = Math.max(z, -0.62 + k * k * (3 - 2 * k) * (0.56 + (hoehen[i] > 0 ? 0.16 : 0) + hoehen[i] * 1.35)); });
+      P.forEach((p, i) => { const e = Math.hypot((u - p.x) * 1.0, (w - p.y) * 1.22) + R(u * 7 + i * 3, w * 7) * 0.045; const k = Math.max(0, 1 - e / gr); z = Math.max(z, -0.62 + k * k * (3 - 2 * k) * (0.56 + (hoehen[i] > 0 ? 0.16 : 0) + hoehen[i] * 1.35)); });
       G[y * gw + x] = z + R(u * 5, w * 5 + 40) * 0.07;
     }
     const g = canvas.getContext('2d'), B = g.createImageData(W, H), D = B.data, stufe = (z) => (z < -0.3 ? 0 : z < 0 ? 1 : z < 0.3 ? 2 : z < 0.65 ? 3 : z < 1 ? 4 : 5);
@@ -7586,7 +7777,7 @@ const Fragen = {
 //# sourceURL=js/ui/fragen.js
 </script>
 <script>
-/* Startseite: Wissensinseln, heutige Runde, Kapitel. */
+/* Startseite: heutige Runde, nächster Abschnitt, Wissensinseln, Kapitel nach Teilen. */
 'use strict';
 
 Object.assign(App, {
@@ -7594,15 +7785,17 @@ Object.assign(App, {
     const K = Atlas.kapitelListe, inhalt = [];
     if (!K.length) return this.seite({ titel: APP.kurzname, inhalt: [el('p', { class: 'leer', text: 'Noch keine Inhalte. Das Format steht in docs/INHALTE.md.' })] });
     const st = K.map((k) => Lernlogik.stand(k.alle)), P = Gelaende.plaetze(K.length), H = Gelaende.hoeheVon(K.length), c = el('canvas', { 'aria-hidden': 'true' });
-    const inseln = el('div', { class: 'inseln kartenrahmen', style: `aspect-ratio:1/${H.toFixed(3)}` }, [c].concat(K.map((k, i) => el('button', { class: 'insel', style: `left:${P[i].x * 100}%;top:${P[i].y / H * 100}%`, 'aria-label': `Kapitel ${i + 1}: ${k.titel}, ${U.fmtPct(st[i].hoehe)}`, onclick: () => this.oeffne(this.kapitel, k.id) }, [el('b', { text: k.titel }), el('small', { text: st[i].gesehen ? st[i].gesehen + '/' + st[i].n : 'unentdeckt' })]))));
+    const inseln = el('div', { class: 'inseln kartenrahmen' + (K.length > 8 ? ' eng' : ''), style: `aspect-ratio:1/${H.toFixed(3)}` }, [c].concat(K.map((k, i) => el('button', { class: 'insel', style: `left:${P[i].x * 100}%;top:${P[i].y / H * 100}%`, 'aria-label': `Kapitel ${i + 1}: ${k.titel}, ${U.fmtPct(st[i].hoehe)}`, onclick: () => this.oeffne(this.kapitel, k.id) }, [el('b', { text: k.titel }), el('small', { text: st[i].gesehen ? st[i].gesehen + '/' + st[i].n : 'unentdeckt' })]))));
 
-    const fae = Lernlogik.faellig(Atlas.alle).length, neu = Math.min(Lernlogik.neu(Atlas.alle).length, Math.max(0, Store.data.set.neuProTag - Lernlogik.neuHeute())), tage = Lernlogik.tageBisPruefung(), [n, r] = Store.heute(), offen = Store.pruefungLaden();
+    const Hn = Lernlogik.heute(), fae = Hn.faellig.length, neu = Hn.neu.length, W = Lernlogik.weiter(), tage = Lernlogik.tageBisPruefung(), [n, r] = Store.heute(), offen = Store.pruefungLaden();
     if (offen) inhalt.push(el('div', { class: 'card hinweis' }, [el('b', { text: offen.fertig ? 'Prüfung noch auswerten' : 'Angefangene Prüfung' }), el('button', { class: 'btn klein haupt', text: 'Fortsetzen', onclick: () => this.oeffne(offen.fertig ? this.pruefungAuswertung : this.pruefungLauf) })]));
     inhalt.push(el('div', { class: 'heute' }, [
       el('div', {}, [el('b', { class: 'gross', text: fae + neu ? U.plural(fae + neu, 'Frage', 'Fragen') + ' für heute' : 'Für heute geschafft' }),
-        el('span', { class: 'muted', text: [fae ? fae + ' fällig' : '', neu ? neu + ' neu' : '', n ? U.fmtPct(r / n) + ' gewusst bisher' : '', tage != null && tage >= 0 ? (tage ? 'Prüfung in ' + U.plural(tage, 'Tag', 'Tagen') : 'Prüfung heute') : ''].filter(Boolean).join(' · ') })]),
+        el('span', { class: 'muted', text: [fae + neu ? 'etwa ' + U.fmtDur(Lernlogik.minuten(Hn.faellig.concat(Hn.neu)) * 60000) : '', fae ? fae + ' fällig' : '', neu ? neu + ' neu' : '', n ? U.fmtPct(r / n) + ' gewusst bisher' : '', tage != null && tage >= 0 ? (tage ? 'Prüfung in ' + U.plural(tage, 'Tag', 'Tagen') : 'Prüfung heute') : ''].filter(Boolean).join(' · ') })]),
       el('button', { id: 'startHeute', class: 'btn haupt gross', text: fae + neu ? 'Lernen' : 'Mehr üben', onclick: () => this.starteRunde(fae + neu ? 'heute' : 'mix') }),
     ]));
+    inhalt.push(el('div', { class: 'schnell' }, [['blitz', '3 min'], ['mix', DAUER[Store.data.set.dauer].text]].map(([id, t]) => el('button', { id: 'schnell-' + id, class: 'btn', onclick: () => this.starteRunde(id) }, [el('span', { text: MODI[id].name }), el('small', { text: t })]))));
+    if (W) inhalt.push(el('div', { class: 'liste weiter' }, [el('button', { id: 'weiterImStoff', class: 'zeile', style: `--thema:var(--t-${W.k.farbe})`, onclick: () => { this.oeffne(this.kapitel, W.k.id); this.oeffne(this.abschnitt, W.k.id, W.a.id); } }, [Figur.klein(W.a), el('div', { class: 'zb' }, [el('div', { class: 'zm', text: 'Weiter im Stoff · ' + W.k.titel }), el('div', { class: 'zt', text: W.a.titel })]), el('span', { class: 'pf', html: ICON.pfeil })])]));
     inhalt.push(inseln);
     inhalt.push(el('div', { class: 'massstab', 'aria-hidden': 'true' }, STUFEN.map((s, i) => el('span', {}, [el('i', { style: `background:var(--h-${i})` }), s.name]))));
 
@@ -7612,7 +7805,7 @@ Object.assign(App, {
     const S = Store.data.sich, seit = S.zuletzt ? (Date.now() - S.zuletzt) / 864e5 : 999;
     if (S.seit >= 150 || (S.seit >= 30 && seit > 14)) inhalt.push(el('div', { class: 'card hinweis' }, [el('b', { text: 'Zeit für eine Sicherung' }), el('p', { text: U.plural(S.seit, 'Antwort', 'Antworten') + ' seit der letzten Sicherung. Eine Datei in iCloud Drive schützt deinen Lernstand.' }), el('button', { class: 'btn klein haupt', text: 'Jetzt sichern', onclick: () => this.sichern() })]));
 
-    inhalt.push(el('h2', { text: 'Kapitel' }), el('div', { class: 'liste' }, K.map((k, i) => el('button', { class: 'zeile', style: `--thema:var(--t-${k.farbe})`, onclick: () => this.oeffne(this.kapitel, k.id) }, [el('span', { class: 'knr', text: String(k.nr || i + 1) }), el('div', { class: 'zb' }, [el('div', { class: 'zt', text: k.titel }), this.hoehen(st[i])]), el('span', { class: 'pf', html: ICON.pfeil })]))));
+    for (const T of Atlas.teileListe()) inhalt.push(el('h2', { text: T.titel }), T.satz ? el('p', { class: 'muted teilsatz', text: T.satz }) : null, el('div', { class: 'liste' }, T.kapitel.map((k) => { const i = K.indexOf(k); return el('button', { class: 'zeile', style: `--thema:var(--t-${k.farbe})`, onclick: () => this.oeffne(this.kapitel, k.id) }, [el('span', { class: 'knr', text: String(k.nr || i + 1) }), el('div', { class: 'zb' }, [el('div', { class: 'zt', text: k.titel }), this.hoehen(st[i])]), el('span', { class: 'pf', html: ICON.pfeil })]); })));
     return this.seite({ titel: APP.kurzname, aktionen: [this.zahnrad()], inhalt, klasse: 'home', danach: () => { const m = () => { if (c.isConnected && inseln.clientWidth) Gelaende.male(c, st.map((s) => s.hoehe), c.clientWidth, c.clientHeight); }; m(); const ro = new ResizeObserver(m); ro.observe(inseln); this.beiEnde(() => ro.disconnect()); } });
   },
 });
@@ -7625,24 +7818,38 @@ Object.assign(App, {
 Object.assign(App, {
   kapitel(id) {
     const k = Atlas.kapitelById[id]; if (!k) return this.home();
-    const inhalt = [el('div', { class: 'liste abschnitte' }, k.abschnitte.map((a, i) => {
+    const L = Atlas.leit(id), offen = k.abschnitte.find((a) => a.alle.length && !Lernlogik.stand(a.alle).gesehen), begonnen = Lernlogik.stand(k.alle).gesehen > 0, inhalt = [];
+    if (L.frage) inhalt.push(el('p', { class: 'leitfrage', text: L.frage }));
+    if (k.alle.length) inhalt.push(el('div', { class: 'kapknoepfe' }, [
+      offen ? el('button', { id: 'kapitelWeiter', class: 'btn haupt', text: begonnen ? 'Weiter lernen' : 'Beginnen', onclick: () => this.oeffne(this.abschnitt, id, offen.id) }) : null,
+      el('button', { id: 'kapitelUeben', class: 'btn' + (offen ? '' : ' haupt'), text: 'Kapitel abfragen', onclick: () => this.starteRunde('kapitel', k.alle, k.titel) })]));
+    for (const g of Atlas.gruppen(k)) inhalt.push(g.titel ? el('h2', { text: g.titel }) : null, el('div', { class: 'liste abschnitte' }, g.abschnitte.map((a) => {
       const S = a.kartenset && Atlas.sets[a.kartenset];
-      return el('button', { class: 'zeile', onclick: () => this.oeffne(this.abschnitt, id, a.id) }, [a.figur ? Figur.mini(a.figur) : el('div', { class: 'mini kugel', html: ICON.atlas }), el('div', { class: 'zb' }, [el('div', { class: 'zt', text: a.titel }), el('div', { class: 'zm', text: (S ? U.plural(Atlas.setIds(S).length, 'Ort', 'Orte') + ' · ' : '') + U.plural(a.alle.length, 'Frage', 'Fragen') }), this.hoehen(Lernlogik.stand(a.alle))])]);
-    }))];
-    if (k.alle.length) inhalt.push(el('button', { id: 'kapitelUeben', class: 'btn haupt breit', text: 'Ganzes Kapitel abfragen', onclick: () => this.starteRunde('kapitel', k.alle, k.titel) }));
+      return el('button', { class: 'zeile', onclick: () => this.oeffne(this.abschnitt, id, a.id) }, [Figur.klein(a), el('div', { class: 'zb' }, [el('div', { class: 'zt', text: a.titel }), el('div', { class: 'zm', text: (S ? U.plural(Atlas.setIds(S).length, 'Ort', 'Orte') + ' · ' : '') + U.plural(a.alle.length, 'Frage', 'Fragen') }), this.hoehen(Lernlogik.stand(a.alle))])]);
+    })));
+    inhalt.push(this.naechstesKapitel(k));
     return this.seite({ titel: k.titel, ueber: 'Kapitel ' + (k.nr || Atlas.kapitelListe.indexOf(k) + 1) + (k.untertitel ? ' · ' + k.untertitel : ''), zurueck: true, farbe: k.farbe, klasse: 'kapitel', inhalt });
+  },
+  /* Übergang zum nächsten Kapitel. Ersetzt die Seiten dieses Kapitels, „Zurück“ führt also wieder zur Übersicht. */
+  naechstesKapitel(k) {
+    const n = Atlas.kapitelListe[Atlas.kapitelListe.indexOf(k) + 1], t = Atlas.leit(k.id).weiter; if (!n) return null;
+    const hin = () => { while (this.stapel.length > 2 && [this.kapitel, this.abschnitt, this.runde].includes(this.stapel[this.stapel.length - 2].fn)) this.stapel.pop(); this.ersetze(this.kapitel, n.id); };
+    return el('div', { class: 'uebergang', style: `--thema:var(--t-${n.farbe})` }, [t ? el('p', { text: t }) : null, el('button', { class: 'zeile', onclick: hin }, [el('span', { class: 'knr', text: String(n.nr || Atlas.kapitelListe.indexOf(n) + 1) }), el('div', { class: 'zb' }, [el('div', { class: 'zm', text: 'Nächstes Kapitel' }), el('div', { class: 'zt', text: n.titel })]), el('span', { class: 'pf', html: ICON.pfeil })])]);
   },
 
   abschnitt(kid, aid) {
     const k = Atlas.kapitelById[kid], i = k ? k.abschnitte.findIndex((a) => a.id === aid) : -1; if (i < 0) return this.home();
-    const a = k.abschnitte[i], n = k.abschnitte[i + 1], inhalt = [];
+    const a = k.abschnitte[i], n = k.abschnitte[i + 1], g = Atlas.gruppen(k).find((x) => x.abschnitte.includes(a)), inhalt = [];
     if (a.figur) inhalt.push(Figur.schau(a.figur));
     if (a.kartenset) inhalt.push(this.kartensetSchau(Atlas.sets[a.kartenset]));
     if (a.text) inhalt.push(el('div', { class: 'lesetext md', html: U.md(a.text) }));
     const folien = this.folienGalerie(kid + '/' + aid); if (folien) inhalt.push(folien);
+    const V = Atlas.verwandt(kid, aid);
+    if (V.length) inhalt.push(el('div', { class: 'siehe' }, [el('div', { class: 'zm', text: 'Hängt zusammen mit' }), ...V.map((x) => el('button', { class: 'chip', style: `--thema:var(--t-${x.k.farbe})`, onclick: () => this.oeffne(this.abschnitt, x.k.id, x.a.id) }, [el('i', { text: String(x.k.nr) }), x.a.titel]))]));
     if (n) inhalt.push(el('button', { class: 'zeile naechster', onclick: () => this.ersetze(this.abschnitt, kid, n.id) }, [el('div', { class: 'zb' }, [el('div', { class: 'zm', text: 'Nächster Abschnitt' }), el('div', { class: 'zt', text: n.titel })]), el('span', { class: 'pf', html: ICON.pfeil })]));
-    return this.seite({ titel: a.titel, ueber: k.titel + ' · ' + (i + 1) + ' von ' + k.abschnitte.length, zurueck: true, farbe: k.farbe, inhalt, ohneTabs: true,
-      fuss: a.alle.length ? [el('button', { id: 'abfragen', class: 'btn haupt breit gross', text: 'Abfragen', onclick: () => this.starteRunde('abschnitt', a.alle, a.titel) })] : null });
+    else inhalt.push(this.naechstesKapitel(k));
+    return this.seite({ titel: a.titel, ueber: k.titel + (g && g.titel ? ' · ' + g.titel : '') + ' · ' + (i + 1) + '/' + k.abschnitte.length, zurueck: true, farbe: k.farbe, inhalt, ohneTabs: true,
+      fuss: a.alle.length ? [el('button', { id: 'abfragen', class: 'btn haupt breit gross', text: 'Abfragen', onclick: () => this.starteRunde('abschnitt', a.alle, a.titel, { k, a }) })] : null });
   },
 
   /* Kartenset zum Anschauen: alle Orte markiert, Antippen (Karte oder Liste) fliegt hin und zeigt den Namen */
@@ -7731,16 +7938,21 @@ Object.assign(App, {
     this.beiEnde(() => k.ende()); k.el.classList.add('gross');
     const setz = (key, v) => { if (key === 'modus' && v !== M.modus && Array.isArray(M.ansicht)) M.ansicht = [M.ansicht[0], M.ansicht[1], M.ansicht[2] * (v === 'flach' ? 2.6 : 1 / 2.6)]; M[key] = v; this.neu(); };   // gleicher Maßstab nach dem Umschalten
     // Suche über alle Arten
-    const treffer = el('div', { class: 'treffer' }), such = el('input', { type: 'search', placeholder: 'Ort, Fluss, Gebirge suchen', 'aria-label': 'Suchen', autocomplete: 'off', oninput: () => {
+    const treffer = el('div', { class: 'treffer' }), such = el('input', { type: 'search', placeholder: 'Ort oder Fachbegriff suchen', 'aria-label': 'Suchen', autocomplete: 'off', oninput: () => {
       const q = U.norm(such.value), l = []; if (q.length > 1) for (const art in GEO_LISTE) for (const o of WELT[GEO_LISTE[art]]) { const p = U.norm(o.n).indexOf(q); if (p >= 0) l.push([p, art, o]); }
-      treffer.replaceChildren(...l.sort((a, b) => a[0] - b[0] || a[2].n.length - b[2].n.length).slice(0, 6).map(([, art, o]) => el('button', { class: 'chip', text: o.n, onclick: () => { such.value = ''; treffer.replaceChildren(); such.blur(); zeig(art, o, true); } })));
+      const s = []; if (q.length > 2) for (const K of Atlas.kapitelListe) for (const a of K.abschnitte) { const F = Atlas.figuren[a.figur], i = [a.titel, F && F.titel, ...((F && F.teile) || []).map((t) => t.name)].findIndex((x) => x && U.norm(x).includes(q)); if (i >= 0) s.push([i, K, a]); }
+      treffer.replaceChildren(...l.sort((a, b) => a[0] - b[0] || a[2].n.length - b[2].n.length).slice(0, 6).map(([, art, o]) => el('button', { class: 'chip', text: o.n, onclick: () => { such.value = ''; treffer.replaceChildren(); such.blur(); zeig(art, o, true); } })),
+        ...s.sort((a, b) => a[0] - b[0]).slice(0, 6).map(([, K, a]) => el('button', { class: 'chip', style: `--thema:var(--t-${K.farbe})`, onclick: () => this.oeffne(this.abschnitt, K.id, a.id) }, [el('i', { text: String(K.nr) }), a.titel])));
     } });
-    const fig = Object.values(Atlas.figuren), wo = (id) => { for (const K of Atlas.kapitelListe) for (const a of K.abschnitte) if (a.figur === id) return [K, a]; return null; };
+    /* Galerie je Kapitel, in der Reihenfolge des Stoffs; gezeichnet wird erst beim Aufklappen */
+    const kachel = (F, hin) => el('button', { onclick: hin }, [Figur.mini(F.id), el('span', { text: F.titel })]), gezeigt = new Set();
+    const klappe = (titel, nr, farbe, l) => { const g = el('div', { class: 'galerie' }), d = el('details', { class: 'klappe', style: farbe ? `--thema:var(--t-${farbe})` : null }, [el('summary', {}, [nr ? el('span', { class: 'knr', text: String(nr) }) : null, el('span', { class: 'zb', text: titel }), el('span', { class: 'zahlr', text: String(l.length) })]), g]); d.addEventListener('toggle', () => { if (d.open && !g.children.length) g.append(...l.map(([F, hin]) => kachel(F, hin))); }); return d; };
+    const galerie = Atlas.kapitelListe.map((K) => klappe(K.titel, K.nr, K.farbe, K.abschnitte.filter((a) => a.figur && !gezeigt.has(a.figur) && gezeigt.add(a.figur)).map((a) => [Atlas.figuren[a.figur], () => this.oeffne(this.abschnitt, K.id, a.id)])));
+    const rest = Object.values(Atlas.figuren).filter((F) => !gezeigt.has(F.id)); if (rest.length) galerie.push(klappe('Weitere', null, null, rest.map((F) => [F, () => this.oeffne(this.figurSeite, F.id)])));
     return this.seite({ titel: 'Atlas', klasse: 'atlas', inhalt: [
       el('div', { class: 'suche' }, [el('span', { html: ICON.suche }), such]), treffer, k.el, info,
       el('div', { class: 'kwahl' }, [this.wahl([['globus', 'Globus'], ['flach', 'Karte']], M.modus, (v) => setz('modus', v)), this.wahl([['physisch', 'Physisch'], ['politisch', 'Politisch']], M.stil, (v) => setz('stil', v)), this.wahl([[true, 'Namen'], [false, 'Stumm']], M.namen, (v) => setz('namen', v))]),
-      fig.length ? el('h2', { text: 'Abbildungen' }) : null,
-      el('div', { class: 'galerie' }, fig.map((F) => { const w = wo(F.id); return el('button', { style: w ? `--thema:var(--t-${w[0].farbe})` : null, onclick: () => (w ? this.oeffne(this.abschnitt, w[0].id, w[1].id) : this.oeffne(this.figurSeite, F.id)) }, [Figur.mini(F.id), el('span', { text: F.titel })]); })),
+      el('h2', { text: 'Alle Abbildungen' }), ...galerie,
     ] });
   },
   figurSeite(id) { return this.seite({ titel: Atlas.figuren[id].titel, zurueck: true, inhalt: [Figur.schau(id)] }); },
@@ -7753,28 +7965,50 @@ Object.assign(App, {
 
 Object.assign(App, {
   _kapWahl: null,                                 // im Reiter „Üben“ gewählte Kapitel (null = alle)
+  _vorrat() { const w = this._kapWahl; return w ? Atlas.alle.filter((f) => w.includes(f.kapitel)) : Atlas.alle; },
+  _wahlText() { const w = this._kapWahl; if (!w) return 'Alle ' + Atlas.kapitelListe.length + ' Kapitel'; const T = Atlas.teileListe().find((t) => t.kapitel.length === w.length && t.kapitel.every((k) => w.includes(k.id))); return T ? T.titel : w.length > 3 ? w.length + ' Kapitel' : Atlas.kapitelListe.filter((k) => w.includes(k.id)).map((k) => k.titel).join(', '); },
   ueben() {
-    const w = this._kapWahl, V = w ? Atlas.alle.filter((f) => w.includes(f.kapitel)) : Atlas.alle, P = Atlas.pruefungsform;
-    const zahl = { heute: Lernlogik.plan('heute', V).length, schwach: Lernlogik.schwach(V).length };
-    const chip = (id, name, an) => el('button', { class: 'chip' + (an ? ' an' : ''), 'aria-pressed': String(an), text: name, onclick: () => { this._kapWahl = id == null ? null : an && w ? (w.length > 1 ? w.filter((x) => x !== id) : null) : (w || []).concat(id); this.neu(); } });
-    return this.seite({ titel: 'Üben', inhalt: [
-      el('div', { class: 'chips' }, [chip(null, 'Alle Kapitel', !w)].concat(Atlas.kapitelListe.map((k) => chip(k.id, k.titel, !!w && w.includes(k.id))))),
-      el('div', { class: 'liste' }, Object.entries(MODI).map(([id, m]) => { const n = zahl[id] != null ? zahl[id] : Lernlogik.filter(id, V).length; return el('button', { class: 'zeile', id: 'modus-' + id, disabled: !n, onclick: () => this.starteRunde(id, V) }, [el('div', { class: 'zb' }, [el('div', { class: 'zt', text: m.name }), el('div', { class: 'zm', text: m.desc })]), el('span', { class: 'zahlr', text: String(n) })]); })),
+    const V = this._vorrat(), set = Store.data.set, P = Atlas.pruefungsform, M = Lernlogik.miniForm();
+    const form = (F) => F.minuten + ' min · ' + F.teile.map((t) => t.anzahl + '× ' + t.name.split(': ').pop()).join(', ');
+    return this.seite({ titel: 'Üben', klasse: 'ueben', inhalt: [
+      el('h2', { text: 'Wie lange?' }),
+      el('div', { class: 'zeitwahl', role: 'group' }, Object.entries(DAUER).map(([id, d]) => el('button', { id: 'dauer-' + id, class: set.dauer === id ? 'on' : '', 'aria-pressed': String(set.dauer === id), onclick: () => { set.dauer = id; Store.save(); this.neu(); } }, [el('b', { text: d.name }), el('small', { text: d.text })]))),
+      el('h2', { text: 'Worüber?' }),
+      el('div', { class: 'liste' }, [el('button', { id: 'themen', class: 'zeile', onclick: () => this.oeffne(this.themen) }, [el('div', { class: 'zb' }, [el('div', { class: 'zt', text: this._wahlText() }), el('div', { class: 'zm', text: V.length + ' Fragen im Vorrat' })]), el('span', { class: 'pf', html: ICON.pfeil })])]),
+      el('h2', { text: 'Wie?' }),
+      el('div', { class: 'liste' }, Object.entries(MODI).map(([id, m]) => {
+        if (m.min && Lernlogik.filter(id, Atlas.alle).length < m.min) return null;
+        const n = Lernlogik.plan(id, V).length, leer = { heute: 'Für heute ist hier alles geschafft', schwach: 'Noch keine Schwachstellen' }[id];
+        return el('button', { class: 'zeile', id: 'modus-' + id, disabled: !n, onclick: () => this.starteRunde(id, V) }, [el('div', { class: 'zb' }, [el('div', { class: 'zt', text: m.name }), el('div', { class: 'zm', text: !n && leer || m.desc })]), el('span', { class: 'zahlr', html: n ? n + '<small>' + (n === 1 ? 'Frage' : 'Fragen') + '</small>' : '' })]);
+      })),
       el('h2', { text: 'Ernstfall' }),
-      el('div', { class: 'card' }, [el('b', { class: 'gross', text: P.titel }), el('p', { class: 'muted', text: P.minuten + ' Minuten · ' + U.fmtNum(P.teile.reduce((s, t) => s + t.anzahl * t.punkte, 0)) + ' Punkte · ' + P.teile.map((t) => t.anzahl + '× ' + t.name).join(', ') }), el('button', { id: 'pruefungStart', class: 'btn haupt breit', text: 'Prüfung starten', onclick: () => this.pruefungStarten() })]),
+      el('div', { class: 'card' }, [el('b', { class: 'gross', text: P.titel }), el('p', { class: 'muted', text: form(P) }), el('button', { id: 'pruefungStart', class: 'btn haupt breit', text: 'Prüfung starten', onclick: () => this.pruefungStarten() }),
+        el('p', { class: 'muted trenn', text: 'Zum Testen zwischendurch: ' + M.minuten + ' min, ' + M.teile.reduce((s, t) => s + t.anzahl, 0) + ' Aufgaben derselben Art' }), el('button', { id: 'miniStart', class: 'btn breit', text: 'Mini-Prüfung starten', onclick: () => this.pruefungStarten(true) })]),
     ] });
   },
 
-  /* modus: Schlüssel aus MODI oder 'kapitel'/'abschnitt' */
-  starteRunde(modus, fragen = Atlas.alle, titel) {
+  /* Themen auswählen: ganze Teile oder einzelne Kapitel, beliebig kombiniert */
+  themen() {
+    const K = Atlas.kapitelListe, T = Atlas.teileListe(), w = this._kapWahl, setze = (l) => { const x = K.filter((k) => l.includes(k.id)).map((k) => k.id); this._kapWahl = x.length && x.length < K.length ? x : null; this.neu(); };
+    const gleich = (l) => (w ? w.length === l.length && l.every((x) => w.includes(x)) : l.length === K.length), begonnen = K.filter((k) => Lernlogik.stand(k.alle).gesehen).map((k) => k.id);
+    const chip = (name, l) => el('button', { class: 'chip' + (gleich(l) ? ' an' : ''), 'aria-pressed': String(gleich(l)), text: name, onclick: () => setze(l) });
+    return this.seite({ titel: 'Themen wählen', zurueck: true, ohneTabs: true, inhalt: [
+      el('div', { class: 'chips' }, [chip('Alles', K.map((k) => k.id)), ...(T.length > 1 ? T.map((t) => chip(t.titel, t.kapitel.map((k) => k.id))) : []), begonnen.length && begonnen.length < K.length ? chip('Schon begonnen', begonnen) : null]),
+      ...T.flatMap((t) => [el('h2', { text: t.titel }), el('div', { class: 'liste' }, t.kapitel.map((k) => { const an = !!w && w.includes(k.id); return el('button', { class: 'zeile thema' + (an ? ' an' : ''), 'data-kapitel': k.id, role: 'checkbox', 'aria-checked': String(an), style: `--thema:var(--t-${k.farbe})`, onclick: () => setze(an ? w.filter((x) => x !== k.id) : (w || []).concat(k.id)) }, [el('span', { class: 'hak', html: ICON.haken }), el('div', { class: 'zb' }, [el('div', { class: 'zt', text: k.titel }), this.hoehen(Lernlogik.stand(k.alle))]), el('span', { class: 'zahlr', text: String(k.alle.length) })]); }))]),
+    ], fuss: [el('button', { id: 'themenFertig', class: 'btn haupt breit gross', text: 'Übernehmen: ' + (w ? U.plural(w.length, 'Kapitel', 'Kapitel') : 'alle Kapitel'), onclick: () => this.zurueck() })] });
+  },
+
+  /* modus: Schlüssel aus MODI oder 'kapitel'/'abschnitt'. ort = { k, a }: nach der Runde geht es mit dem nächsten Abschnitt weiter */
+  starteRunde(modus, fragen = Atlas.alle, titel, ort) {
     const l = Lernlogik.plan(modus, fragen); if (!l.length) { this.toast('Hier ist gerade nichts zu üben'); return; }
-    this.oeffne(this.runde, { r: new Runde(l, titel || MODI[modus].name), a: null, loesung: false, merk: {}, nochmal: () => this.starteRunde(modus, fragen, titel) });
+    const r = new Runde(l, titel || MODI[modus].name); r.endlos = modus !== 'abschnitt' && Lernlogik.budget(modus) === Infinity;
+    this.oeffne(this.runde, { r, a: null, loesung: false, merk: {}, ort });
   },
 
   /* R = Zustand der Runde: { r: Runde, a: Antwort, loesung: aufgelöst?, merk: Kartenansicht }. Hängt am Seiten-Argument, neu() verliert ihn also nicht. */
   runde(R) {
     const r = R.r, f = r.frage; if (!f) return this.rundeErgebnis(R);
-    const zu = async () => { if (!r.erg.length || await this.bestaetigen('Runde beenden?', 'Deine Antworten bis hier sind gespeichert.', 'Beenden')) this.zurueck(); };
+    const zu = async () => { if (!r.erg.length) { this.zurueck(); return; } if (await this.bestaetigen('Runde beenden?', 'Deine Antworten bis hier sind gespeichert.', 'Beenden')) { r.beenden(); this.zeichne(0); } };
     const weiter = (s, unsicher) => { r.erfassen(s, unsicher); r.weiter(); R.a = null; R.loesung = false; R.merk = {}; this.zeichne(0); };
     const aufloesen = () => { R.loesung = true; const y = this.view.scrollTop; this.zeichne(y); };
     const w = R.loesung ? Bewerter.werte(f, R.a) : null, selbst = TYPEN[f.typ].selbst, fuss = [];
@@ -7793,17 +8027,19 @@ Object.assign(App, {
       fuss.push(kn);
     }
     const urteil = w && !selbst ? el('div', { class: 'urteil ' + Bewerter.ergebnis(w.s), role: 'status', text: { richtig: 'Richtig', teilweise: 'Teilweise richtig', falsch: w.leer ? 'So ist es richtig' : 'Leider falsch' }[Bewerter.ergebnis(w.s)] }) : null;
-    return this.seite({ titel: r.titel, schliessen: zu, farbe: f.farbe, ohneTabs: true, klasse: 'lernen', aktionen: [el('span', { class: 'zaehler', text: (r.i + 1) + '/' + r.folge.length })],
-      inhalt: [el('div', { class: 'fortschritt' }, [el('i', { style: `width:${r.i / r.folge.length * 100}%` })]), ...Fragen.kopf(f, R.loesung), urteil, Fragen.feld(f, o), R.loesung ? Fragen.loesung(f, R.a) : null], fuss });
+    return this.seite({ titel: r.titel, schliessen: zu, farbe: f.farbe, ohneTabs: true, klasse: 'lernen', aktionen: [el('span', { class: 'zaehler', text: r.endlos ? 'Frage ' + (r.i + 1) : (r.i + 1) + '/' + r.folge.length })],
+      inhalt: [r.endlos ? null : el('div', { class: 'fortschritt' }, [el('i', { style: `width:${r.i / r.folge.length * 100}%` })]), ...Fragen.kopf(f, R.loesung), urteil, Fragen.feld(f, o), R.loesung ? Fragen.loesung(f, R.a) : null, R.loesung && !R.ort ? el('button', { class: 'zeile nachlesen', onclick: () => this.oeffne(this.abschnitt, f.kapitel, f.abschnitt) }, [el('div', { class: 'zb' }, [el('div', { class: 'zm', text: 'Im Zusammenhang ansehen' }), el('div', { class: 'zt', text: Atlas.kapitelById[f.kapitel].abschnitte.find((a) => a.id === f.abschnitt).titel })]), el('span', { class: 'pf', html: ICON.pfeil })]) : null], fuss });
   },
 
   rundeErgebnis(R) {
     const e = R.r.erste, g = e.filter((x) => x.s >= RICHTIG).length, nicht = e.filter((x) => x.s < RICHTIG).map((x) => x.f), fertig = () => this.zurueck();
-    return this.seite({ titel: 'Geschafft', ueber: R.r.titel, schliessen: fertig, ohneTabs: true, inhalt: [
+    const O = R.ort, n = O && O.k.abschnitte[O.k.abschnitte.indexOf(O.a) + 1];
+    return this.seite({ titel: R.r.abgebrochen ? 'Zwischenstand' : 'Geschafft', ueber: R.r.titel, schliessen: fertig, ohneTabs: true, inhalt: [
       el('div', { class: 'ergebnis' }, [el('b', { text: g + ' von ' + e.length }), el('span', { text: 'beim ersten Versuch gewusst · ' + U.fmtDur(Date.now() - R.r.t0) }), el('div', { class: 'ergpunkte' }, e.map((x) => el('i', { class: Bewerter.ergebnis(x.s) })))]),
+      n ? el('button', { id: 'naechster', class: 'zeile naechster', onclick: () => { this.stapel.pop(); this.ersetze(this.abschnitt, O.k.id, n.id); } }, [Figur.klein(n), el('div', { class: 'zb' }, [el('div', { class: 'zm', text: 'Weiter im Kapitel' }), el('div', { class: 'zt', text: n.titel })]), el('span', { class: 'pf', html: ICON.pfeil })]) : O ? this.naechstesKapitel(O.k, true) : null,
       nicht.length ? el('h2', { text: 'Nochmal ansehen' }) : null,
       nicht.length ? el('div', { class: 'liste' }, nicht.map((f) => { const k = Atlas.kapitelById[f.kapitel]; return this.zeile(U.short(f.frage || f.text, 80), k.titel + ' · ' + k.abschnitte.find((a) => a.id === f.abschnitt).titel, () => this.oeffne(this.abschnitt, f.kapitel, f.abschnitt)); })) : null,
-    ], fuss: [nicht.length ? el('button', { id: 'nochmal', class: 'btn', text: U.plural(nicht.length, 'Frage', 'Fragen') + ' nochmal', onclick: () => this.ersetze(this.runde, { r: new Runde(nicht, R.r.titel), a: null, loesung: false, merk: {} }) }) : null, el('button', { id: 'fertig', class: 'btn haupt breit gross', text: 'Fertig', onclick: fertig })] });
+    ], fuss: [nicht.length ? el('button', { id: 'nochmal', class: 'btn', text: U.plural(nicht.length, 'Frage', 'Fragen') + ' nochmal', onclick: () => this.ersetze(this.runde, { r: new Runde(nicht, R.r.titel), a: null, loesung: false, merk: {}, ort: O }) }) : null, el('button', { id: 'fertig', class: 'btn haupt breit gross', text: 'Fertig', onclick: fertig })] });
   },
 });
 //# sourceURL=js/seiten/runde.js
@@ -7811,14 +8047,14 @@ Object.assign(App, {
 <script>
 /* Prüfungssimulation: Form aus Atlas.pruefung() (docs/INHALTE.md). Keine Rückmeldung unterwegs, Uhr läuft weiter,
    auch wenn die App geschlossen wird. Danach: offene Fragen selbst bewerten, dann das Ergebnis.
-   Zustand P (Store.pruefungMerken): { start: ms, ende: ms, teile: [{ name, punkte, qids }], a: { qid: Antwort }, i, saat, fertig } */
+   Zustand P (Store.pruefungMerken): { start: ms, ende: ms, mini: 0/1, teile: [{ name, punkte, qids }], a: { qid: Antwort }, i, saat, fertig } */
 'use strict';
 
 Object.assign(App, {
-  async pruefungStarten() {
+  async pruefungStarten(mini) {
     if (Store.pruefungLaden() && !(await this.bestaetigen('Neue Prüfung?', 'Die angefangene Prüfung wird verworfen.', 'Neu starten'))) return;
-    const T = Lernlogik.pruefung(); if (!T.length) { this.toast('Noch keine passenden Fragen'); return; }
-    const t = Date.now(); Store.pruefungMerken({ start: t, ende: t + Atlas.pruefungsform.minuten * 60000, teile: T.map((x) => ({ name: x.name, punkte: x.punkte, qids: x.fragen.map((f) => f.qid) })), a: {}, i: 0, saat: t, fertig: 0 });
+    const form = mini ? Lernlogik.miniForm() : Atlas.pruefungsform, T = Lernlogik.pruefung(form); if (!T.length) { this.toast('Noch keine passenden Fragen'); return; }
+    const t = Date.now(); Store.pruefungMerken({ start: t, ende: t + form.minuten * 60000, mini: mini ? 1 : 0, teile: T.map((x) => ({ name: x.name, punkte: x.punkte, qids: x.fragen.map((f) => f.qid) })), a: {}, i: 0, saat: t, fertig: 0 });
     this.oeffne(this.pruefungLauf);
   },
   /* Flache Liste der noch vorhandenen Fragen: [{ f, teil }] */
@@ -7847,8 +8083,8 @@ Object.assign(App, {
     const rechne = () => { const p = L.reduce((s, x) => s + rund(x), 0); summe.textContent = U.fmtNum(p) + ' von ' + U.fmtNum(von) + ' Punkten'; note.textContent = (p / von >= Atlas.pruefungsform.bestehen ? 'Bestanden' : 'Noch nicht bestanden') + ' · ' + U.fmtPct(p / von) + ' · ' + U.fmtDur(P.fertig - P.start);
       proTeil.replaceChildren(...P.teile.map((t) => { const l = L.filter((x) => x.teil === t), a = l.reduce((s, x) => s + rund(x), 0), b = l.length * t.punkte; return el('div', {}, [el('span', { text: t.name }), el('div', { class: 'balken' }, [el('i', { style: `width:${b ? a / b * 100 : 0}%` })]), el('b', { text: U.fmtNum(a) + '/' + U.fmtNum(b) })]); })); return p; };
     rechne();
-    const fertig = () => { const p = rechne(); Store.data.pruef.push({ t: Math.floor(P.fertig / 1000), punkte: p, von, ms: P.fertig - P.start }); for (const x of L) Store.antwort(x.f, Bewerter.werte(x.f, P.a[x.f.qid]).s, false, (P.fertig - P.start) / L.length); Store.pruefungMerken(null); this.tab('stand'); };
-    return this.seite({ titel: 'Auswertung', ueber: Atlas.pruefungsform.titel, schliessen: () => this.tab('start'), ohneTabs: true, klasse: 'auswertung', inhalt: [
+    const fertig = () => { const p = rechne(); Store.data.pruef.push(Object.assign({ t: Math.floor(P.fertig / 1000), punkte: p, von, ms: P.fertig - P.start }, P.mini ? { mini: 1 } : {})); for (const x of L) Store.antwort(x.f, Bewerter.werte(x.f, P.a[x.f.qid]).s, false, (P.fertig - P.start) / L.length); Store.pruefungMerken(null); this.tab('stand'); };
+    return this.seite({ titel: 'Auswertung', ueber: P.mini ? 'Mini-Prüfung' : Atlas.pruefungsform.titel, schliessen: () => this.tab('start'), ohneTabs: true, klasse: 'auswertung', inhalt: [
       el('div', { class: 'ergebnis' }, [summe, note]), el('div', { class: 'card' }, [proTeil]),
       offen.length ? el('p', { class: 'tipp', text: 'Hake bei den offenen Fragen ab, welche Kernpunkte du hattest. Die Punkte zählen sofort mit.' }) : null,
       ...L.map((x, i) => { const w = Bewerter.werte(x.f, P.a[x.f.qid]), d = el('details', { class: 'card', open: x.f.typ === 'offen' }, [el('summary', {}, [el('i', { class: x.f.typ === 'offen' ? 'offen' : Bewerter.ergebnis(w.s) }), el('span', { text: (i + 1) + ' · ' + U.short(x.f.frage || x.f.text, 70) })])]);
@@ -7876,7 +8112,7 @@ Object.assign(App, {
     // Trefferquote je Fragetyp
     const typ = {}; for (const f of Atlas.alle) { const r = Store.rec(f.qid); if (r && r.n) { const x = typ[f.typ] || (typ[f.typ] = [0, 0]); x[0] += r.n; x[1] += r.r; } }
     if (Object.keys(typ).length) inhalt.push(el('h2', { text: 'Trefferquote je Fragetyp' }), el('div', { class: 'card quoten' }, Object.entries(typ).map(([t, [n, r]]) => el('div', {}, [el('span', { text: TYPEN[t].name }), el('div', { class: 'balken' }, [el('i', { style: `width:${r / n * 100}%` })]), el('b', { text: U.fmtPct(r / n) })]))));
-    if (Store.data.pruef.length) inhalt.push(el('h2', { text: 'Prüfungen' }), el('div', { class: 'liste' }, Store.data.pruef.slice(-8).reverse().map((p) => el('div', { class: 'zeile' }, [el('div', { class: 'zb' }, [el('div', { class: 'zt', text: U.fmtNum(p.punkte) + ' von ' + U.fmtNum(p.von) + ' Punkten' }), el('div', { class: 'zm', text: U.fmtDay(U.dayNum(p.t * 1000), true) + ' · ' + U.fmtDur(p.ms) })]), el('span', { class: 'zahlr', text: U.fmtPct(p.punkte / p.von) })]))));
+    if (Store.data.pruef.length) inhalt.push(el('h2', { text: 'Prüfungen' }), el('div', { class: 'liste' }, Store.data.pruef.slice(-8).reverse().map((p) => el('div', { class: 'zeile' }, [el('div', { class: 'zb' }, [el('div', { class: 'zt', text: (p.mini ? 'Mini: ' : '') + U.fmtNum(p.punkte) + ' von ' + U.fmtNum(p.von) + ' Punkten' }), el('div', { class: 'zm', text: U.fmtDay(U.dayNum(p.t * 1000), true) + ' · ' + U.fmtDur(p.ms) })]), el('span', { class: 'zahlr', text: U.fmtPct(p.punkte / p.von) })]))));
     return this.seite({ titel: 'Stand', aktionen: [this.zahnrad()], inhalt });
   },
   zahnrad() { return el('button', { class: 'ib', 'aria-label': 'Einstellungen', html: ICON.einst, onclick: () => this.oeffne(this.einstellungen) }); },
@@ -7897,8 +8133,8 @@ Object.assign(App, {
     const inhalt = [];
     inhalt.push(el('h2', { class: 'abschnitt', text: 'Lernen' }));
     inhalt.push(el('div', { class: 'card' }, [
-      zeile('Länge einer Runde', 'Fragen pro Runde', this.wahl([[8, '8'], [12, '12'], [20, '20']], set.laenge, (v) => setze('laenge', v))),
-      zeile('Neue Fragen pro Tag', 'Wiederholungen kommen dazu', this.wahl([[5, '5'], [15, '15'], [30, '30']], set.neuProTag, (v) => setze('neuProTag', v))),
+      zeile('Lernzeit pro Runde', 'Lässt sich auch unter „Üben“ umstellen', this.wahl([['kurz', '5'], ['mittel', '15'], ['lang', '30'], ['endlos', '∞']], set.dauer, (v) => setze('dauer', v))),
+      zeile('Neue Fragen pro Tag', set.neuProTag ? 'Wiederholungen kommen dazu' : 'Zurzeit ' + Lernlogik.neuZiel() + ': So kommt aller Stoff rechtzeitig vor der Prüfung dran', this.wahl([[0, 'Auto'], [5, '5'], [15, '15'], [30, '30']], set.neuProTag, (v) => setze('neuProTag', v))),
       zeile('Prüfungstermin', 'Verkürzt die Abstände, damit alles vorher nochmal drankommt', el('input', { type: 'date', value: Store.termin(), 'aria-label': 'Prüfungstermin', onchange: (e) => setze('termin', e.target.value) })),
     ]));
     inhalt.push(el('h2', { class: 'abschnitt', text: 'Darstellung' }));

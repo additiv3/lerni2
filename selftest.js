@@ -61,13 +61,16 @@
     const l = alle.find((x) => x.typ === 'luecke' && !x.auswahl); if (l) { runde([l]); tipp($$('.luecke')[0], 'xyzxyz'); klick($('#pruefen')); klick(knopf($$('.lueckentext .btn'), 'Doch richtig')); ok($$('.luecke')[0].classList.contains('ok'), '„Doch richtig“ wirkt'); }
   });
 
-  /* ---------- Abbildungen ---------- */
+  /* ---------- Abbildungen (ohne Bewegung: der Regler springt sofort auf den Endwert des Schritts) ---------- */
   fang('Abbildungen', () => {
+    Store.data.set.bewegung = 'aus';
     for (const id in Atlas.figuren) { const F = Atlas.figuren[id]; App.oeffne(App.figurSeite, id);
       const box = $('.bildfeld').getBoundingClientRect(); ok(Math.abs(box.width / box.height - F.breite / F.hoehe) < 0.03, id + ': Seitenverhältnis');
-      for (let i = 0; i < (F.schritte || []).length; i++) { klick($('.schritte .btn')); ok(txt($('.bildtext')).includes(text(F.schritte[i].titel || '')), id + ': Schritt ' + (i + 1)); }
+      for (let i = 0; i < (F.schritte || []).length; i++) { klick($('.schritte .btn')); ok(txt($('.bildtext')).includes(text(F.schritte[i].titel || '')), id + ': Schritt ' + (i + 1)); const w = F.schritte[i].wert; if (w != null) ok(+$('.regler input').value === [].concat(w).pop(), id + ': Schritt ' + (i + 1) + ' stellt den Regler'); }
       if (F.teile) { klick($('.legende button')); ok(txt($('.bildtext')).startsWith(F.teile[0].name) && $$('.marke.an').length === 1, id + ': Teil antippen'); }
-      if (F.regler) { const v = txt($('.regler output')); tipp($('.regler input'), String(F.regler.start === F.regler.max ? F.regler.min : F.regler.max)); ok(txt($('.regler output')) !== v, id + ': Regler wirkt'); } }
+      if (F.regler) { const R = F.regler, bild = () => $('.bildfeld svg').innerHTML; tipp($('.regler input'), String(R.min)); const v = bild(); tipp($('.regler input'), String(R.max)); ok(bild() !== v, id + ': Regler wirkt');
+        tipp($('.regler input'), String(R.start)); const a = document.createElement('div'); a.append(Figur.feld(id, { abfrage: true }).el); ok(a.querySelector('svg').querySelectorAll('*').length >= $('.bildfeld svg').querySelectorAll('*').length, id + ': Frage zeigt das fertige Bild'); } }
+    Store.data.set.bewegung = 'auto';
   });
 
   /* ---------- Weltkarte ---------- */
@@ -91,17 +94,38 @@
     ok(txt($('.ergebnis b')) === U.fmtNum(von) + ' von ' + U.fmtNum(von) + ' Punkten', 'alles richtig = volle Punktzahl (' + txt($('.ergebnis b')) + ')'); klick($('#pFertig')); ok(Store.data.pruef.length === 1 && !Store.pruefungLaden() && /Prüfungen/.test(txt(App.view)), 'Ergebnis gespeichert');
   });
 
+  /* ---------- Lernmodi, Themenwahl, Mini-Prüfung, roter Faden ---------- */
+  fang('Lernmodi', () => {
+    Store.data = Store.defaults(); App._kapWahl = null; App.tab('ueben'); const titel = () => txt($('.kopf h1'));
+    for (const d in DAUER) { klick($('#dauer-' + d)); ok(Store.data.set.dauer === d && $('#dauer-' + d).classList.contains('on'), 'Lernzeit ' + d); for (const m of ['heute', 'mix', 'blitz', 'bild', 'offen']) { klick($('#modus-' + m)); ok(titel() === MODI[m].name && !!$('.zaehler'), 'Modus ' + m + ' startet (' + d + ')'); klick($('.kopf .ib')); ok(titel() === 'Üben', m + ': ohne Antwort direkt zurück'); } }
+    klick($('#modus-mix')); ok(txt($('.zaehler')) === 'Frage 1' && !$('.fortschritt'), 'Endlos ohne Balken'); klick($('#weissnicht')); klick($('.nachlesen')); ok(!!$('.kopf .ib') && titel() !== 'Bunt gemischt', 'Im Zusammenhang ansehen'); klick($('.kopf .ib')); ok(!!$('.urteil'), 'zurück in die Runde, Auflösung noch da'); klick($('#weiter'));
+    App.stapel[App.stapel.length - 1].args[0].r.beenden(); App.neu(); ok(titel() === 'Zwischenstand', 'Beenden zeigt das Ergebnis'); klick($('#fertig')); klick($('#dauer-mittel'));
+    const K = Atlas.kapitelListe, [a, b] = [K[1], K[K.length - 1]]; klick($('#themen')); klick($('[data-kapitel=' + a.id + ']')); klick($('[data-kapitel=' + b.id + ']')); klick($('#themenFertig')); gleich(App._kapWahl, [a.id, b.id], 'Themen gewählt');
+    klick($('#modus-mix')); const F = App.stapel[App.stapel.length - 1].args[0].r.folge; ok(F.every((f) => [a.id, b.id].includes(f.kapitel)) && new Set(F.map((f) => f.kapitel)).size === 2, 'Runde nur aus den gewählten Themen'); klick($('.kopf .ib'));
+    klick($('#themen')); klick(knopf($$('.chip'), 'Alles')); klick($('#themenFertig')); ok(App._kapWahl === null, 'Alles gewählt');
+    Store.pruefungMerken(null); klick($('#miniStart')); const P = Store.pruefungLaden(); ok(P.mini === 1 && App._pFragen(P).length < Lernlogik.pruefung().reduce((s, t) => s + t.fragen.length, 0) && P.ende - P.start === Lernlogik.miniForm().minuten * 60000, 'Mini-Prüfung ist kürzer'); Store.pruefungMerken(null); App.tab('start');
+  });
+  fang('Roter Faden', () => {
+    Store.data = Store.defaults(); const K = Atlas.kapitelListe, k = K[0]; App.tab('start'); klick($('#weiterImStoff')); ok(txt($('.kopf h1')) === text(k.abschnitte[0].titel), 'Weiter im Stoff beginnt vorn');
+    klick($('.kopf .ib')); klick($('#kapitelWeiter')); klick($('#abfragen'));
+    for (let i = 0; i < 99 && $('#weissnicht,#pruefen,#weiter'); i++) { const R = App.stapel[App.stapel.length - 1].args[0], f = R.r.folge[R.r.i]; antworte[f.typ](f); klick($('#pruefen')); if (f.typ === 'karte') klick($('[data-s="1"]')); else { if (f.typ === 'offen') $$('.opts .opt').forEach(klick); klick($('#weiter')); } }
+    klick($('#naechster')); ok(txt($('.kopf h1')) === text(k.abschnitte[1].titel), 'nach dem Abfragen weiter zum nächsten Abschnitt'); klick($('.kopf .ib')); ok(txt($('.kopf h1')) === text(k.titel), 'Zurück führt ins Kapitel');
+    App.oeffne(App.abschnitt, k.id, k.abschnitte[k.abschnitte.length - 1].id); klick($('.uebergang .zeile')); ok(txt($('.kopf h1')) === text(K[1].titel), 'Übergang zum nächsten Kapitel'); klick($('.kopf .ib')); ok(App.stapel.length === 1, 'danach zurück zur Übersicht');
+    for (const s of Atlas.faden.siehe) for (const [x, y] of [s, s.slice().reverse()]) { App.oeffne(App.abschnitt, ...x.split('/')); const z = Atlas.ort(y).a.titel; ok($$('.siehe .chip').some((c) => txt(c).endsWith(text(z))), x + ': Verweis auf ' + y); }
+  });
+
   /* ---------- Speicher und alle Seiten; Tippflächen und Breite in beiden Farbschemata ---------- */
   fang('Sicherung', () => { const vorher = JSON.stringify(Store.data.k), t = Store.exportText(); Store.data = Store.defaults(); Store.importText(t); gleich(JSON.stringify(Store.data.k), vorher, 'Sicherung hin und zurück'); Store.zuruecksetzen(); ok(Store.vorImportZurueck() && JSON.stringify(Store.data.k) === vorher, 'Zurückholen'); });
   fang('Seiten', () => {
     const vomStart = () => { App.reiter = 'start'; App.stapel = [{ fn: App.home, args: [] }]; };       // Startseite nur auf den Stapel legen, nicht jedes Mal zeichnen (spart fast eine Minute)
-    const seiten = [['Start', () => App.tab('start')], ['Atlas', () => App.tab('atlas')], ['Üben', () => App.tab('ueben')], ['Stand', () => App.tab('stand')], ['Einstellungen', () => App.oeffne(App.einstellungen)], ['Bildnachweis', () => App.oeffne(App.bildnachweis)]];
+    const seiten = [['Start', () => App.tab('start')], ['Atlas', () => App.tab('atlas')], ['Üben', () => App.tab('ueben')], ['Themen', () => App.oeffne(App.themen)], ['Stand', () => App.tab('stand')], ['Einstellungen', () => App.oeffne(App.einstellungen)], ['Bildnachweis', () => App.oeffne(App.bildnachweis)]];
     for (const k of Atlas.kapitelListe) { seiten.push([k.id, () => { vomStart(); App.oeffne(App.kapitel, k.id); }]); for (const a of k.abschnitte) seiten.push([k.id + '/' + a.id, () => { vomStart(); App.oeffne(App.abschnitt, k.id, a.id); }]); }
     for (const theme of ['dunkel', 'hell']) { Store.data.set.theme = theme; App.theme(); for (const [name, fn] of seiten) fang('Seite ' + name, () => {
       fn(); ok(txt($('.kopf h1')).length > 0, name + ': ohne Titel'); ok(App.stapel.length === 1 || !!$('.kopf .ib'), name + ': ohne Zurück'); ok(App.view.scrollWidth <= App.view.clientWidth + 1, name + ': breiter als der Bildschirm (' + App.view.scrollWidth + ')');
       const klein = $$('button').filter((b) => { const r = b.getBoundingClientRect(); return r.width && (r.height < 43.5 || r.width < 43.5); }); ok(!klein.length, name + ': Tippfläche zu klein: ' + klein.map((b) => txt(b) || b.className).slice(0, 3).join(', '));
     }); }
     App.tab('atlas'); tipp($('.suche input'), 'donau'); ok(/Donau/.test(txt($('.treffer'))), 'Suche findet die Donau'); klick($('.treffer button')); ok(/Donau/.test(txt($('.karteninfo'))), 'Suche zeigt die Donau');
+    const D = $$('details.klappe'); D.forEach((d) => { d.open = true; d.dispatchEvent(new Event('toggle')); }); gleich($$('.galerie button').length, Object.keys(Atlas.figuren).length, 'Galerie zeigt jede Abbildung einmal'); tipp($('.suche input'), 'pingo'); ok(/Pingo/.test(txt($('.treffer'))), 'Suche findet Fachbegriffe');
     App.bestaetigen('Test', 'Text'); const d = document.querySelector('.dlg'); klick([...d.querySelectorAll('button')].find((b) => txt(b) === 'Abbrechen')); ok(!document.querySelector('.dlg'), 'Dialog schließt');
   });
 
