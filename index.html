@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Gebaut 31.12.2026, 12:05. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
+<!-- Gebaut 31.12.2026, 12:25. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
@@ -190,7 +190,7 @@ summary { display: flex; align-items: center; gap: 12px; min-height: 44px; curso
 <body>
   <noscript>Lerni 2 braucht JavaScript.</noscript>
 <script>const APP = {"name": "Lerni 2", "kurzname": "Lerni 2", "kuerzel": "lerni2", "farbe": "#14607a", "url": "https://additiv3.github.io/lerni2/"};
-const BUILD = {"id": "de7e562-20261231120559", "stamp": "31.12.2026, 12:05", "commit": "de7e562"};</script>
+const BUILD = {"id": "4fef50a-20261231122538", "stamp": "31.12.2026, 12:25", "commit": "4fef50a"};</script>
 <script>
 /* Hilfsfunktionen: DOM, Datum, Text, Zufall, toleranter Textvergleich.
    Läuft auch in Node (tools/check.js): beim Laden nichts am DOM anfassen. */
@@ -4099,6 +4099,1103 @@ Trotz des Namens hat das nichts mit der Lösung von Kalk zu tun.`,
   ],
 });
 //# sourceURL=content/k08-periglazial.js
+</script>
+<script>
+/* Kapitel 9: Fluviale Formen und Prozesse I – Wasserhaushalt, Abfluss, Regime (VL09). Seitenangaben = Seite der PDF-Datei. */
+'use strict';
+
+Atlas.figur('wasserspeicher', {
+  titel: 'Wo ist das Wasser der Erde?', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL09, S. 21 (Baumhauer 2017); kleine Anteile vergrößert',
+  svg: `<rect width="360" height="240" class="f-himmel"/><g data-teil="meer"><rect x="36" y="20" width="80" height="200" class="f-wasser rand"/></g><rect x="36" y="20" width="80" height="6" class="f-eis rand"/><path d="M116 20L200 20M116 26L200 220" class="l-tinte" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <g data-teil="gletscher"><rect x="200" y="20" width="110" height="138" class="f-eis rand"/></g><g data-teil="grundwasser"><rect x="200" y="158" width="110" height="42" class="f-tief rand"/></g><g data-teil="oberflaeche"><rect x="200" y="200" width="110" height="20" class="f-land rand"/></g>`,
+  teile: [
+    { id: 'meer', name: 'Wasser im Meer', x: 76, y: 130, text: '**97,2 %** des Wassers. Verweildauer im Mittel 3.300 Jahre.' },
+    { id: 'gletscher', name: 'Gletscher', x: 256, y: 84, text: '**2,15 %**: der größte Süßwasserspeicher. Verweildauer 9.600 Jahre.' },
+    { id: 'grundwasser', name: 'Grundwasser', x: 238, y: 180, text: 'Rund **0,6 %**, je zur Hälfte bis 800 m und tiefer. Verweildauer 330 bzw. 5.000 Jahre.' },
+    { id: 'oberflaeche', name: 'Seen, Bodenwasser und Flüsse', x: 334, y: 210, text: 'Seen 0,017 %, Bodenwasser 0,01 %, Flüsse nur **0,0001 %**. Flusswasser ist im Mittel nach 12,5 Tagen erneuert.' },
+  ],
+});
+
+Atlas.figur('wasserkreislauf', {
+  titel: 'Der Wasserkreislauf', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL09, S. 24 (Jordan & Grotzinger 2017); Zahlen in Tausend km³ pro Jahr',
+  svg: `${Skizze.spitzen()}<rect width="360" height="240" class="f-himmel"/><path d="M0 170H150L210 156L262 110L292 74L318 104L360 120V240H0z" class="f-land rand"/><path d="M150 190Q230 186 300 160L360 156V240H120z" class="f-boden"/><path d="M0 170H152Q140 200 100 240H0z" class="f-wasser rand"/>${Skizze.wolke(96, 40, 0.9, 'f-wolke')}${Skizze.wolke(270, 34, 1, 'f-wolke')}
+    <g data-teil="vmeer">${Skizze.pfeil('M34 164V64', 'warm')}</g><g data-teil="nmeer">${Skizze.pfeil('M104 58V160', 'wasser')}</g><g data-teil="transport">${Skizze.pfeil('M134 38H232', 'tinte')}</g><g data-teil="nland">${Skizze.pfeil('M296 50V70', 'wasser')}</g><g data-teil="vland">${Skizze.pfeil('M212 146V60', 'warm')}</g><g data-teil="abfluss">${Skizze.pfeil('M274 104Q230 156 148 172', 'wasser')}${Skizze.pfeil('M320 140Q250 200 134 206', 'wasser')}</g>`,
+  teile: [
+    { id: 'vmeer', name: 'Verdunstung über dem Meer (434)', x: 34, y: 44, text: 'Hier verdunstet das meiste Wasser.' },
+    { id: 'nmeer', name: 'Niederschlag über dem Meer (398)', x: 128, y: 112, text: 'Weniger als die Verdunstung. Der Rest (36) zieht als Wasserdampf zum Land.' },
+    { id: 'transport', name: 'Transport zum Land (36)', x: 184, y: 20, text: 'Wind trägt den Wasserdampf über das Land.' },
+    { id: 'nland', name: 'Niederschlag über dem Land (107)', x: 330, y: 62, text: 'Mehr als dort verdunstet.' },
+    { id: 'vland', name: 'Verdunstung über dem Land (71)', x: 190, y: 96, text: 'Von Boden, Pflanzen und Gewässern.' },
+    { id: 'abfluss', name: 'Abfluss zum Meer (36)', x: 220, y: 212, text: 'Ober- und unterirdisch. 107 − 71 = 36: Der Kreislauf ist ausgeglichen.' },
+  ],
+});
+
+Atlas.figur('wasserbilanz', {
+  titel: 'Wohin geht der Niederschlag?', breite: 360, hoehe: 220, quelle: 'eigene Skizze zur Gleichung aus VL09, S. 25; Werte des Beispiels frei gewählt, Endwerte schematisch',
+  svg: `<rect width="360" height="220" class="f-himmel"/><g data-rolle="b"></g><path d="M30 180H330" class="l-tinte" stroke-width="2"/>${Skizze.text(80, 200, 'Niederschlag')}${Skizze.text(240, 200, 'Verdunstung, Speicher, Abfluss')}`,
+  regler: { name: 'Verdunstung', min: 100, max: 700, schritt: 50, start: 500, male(svg, w) { w = +w; const f = 0.18, n = 800, s = 50, q = n - w - s; const r = (x, a, b, k, t) => `<rect x="${x}" y="${180 - b * f}" width="90" height="${(b - a) * f}" class="${k} rand"/>` + ((b - a) * f > 14 ? Skizze.text(x + 45, 180 - (a + b) / 2 * f + 4, t) : ''); svg.querySelector('[data-rolle=b]').innerHTML = r(35, 0, n, 'f-wolke', 'N ' + n) + r(195, 0, q, 'f-wasser', 'Q ' + q) + r(195, q, q + s, 'f-huegel', '') + r(195, q + s, n, 'f-glut', 'V ' + w) + Skizze.text(292, 180 - (q + s / 2) * f + 4, 'ΔS 50', '', 'start'); return `Q = N − V − ΔS = ${n} − ${w} − ${s} = ${q} mm`; } },
+});
+
+Atlas.figur('abflussbildung', {
+  titel: 'Drei Wege in den Fluss', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL09, S. 29–35 (Zepp 2017)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="240" class="f-himmel"/>${Skizze.wolke(70, 26, 0.9, 'f-wolke')}${Skizze.regen(42, 42, 60, 24, 6)}<path d="M0 74L120 104Q170 118 200 142H266Q276 168 290 168Q304 168 314 142H360V240H0z" class="f-boden rand"/><path d="M0 160Q170 160 276 158Q284 168 290 168Q304 168 312 156L360 152V240H0z" class="f-wasser" opacity=".55"/><path d="M269 150H311Q302 168 290 168Q276 168 269 150z" class="f-wasser rand"/>
+    <g data-teil="oberflaeche">${Skizze.pfeil('M50 80L120 97Q172 110 204 136H262', 'wasser')}</g><g data-teil="zwischen">${Skizze.pfeil('M60 96V108L130 126Q180 140 262 152', 'warm')}</g><g data-teil="grund">${Skizze.pfeil('M30 92V184Q170 200 278 172', 'kalt')}</g><g data-teil="aue"><path d="M200 142H266" class="l-gruen" stroke-width="6"/></g><g class="nur-schau">${Skizze.text(334, 134, 'Fluss')}</g>`,
+  teile: [
+    { id: 'oberflaeche', name: 'Oberflächenabfluss', x: 146, y: 82, text: 'Am **schnellsten**. Entsteht, wo Wasser nicht versickern kann.' },
+    { id: 'zwischen', name: 'Zwischenabfluss (Interflow)', x: 118, y: 142, text: 'Im lockeren Oberboden, wenn darunter eine Schicht staut, z. B. die Basislage. Nur wenig langsamer.' },
+    { id: 'grund', name: 'Grundwasserabfluss (Basisabfluss)', x: 130, y: 208, text: 'Braucht Tage bis Wochen, teils Jahre. Er versorgt den Fluss auch bei Trockenheit.' },
+    { id: 'aue', name: 'Aue', x: 234, y: 114, text: 'Der flache Talboden neben dem Fluss.' },
+  ],
+});
+
+Atlas.figur('horton-saettigung', {
+  titel: 'Zwei Arten von Oberflächenabfluss', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL09, S. 30 (Zepp 2017)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/>${Skizze.wolke(90, 26, 1, 'f-tief')}${Skizze.wolke(270, 26, 0.8, 'f-wolke')}<g data-teil="horton">${Skizze.regen(34, 44, 116, 44, 16)}<path d="M10 90L170 120V210H10z" class="f-boden rand"/><path d="M10 90L170 120V130L10 100z" class="f-wasser"/>${Skizze.pfeil('M40 86L150 107', 'wasser')}</g>
+    <g data-teil="saettigung">${Skizze.regen(230, 44, 80, 44, 6)}<path d="M190 90L350 120V210H190z" class="f-wasser rand"/>${Skizze.steine(196, 128, 146, 76, 40, [3, 6], 'f-boden')}${Skizze.pfeil('M220 86L330 107', 'wasser')}</g>`,
+  teile: [
+    { id: 'horton', name: 'Horton-Abfluss', x: 54, y: 170, text: 'Es regnet **stärker**, als der Boden aufnehmen kann. Darunter kann er noch trocken sein.' },
+    { id: 'saettigung', name: 'Sättigungsabfluss (Saturation Overland Flow)', x: 236, y: 170, text: 'Der Boden ist schon **voll** mit Wasser und nimmt nichts mehr auf.' },
+  ],
+});
+
+Atlas.figur('wasserscheiden', {
+  titel: 'Ober- und unterirdische Wasserscheide', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL09, S. 36 und 40 (Hölting & Coldewey 2013)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M0 110Q40 60 76 58Q110 60 180 132Q250 60 284 58Q320 60 360 110V230H0z" class="f-boden rand"/><g data-teil="leiter"><path d="M0 126Q60 88 110 96Q150 108 180 132Q210 108 236 96Q290 88 360 126V186H0z" class="f-wasser rand"/></g><g data-teil="stauer"><rect y="186" width="360" height="44" class="f-erde rand"/></g><path d="M170 124H190L180 134z" class="f-tief rand"/>
+    <g data-teil="oben"><path d="M76 58V28M284 58V28" class="l-warm" stroke-width="3"/><path d="M76 32H284" class="l-warm" stroke-width="2"/>${Skizze.pfeil('M66 48L30 66', 'warm')}${Skizze.pfeil('M88 48L122 72', 'warm')}${Skizze.pfeil('M272 48L238 72', 'warm')}</g><g data-teil="unten"><path d="M104 94V170M242 94V170" class="l-kalt" stroke-width="3"/><path d="M104 154H242" class="l-kalt" stroke-width="2"/></g>`,
+  teile: [
+    { id: 'oben', name: 'Oberirdische Wasserscheide', x: 180, y: 32, text: 'Der Kamm trennt zwei **Einzugsgebiete**: Hier entscheidet sich, in welchen Fluss der Regen fließt.' },
+    { id: 'unten', name: 'Unterirdische Wasserscheide', x: 180, y: 158, text: 'Trennt das Grundwasser. Sie muss **nicht** unter der oberirdischen liegen.' },
+    { id: 'leiter', name: 'Grundwasserleiter (Aquifer)', x: 46, y: 158, text: 'Durchlässiges Gestein, das Grundwasser führt.' },
+    { id: 'stauer', name: 'Grundwassernichtleiter (Aquiclude)', x: 300, y: 208, text: 'Undurchlässige Schicht, z. B. Ton.' },
+  ],
+});
+
+const EZ = Skizze.karte(360, [5.6, 47.1, 15.3, 55.1], ['DEU'], 'f-wolke');
+const ezF = (id, k, p) => `<g data-teil="${id}"><path d="${EZ.weg(p)}z" class="${k} rand" clip-path="url(#ez-d)"/></g>`;
+const ezM = (o, a) => { const [x, y] = EZ.xy(o, a); return { x: Math.round(x), y: Math.round(y) }; };
+Atlas.figur('flussgebiete', {
+  titel: 'Große Flussgebiete in Deutschland', breite: 360, hoehe: EZ.hoehe, quelle: 'eigene Karte nach VL09, S. 37–38, Grenzen stark vereinfacht. Umriss: Natural Earth',
+  svg: `<defs><clipPath id="ez-d">${EZ.land}</clipPath></defs><rect width="360" height="${EZ.hoehe}" class="f-himmel"/>${EZ.land}
+    ${ezF('rhein', 'f-tief', [[5, 52.4], [6.8, 52.3], [7.6, 51.95], [8.7, 51.65], [8.6, 51.1], [9.5, 50.4], [10.4, 50.6], [11, 50.3], [11.9, 50.1], [11.6, 49.6], [10.9, 49.2], [10.2, 48.9], [9.6, 48.6], [8.6, 48.2], [8.4, 47.9], [9.2, 47.95], [10.1, 47.8], [10, 47], [5, 47]])}
+    ${ezF('donau', 'f-huegel', [[8.6, 48.2], [9.6, 48.6], [10.2, 48.9], [10.9, 49.2], [11.6, 49.6], [11.9, 50.1], [12.6, 49.9], [14.5, 48.8], [14, 47], [10, 47], [10.1, 47.8], [9.2, 47.95], [8.4, 47.9]])}
+    ${ezF('weser', 'f-land', [[8.7, 51.65], [8.6, 51.1], [9.5, 50.4], [10.4, 50.6], [10.9, 50.6], [10.5, 51.5], [10.9, 52], [11.1, 52.4], [10.1, 53], [9.2, 53.4], [8.7, 53.9], [7.9, 53.9], [8, 53], [8.3, 52.2]])}
+    ${ezF('ems', 'f-glut', [[6, 53.8], [7.9, 53.9], [8, 53], [8.3, 52.2], [8.7, 51.65], [7.6, 51.95], [6.8, 52.3], [6.8, 53]])}
+    ${ezF('elbe', 'f-weiss', [[8.7, 53.9], [9.2, 53.4], [10.1, 53], [11.1, 52.4], [10.9, 52], [10.5, 51.5], [10.9, 50.6], [10.4, 50.6], [11, 50.3], [11.9, 50.1], [12.6, 49.9], [15, 50.6], [14.75, 51.2], [14.3, 51.9], [14.2, 52.4], [13.8, 52.9], [13, 53.3], [11.7, 53.6], [10.4, 53.6], [9.9, 54.1], [9, 54.1]])}
+    ${ezF('oder', 'f-erde', [[14.75, 50.7], [15.5, 51], [15, 54], [14, 53.8], [13.8, 52.9], [14.2, 52.4], [14.3, 51.9], [14.75, 51.2]])}
+    <circle cx="${EZ.xy(9.93, 49.8)[0].toFixed(1)}" cy="${EZ.xy(9.93, 49.8)[1].toFixed(1)}" r="5" class="f-weiss rand"/><g class="nur-schau">${Skizze.text(EZ.xy(9.93, 49.8)[0] + 9, EZ.xy(9.93, 49.8)[1] + 4, 'Würzburg', 't-klein', 'start')}</g>`,
+  teile: [
+    { id: 'rhein', name: 'Einzugsgebiet des Rheins', ...ezM(7.7, 50.2), text: 'Dazu gehört auch der **Main** mit Würzburg.' },
+    { id: 'donau', name: 'Einzugsgebiet der Donau', ...ezM(11.9, 48.4), text: 'Entwässert zum Schwarzen Meer.' },
+    { id: 'weser', name: 'Einzugsgebiet der Weser', ...ezM(9.3, 52.2), text: 'Entsteht aus Werra und Fulda.' },
+    { id: 'ems', name: 'Einzugsgebiet der Ems', ...ezM(7.4, 52.9), text: 'Das kleine Gebiet im Nordwesten.' },
+    { id: 'elbe', name: 'Einzugsgebiet der Elbe', ...ezM(12.4, 52.1), text: 'Großer Teil Ostdeutschlands, mit Saale und Havel.' },
+    { id: 'oder', name: 'Einzugsgebiet der Oder', ...ezM(14.9, 52.9), text: 'Entwässert zur Ostsee.' },
+  ],
+});
+
+Atlas.figur('grundwasserzonen', {
+  titel: 'Vom Boden zum Grundwasser', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL09, S. 41–42 (Hölting & Coldewey 2013)',
+  svg: `<rect width="360" height="250" class="f-himmel"/><rect y="30" width="360" height="220" class="f-weiss"/><path d="M0 124Q20 112 40 124T80 124T120 124T160 124T200 124T240 124T280 124T320 124T360 124V170H0z" class="f-eis"/><g data-teil="gesaettigt"><rect y="168" width="360" height="82" class="f-wasser"/></g>
+    <g>${[40, 74, 108, 142, 176, 210, 240].map((y, j) => Array.from({ length: 11 }, (_, i) => `<circle cx="${i * 36 + (j % 2 ? 18 : 0)}" cy="${y}" r="${13 + (i * 7 + j * 5) % 4}" class="f-boden rand"/>`).join('')).join('')}</g><path d="M0 30H360" class="l-gruen" stroke-width="5"/><g data-teil="spiegel"><path d="M0 168H360" class="l-kalt" stroke-width="4"/></g>
+    <g data-teil="sicker"><path d="M200 34V60L216 92L198 126V164" class="l-wasser a-fliesst" stroke-width="4"/></g><g data-teil="ungesaettigt"><path d="M348 36V120" class="l-warm" stroke-width="5"/></g><g data-teil="kapillar"><path d="M348 124V164" class="l-wasser" stroke-width="5"/></g>`,
+  teile: [
+    { id: 'ungesaettigt', name: 'Ungesättigte Zone', x: 314, y: 78, text: 'In den Poren sind Wasser **und Luft**.' },
+    { id: 'kapillar', name: 'Kapillarwasser', x: 314, y: 146, text: 'Steigt in engen Poren etwas über den Grundwasserspiegel.' },
+    { id: 'spiegel', name: 'Grundwasseroberfläche', x: 60, y: 168, text: 'Die Grenze zwischen ungesättigter und gesättigter Zone.' },
+    { id: 'gesaettigt', name: 'Gesättigte Zone', x: 270, y: 212, text: 'Alle Poren sind mit Wasser gefüllt: **Grundwasser**.' },
+    { id: 'sicker', name: 'Sickerwasser', x: 236, y: 58, text: 'Speist das Grundwasser, sobald der Boden mehr Wasser hat, als er halten kann (**Feldkapazität**).' },
+  ],
+});
+
+Atlas.figur('grundwasser-jahreszeit', {
+  titel: 'Fluss und Grundwasser', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL09, S. 45 (Jordan & Grotzinger 2017)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M0 70L110 92Q150 100 160 130H200Q210 100 250 92L360 70V230H0z" class="f-boden rand"/><path data-rolle="gw" class="f-wasser" opacity=".8"/><path data-rolle="fluss" class="f-tief rand"/><g data-rolle="p"></g><g data-rolle="w"></g><rect x="52" y="70" width="12" height="76" class="f-weiss rand"/><rect x="50" y="62" width="16" height="16" class="f-fels rand"/>${Skizze.haus(292, 82, 1.2)}${Skizze.text(58, 54, 'Brunnen', 't-klein')}`,
+  regler: { name: 'Niederschlag', min: 0, max: 100, start: 40, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), y = 188 - w * 0.9, f = 122 - w * 0.06, m = w > 45 ? f + 4 : f + 12; q('gw').setAttribute('d', `M0 ${y}Q120 ${y + 4} 164 ${m}H196Q240 ${y + 4} 360 ${y}V230H0z`); q('fluss').setAttribute('d', `M157 ${f}H203L200 130H160z`); const nass = y < f; q('p').innerHTML = nass ? Skizze.pfeil(`M70 ${y + 26}L148 134`, 'wasser') + Skizze.pfeil(`M290 ${y + 26}L212 134`, 'wasser') : Skizze.pfeil('M164 136L110 176', 'wasser') + Skizze.pfeil('M196 136L250 176', 'wasser'); q('w').innerHTML = nass ? Skizze.wolke(180, 26, 0.9, 'f-wolke') + Skizze.regen(150, 42, 60, 24, 6) : Skizze.sonne(180, 30, 12); return nass ? 'Feuchte Zeit: Das Grundwasser speist den Fluss' : 'Trockenzeit: Der Fluss verliert Wasser an den Untergrund' + (y > 146 ? ', der Brunnen fällt trocken' : ''); } },
+});
+
+Atlas.figur('darcy', {
+  titel: 'Das Darcy-Gesetz', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL09, S. 49; Beispielwerte (A = 10 m², l = 100 m) frei gewählt',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path data-rolle="b" class="f-boden rand"/><path data-rolle="g" class="f-wasser rand"/><rect x="58" y="30" width="10" height="150" class="f-weiss rand"/><rect x="292" y="100" width="10" height="80" class="f-weiss rand"/><path data-rolle="h" class="l-warm" stroke-width="3"/><g data-rolle="t"></g><g data-rolle="p"></g><path d="M63 208H297" class="l-tinte" stroke-width="2"/>${Skizze.text(180, 224, 'Fließlänge l')}`,
+  regler: { name: 'Höhenunterschied h', min: 2, max: 40, start: 25, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), y = 130 - w * 1.7; q('b').setAttribute('d', `M0 ${y - 26}L360 116V200H0z`); q('g').setAttribute('d', `M0 ${y - 4}L63 ${y}L297 130L360 134V200H0z`); q('h').setAttribute('d', `M326 ${y}V130M63 ${y}H332`); q('t').innerHTML = Skizze.text(342, (y + 130) / 2 + 4, 'h'); q('p').innerHTML = Skizze.pfeil(`M110 ${y + 46}L250 176`, 'kalt').replace('class="', `style="--d:${(4 - w * 0.08).toFixed(1)}s" class="`); const s = (k) => (10 * k * w / 100 * 1000).toLocaleString('de-DE', { maximumSignificantDigits: 2 }); return `h = ${w} m · Q = A · K · h / l = ${s(0.001)} l/s (bei K = 0,001 m/s)`; } },
+});
+
+Atlas.figur('quellen-arten', {
+  titel: 'Vier Arten von Quellen', breite: 360, hoehe: 290, quelle: 'eigene Skizze nach VL09, S. 51–55 (Ahnert 2015, Bayerisches Landesamt für Umwelt)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="290" class="f-himmel"/>
+    <g data-teil="schicht"><path d="M8 60L90 60Q118 74 130 100L170 126V140H8z" class="f-huegel rand"/><path d="M8 82H112Q124 92 130 104H8z" class="f-wasser"/><path d="M8 104H132L170 126V140H8z" class="f-erde rand"/>${Skizze.pfeil('M124 100L164 118', 'wasser')}</g>
+    <g data-teil="schutt"><path d="M190 60H260L300 118L352 126V140H190z" class="f-erde rand"/><path d="M190 60H260L266 70H190z" class="f-wasser rand"/><path d="M190 46H246L260 60H190z" class="f-huegel rand"/><path d="M252 50L262 50L330 124L298 120z" class="f-fels rand"/>${Skizze.pfeil('M262 66L316 118', 'wasser')}</g>
+    <g data-teil="verwerfung"><path d="M8 190Q50 160 86 214L70 282H8z" class="f-fels rand"/><path d="M86 214Q130 204 170 180V282H70z" class="f-huegel rand"/><path d="M85 218Q130 214 170 200V250L78 246z" class="f-wasser"/><path d="M78 246L170 250V282H70z" class="f-erde rand"/><path d="M88 208L68 286" class="l-tinte" stroke-width="4"/>${Skizze.pfeil('M88 222V194', 'wasser')}</g>
+    <g data-teil="artesisch"><path d="M190 176Q270 252 352 176V282H190z" class="f-erde rand"/><path d="M190 190Q270 286 352 190L352 206Q270 312 190 206z" class="f-wasser rand" clip-path="none"/><path d="M190 176L200 184Q270 236 342 184L352 176V190Q270 286 190 190z" class="f-boden rand"/><path d="M271 246V200" class="l-tinte" stroke-width="7"/>${Skizze.pfeil('M271 240V182', 'wasser')}</g>`,
+  teile: [
+    { id: 'schicht', name: 'Schichtquelle', x: 60, y: 36, text: 'Durchlässige Schicht über einer stauenden: Das Wasser tritt an der **Schichtgrenze** aus.' },
+    { id: 'schutt', name: 'Hangschuttquelle', x: 316, y: 60, text: 'Schutt verdeckt die Quelle. Das Wasser fließt darunter und tritt erst am **Fuß der Halde** aus.' },
+    { id: 'verwerfung', name: 'Verwerfungsquelle', x: 130, y: 172, text: 'An einer **Verwerfung** stößt der Aquifer an undurchlässiges Gestein. Das Wasser staut sich und steigt auf.' },
+    { id: 'artesisch', name: 'Artesische Quelle', x: 304, y: 172, text: 'Grundwasser zwischen zwei Nichtleitern steht unter **Druck** und steigt von selbst auf. Beispiel: Great Artesian Basin (Australien).' },
+  ],
+});
+
+Atlas.figur('gerinne', {
+  titel: 'Wo fließt der Fluss am schnellsten?', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL09, S. 60–61 (Zepp 2017)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><path d="M0 60H40Q80 180 170 184Q270 180 320 60H360V220H0z" class="f-boden rand"/><path d="M45 74H315Q264 180 170 182Q84 178 45 74z" class="f-eis"/><g data-teil="querschnitt"><path d="M45 74H315Q264 180 170 182Q84 178 45 74z" class="f-wasser rand"/></g><path d="M96 74H266Q236 146 172 148Q118 144 96 74z" class="f-wasser"/><path d="M134 74H228Q214 116 176 118Q146 114 134 74z" class="f-tief"/>
+    <g data-teil="stromstrich"><circle cx="180" cy="82" r="9" class="f-glut rand"/></g><g data-teil="reibung"><path d="M45 76Q84 178 170 183Q264 180 315 76" class="l-warm" stroke-width="5"/></g><g data-teil="breite"><path d="M45 48H315" class="l-tinte" stroke-width="2"/><path d="M45 42V54M315 42V54" class="l-tinte" stroke-width="2"/></g>`,
+  teile: [
+    { id: 'stromstrich', name: 'Stromstrich', x: 212, y: 98, text: 'Linie der **höchsten** Fließgeschwindigkeit: nahe der Oberfläche, über der tiefsten Stelle.' },
+    { id: 'reibung', name: 'Reibung an Sohle und Ufer', x: 84, y: 172, text: 'Hier geht die Geschwindigkeit gegen **null**.' },
+    { id: 'querschnitt', name: 'Fließquerschnitt (A)', x: 128, y: 132, text: 'Breite mal Tiefe. Mal Geschwindigkeit ergibt den Abfluss: **Q = v · B · T**.' },
+    { id: 'breite', name: 'Breite (B)', x: 180, y: 34, text: 'Gemessen von Ufer zu Ufer.' },
+  ],
+});
+
+const HWM = [[176, 'Mittel'], [635, '2003'], [810, '1845'], [900, '1784'], [975, '1342']];
+Atlas.figur('hochwassermarken', {
+  titel: 'Hochwasser am Pegel Würzburg', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL09, S. 69 (Sirocko 2013); Höhen abgelesen',
+  svg: `<rect width="360" height="260" class="f-himmel"/><rect data-rolle="w" class="f-wasser" x="0" width="360"/><path d="M96 14H156V250H96z" class="f-fels rand"/>${[0, 200, 400, 600, 800, 1000].map((h) => `<path d="M88 ${250 - h * 0.225}H96" class="l-tinte" stroke-width="2"/>` + Skizze.text(82, 254 - h * 0.225, h / 100 + ' m', 't-klein', 'end')).join('')}${HWM.map(([h, t]) => `<path d="M96 ${250 - h * 0.225}H168" class="l-warm" stroke-width="3"/>` + Skizze.text(176, 254 - h * 0.225, t, '', 'start')).join('')}${Skizze.haus(310, 250, 3.4)}`,
+  regler: { name: 'Pegel in cm', min: 100, max: 1000, schritt: 5, start: 175, male(svg, w) { w = +w; const e = svg.querySelector('[data-rolle=w]'); e.setAttribute('y', 250 - w * 0.225); e.setAttribute('height', w * 0.225 + 10); return (w / 100).toLocaleString('de-DE', { minimumFractionDigits: 2 }) + ' m · ' + (w < 200 ? 'etwa mittlerer Wasserstand' : w < 600 ? 'erhöhter Wasserstand' : w < 800 ? 'Hochwasser wie 1995 oder 2003' : w < 960 ? 'Hochwasser wie 1845 und 1784' : 'Magdalenenhochwasser vom 21. Juli 1342'); } },
+});
+
+const gangKurve = (s, h, x0, b, basis = 176) => { let d = ''; for (let x = 40; x <= 330; x += 5) { const t = (x - x0) / b, y = t <= 0 ? 0 : Math.pow(t, 2) * Math.exp(2 - 2 * t); d += (d ? 'L' : 'M') + x + ' ' + (basis - h * y).toFixed(1); } return s + d; };
+const gangAchsen = `${Skizze.pfeil('M40 190V20', 'tinte', false)}${Skizze.pfeil('M40 190H344', 'tinte', false)}${Skizze.text(50, 16, 'Abfluss', '', 'start')}${Skizze.text(330, 208, 'Zeit')}`;
+Atlas.figur('ganglinie', {
+  titel: 'Abflussganglinie vor und nach der Bebauung', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL09, S. 73 (Christopherson 1994); schematisch',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M50 190V150H60V110H70V140H80V166H90V190z" class="f-tief rand"/><path data-rolle="f" class="f-wasser" opacity=".7"/><path data-rolle="k" class="l-wasser" stroke-width="4"/><path d="M40 176Q180 166 330 174" class="l-gruen" stroke-width="3"/><path data-rolle="z" class="l-warm" stroke-width="2.4"/>${gangAchsen}${Skizze.text(70, 104, 'Regen', 't-klein')}${Skizze.text(300, 166, 'Basisabfluss', 't-klein')}<g data-rolle="t"></g>`,
+  regler: { name: 'Bebaute Fläche', min: 0, max: 100, start: 0, male(svg, w) { const a = w / 100, q = (r) => svg.querySelector('[data-rolle=' + r + ']'), h = 54 + a * 84, b = 118 - a * 66, d = gangKurve('', h, 60, b), s = 60 + b; q('k').setAttribute('d', d); q('f').setAttribute('d', d + 'V190H40z'); q('z').setAttribute('d', `M65 ${168 - h}H${s}M65 ${162 - h}v12M${s} ${162 - h}v12`); q('t').innerHTML = Skizze.text(s + 8, 172 - h, 'Verzögerung', 't-klein', 'start'); return w < 30 ? 'Wald und Wiesen: niedriger, später Scheitel' : w < 70 ? 'Mehr Straßen und Dächer: Wasser fließt schneller ab' : 'Stark versiegelt: hoher, früher Scheitel'; } },
+});
+
+Atlas.figur('einzugsgebiet-form', {
+  titel: 'Die Form bestimmt die Hochwasserwelle', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL09, S. 74 (Schmidt 1988); schematisch',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><g data-rolle="g"></g><g transform="translate(150 0) scale(.6 1)"><path data-rolle="k" class="l-wasser" stroke-width="4"/></g>${Skizze.pfeil('M172 190V40', 'tinte', false)}${Skizze.pfeil('M172 190H350', 'tinte', false)}${Skizze.text(180, 34, 'Abfluss', '', 'start')}${Skizze.text(334, 208, 'Zeit')}`,
+  regler: { name: 'Form', min: 0, max: 100, start: 0, male(svg, w) { const a = w / 100, q = (r) => svg.querySelector('[data-rolle=' + r + ']'), rx = 66 - a * 38, ry = 58 + a * 38; let s = `<ellipse cx="84" cy="${206 - ry}" rx="${rx}" ry="${ry}" class="f-land rand"/><path d="M84 210V${206 - ry * 1.7}" class="l-wasser" stroke-width="4"/>`; for (let i = 0; i < 5; i++) { const y = 206 - ry * (0.35 + i * 0.3 * (0.6 + a * 0.4)), b = rx * (0.85 - Math.abs(i - 2) * 0.12); s += `<path d="M84 ${y}L${84 - b * 0.8} ${y - 22 + a * 8}M84 ${y - 6}L${84 + b * 0.8} ${y - 28 + a * 8}" class="l-wasser" stroke-width="2.4"/>`; } q('g').innerHTML = s; q('k').setAttribute('d', gangKurve('', 130 - a * 86, 50, 66 + a * 70, 180)); return w < 35 ? 'Rundes Gebiet: Das Wasser kommt gleichzeitig an, steile Welle' : w < 70 ? 'dazwischen' : 'Langes Gebiet: Das Wasser kommt nacheinander an, flache Welle'; } },
+});
+
+Atlas.figur('ahrtal', {
+  titel: 'Warum die Ahr-Flut so stark war', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL09, S. 76–84',
+  svg: `${Skizze.spitzen()}<rect width="360" height="240" class="f-himmel"/><g data-teil="regen">${Skizze.wolke(104, 32, 1, 'f-tief')}${Skizze.wolke(250, 32, 1, 'f-tief')}${Skizze.regen(60, 50, 240, 36, 20)}</g><g data-teil="haenge"><path d="M0 60L60 80L128 190H232L300 80L360 60V240H0z" class="f-fels rand"/>${Skizze.pfeil('M66 74L124 168', 'wasser')}${Skizze.pfeil('M294 74L236 168', 'wasser')}</g><path d="M116 170H244L232 190H128z" class="f-wasser rand"/><g data-teil="bebauung">${Skizze.haus(142, 178, 1.3)}${Skizze.haus(216, 178, 1.3)}</g><g data-teil="bruecke"><path d="M156 172H204V180H156z" class="f-erde rand"/>${Skizze.steine(160, 160, 40, 14, 12, [2, 5], 'f-wald')}</g>`,
+  teile: [
+    { id: 'regen', name: 'Extremer Regen', x: 176, y: 34, text: 'Meteorologische Ursache: sehr viel Regen am 14. Juli 2021.' },
+    { id: 'haenge', name: 'Steile Hänge, enges Tal', x: 66, y: 142, text: 'Geomorphologische Ursache: Hänge und Bäche sind eng mit dem Fluss verbunden (hohe **Konnektivität**).' },
+    { id: 'bebauung', name: 'Bebaute Aue', x: 268, y: 186, text: 'Menschliche Ursache: Häuser stehen dort, wo der Fluss bei Hochwasser Platz braucht.' },
+    { id: 'bruecke', name: 'Verstopfte Brücke', x: 180, y: 212, text: 'Treibholz und Trümmer stauen das Wasser zusätzlich auf.' },
+  ],
+});
+
+/* Pardé-Koeffizienten, grob aus den Diagrammen VL09, S. 94–97 abgelesen; Main aus S. 104 (dort als Zahlen) */
+const REGIME = [
+  ['Glazial · Rhône, Porte du Scex', 'Gletscherschmelze im Hochsommer', [0.1, 0.1, 0.1, 0.2, 0.5, 1.3, 2.7, 3.2, 2.4, 1.3, 0.5, 0.2]],
+  ['Nival, Bergland · Inn, Innsbruck', 'Schneeschmelze im Frühsommer', [0.3, 0.4, 0.4, 0.6, 1.4, 2.3, 2.3, 1.7, 1.1, 0.7, 0.5, 0.3]],
+  ['Nival, Flachland · Medwediza', 'kurze, kräftige Schneeschmelze im April', [0.2, 0.3, 0.7, 4.2, 2.6, 0.7, 0.7, 0.5, 0.4, 0.6, 0.7, 0.5]],
+  ['Ozeanisch · Themse', 'im Sommer verdunstet viel Wasser', [1.65, 1.6, 1.5, 1.1, 0.9, 0.7, 0.45, 0.4, 0.5, 0.7, 1, 1.4]],
+  ['Tropisch · Oyodo (Japan)', 'Regenzeit im Sommer', [0.4, 0.4, 0.6, 0.9, 1.1, 1.9, 2.1, 1.5, 1.4, 0.6, 0.4, 0.45]],
+  ['Main bei Würzburg', 'wenig Abfluss im Sommer, viel im Winter', [1.5, 1.45, 1.49, 1.04, 0.82, 0.8, 0.69, 0.63, 0.67, 0.71, 0.99, 1.23]],
+];
+const regimeBild = (w, max) => { const h = 150 / max, b = 24; let s = ''; for (let i = 0; i < 12; i++) { const k = w[i]; s += `<rect x="${44 + i * 25.5}" y="${(196 - k * h).toFixed(1)}" width="${b - 4}" height="${(k * h).toFixed(1)}" class="${k > 1 ? 'f-tief' : 'f-wasser'} rand"/>` + Skizze.text(54 + i * 25.5, 212, 'JFMAMJJASOND'[i], 't-klein'); } return s + `<path d="M38 ${196 - h}H350" class="l-warm" stroke-width="2.4" stroke-dasharray="6 4"/>` + Skizze.text(30, 200 - h, '1', '', 'end') + Skizze.text(30, 200, '0', '', 'end') + Skizze.text(30, 200 - max * h + 6, String(max), '', 'end'); };
+Atlas.figur('abflussregime', {
+  titel: 'Abflussregime im Vergleich', breite: 360, hoehe: 224, quelle: 'eigenes Diagramm nach VL09, S. 94–96 und 104 (Lexikon der Geographie 2021); Werte grob abgelesen',
+  svg: `<rect width="360" height="224" class="f-himmel"/><g data-rolle="d"></g>${Skizze.text(180, 22, 'Pardé-Koeffizient K je Monat')}`,
+  regler: { name: 'Regime', min: 1, max: 6, start: 1, male(svg, w) { const [n, t, d] = REGIME[w - 1]; svg.querySelector('[data-rolle=d]').innerHTML = regimeBild(d, w < 4 ? 4.5 : 2.5).replace('>4.5<', '>4,5<').replace('>2.5<', '>2,5<'); return n + ': ' + t; } },
+});
+
+const RHEINREG = [['Schmitter (Schweiz)', 'Schnee- und Gletscherschmelze bestimmen den Abfluss', [0.4, 0.3, 0.5, 0.9, 1.7, 2.3, 1.9, 1.3, 1, 0.8, 0.6, 0.4]], ['Rheinfelden', 'Das Sommermaximum wird flacher', [0.7, 0.75, 0.85, 1, 1.1, 1.45, 1.45, 1.2, 1, 0.8, 0.8, 0.7]], ['Kaub', 'Fast ausgeglichen', [0.95, 1, 1.05, 1.1, 1.1, 1.05, 0.9, 1.1, 1.2, 0.95, 0.85, 0.75]], ['Andernach', 'Zuflüsse mit Winterhochwasser prägen den Fluss (ozeanisch)', [0.9, 1, 1.1, 1.2, 1.1, 1, 0.8, 0.95, 0.9, 0.75, 0.7, 0.7]]];
+Atlas.figur('rhein-regime', {
+  titel: 'Der Rhein wechselt sein Regime', breite: 360, hoehe: 224, quelle: 'eigenes Diagramm nach VL09, S. 98 (Lexikon der Geographie 2021); Werte grob abgelesen',
+  svg: `<rect width="360" height="224" class="f-himmel"/><g data-rolle="d"></g>${Skizze.text(180, 22, 'Pardé-Koeffizient K je Monat')}`,
+  regler: { name: 'Flussabwärts', min: 1, max: 4, start: 1, male(svg, w) { const [n, t, d] = RHEINREG[w - 1]; svg.querySelector('[data-rolle=d]').innerHTML = regimeBild(d, 2.5).replace('>2.5<', '>2,5<'); return n + ': ' + t; } },
+});
+
+Atlas.kapitel({
+  id: 'k09', nr: 9, titel: 'Wasser und Abfluss', untertitel: 'VL 9', farbe: 'wasser',
+  abschnitte: [
+    { id: 'speicher', titel: 'Wasser auf der Erde', figur: 'wasserspeicher',
+      text: `Fast alles Wasser liegt im Meer. Der größte Speicher für **Süßwasser** sind die Gletscher.
+
+==Flüsse enthalten nur einen winzigen Teil, formen aber das Relief wie kaum etwas anderes.==`,
+      fragen: [
+        { id: 'k09-01', typ: 'reihe', frage: 'Ordne die Speicher nach Größe, der größte zuerst.', schritte: ['Meer', 'Gletscher', 'Grundwasser', 'Seen', 'Flüsse'], quelle: 'VL09, S. 21' },
+        { id: 'k09-02', typ: 'mc', frage: 'Wie lange bleibt Wasser im Mittel in einem Fluss?', optionen: [{ t: 'Etwa 12 Tage', r: true }, { t: 'Etwa 8 Jahre', warum: 'So lange bleibt es in Seen.' }, { t: 'Etwa 330 Jahre', warum: 'Das gilt für Grundwasser bis 800 m Tiefe.' }, { t: 'Etwa 9.600 Jahre', warum: 'Das gilt für Gletscher.' }], quelle: 'VL09, S. 21' },
+      ] },
+    { id: 'kreislauf', titel: 'Der Wasserkreislauf', figur: 'wasserkreislauf',
+      text: `Über dem **Meer** verdunstet mehr, als dort regnet. Über dem **Land** ist es umgekehrt. Der Abfluss gleicht das aus.`,
+      fragen: [
+        { id: 'k09-03', typ: 'offen', wichtig: 2, frage: 'Skizziere den globalen **Wasserkreislauf** und erkläre, warum er ausgeglichen ist.', bildLoesung: 'wasserkreislauf', antwort: 'Über dem Meer verdunstet mehr Wasser (434), als dort als Niederschlag fällt (398). Der Überschuss von 36 wird als Wasserdampf zum Land transportiert. Dort fällt mehr Niederschlag (107), als verdunstet (71). Die Differenz von 36 fließt ober- und unterirdisch zum Meer zurück (Angaben in Tausend km³ pro Jahr).', kernpunkte: ['Meer: Verdunstung größer als Niederschlag', 'Transport von Wasserdampf zum Land', 'Land: Niederschlag größer als Verdunstung', 'Abfluss zum Meer gleicht aus'], quelle: 'VL09, S. 24' },
+      ] },
+    { id: 'gleichung', titel: 'Die Wasserhaushaltsgleichung', figur: 'wasserbilanz',
+      text: `==N = V + Q + ΔS==
+
+- **N** Niederschlag
+- **V** Verdunstung
+- **Q** Abfluss
+- **ΔS** Änderung der Speicher (Gletscher, Seen, Boden, Grundwasser)`,
+      fragen: [
+        { id: 'k09-04', typ: 'offen', wichtig: 3, frage: 'Nenne die **Wasserhaushaltsgleichung** und erkläre ihre Größen.', antwort: 'N = V + Q + ΔS. Der Niederschlag N verteilt sich auf Verdunstung V, Abfluss Q und Speicheränderung ΔS (z. B. Gletscher, Seen, Boden- und Grundwasser). Umgestellt nach dem Abfluss: Q = N − V − ΔS.', kernpunkte: ['N = V + Q + ΔS', 'N Niederschlag, V Verdunstung', 'Q Abfluss', 'ΔS Speicheränderung'], quelle: 'VL09, S. 25' },
+        { id: 'k09-05', typ: 'zahl', frage: 'In einem Gebiet fallen 859 mm Niederschlag, 532 mm verdunsten. Wie groß ist der Abfluss, wenn sich die Speicher nicht ändern?', loesung: 327, einheit: 'mm', toleranz: 1, erklaerung: 'Q = N − V − ΔS = 859 − 532 − 0 = 327 mm. Niederschlag und Verdunstung sind die Werte für Deutschland.', quelle: 'VL09, S. 25 und 27' },
+      ] },
+    { id: 'abflussbildung', titel: 'Wie Wasser in den Fluss kommt', figur: 'abflussbildung',
+      text: `==Direktabfluss== = Oberflächenabfluss + Zwischenabfluss. Er lässt den Fluss nach Regen schnell steigen.
+
+Der **Basisabfluss** aus dem Grundwasser kommt später und gleichmäßiger.`,
+      fragen: [
+        { id: 'k09-06', typ: 'offen', wichtig: 3, frage: 'Beschreibe die drei **Abflusskomponenten**.', bildLoesung: 'abflussbildung', antwort: 'Oberflächenabfluss fließt sehr schnell auf der Oberfläche ab, wenn Wasser nicht versickern kann. Zwischenabfluss (Interflow) fließt oberflächennah im Boden, oft über einer stauenden Schicht, mit geringer Verzögerung. Grundwasserabfluss (Basisabfluss) folgt dem hydraulischen Gefälle in der gesättigten Zone und braucht Tage bis Jahre. Die ersten beiden bilden den Direktabfluss.', kernpunkte: ['Oberflächenabfluss: schnell, an der Oberfläche', 'Zwischenabfluss: oberflächennah im Boden', 'Grundwasserabfluss: langsam, gesättigte Zone', 'Direktabfluss = Oberflächen- + Zwischenabfluss'], quelle: 'VL09, S. 29–35' },
+        { id: 'k09-07', typ: 'luecke', text: 'Oberflächenabfluss und Zwischenabfluss bilden zusammen den [[Direktabfluss|Quickflow]]. Den Abfluss aus dem Grundwasser nennt man auch [[Basisabfluss]].', quelle: 'VL09, S. 33 und 35' },
+      ] },
+    { id: 'oberflaeche', titel: 'Wann Wasser oben abfließt', figur: 'horton-saettigung',
+      text: `Wenig Pflanzen bedeuten **schnelleren** Oberflächenabfluss und weniger Versickerung.
+
+Regentropfen schlagen außerdem Bodenteilchen los (*Rainsplash*). Am Hang fliegen sie weiter nach unten als nach oben.`,
+      fragen: [
+        { id: 'k09-08', typ: 'offen', wichtig: 2, frage: 'Unterscheide **Horton-Abfluss** und **Sättigungsabfluss**.', bildLoesung: 'horton-saettigung', antwort: 'Horton-Abfluss entsteht, wenn die Niederschlagsintensität größer ist als die Infiltrationskapazität des Bodens. Sättigungsabfluss entsteht, wenn der Boden bereits wassergesättigt ist und keinen Niederschlag mehr aufnehmen kann.', kernpunkte: ['Horton: Regen stärker als die Infiltrationskapazität', 'Sättigung: Boden ist schon voll'], quelle: 'VL09, S. 30' },
+      ] },
+    { id: 'einzugsgebiet', titel: 'Das Einzugsgebiet', figur: 'wasserscheiden',
+      text: `Das ==Einzugsgebiet== ist die Fläche, deren Wasser in einen bestimmten Fluss fließt. **Wasserscheiden** begrenzen es.
+
+Den Abfluss beeinflussen: Größe des Gebiets, Relief, Durchlässigkeit des Untergrunds, Landnutzung und Klima.`,
+      fragen: [
+        { id: 'k09-09', typ: 'offen', wichtig: 2, frage: 'Was ist ein **Einzugsgebiet** und welche Faktoren beeinflussen seinen Abfluss?', antwort: 'Das Einzugsgebiet ist die Fläche, die in einen bestimmten Fluss entwässert. Es wird durch Wasserscheiden begrenzt. Den Abfluss beeinflussen die Größe, das Relief (Hangneigung, Hanglänge), die Wasserdurchlässigkeit des Untergrunds, die Landnutzung und das Klima.', kernpunkte: ['Fläche, die in einen Fluss entwässert', 'Grenze: Wasserscheide', 'Größe und Relief', 'Untergrund, Landnutzung, Klima'], quelle: 'VL09, S. 36' },
+        { id: 'k09-10', typ: 'wf', frage: 'Die unterirdische Wasserscheide liegt immer genau unter der oberirdischen.', wahr: false, erklaerung: 'Sie können gegeneinander versetzt sein.', quelle: 'VL09, S. 40' },
+      ] },
+    { id: 'flussgebiete', titel: 'Flussgebiete in Deutschland', figur: 'flussgebiete',
+      text: `Rhein, Ems, Weser und Elbe fließen zur **Nordsee**, die Oder zur **Ostsee**, die Donau zum **Schwarzen Meer**.`,
+      fragen: [
+        { id: 'k09-11', typ: 'mc', frage: 'Zu welchem Einzugsgebiet gehört Würzburg?', optionen: [{ t: 'Rhein', r: true }, { t: 'Donau', warum: 'Ihr Gebiet beginnt weiter südlich.' }, { t: 'Weser', warum: 'Ihr Gebiet beginnt weiter nördlich.' }, { t: 'Elbe', warum: 'Ihr Gebiet beginnt weiter östlich.' }], erklaerung: 'Der Main mündet in den Rhein.', quelle: 'VL09, S. 38' },
+      ] },
+    { id: 'grundwasser', titel: 'Grundwasser', figur: 'grundwasserzonen',
+      text: `==Feldkapazität== = die Wassermenge, die ein Boden gegen die Schwerkraft halten kann. Erst was darüber hinausgeht, wird zu Grundwasser.
+
+Über einer stauenden Linse kann sich weiter oben ein zweites, **schwebendes** Grundwasserstockwerk bilden.`,
+      fragen: [
+        { id: 'k09-12', typ: 'offen', wichtig: 2, frage: 'Erkläre **gesättigte** und **ungesättigte Zone**. Wann entsteht neues Grundwasser?', bildLoesung: 'grundwasserzonen', antwort: 'In der ungesättigten Zone enthalten die Poren Wasser und Luft, in der gesättigten Zone nur Wasser. Dazwischen liegt die Grundwasseroberfläche. Neues Grundwasser entsteht, wenn das Bodenwasser die Feldkapazität überschreitet und versickert.', kernpunkte: ['Ungesättigt: Wasser und Luft in den Poren', 'Gesättigt: nur Wasser', 'Dazwischen die Grundwasseroberfläche', 'Neubildung über der Feldkapazität'], quelle: 'VL09, S. 35 und 41' },
+      ] },
+    { id: 'jahreszeit', titel: 'Grundwasser im Wechsel', figur: 'grundwasser-jahreszeit',
+      text: `Der Grundwasserspiegel hebt und senkt sich mit dem Niederschlag. Danach richtet sich, ob der Fluss Wasser **bekommt** oder **verliert**.`,
+      fragen: [
+        { id: 'k09-13', typ: 'offen', frage: 'Wie verändert sich der Austausch zwischen **Fluss und Grundwasser** bei Trockenheit?', bildLoesung: 'grundwasser-jahreszeit', antwort: 'In feuchten Zeiten liegt der Grundwasserspiegel hoch, das Grundwasser strömt in den Fluss. In trockenen Zeiten sinkt er unter das Flussniveau. Dann versickert Flusswasser in den Untergrund, flache Brunnen können trockenfallen.', kernpunkte: ['Feucht: Grundwasser speist den Fluss', 'Trocken: Spiegel sinkt', 'Der Fluss verliert Wasser an den Untergrund'], quelle: 'VL09, S. 45' },
+      ] },
+    { id: 'darcy', titel: 'Wie schnell fließt Grundwasser?', figur: 'darcy',
+      text: `==Q = A · K · h / l==
+
+- **A** Fläche, durch die das Wasser strömt
+- **K** Durchlässigkeit des Gesteins
+- **h** Höhenunterschied, **l** Fließlänge`,
+      fragen: [
+        { id: 'k09-14', typ: 'offen', wichtig: 2, frage: 'Erkläre das **Darcy-Gesetz**.', antwort: 'Es beschreibt die Grundwasserströmung: Q = A · K · h / l. Die Wassermenge ist proportional zur Fläche A, zur Durchlässigkeit K und zum Druckhöhenunterschied h, und umgekehrt proportional zur Fließlänge l. Q geteilt durch A ergibt die Filtergeschwindigkeit.', kernpunkte: ['Q = A · K · h / l', 'Mehr Wasser bei größerem A, K oder h', 'Weniger bei größerer Fließlänge l'], quelle: 'VL09, S. 49' },
+        { id: 'k09-15', typ: 'mc', frage: 'Der Höhenunterschied verdoppelt sich, alles andere bleibt gleich. Was passiert mit Q?', optionen: [{ t: 'Q verdoppelt sich', r: true }, { t: 'Q halbiert sich', warum: 'Das passiert bei doppelter Fließlänge.' }, { t: 'Q vervierfacht sich' }, { t: 'Q bleibt gleich' }], quelle: 'VL09, S. 49' },
+      ] },
+    { id: 'quellen', titel: 'Quellen', figur: 'quellen-arten',
+      text: `Eine Quelle ist ein natürlicher Austritt von Grundwasser. Neben den vier Arten im Bild gibt es:
+
+- **Karstquellen**, z. B. der Blautopf in Blaubeuren
+- **Geysire**, durch vulkanische Wärme erhitzt, z. B. Old Faithful im Yellowstone`,
+      fragen: [
+        { id: 'k09-16', typ: 'offen', wichtig: 2, frage: 'Nenne sechs Arten von **Quellen** und erkläre zwei davon.', bildLoesung: 'quellen-arten', antwort: 'Hangschutt-, Schicht-, Verwerfungs-, artesische und Karstquellen sowie Geysire. Schichtquelle: Wasser tritt an der Grenze zwischen durchlässiger und stauender Schicht aus. Artesische Quelle: Grundwasser steht zwischen zwei Nichtleitern unter Druck und steigt von selbst auf.', kernpunkte: ['Hangschutt-, Schicht-, Verwerfungsquelle', 'Artesische Quelle, Karstquelle, Geysir', 'Zwei Arten richtig erklärt'], quelle: 'VL09, S. 50–58' },
+        { id: 'k09-17', typ: 'paare', frage: 'Was gehört zusammen?', paare: [['Aquifer', 'grundwasserführende Schicht'], ['Aquiclude', 'Grundwassernichtleiter'], ['artesisch', 'Grundwasser unter Druck'], ['Geysir', 'vulkanische Wärme']], quelle: 'VL09, S. 53–58' },
+      ] },
+    { id: 'messung', titel: 'Abfluss messen', figur: 'gerinne',
+      text: `==Abfluss Q== = Wassermenge, die pro Sekunde durch einen Querschnitt fließt.
+
+**Q = v · B · T** (Geschwindigkeit · Breite · Tiefe), Einheit m³/s.`,
+      fragen: [
+        { id: 'k09-18', typ: 'offen', wichtig: 2, frage: 'Wie berechnet man den **Abfluss** und wie ist die Fließgeschwindigkeit im Gerinne verteilt?', bildLoesung: 'gerinne', antwort: 'Q = v · B · T, also mittlere Fließgeschwindigkeit mal Breite mal Tiefe, in m³/s. An Sohle und Ufer bremst die Reibung, die Geschwindigkeit geht dort gegen null. Am schnellsten ist das Wasser im Stromstrich nahe der Oberfläche.', kernpunkte: ['Q = v · B · T', 'Einheit m³/s', 'Reibung bremst an Sohle und Ufer', 'Stromstrich: höchste Geschwindigkeit'], quelle: 'VL09, S. 60–61' },
+        { id: 'k09-19', typ: 'zahl', frage: 'Ein Fluss ist 10 m breit, 9 m tief und fließt mit 2 m/s. Wie groß ist sein Abfluss?', loesung: 180, einheit: 'm³/s', toleranz: 0, quelle: 'VL09, S. 60 (Abbildung)' },
+        { id: 'k09-20', typ: 'paare', frage: 'Wie lange führt der Fluss Wasser?', paare: [['perennierend', 'das ganze Jahr'], ['periodisch', 'mindestens einen Monat im Jahr trocken'], ['episodisch', 'nur selten, z. B. im Wadi']], quelle: 'VL09, S. 70' },
+      ] },
+    { id: 'hochwasser', titel: 'Hochwasser in Würzburg', figur: 'hochwassermarken',
+      text: `Das ==Magdalenenhochwasser== vom 21. Juli **1342** ist das höchste bekannte.
+
+# Hauptwerte des Mains (1991–2020)
+
+- **HQ** höchster Abfluss: 1.310 m³/s (17. Januar 2011)
+- **MHQ** mittlerer Hochwasserabfluss: 606 m³/s
+- **MQ** mittlerer Abfluss: 125 m³/s
+- **MNQ** mittlerer Niedrigwasserabfluss: 54 m³/s
+- **NQ** niedrigster Abfluss: 26,3 m³/s`,
+      fragen: [
+        { id: 'k09-21', typ: 'paare', wichtig: 2, frage: 'Was bedeuten die Abkürzungen?', paare: [['HQ', 'höchster Abfluss in einem Zeitraum'], ['HQ₁₀₀', 'Hochwasser, das statistisch alle 100 Jahre auftritt'], ['MQ', 'mittlerer Abfluss'], ['NQ', 'niedrigster Abfluss in einem Zeitraum'], ['HHQ', 'höchster je gemessener Abfluss']], quelle: 'VL09, S. 62' },
+        { id: 'k09-22', typ: 'zahl', frage: 'In welchem Jahr war das höchste bekannte Hochwasser in Würzburg?', loesung: 1342, einheit: '', toleranz: 0, quelle: 'VL09, S. 69' },
+      ] },
+    { id: 'ganglinie', titel: 'Die Abflussganglinie', figur: 'ganglinie',
+      text: `Die ==Abflussganglinie== zeigt den Abfluss im Lauf der Zeit. Sie ist die Antwort des Einzugsgebiets auf den Regen.
+
+Der Abfluss wird aus dem **Wasserstand** berechnet.`,
+      fragen: [
+        { id: 'k09-23', typ: 'offen', wichtig: 3, frage: 'Skizziere eine **Abflussganglinie** vor und nach der Bebauung und erkläre den Unterschied.', bildLoesung: 'ganglinie', antwort: 'Auf versiegelten Flächen versickert weniger Wasser, es fließt schneller zum Fluss. Der Hochwasserscheitel ist höher und kommt früher. Ohne Bebauung ist die Kurve flacher und der Scheitel später.', kernpunkte: ['Achsen: Abfluss und Zeit', 'Bebaut: höherer Scheitel', 'Bebaut: früherer Scheitel', 'Grund: weniger Versickerung, schneller Abfluss'], quelle: 'VL09, S. 72–73' },
+      ] },
+    { id: 'form', titel: 'Form und Gefälle', figur: 'einzugsgebiet-form',
+      text: `In einem runden Gebiet treffen die Wellen der Nebenflüsse **gleichzeitig** ein.
+
+Auch das Gefälle zählt: Je steiler das Gebiet, desto schneller und höher der Scheitel.`,
+      fragen: [
+        { id: 'k09-24', typ: 'offen', wichtig: 2, frage: 'Wie beeinflussen **Form und Relief** eines Einzugsgebiets die Hochwasserwelle?', antwort: 'In rundlichen Einzugsgebieten kommt das Wasser aus allen Teilen etwa gleichzeitig an, die Welle ist hoch und kurz. In langgestreckten Gebieten kommt es nacheinander an, die Welle ist flach und lang. Ein größeres Gefälle führt zu einem höheren und früheren Scheitel.', kernpunkte: ['Rund: hohe, kurze Welle', 'Lang: flache, lange Welle', 'Steil: höherer und früherer Scheitel'], quelle: 'VL09, S. 74–75 (Abbildungen)' },
+      ] },
+    { id: 'ahr', titel: 'Beispiel: Ahr 2021', figur: 'ahrtal',
+      text: `In der Nacht vom **14. auf den 15. Juli 2021** traf ein extremes Hochwasser das Ahrtal. Drei Gruppen von Ursachen kamen zusammen.`,
+      fragen: [
+        { id: 'k09-25', typ: 'offen', wichtig: 2, frage: 'Welche **Ursachen** hatte die Flut im Ahrtal 2021?', antwort: 'Meteorologisch: extrem viel Regen. Geomorphologisch: steile Hänge, enge Täler und eine hohe Konnektivität, das Wasser gelangte schnell in den Fluss. Anthropogen: Eingriffe des Menschen wie die Bebauung der Aue und Brücken, an denen sich Treibgut staute.', kernpunkte: ['Meteorologisch: Starkregen', 'Geomorphologisch: steile Hänge, enges Tal', 'Anthropogen: Bebauung im Tal'], quelle: 'VL09, S. 76–84' },
+      ] },
+    { id: 'regime', titel: 'Abflussregime', figur: 'abflussregime',
+      text: `==Abflussregime== = das typische, jedes Jahr wiederkehrende Abflussverhalten eines Flusses.
+
+**Pardé-Koeffizient** K = mittlerer Monatsabfluss ÷ mittlerer Jahresabfluss. Über 1 fließt mehr als im Jahresmittel.
+
+*Einfache* Regime haben **ein** Maximum, *komplexe* **mindestens zwei**.`,
+      fragen: [
+        { id: 'k09-26', typ: 'offen', wichtig: 3, frage: 'Was ist ein **Abflussregime** und wie berechnet man den Pardé-Koeffizienten?', antwort: 'Das Abflussregime ist das typische, regelmäßig wiederkehrende Abflussverhalten eines Flusses im Jahreslauf. Der Pardé-Koeffizient K ist der mittlere Monatsabfluss geteilt durch den mittleren Jahresabfluss. Bei K > 1 liegt der Abfluss über, bei K < 1 unter dem Jahresmittel.', kernpunkte: ['Typischer Jahresgang des Abflusses', 'K = Monatsabfluss ÷ Jahresabfluss', 'K > 1: mehr als im Mittel', 'K < 1: weniger als im Mittel'], quelle: 'VL09, S. 89–90' },
+        { id: 'k09-27', typ: 'paare', wichtig: 2, frage: 'Was bestimmt den Abfluss?', paare: [['glaziales Regime', 'Gletscherschmelze'], ['nivales Regime', 'Schneeschmelze'], ['ozeanisches Regime', 'Verdunstung im Sommer höher als im Winter'], ['tropisches Regime', 'Regen- und Trockenzeit']], quelle: 'VL09, S. 93–96' },
+        { id: 'k09-28', typ: 'mc', frage: 'Der Main hat sein Maximum im Winter und sein Minimum im August. Welches Regime ist das am ehesten?', optionen: [{ t: 'Ozeanisches Regenregime', r: true }, { t: 'Glaziales Regime', warum: 'Dann läge das Maximum im Hochsommer.' }, { t: 'Nivales Regime des Berglands', warum: 'Dann läge das Maximum im Frühsommer.' }, { t: 'Tropisches Regenregime', warum: 'Dann hinge es an Regen- und Trockenzeit.' }], erklaerung: 'Die Folie stellt nur die Frage; die Zuordnung folgt aus dem Vergleich mit der Themse.', quelle: 'VL09, S. 96 und 104–109' },
+      ] },
+    { id: 'rhein', titel: 'Komplexe Regime', figur: 'rhein-regime',
+      text: `- **1. Grades**: mindestens zwei Einflüsse, z. B. Schnee und Regen (*nivo-pluvial*).
+- **2. Grades**: große Flüsse, die mehrere Klimazonen queren und deren Regime sich **im Verlauf ändert**. Bestes Beispiel ist der Rhein.`,
+      fragen: [
+        { id: 'k09-29', typ: 'offen', wichtig: 2, frage: 'Unterscheide **einfache** und **komplexe** Abflussregime. Nenne ein Beispiel für ein komplexes Regime 2. Grades.', antwort: 'Einfache Regime haben ein Maximum und ein Minimum im Jahr und werden von einem Faktor bestimmt. Komplexe Regime haben mindestens zwei Maxima und Minima und mehrere Einflüsse. Regime 2. Grades treten an großen Flüssen auf, die mehrere Klimazonen queren. Beispiel Rhein: oben glazial-nival, unten ozeanisch geprägt.', kernpunkte: ['Einfach: ein Maximum, ein Faktor', 'Komplex: mindestens zwei Maxima, mehrere Faktoren', '2. Grades: Regime wechselt im Flussverlauf', 'Beispiel Rhein'], quelle: 'VL09, S. 92–98' },
+      ] },
+  ],
+});
+//# sourceURL=content/k09-abfluss.js
+</script>
+<script>
+/* Kapitel 10: Fluviale Formen und Prozesse II und III – Hydraulik, Erosion, Akkumulation, Täler, Terrassen (VL10). Seitenangaben = Seite der PDF-Datei. */
+'use strict';
+
+const flSeed = (n) => U.rng(U.hash('fluss' + n));
+Atlas.figur('laminar-turbulent', {
+  titel: 'Laminar oder turbulent?', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL10, S. 35–38 (Press & Siever 2005, Ahnert 2015); Wassertiefe 1 cm angenommen',
+  svg: `<rect width="360" height="200" class="f-himmel"/><rect y="50" width="360" height="100" class="f-wasser"/><rect y="150" width="360" height="50" class="f-boden rand"/><g data-rolle="l"></g>`,
+  regler: { name: 'Geschwindigkeit', min: 1, max: 40, start: 3, male(svg, w) { w = +w; const re = w * 100, z = flSeed(1), a = re < 500 ? 0 : re > 2000 ? 1 : (re - 500) / 1500; let s = ''; for (let i = 0; i < 5; i++) { let d = `M0 ${62 + i * 19}`, y = 62 + i * 19; for (let x = 30; x <= 360; x += 30) { const y2 = 62 + i * 19 + (z() - 0.5) * 74 * a, y3 = Math.max(56, Math.min(144, y2)); d += `Q${x - 15} ${Math.max(54, Math.min(146, y + (z() - 0.5) * 60 * a)).toFixed(0)} ${x} ${y3.toFixed(0)}`; y = y3; } s += `<path d="${d}" class="${i % 2 ? 'l-kalt' : 'l-tinte'} a-fliesst" stroke-width="2.6" style="--d:${(5 - w * 0.09).toFixed(1)}s"/>`; } svg.querySelector('[data-rolle=l]').innerHTML = s; return `v = ${w} cm/s · Re = ${re.toLocaleString('de-DE')} · ` + (re < 500 ? 'laminar: Schichten mischen sich nicht' : re <= 2000 ? 'Übergang' : 'turbulent: Das Wasser wird durchmischt'); } },
+});
+
+Atlas.figur('stroemen-schiessen', {
+  titel: 'Strömen oder schießen?', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL10, S. 40–42 (Ahnert 2015); Blick von oben, Wassertiefe 0,2 m',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-land"/><rect y="24" width="360" height="172" class="f-wasser rand"/><g data-rolle="p"></g><g data-rolle="r"></g><circle cx="150" cy="110" r="6" class="f-fels rand"/>`,
+  regler: { name: 'Geschwindigkeit', min: 0, max: 30, start: 6, male(svg, w) { w = +w; const v = w / 10, c = Math.sqrt(9.81 * 0.2), fr = v / c; let s = ''; for (const t of [14, 26, 38]) s += `<circle cx="${(150 + v * t).toFixed(1)}" cy="110" r="${(c * t).toFixed(1)}" class="l-tinte" stroke-width="2.4" fill="none"/>`; svg.querySelector('[data-rolle=r]').innerHTML = s; svg.querySelector('[data-rolle=p]').innerHTML = v ? [44, 176].map((y) => Skizze.pfeil(`M40 ${y}H${70 + v * 80}`, 'kalt')).join('') : ''; const z = (n) => n.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); return `v = ${z(v)} m/s · Welle c = ${z(c)} m/s · Fr = ${z(fr)}: ` + (v === 0 ? 'stehendes Wasser' : fr < 0.97 ? 'Strömen, die Welle läuft auch stromauf' : fr <= 1.03 ? 'kritisch' : 'Schießen, die Welle wird stromab gerissen'); } },
+});
+
+Atlas.figur('tiefen-seitenerosion', {
+  titel: 'Tiefenerosion und Seitenerosion', breite: 360, hoehe: 210, quelle: 'eigene Skizze nach VL10, S. 45 (Ahnert 2015)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="210" class="f-himmel"/><path d="M0 60H70L100 130Q116 146 180 146Q244 146 252 128L262 104L256 60H360V210H0z" class="f-boden rand"/><path d="M83 90H259L262 104L252 128Q244 146 180 146Q116 146 100 130z" class="f-wasser rand"/>
+    <g data-teil="tiefe">${Skizze.pfeil('M180 112V172', 'warm')}</g><g data-teil="seite">${Skizze.pfeil('M222 112H284', 'warm')}</g><g data-teil="nachsturz">${Skizze.steine(236, 124, 24, 14, 9, [3, 6], 'f-erde')}</g><g data-teil="geroell">${Skizze.steine(128, 136, 76, 8, 14, [3, 5])}</g>`,
+  teile: [
+    { id: 'tiefe', name: 'Tiefenerosion', x: 180, y: 190, text: 'Der Fluss legt seine **Sohle** tiefer.' },
+    { id: 'seite', name: 'Seitenerosion', x: 306, y: 112, text: 'Der Fluss unterschneidet das **Ufer** und verlegt es zurück.' },
+    { id: 'nachsturz', name: 'Nachgestürztes Ufer', x: 286, y: 158, text: 'Die unterhöhlte Böschung bricht nach (Gravitation).' },
+    { id: 'geroell', name: 'Bewegtes Geröll', x: 128, y: 168, text: 'Auf festem Fels schleifen die Gerölle die Sohle ab (**Abrasion**).' },
+  ],
+});
+
+Atlas.figur('wasserfall', {
+  titel: 'Der Wasserfall wandert', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL10, S. 46–47',
+  svg: `<rect width="360" height="230" class="f-himmel"/><g data-rolle="b"></g>`,
+  regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { const a = w / 100, p = (a * 3) % 1, n = Math.min(2, Math.floor(a * 3)), x = 250 - (a === 1 ? 3 : n) * 46, u = a === 1 ? 0 : p * 34; svg.querySelector('[data-rolle=b]').innerHTML = `<path d="M0 100H${x - u}Q${x - u - 8} 150 ${x - 6} 172Q${x + 20} 190 ${x + 46} 168H360V230H0z" class="f-huegel rand"/><path d="M0 70H${x}V100H0z" class="f-fels rand"/><path d="M0 60H${x + 4}Q${x + 14} 62 ${x + 14} 78V160H${x + 2}V74Q${x + 2} 70 ${x - 4} 70H0z" class="f-wasser rand"/><path d="M${x - 4} 160H360V168H${x + 46}Q${x + 20} 190 ${x - 6} 172z" class="f-wasser rand"/><path d="M${x + 8} 78V158" class="l-kalt a-fliesst" stroke-width="3"/>${w > 33 ? Skizze.steine(x + 34, 158, 44, 12, 8, [4, 7]) : ''}<path d="M250 40V66" class="l-warm" stroke-width="2" stroke-dasharray="4 3"/>` + Skizze.text(250, 34, 'früher', 't-klein'); return u > 20 ? 'Der Kolk unterhöhlt die harte Schicht' : a === 0 ? 'Das Wasser stürzt über eine harte Schicht' : 'Die Kante bricht ab: Der Wasserfall rückt flussaufwärts'; } },
+});
+
+Atlas.figur('korn-kraefte', {
+  titel: 'Was ein Korn in Bewegung setzt', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL10, S. 48 (Lexikon der Geographie 2021)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-wasser"/><path d="M0 200H360V230H0z" class="f-boden rand"/><path d="M10 60Q120 60 170 40Q220 60 350 60M10 90Q110 90 170 66Q230 90 350 90" class="l-kalt a-fliesst" stroke-width="2.6"/><ellipse cx="116" cy="178" rx="42" ry="28" class="f-fels rand"/><ellipse cx="216" cy="180" rx="42" ry="28" class="f-fels rand"/><ellipse cx="168" cy="126" rx="42" ry="32" class="f-huegel rand"/>
+    <g data-teil="auftrieb">${Skizze.pfeil('M156 96V26', 'tinte')}</g><g data-teil="wirbel"><path d="M232 130Q262 116 260 140Q250 158 236 146" class="l-tinte a-fliesst" stroke-width="3"/></g><g data-teil="schlepp">${Skizze.pfeil('M198 116L300 116', 'warm')}</g><g data-teil="gewicht">${Skizze.pfeil('M168 130V196', 'tinte')}</g>`,
+  teile: [
+    { id: 'auftrieb', name: 'Dynamischer Auftrieb', x: 128, y: 30, text: 'Über dem Korn fließt das Wasser schneller, das Korn wird angehoben.' },
+    { id: 'wirbel', name: 'Turbulenter Auftrieb', x: 284, y: 150, text: 'Wirbel hinter dem Korn heben es an.' },
+    { id: 'schlepp', name: 'Schleppkraft', x: 322, y: 112, text: 'Das fließende Wasser schiebt das Korn weiter.' },
+    { id: 'gewicht', name: 'Gewicht und Reibung', x: 166, y: 212, text: 'Wirken **dagegen**, dazu die Verzahnung mit den Nachbarkörnern.' },
+  ],
+});
+
+Atlas.figur('belastungsverhaeltnis', {
+  titel: 'Last gegen Schleppkraft', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL10, S. 50 und 94–95 (Leser 2003)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><g data-rolle="w"></g><path d="M100 104L84 128H116z" class="f-tinte"/><path d="M200 40V200" class="l-fein"/><g data-rolle="f"></g>`,
+  regler: { name: 'Last', min: 20, max: 200, schritt: 10, start: 60, male(svg, w) { w = +w; const bv = w / 100, d = Math.max(-18, Math.min(18, (1 - bv) * 24)); svg.querySelector('[data-rolle=w]').innerHTML = `<g transform="rotate(${d} 100 104)"><path d="M30 104H170" class="l-tinte" stroke-width="5"/><circle cx="46" cy="${100 - Math.sqrt(w) * 1.6}" r="${Math.sqrt(w) * 1.6}" class="f-boden rand"/><rect x="138" y="70" width="32" height="32" class="f-wasser rand"/></g>` + Skizze.text(46, 158, 'Last L') + Skizze.text(152, 158, 'Schleppkraft S'); const e = bv < 1, g = Math.abs(bv - 1) < 0.01, t = g ? 0 : e ? (1 - bv) * 50 : -(bv - 1) * 34; svg.querySelector('[data-rolle=f]').innerHTML = `<path d="M212 90H232L250 ${140 + t}H310L328 90H350V210H212z" class="f-fels rand"/>` + (t < 0 ? `<path d="M${250 + t * 0.36} ${140 + t}H${310 - t * 0.36}L310 140H250z" class="f-boden rand"/>` : '') + `<path d="M${238 - (e ? 0 : 0)} 108H322L${310 - Math.min(0, t) * 0.36} ${140 + t}H${250 + Math.min(0, t) * 0.36}z" class="f-wasser rand"/>` + (g ? '' : e ? Skizze.pfeil(`M280 ${118 + t}V${166 + t * 0.6}`, 'warm') : Skizze.pfeil(`M280 176V${146 + t}`, 'tinte')); return 'BV = L / S = ' + bv.toLocaleString('de-DE', { minimumFractionDigits: 1 }) + ' · ' + (g ? 'Gleichgewicht' : e ? 'Erosion: Es ist noch Kraft übrig' : 'Akkumulation: Der Fluss ist überlastet'); } },
+});
+
+const hjx = (d) => 320 - (Math.log10(d) + 3) / 5 * 270, hjy = (v) => 196 - Math.log10(v) / 3 * 168;
+const hjw = (p) => p.map(([d, v]) => hjx(d).toFixed(1) + ' ' + hjy(v).toFixed(1)).join('L');
+const HJE = [[100, 500], [20, 220], [5, 110], [1, 48], [0.3, 28], [0.1, 32], [0.03, 60], [0.01, 130], [0.003, 280], [0.001, 500]], HJS = [[100, 320], [20, 140], [5, 60], [1, 20], [0.4, 8], [0.2, 3], [0.1, 1]];
+Atlas.figur('hjulstroem', {
+  titel: 'Wann wird Sediment bewegt?', breite: 360, hoehe: 240, quelle: 'eigenes Diagramm nach VL10, S. 51 (Jordan & Grotzinger 2017); Kurven vereinfacht nachgezeichnet',
+  svg: `<rect width="360" height="240" class="f-himmel"/><g data-teil="uebergang"><rect x="50" y="28" width="270" height="168" class="f-wolke"/></g><g data-teil="erosion"><path d="M${hjw(HJE)}V28H50z" class="f-wasser rand"/></g><g data-teil="sedimentation"><path d="M${hjw(HJS)}H50z" class="f-huegel rand"/></g><g data-teil="ton"><path d="M${hjw(HJE.slice(5))}" class="l-warm" stroke-width="5"/></g><path d="M50 28V196H320" class="l-tinte" stroke-width="2"/>
+    ${[[1, '1'], [10, '10'], [100, '100'], [1000, '1000']].map(([v, t]) => Skizze.text(45, hjy(v) + 4, t, 't-klein', 'end')).join('')}${Skizze.text(8, 16, 'Geschwindigkeit in cm/s', 't-klein', 'start')}${[[20, 'Kies'], [0.4, 'Sand'], [0.013, 'Schluff'], [0.0017, 'Ton']].map(([d, t]) => Skizze.text(hjx(d), 212, t, 't-klein')).join('')}${Skizze.text(185, 230, 'grob    ←    Korngröße    →    fein', 't-klein')}`,
+  teile: [
+    { id: 'erosion', name: 'Erosion', x: 180, y: 52, text: 'Das Wasser ist schnell genug, um Körner loszureißen. Am leichtesten geht das bei **Sand**.' },
+    { id: 'uebergang', name: 'Übergangszone: Transport', x: 246, y: 164, text: 'Was schon in Bewegung ist, wird weitergetragen, Neues kaum losgerissen.' },
+    { id: 'sedimentation', name: 'Sedimentation', x: 102, y: 156, text: 'Zu langsam: Die Körner sinken ab, die größten zuerst.' },
+    { id: 'ton', name: 'Bindiger Ton und Schluff', x: 316, y: 100, text: 'Feine Teilchen haften aneinander (**Kohäsion**). Deshalb braucht man für sie wieder mehr Geschwindigkeit.' },
+  ],
+});
+
+Atlas.figur('flussfracht', {
+  titel: 'Was der Fluss mitnimmt', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL10, S. 53–54 (Jordan & Grotzinger 2017)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><rect y="50" width="360" height="124" class="f-wasser"/><path d="M0 174H360V220H0z" class="f-boden rand"/><g data-teil="schwimm"><rect x="60" y="42" width="60" height="12" rx="6" class="f-erde rand a-weht"/></g><g data-teil="loesung">${[[210, 70], [226, 82], [244, 68], [262, 84], [280, 72], [298, 86]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="2.6" class="${i % 2 ? 'f-weiss' : 'f-glut'}"/>`).join('')}</g><g data-teil="suspension">${Skizze.steine(120, 100, 150, 34, 46, [1.2, 2.2], 'f-erde')}</g>
+    <g data-teil="saltation"><path d="M40 170Q66 116 92 170Q114 128 136 170" class="l-warm a-fliesst" stroke-width="2.6"/><circle cx="66" cy="143" r="6" class="f-huegel rand"/></g><g data-teil="geroell">${Skizze.steine(196, 164, 130, 10, 14, [6, 10])}${Skizze.pfeil('M216 194H310', 'tinte')}</g>`,
+  teile: [
+    { id: 'schwimm', name: 'Schwimmfracht', x: 90, y: 24, text: 'Treibt an der Oberfläche, z. B. Holz.' },
+    { id: 'loesung', name: 'Lösungsfracht', x: 326, y: 70, text: 'Im Wasser gelöste Ionen und Moleküle. Unsichtbar.' },
+    { id: 'suspension', name: 'Schwebfracht (Suspension)', x: 296, y: 120, text: 'Feine Teilchen, von der Turbulenz in Schwebe gehalten. Sie machen das Wasser trüb.' },
+    { id: 'saltation', name: 'Saltation', x: 24, y: 138, text: 'Sandkörner **springen** über die Sohle. Kleine springen höher und weiter.' },
+    { id: 'geroell', name: 'Geröll', x: 186, y: 194, text: 'Große Steine **gleiten und rollen** über die Sohle.' },
+  ],
+});
+
+Atlas.figur('schwemmfaecher', {
+  titel: 'Ablagerung am Talausgang', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL10, S. 57–62 (Lexikon der Geographie 2021)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><rect y="110" width="360" height="120" class="f-land"/><g data-teil="tal"><path d="M0 120L50 50L100 26L150 60L176 116L200 62L250 22L310 54L360 120z" class="f-fels rand"/><path d="M176 40L178 116" class="l-wasser" stroke-width="6"/></g><g data-teil="faecher"><path d="M176 110Q90 150 70 196Q170 230 290 196Q264 150 180 110z" class="f-huegel rand"/><path d="M178 114Q150 150 116 198M178 114V212M178 114Q210 150 244 200" class="l-wasser a-fliesst" stroke-width="3"/></g><g data-teil="grob">${Skizze.steine(160, 122, 36, 18, 12, [2.5, 4.5])}</g><g data-teil="fein">${Skizze.steine(90, 188, 176, 14, 40, [0.8, 1.5], 'f-erde')}</g>`,
+  teile: [
+    { id: 'tal', name: 'Steiles Tal', x: 214, y: 82, text: 'Hier hat der Fluss viel Schleppkraft.' },
+    { id: 'faecher', name: 'Schwemmfächer', x: 248, y: 162, text: 'Am Talausgang nimmt das Gefälle ab. Die **Schleppkraft sinkt**, das Material bleibt liegen.' },
+    { id: 'grob', name: 'Grobes Material oben', x: 128, y: 126, text: 'Das Gröbste wird zuerst abgelegt.' },
+    { id: 'fein', name: 'Feines Material unten', x: 54, y: 214, text: 'Feines wird am weitesten getragen.' },
+  ],
+});
+
+const dTyp = (id, x, y, land, fluss) => `<g data-teil="${id}" transform="translate(${x} ${y})"><rect width="110" height="104" class="f-wasser rand"/><path d="${land}" class="f-land rand"/><path d="${fluss}" class="l-kalt" stroke-width="2.6"/></g>`;
+Atlas.figur('deltatypen', {
+  titel: 'Sechs Deltatypen', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL10, S. 65 (Ahnert 1996), stark vereinfacht',
+  svg: `<rect width="360" height="260" class="f-himmel"/>${dTyp('spitz', 8, 20, 'M0 0H110V46Q76 50 55 82Q34 50 0 46z', 'M55 0V80')}${dTyp('fluegel', 125, 20, 'M0 0H110V44H70Q74 66 98 78Q84 84 62 74Q58 80 50 74Q26 84 12 78Q36 66 40 44H0z', 'M55 0V72')}${dTyp('vogelfuss', 242, 20, 'M0 0H110V36H64L68 54L92 66L88 72L64 62L58 94H52L48 62L22 74L18 68L42 54L46 36H0z', 'M55 0V54L56 92M55 54L88 69M55 54L22 71')}
+    ${dTyp('bogen', 8, 146, 'M0 0H110V34Q92 84 55 86Q18 84 0 34z', 'M55 0V26L18 62M55 26L38 78M55 26V84M55 26L74 78M55 26L94 60')}${dTyp('komplex', 125, 146, 'M0 0H110V44Q96 60 84 62Q80 76 64 72Q55 82 46 72Q30 76 26 62Q14 60 0 44z', 'M55 0V22L28 60M55 22V74M55 22L82 60')}${dTyp('aestuar', 242, 146, 'M0 0H110V88H92L84 54L74 88H60L56 50L46 88H34L28 54L16 88H0z', 'M55 0V26L28 56M55 26L56 52M55 26L84 56')}`,
+  teile: [
+    { id: 'spitz', name: 'Spitzdelta', x: 24, y: 104, text: 'Beispiel **Tiber**.' }, { id: 'fluegel', name: 'Flügeldelta', x: 141, y: 104, text: 'Beispiel **Ebro**.' }, { id: 'vogelfuss', name: 'Vogelfußdelta', x: 334, y: 106, text: 'Beispiel **Mississippi**. Die Arme wachsen wie Finger ins Meer.' },
+    { id: 'bogen', name: 'Bogendelta', x: 24, y: 232, text: 'Beispiel **Niger**.' }, { id: 'komplex', name: 'Komplexes Bogendelta', x: 141, y: 232, text: 'Beispiel **Nil**. Mehrere Bögen nebeneinander.' }, { id: 'aestuar', name: 'Ästuardelta', x: 334, y: 240, text: 'Beispiel **Rhein-Maas-Delta**. Die Mündungen sind trichterförmig aufgeweitet.' },
+  ],
+});
+
+const zopf = (x, saat, n) => { const z = flSeed(saat); let s = ''; for (let i = 0; i < n; i++) { let d = `M${x + 14 + z() * 44} 40`, p = 0; for (let y = 62; y <= 210; y += 21.2) { p = x + 10 + z() * 54; d += `S${p + (z() - 0.5) * 20} ${y - 10} ${p} ${y}`; } s += `<path d="${d}" class="l-kalt" stroke-width="4"/>`; } return s; };
+Atlas.figur('flussgrundriss', {
+  titel: 'Vier Grundrisse von Flüssen', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL10, S. 83–85 (Gebhardt et al. 2020)',
+  svg: `<rect width="360" height="230" class="f-himmel"/>${[6, 95, 184, 273].map((x) => `<rect x="${x}" y="40" width="81" height="170" class="f-land rand"/>`).join('')}<g data-teil="gestreckt"><path d="M44 40Q52 80 46 120T46 210" class="l-kalt" stroke-width="9"/></g><g data-teil="maeandrierend"><path d="M136 40Q174 58 136 74Q98 88 116 106Q172 112 158 138Q104 142 112 166Q168 170 136 210" class="l-kalt" stroke-width="8"/></g><g data-teil="verwildert"><rect x="190" y="40" width="69" height="170" class="f-huegel"/>${zopf(184, 3, 4)}</g><g data-teil="anastomosierend"><path d="M300 40Q282 90 290 130T296 210M300 40Q344 84 330 130T326 210M288 104Q312 112 332 104M290 160Q312 170 331 154" class="l-kalt" stroke-width="6"/>${Skizze.baum(311, 98, 0.8)}${Skizze.baum(311, 150, 0.8)}${Skizze.baum(312, 202, 0.8)}</g>`,
+  teile: [
+    { id: 'gestreckt', name: 'Gestreckt', x: 46, y: 22, text: 'Sinuosität unter 1,3: Der Fluss ist kaum länger als sein Tal.' },
+    { id: 'maeandrierend', name: 'Mäandrierend', x: 135, y: 22, text: 'Sinuosität über 1,5: viele Schlingen.' },
+    { id: 'verwildert', name: 'Verwildert (braided)', x: 224, y: 22, text: 'Viele Arme zwischen **kahlen** Schotterbänken. Hohe Sedimentfracht, stark schwankender Abfluss.' },
+    { id: 'anastomosierend', name: 'Anastomosierend', x: 313, y: 22, text: 'Mehrere Arme um stabile, **bewachsene** Inseln. Sehr geringes Gefälle.' },
+  ],
+});
+
+Atlas.figur('maeander', {
+  titel: 'Prallhang und Gleithang', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL10, S. 74–77 (Gebhardt et al. 2020, Leser 2003)',
+  svg: `<rect width="360" height="250" class="f-land"/><path d="M-10 40Q120 10 130 90Q136 176 230 160Q330 140 370 210" class="l-wasser" stroke-width="44" style="stroke-linecap:butt"/><g data-teil="gleithang"><path d="M44 58Q90 50 104 96Q80 70 44 58zM166 138Q230 132 262 116Q220 104 166 138z" class="f-huegel rand"/></g>
+    <g data-teil="kolk"><path d="M136 58Q154 78 150 108Q138 90 136 58zM140 160Q176 184 220 178Q180 166 140 160z" class="f-dunkel"/></g><g data-teil="prallhang"><path d="M112 26Q154 46 153 96M126 150Q160 192 232 182" class="l-warm" stroke-width="6"/></g><g data-teil="riffle">${Skizze.steine(112, 114, 34, 14, 10, [2.5, 4.5])}</g><g data-teil="stromstrich"><path d="M-10 36Q130 14 140 90Q142 184 236 168Q330 152 366 206" class="l-tinte a-fliesst" stroke-width="3"/></g>`,
+  teile: [
+    { id: 'prallhang', name: 'Prallhang', x: 178, y: 56, text: 'Außenseite der Kurve: Das Wasser fließt schnell und **erodiert**. Das Ufer ist steil.' },
+    { id: 'gleithang', name: 'Gleithang', x: 62, y: 100, text: 'Innenseite der Kurve: Das Wasser fließt langsam und **lagert ab**. Das Ufer ist flach.' },
+    { id: 'kolk', name: 'Kolk (Pool)', x: 184, y: 206, text: 'Tiefe Stelle in der Kurve.' },
+    { id: 'riffle', name: 'Schwelle (Riffle)', x: 92, y: 136, text: 'Flache Stelle zwischen zwei Kurven, mit Schotter.' },
+    { id: 'stromstrich', name: 'Stromstrich', x: 306, y: 166, text: 'Linie der größten Geschwindigkeit. Sie pendelt von Prallhang zu Prallhang.' },
+  ],
+});
+
+const UMLAUF = ['Der Fluss pendelt leicht', 'Prallhänge weichen zurück, die Schlinge wächst', 'Der Hals der Schlinge wird immer schmaler', 'Bei Hochwasser bricht der Fluss durch', 'Zurück bleiben ein Altarm und ein Umlaufberg'];
+Atlas.figur('maeanderdurchbruch', {
+  titel: 'Vom Mäander zum Umlaufberg', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL10, S. 75–81; Beispiel Lauffen am Neckar',
+  svg: `<rect width="360" height="230" class="f-land"/><g data-rolle="b"></g>`,
+  regler: { name: 'Zeit', min: 1, max: 5, start: 1, male(svg, w) { w = +w; const h = [30, 74, 116, 124, 124][w - 1], e = [70, 50, 24, 12, 12][w - 1], y = 192, o = y - h; const schl = `M${180 - e} ${y}Q${180 - e} ${y - h * 0.3} ${180 - 40 - h * 0.35} ${y - h * 0.55}Q${180 - 40 - h * 0.3} ${o} 180 ${o}Q${220 + h * 0.3} ${o} ${220 + h * 0.35} ${y - h * 0.55}Q${180 + e} ${y - h * 0.3} ${180 + e} ${y}`; let s = ''; if (w >= 3) s += `<ellipse cx="180" cy="${y - h * 0.58}" rx="42" ry="26" class="f-huegel rand"/>`; s += w < 5 ? `<path d="M-10 200Q${120 - e} 214 ${180 - e} ${y}${schl.slice(schl.indexOf('Q'))}Q${240 + e} 214 370 200" class="l-kalt" stroke-width="16"/>` : `<path d="${schl}" class="l-wasser" stroke-width="9" stroke-dasharray="18 7"/>`; if (w >= 4) s += `<path d="M-10 200Q100 214 170 200H190Q260 214 370 200" class="l-kalt a-fliesst" stroke-width="16"/>`; if (w === 5) s += Skizze.text(180, y - h * 0.58 + 4, 'Umlaufberg', 't-klein') + Skizze.text(286, 104, 'Altarm', 't-klein'); svg.querySelector('[data-rolle=b]').innerHTML = s; return UMLAUF[w - 1]; } },
+});
+
+const nKachel = (id, i, d, extra = '') => { const x = 8 + (i % 3) * 117, y = 20 + Math.floor(i / 3) * 122; return `<g data-teil="${id}" transform="translate(${x} ${y})"><rect width="110" height="106" class="f-land rand"/>${extra}<path d="${d}" class="l-kalt" stroke-width="3"/></g>`; };
+Atlas.figur('flussnetze', {
+  titel: 'Muster von Flussnetzen', breite: 360, hoehe: 262, quelle: 'eigene Skizze nach VL10, S. 88–89 (Zepp 2017, Jordan & Grotzinger 2017)',
+  svg: `<rect width="360" height="262" class="f-himmel"/>${nKachel('dendritisch', 0, 'M55 106V58L30 34L22 12M30 34L48 14M55 58L78 36L96 22M78 36L70 12M55 82L26 70L10 54M55 86L88 70L102 52')}${nKachel('parallel', 1, 'M8 14L40 98M30 8L62 98M52 8L84 98M74 8L104 92')}${nKachel('spalier', 2, 'M55 6V104M22 10V44H55M88 10V44H55M22 96V62H55M88 96V62H55')}
+    ${nKachel('rechtwinklig', 3, 'M14 12V38H48V66H78V104M96 10V40H78V66M14 88H48V66M48 38V14')}${nKachel('radial', 4, 'M55 40V6M66 46L94 18M70 56H104M66 66L94 94M55 70V102M44 66L16 94M40 56H6M44 46L16 18', '<circle cx="55" cy="55" r="15" class="f-fels rand"/>')}${nKachel('zentripetal', 5, 'M55 6V44M98 14L64 48M104 55H68M98 96L64 62M55 102V66M12 96L46 62M6 55H42M12 14L46 48', '<circle cx="55" cy="55" r="12" class="f-wasser rand"/>')}`,
+  teile: [
+    { id: 'dendritisch', name: 'Dendritisch', x: 24, y: 112, text: 'Wie ein Baum verzweigt. Typisch bei gleichmäßigem Untergrund.' }, { id: 'parallel', name: 'Parallel', x: 219, y: 36, text: 'Flüsse laufen nebeneinander her.' }, { id: 'spalier', name: 'Spalierartig', x: 336, y: 73, text: 'In gefalteten Gesteinen: lange Flüsse in den Mulden, kurze Zuflüsse quer dazu.' },
+    { id: 'rechtwinklig', name: 'Rechtwinklig', x: 24, y: 206, text: 'Der Fluss folgt den **Klüften** im Gestein.' }, { id: 'radial', name: 'Radial', x: 141, y: 214, text: 'Vom Berg nach allen Seiten, z. B. an einem Vulkan.' }, { id: 'zentripetal', name: 'Zentripetal', x: 336, y: 180, text: 'Von allen Seiten in ein Becken.' },
+  ],
+});
+
+const FO = [[60, 40, 1, 1], [104, 30, 1, 1], [92, 84, 2, 2], [40, 116, 1, 1], [150, 118, 2, 3], [250, 40, 1, 1], [290, 60, 1, 1], [252, 104, 2, 2], [212, 164, 3, 5]];
+Atlas.figur('flussordnung', {
+  titel: 'Flüsse ordnen', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL10, S. 90 (Ahnert 2015)',
+  svg: `<rect width="360" height="220" class="f-land"/><path d="M50 14L84 62M116 12L84 62L118 104M24 112L118 104M236 14L262 76M308 40L262 76" class="l-kalt" stroke-width="3"/><path d="M84 62L118 104" class="l-kalt" stroke-width="5"/><path d="M118 104L204 150" class="l-kalt" stroke-width="6"/><path d="M262 76L204 150" class="l-kalt" stroke-width="5"/><path d="M204 150L218 216" class="l-kalt" stroke-width="10"/><g data-rolle="z"></g>`,
+  regler: { name: 'System', min: 1, max: 2, start: 1, male(svg, w) { w = +w; svg.querySelector('[data-rolle=z]').innerHTML = FO.map(([x, y, a, b]) => `<circle cx="${x}" cy="${y}" r="12" class="f-himmel rand"/>` + Skizze.text(x, y + 5, w === 1 ? a : b)).join(''); return w === 1 ? 'Strahler: Die Ordnung steigt nur, wenn zwei gleich hohe zusammenfließen' : 'Shreve: Die Zahlen werden an jeder Mündung addiert'; } },
+});
+
+const tTal = (id, i, tal, extra = '') => { const x = 6 + (i % 4) * 88, y = 34 + Math.floor(i / 4) * 116; return `<g data-teil="${id}" transform="translate(${x} ${y})"><path d="${tal}V74H0z" class="f-fels rand"/>${extra}</g>`; };
+const tW = (d) => `<path d="${d}" class="f-wasser rand"/>`, tS = (d) => `<path d="${d}" class="f-huegel rand"/>`;
+Atlas.figur('talformen', {
+  titel: 'Acht Talformen', breite: 360, hoehe: 238, quelle: 'eigene Skizze nach VL10, S. 93–102 (Leser 2003)',
+  svg: `<rect width="360" height="238" class="f-himmel"/>${tTal('klamm', 0, 'M0 6H36L34 26L38 44L35 62H45L47 44L43 26L46 6H82', tW('M35 56H45V62H35z'))}${tTal('schlucht', 1, 'M0 6H16L30 30L36 62H46L52 30L66 6H82', tW('M35 56H47L46 62H36z'))}${tTal('kerbtal', 2, 'M0 6H8L41 62L74 6H82', tW('M37 56H45L41 62z'))}${tTal('canyon', 3, 'M0 6H10V18H18V30H26V44H34L38 62H44L48 44H56V30H64V18H72V6H82', '<path d="M0 18H10M0 30H18M0 44H26M72 18H82M64 30H82M56 44H82" class="l-tinte" stroke-width="1.4"/>' + tW('M37 57H45L44 62H38z'))}
+    ${tTal('sohlenkerbtal', 4, 'M0 6H8L30 48Q41 66 52 48L74 6H82', tS('M30 48H52Q41 66 30 48z') + tW('M38 45H46V49H38z'))}${tTal('sohlental', 5, 'M0 6H8L18 42V62H64V42L74 6H82', tS('M18 42H64V62H18z') + tW('M36 39H48V44H36z'))}${tTal('kastental', 6, 'M0 6H16V52H66V6H82', tW('M36 49H48V54H36z'))}${tTal('muldental', 7, 'M0 14Q24 14 41 44Q58 14 82 14', tS('M28 28Q41 60 54 28Q41 44 28 28z'))}`,
+  teile: [
+    { id: 'klamm', name: 'Klamm', x: 47, y: 18, text: 'Senkrechte, teils überhängende Wände. Tiefenerosion viel stärker als Hangabtrag.' }, { id: 'schlucht', name: 'Schlucht', x: 135, y: 18, text: 'Sehr steile Wände, unten kaum breiter als der Fluss.' }, { id: 'kerbtal', name: 'Kerbtal', x: 223, y: 18, text: 'V-Form: Tiefenerosion und Hangabtrag wirken zusammen.' }, { id: 'canyon', name: 'Canyon', x: 311, y: 18, text: 'Treppen aus **waagrechten** Schichten: harte bilden Stufen, weiche Hänge. Beispiel Grand Canyon.' },
+    { id: 'sohlenkerbtal', name: 'Sohlenkerbtal', x: 47, y: 130, text: 'Ein Kerbtal, dessen Boden mit Sediment **aufgefüllt** wird.' }, { id: 'sohlental', name: 'Sohlental', x: 135, y: 130, text: 'Breiter, flacher Talboden aus Sediment. Der Fluss erodiert zur Seite.' }, { id: 'kastental', name: 'Kastental', x: 223, y: 130, text: 'Senkrechte Wände, flacher Boden im Fels.' }, { id: 'muldental', name: 'Muldental', x: 311, y: 130, text: 'Sanfte Hänge ohne Kante. Der Hangabtrag ist mindestens so stark wie die Tiefenerosion.' },
+  ],
+});
+
+Atlas.figur('antezedent', {
+  titel: 'Antezedentes Durchbruchstal', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL10, S. 107 (Jordan & Grotzinger 2017)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><g data-rolle="b"></g>`,
+  regler: { name: 'Hebung', min: 0, max: 100, start: 0, male(svg, w) { const a = w / 100, f = (x, o) => o - 92 * a * Math.exp(-Math.pow((x - 180) / 74, 2)); let s = ''; [['f-huegel', 140], ['f-wolke', 162], ['f-boden', 184], ['f-fels', 206]].forEach(([k, o]) => { let d = 'M0 230'; for (let x = 0; x <= 360; x += 8) d += `L${x} ${f(x, o).toFixed(1)}`; s += `<path d="${d}V230z" class="${k} rand"/>`; }); const h = f(180, 140); s += `<path d="M${180 - 8 - 26 * a} ${h - 2}L172 146H188L${188 + 26 * a} ${h - 2}V${h - 8}H${172 - 26 * a}z" class="f-himmel"/><path d="M170 142H190L186 152H174z" class="f-wasser rand"/>`; if (w > 5) s += Skizze.pfeil('M110 224V196', 'warm') + Skizze.pfeil('M250 224V196', 'warm'); svg.querySelector('[data-rolle=b]').innerHTML = s; return w < 10 ? 'Zuerst ist der Fluss da' : w < 70 ? 'Das Gebirge hebt sich, der Fluss schneidet sich gleich schnell ein' : 'Der Fluss durchbricht das Gebirge auf alter Höhe'; } },
+});
+
+Atlas.figur('epigenetisch', {
+  titel: 'Epigenetisches Durchbruchstal', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL10, S. 109 (Jordan & Grotzinger 2017)',
+  svg: `<rect width="360" height="230" class="f-himmel"/><g data-rolle="b"></g>`,
+  regler: { name: 'Abtragung', min: 0, max: 100, start: 0, male(svg, w) { const a = w / 100, o = 54 + 100 * a, g = (x, t) => t - 66 * Math.exp(-Math.pow((x - 180) / 62, 2)); let s = ''; [['f-erde', 190], ['f-fels', 156 + 14], ['f-boden', 216]].forEach(([k, t]) => { let d = 'M0 230'; for (let x = 0; x <= 360; x += 8) d += `L${x} ${g(x, t).toFixed(1)}`; if (k === 'f-fels') s = `<path d="${d}V230z" class="f-fels rand"/>` + s; else s += `<path d="${d}V230z" class="${k} rand"/>`; }); let d = `M0 ${o}`; for (let x = 0; x <= 360; x += 8) d += `L${x} ${Math.min(o, g(x, 170)).toFixed(1)}`; if (o < 170) { let u = ''; for (let x = 360; x >= 0; x -= 8) u += `L${x} ${g(x, 170).toFixed(1)}`; s += `<path d="${d}V${o}${u}z" class="f-huegel rand"/>`; } const oben = Math.min(o, 104), fl = o + 12; if (o > 104) s += `<path d="M162 ${oben - 3}L174 ${fl - 8}H186L198 ${oben - 3}z" class="f-himmel"/>`; else s += `<path d="M166 ${o - 1}L174 ${o + 6}H186L194 ${o - 1}z" class="f-himmel"/>`; s += `<path d="M171 ${fl - 10}H189L186 ${fl}H174z" class="f-wasser rand"/>`; svg.querySelector('[data-rolle=b]').innerHTML = s; return w < 20 ? 'Der Fluss fließt auf jungen, flachen Schichten' : w < 55 ? 'Er trifft auf den verborgenen, harten Rücken' : 'Das weiche Material ist weg, der Fluss steckt im harten Rücken fest'; } },
+});
+
+Atlas.figur('laengsprofil', {
+  titel: 'Längsprofil und Erosionsbasis', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL10, S. 112–113 (Bahlburg & Breitkreuz 2011)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M0 34L24 34Q50 44 64 84Q90 116 118 84H124Q160 128 200 166Q250 184 316 190L360 200V230H0z" class="f-boden rand"/><g data-teil="see"><path d="M64 84H118Q90 116 64 84z" class="f-wasser rand"/></g><g data-teil="meer"><path d="M306 188H360V200L316 190z" class="f-wasser rand"/></g><g data-teil="ausgleich"><path d="M24 36Q60 176 316 189" class="l-kalt" stroke-width="3.4" stroke-dasharray="8 5"/></g><g data-teil="fluss"><path d="M124 84Q160 128 200 166Q250 184 306 189" class="l-wasser" stroke-width="5"/></g>`,
+  teile: [
+    { id: 'see', name: 'Regionale Erosionsbasis', x: 92, y: 62, text: 'Ein See: Oberhalb davon kann sich der Fluss nicht tiefer einschneiden.' },
+    { id: 'meer', name: 'Haupterosionsbasis', x: 336, y: 166, text: 'Der **Meeresspiegel** begrenzt die Tiefenerosion endgültig.' },
+    { id: 'fluss', name: 'Heutiger Flusslauf', x: 194, y: 134, text: 'Noch mit Stufen und Becken.' },
+    { id: 'ausgleich', name: 'Ausgleichsgefälle', x: 104, y: 160, text: 'Darauf arbeitet der Fluss hin: oben steil, unten flach.' },
+  ],
+});
+
+Atlas.figur('erosionsbasis', {
+  titel: 'Wenn sich der Meeresspiegel ändert', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL10, S. 116–119 und 134 (Leser 2003); schematisch',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><path data-rolle="m" class="f-wasser"/><path d="M0 40Q80 120 230 134L360 196V220H0z" class="f-huegel"/><path data-rolle="l" class="f-boden rand"/><path data-rolle="f" class="l-kalt" stroke-width="4"/><path d="M0 40Q80 120 230 134L360 196" class="l-tinte" stroke-width="1.6" stroke-dasharray="5 4"/><g data-rolle="p"></g>`,
+  regler: { name: 'Meeresspiegel', min: -130, max: 40, schritt: 10, start: 0, male(svg, w) { w = +w; const q = (r) => svg.querySelector('[data-rolle=' + r + ']'), y = 134 - w * (w < 0 ? 0.36 : 0.5), d = w <= 0 ? `M0 40Q${80 + w * 0.15} ${120 - w * 0.12} ${230 + w * 0.1} ${134 - w * 0.22}L${230 - w * 0.75} ${y}` : `M0 40Q80 ${118 - w * 0.2} ${230 - w} ${y}`, x = w <= 0 ? 230 - w * 0.75 : 230 - w; q('m').setAttribute('d', `M${x - 6} ${y}H360V220H${x - 6}z`); q('l').setAttribute('d', w <= 0 ? d + 'L360 196V220H0z' : d + `L244 ${y + 4}L262 150L360 196V220H0z`); q('f').setAttribute('d', d); q('p').innerHTML = w < -10 ? Skizze.pfeil('M170 88V122', 'warm') : w > 5 ? Skizze.pfeil(`M170 88V110`, 'tinte') : ''; return (w > 0 ? '+' : w < 0 ? '−' : '') + Math.abs(w) + ' m · ' + (w < -10 ? 'Basis tiefer: Der Fluss schneidet sich ein, von der Mündung aufwärts' : w > 5 ? 'Basis höher: Der Fluss lagert Sediment ab' : 'Ausgangslage'); } },
+});
+
+Atlas.figur('talzonen', {
+  titel: 'Von der Quelle zur Mündung', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL10, S. 114 (Fryirs & Brierley 2013); Kurven schematisch',
+  svg: `<rect width="360" height="240" class="f-himmel"/><path d="M0 20L30 8L60 40L110 60L180 84L360 100V110H0z" class="f-fels rand"/><g data-teil="liefer"><rect y="110" width="110" height="130" class="f-boden rand"/></g><g data-teil="transfer"><rect x="110" y="110" width="110" height="130" class="f-huegel rand"/></g><g data-teil="akkumulation"><rect x="220" y="110" width="140" height="130" class="f-land rand"/></g>
+    <g data-teil="abfluss"><path d="M6 214Q80 160 180 148T354 134" class="l-kalt" stroke-width="4"/></g><g data-teil="kraft"><path d="M6 196Q90 130 150 152Q210 206 354 222" class="l-warm" stroke-width="4"/></g><g data-teil="speicher"><path d="M110 228Q230 220 354 150" class="l-tinte" stroke-width="4" stroke-dasharray="8 5"/></g>`,
+  teile: [
+    { id: 'liefer', name: 'Lieferzone', x: 54, y: 88, text: 'Es wird mehr Sediment geliefert als abgelagert.' },
+    { id: 'transfer', name: 'Transferzone', x: 164, y: 98, text: 'Zufuhr und Ablagerung halten sich etwa die Waage.' },
+    { id: 'akkumulation', name: 'Akkumulationszone', x: 288, y: 82, text: 'Es wird mehr abgelagert als geliefert. Breite Auen entstehen.' },
+    { id: 'abfluss', name: 'Abfluss', x: 262, y: 128, text: 'Nimmt flussabwärts zu.' },
+    { id: 'kraft', name: 'Schleppkraft', x: 70, y: 134, text: 'Am größten im oberen Mittellauf, danach nimmt sie ab.' },
+    { id: 'speicher', name: 'Gespeichertes Sediment', x: 326, y: 192, text: 'Nimmt flussabwärts stark zu.' },
+  ],
+});
+
+Atlas.figur('anzapfung', {
+  titel: 'Die Wutach zapft die Donau an', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL10, S. 120 (Ahnert 2015)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-land"/><path d="M0 0H70Q90 80 60 140L0 170z" class="f-huegel"/><path d="M-6 206Q100 196 150 208T366 200" class="l-kalt" stroke-width="9"/><path d="M140 20Q190 50 214 54T366 20" class="l-wasser" stroke-width="7"/><g data-rolle="b"></g>${Skizze.text(30, 60, 'Schwarz-')}${Skizze.text(30, 76, 'wald')}${Skizze.text(320, 50, 'Donau')}${Skizze.text(320, 188, 'Rhein')}`,
+  regler: { name: 'Zeit', min: 1, max: 3, start: 1, male(svg, w) { w = +w; const oben = '<path d="M66 100Q120 94 176 106', r = svg.querySelector('[data-rolle=b]'); r.innerHTML = w === 1 ? oben + 'Q210 96 214 56" class="l-wasser" stroke-width="6"/><path d="M150 206Q140 186 152 170" class="l-kalt" stroke-width="5"/>' : w === 2 ? oben + 'Q210 96 214 56" class="l-wasser" stroke-width="6"/><path d="M150 206Q140 160 172 118" class="l-kalt" stroke-width="5"/>' + Skizze.pfeil('M196 170L186 134', 'warm') : oben + 'Q160 130 150 206" class="l-kalt a-fliesst" stroke-width="7"/><path d="M190 100Q210 90 214 60" class="l-wasser" stroke-width="3" stroke-dasharray="6 6"/>' + '<circle cx="176" cy="106" r="7" class="f-glut rand"/>'; return ['Der Bach fließt zur Donau', 'Ein steiler Nebenfluss des Rheins schneidet sich rückwärts ein', 'Anzapfung: Der Oberlauf fließt jetzt als Wutach zum Rhein'][w - 1]; } },
+});
+
+const TER = (art) => (svg, w) => { w = +w; const b = svg.querySelector('[data-rolle=b]'), F = 'M0 40H30L', E = '330 40H360V220H0z'; const fels = w === 1 ? '150 130H210L' : art === 'fels' ? (w === 2 ? '80 130H280L' : '80 130H140L160 180H200L220 130H280L') : (w === 2 ? '150 170H210L' : '150 170L158 186H202L210 170L'); let s = `<path d="${F}${art === 'fels' || w > 1 ? fels : '150 170H210L'}${E}" class="f-fels rand"/>`; const W = (y, x1, x2) => `<path d="M${x1} ${y - 9}H${x2}L${x2 - 4} ${y}H${x1 + 4}z" class="f-wasser rand"/>`; if (art === 'fels') s += w === 1 ? W(130, 146, 214) : w === 2 ? `<path d="M80 130L74 122H286L280 130z" class="f-huegel rand"/>` + W(123, 170, 214) + Skizze.pfeil('M160 104H96', 'warm') + Skizze.pfeil('M200 104H264', 'warm') : `<path d="M80 130L74 122H137L140 130zM220 130L223 122H286L280 130z" class="f-huegel rand"/>` + W(180, 157, 203) + Skizze.pfeil('M180 126V160', 'warm'); else s += w === 1 ? W(170, 146, 214) + Skizze.pfeil('M180 100V150', 'warm') : w === 2 ? `<path d="M150 170H210L275 100H85z" class="f-huegel rand"/>${Skizze.steine(120, 108, 120, 40, 40, [2, 4])}` + W(101, 160, 200) + Skizze.pfeil('M60 150V110', 'tinte') : `<path d="M85 100H140L156 178H152L150 170zM275 100H220L204 178H208L210 170z" class="f-huegel rand"/>${Skizze.steine(112, 106, 24, 20, 9, [2, 4])}${Skizze.steine(226, 106, 24, 20, 9, [2, 4])}` + W(186, 154, 206) + Skizze.pfeil('M180 120V166', 'warm'); b.innerHTML = s; return art === 'fels' ? ['1. Tiefenerosion: Der Fluss schneidet ein Tal in den Fels', '2. Seitenerosion: Der Talboden wird breit', '3. Erneute Tiefenerosion: Der alte Talboden bleibt als Terrasse aus Fels stehen'][w - 1] : ['1. Tiefenerosion: Der Fluss schneidet ein Tal', '2. Aufschüttung: Schotter und Sand füllen das Tal', '3. Erneute Tiefenerosion: Reste der Schotter bleiben als Terrasse stehen'][w - 1]; };
+Atlas.figur('felssohlenterrasse', { titel: 'Felssohlenterrasse', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL10, S. 122 (Ahnert 2015)', svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><g data-rolle="b"></g>`, regler: { name: 'Phase', min: 1, max: 3, start: 1, male: TER('fels') } });
+Atlas.figur('aufschuettungsterrasse', { titel: 'Aufschüttungsterrasse', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL10, S. 123 (Ahnert 2015)', svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><g data-rolle="b"></g>`, regler: { name: 'Phase', min: 1, max: 3, start: 1, male: TER('auf') } });
+
+Atlas.figur('rheinterrassen', {
+  titel: 'Terrassen am Rhein', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL10, S. 130 (Böse et al. 2018); vereinfacht',
+  svg: `<rect width="360" height="240" class="f-himmel"/><path d="M0 40H64V56H90V72H176L206 116H232V150H256L268 196H360V240H0z" class="f-fels rand"/><g data-teil="hoehen"><path d="M0 34H64V44H0zM64 50H90V60H64z" class="f-boden rand"/></g><g data-teil="haupt"><path d="M90 64H176L182 78H90z" class="f-huegel rand"/></g><g data-teil="mittel"><path d="M206 108H232V122H206zM232 142H256V156H232z" class="f-erde rand"/></g><g data-teil="nieder"><path d="M266 184H330L334 200H268z" class="f-land rand"/></g><g data-teil="rhein"><path d="M330 194H360V206H334z" class="f-wasser rand"/></g><path d="M20 226H340" class="l-fein"/>`,
+  teile: [
+    { id: 'hoehen', name: 'Höhenterrasse', x: 40, y: 18, text: 'Die **älteste** und höchste, über 200 m über dem Fluss.' },
+    { id: 'haupt', name: 'Hauptterrasse', x: 136, y: 46, text: 'Breite Fläche im alten, weiten Trogtal.' },
+    { id: 'mittel', name: 'Mittelterrasse', x: 254, y: 122, text: 'Schmale Reste im jüngeren Engtal.' },
+    { id: 'nieder', name: 'Niederterrasse', x: 300, y: 166, text: 'Die **jüngste**, nur wenig über dem Fluss.' },
+    { id: 'rhein', name: 'Rhein', x: 344, y: 222, text: 'Der heutige Fluss.' },
+  ],
+});
+
+Atlas.figur('terrassenkreuzung', {
+  titel: 'Terrassen tauchen ab', breite: 360, hoehe: 220, quelle: 'eigenes Diagramm nach VL10, S. 133 (Böse et al. 2018); Linien vereinfacht',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><rect y="146" width="360" height="74" class="f-boden"/><path d="M0 146H360" class="l-tinte" stroke-width="2"/><g data-teil="haupt"><path d="M340 32Q230 100 150 146Q80 184 10 186" class="l-warm" stroke-width="5"/></g><g data-teil="mittel"><path d="M340 84Q240 122 150 146Q80 166 10 168" class="l-gruen" stroke-width="5"/></g><g data-teil="nieder"><path d="M340 124Q240 138 150 146Q80 154 10 156" class="l-kalt" stroke-width="5"/></g><g data-teil="kreuzung"><circle cx="150" cy="146" r="8" class="f-glut rand"/></g>${Skizze.text(330, 208, 'Andernach')}${Skizze.text(40, 208, 'Niederlande')}`,
+  teile: [
+    { id: 'haupt', name: 'Hauptterrasse (alt)', x: 262, y: 62, text: 'Im Hebungsgebiet am höchsten, in den Niederlanden am tiefsten.' },
+    { id: 'mittel', name: 'Mittelterrasse', x: 308, y: 96, text: 'Liegt dazwischen.' },
+    { id: 'nieder', name: 'Niederterrasse (jung)', x: 300, y: 148, text: 'Am wenigsten verstellt.' },
+    { id: 'kreuzung', name: 'Terrassenkreuzung', x: 150, y: 114, text: 'Grenze zwischen **Hebung** und **Senkung**. Im Senkungsgebiet liegen die alten Schotter **unter** den jungen.' },
+  ],
+});
+
+Atlas.kapitel({
+  id: 'k10', nr: 10, titel: 'Flüsse und Täler', untertitel: 'VL 10', farbe: 'wasser',
+  abschnitte: [
+    { id: 'stroemung', titel: 'Laminar und turbulent', figur: 'laminar-turbulent',
+      text: `- **Laminar**: Stromlinien laufen parallel, nichts mischt sich.
+- **Turbulent**: Das Wasser wird durchmischt.
+
+==Reynolds-Zahl: Re = v · T / ν== (Geschwindigkeit · Tiefe / Zähigkeit). Unter 500 laminar, über 2000 turbulent.
+
+Flüsse fließen praktisch immer **turbulent**.`,
+      fragen: [
+        { id: 'k10-01', typ: 'offen', wichtig: 2, frage: 'Unterscheide **laminares** und **turbulentes** Fließen. Welche Rolle spielt die Reynolds-Zahl?', antwort: 'Laminar: parallele Stromlinien ohne Durchmischung. Turbulent: Die Stromlinien kreuzen sich, das Wasser wird durchmischt. Die Reynolds-Zahl Re = v · T / ν gibt an, was vorliegt: unter 500 laminar, über 2000 turbulent. Flüsse fließen turbulent.', kernpunkte: ['Laminar: parallel, keine Durchmischung', 'Turbulent: Durchmischung', 'Re = v · T / ν', 'Unter 500 laminar, über 2000 turbulent'], quelle: 'VL10, S. 35–38' },
+        { id: 'k10-02', typ: 'zahl', frage: 'Berechne die Reynolds-Zahl: v = 0,2 m/s, T = 0,5 m, ν = 0,000001 m²/s.', loesung: 100000, einheit: '', toleranz: 0, quelle: 'VL10, S. 38' },
+      ] },
+    { id: 'froude', titel: 'Strömen und schießen', figur: 'stroemen-schiessen',
+      text: `Wirf einen Stein ins Wasser: Läuft die Welle auch **gegen** die Strömung, dann *strömt* der Fluss. Wird sie mitgerissen, dann *schießt* er.
+
+==Froude-Zahl: Fr = v / √(g · T)==. Unter 1 Strömen, über 1 Schießen. Am Wasserfall *fällt* das Wasser frei.`,
+      fragen: [
+        { id: 'k10-03', typ: 'offen', wichtig: 2, frage: 'Erkläre **Strömen** und **Schießen** mit der Froude-Zahl.', antwort: 'Die Froude-Zahl ist das Verhältnis von Fließgeschwindigkeit v zur Geschwindigkeit der Oberflächenwellen √(g · T). Bei Fr < 1 strömt das Wasser, Wellen laufen auch stromauf. Bei Fr > 1 schießt es, Wellen werden stromab mitgerissen.', kernpunkte: ['Fr = v / √(g · T)', 'Fr < 1: Strömen, Wellen laufen stromauf', 'Fr > 1: Schießen, Wellen werden mitgerissen'], quelle: 'VL10, S. 40–42' },
+        { id: 'k10-04', typ: 'zahl', frage: 'Berechne die Froude-Zahl für v = 2 m/s und T = 0,2 m (g = 9,81 m/s²).', loesung: 1.43, einheit: '', toleranz: 0.03, erklaerung: '√(9,81 · 0,2) = 1,40 m/s; 2 / 1,40 = 1,43. Das Wasser schießt.', quelle: 'VL10, S. 42' },
+      ] },
+    { id: 'erosion', titel: 'Tiefe und Seite', figur: 'tiefen-seitenerosion',
+      text: `Der Fluss arbeitet nach **unten** und zur **Seite**. Welche Richtung überwiegt, bestimmt die Form des Tals.`,
+      fragen: [
+        { id: 'k10-05', typ: 'offen', wichtig: 2, frage: 'Unterscheide **Tiefenerosion** und **Seitenerosion**.', bildLoesung: 'tiefen-seitenerosion', antwort: 'Tiefenerosion ist die Tieferlegung der Flusssohle: in Lockermaterial durch Abtransport von Sand und Schotter, auf Fels durch Abrasion bewegter Gerölle. Seitenerosion ist das Zurückverlegen der Ufer durch Unterschneidung und Nachstürzen.', kernpunkte: ['Tiefenerosion: Sohle wird tiefer', 'Auf Fels durch Abrasion der Gerölle', 'Seitenerosion: Ufer werden zurückverlegt', 'Durch Unterschneiden und Nachstürzen'], quelle: 'VL10, S. 45' },
+      ] },
+    { id: 'rueckschreitend', titel: 'Rückschreitende Erosion', figur: 'wasserfall',
+      text: `Erosion wandert **flussaufwärts**. Sie beginnt meist an der Erosionsbasis und arbeitet sich zur Quelle vor.`,
+      fragen: [
+        { id: 'k10-06', typ: 'offen', wichtig: 3, frage: 'Erkläre **rückschreitende Erosion** am Beispiel eines Wasserfalls.', bildLoesung: 'wasserfall', antwort: 'Das stürzende Wasser unterspült am Fuß die Stufe (Kolk). Die überhängende Kante bricht nach. Der Wasserfall wandert dadurch flussaufwärts. Allgemein schreitet die Erosion von der Erosionsbasis zum Oberlauf fort.', kernpunkte: ['Wasser unterspült den Fuß (Kolk)', 'Überhang bricht ab', 'Wasserfall wandert flussaufwärts', 'Erosion geht von der Erosionsbasis aus'], quelle: 'VL10, S. 46–47' },
+      ] },
+    { id: 'korn', titel: 'Kräfte am Korn', figur: 'korn-kraefte',
+      text: `Ein Korn bewegt sich erst, wenn die **kritische Schleppkraft** überschritten ist.
+
+==Schleppkraft: τ = ρ · g · T · S== (Dichte, Erdbeschleunigung, Tiefe, Gefälle). Sie wächst etwa mit dem **Quadrat** der Fließgeschwindigkeit.`,
+      fragen: [
+        { id: 'k10-07', typ: 'offen', wichtig: 2, frage: 'Welche Kräfte wirken auf ein **Korn** am Flussgrund?', bildLoesung: 'korn-kraefte', antwort: 'Bewegend wirken dynamischer Auftrieb durch Überströmung, turbulenter Auftrieb durch Wirbel und die Schleppkraft des Wassers. Dagegen wirken Gewicht, Reibung und Verzahnung mit Nachbarkörnern. Das Korn bewegt sich, wenn die kritische Schleppkraft überschritten ist.', kernpunkte: ['Dynamischer Auftrieb', 'Turbulenter Auftrieb', 'Schleppkraft', 'Dagegen: Gewicht, Reibung, Verzahnung'], quelle: 'VL10, S. 48' },
+      ] },
+    { id: 'belastung', titel: 'Das Belastungsverhältnis', figur: 'belastungsverhaeltnis',
+      text: `==BV = Last / Schleppkraft==
+
+- **BV < 1**: Kraft übrig → Erosion
+- **BV = 1**: Gleichgewicht
+- **BV > 1**: überlastet → Akkumulation`,
+      fragen: [
+        { id: 'k10-08', typ: 'offen', wichtig: 3, frage: 'Erkläre das **Belastungsverhältnis** und seine Folgen.', antwort: 'BV = L / S, also Sedimentlast geteilt durch Schleppkraft. Bei BV < 1 hat der Fluss freie Transportkapazität und erodiert. Bei BV = 1 besteht Gleichgewicht. Bei BV > 1 ist er überlastet und lagert ab.', kernpunkte: ['BV = Last / Schleppkraft', 'BV < 1: Erosion', 'BV = 1: Gleichgewicht', 'BV > 1: Akkumulation'], quelle: 'VL10, S. 50' },
+        { id: 'k10-09', typ: 'mc', frage: 'Ein Fluss bekommt durch einen Bergsturz plötzlich viel Schutt. Was passiert zunächst?', optionen: [{ t: 'Er lagert Material ab', r: true }, { t: 'Er schneidet sich tiefer ein', warum: 'Dafür müsste Schleppkraft übrig sein.' }, { t: 'Nichts, BV bleibt gleich', warum: 'Die Last steigt, also steigt auch BV.' }, { t: 'Er fließt schneller' }], quelle: 'VL10, S. 50' },
+      ] },
+    { id: 'hjulstroem', titel: 'Korngröße und Geschwindigkeit', figur: 'hjulstroem',
+      text: `Am leichtesten wird **Sand** erodiert. Kies ist zu schwer, Ton **klebt** zusammen.
+
+- **Kompetenz**: Wie *große* Körner kann der Fluss bewegen?
+- **Kapazität**: Wie *viel* kann er bewegen?`,
+      fragen: [
+        { id: 'k10-10', typ: 'offen', wichtig: 3, frage: 'Warum braucht man für die Erosion von **Ton** eine höhere Geschwindigkeit als für Sand?', bildLoesung: 'hjulstroem', antwort: 'Tonminerale sind blättchenförmig mit großer Oberfläche und elektrischen Ladungen. Sie ziehen sich an und haften aneinander (Kohäsion). Deshalb sind sie schwerer loszureißen als Sand. Einmal in Bewegung, bleiben sie aber lange in Schwebe.', kernpunkte: ['Tonteilchen haften aneinander (Kohäsion)', 'Große Oberfläche und Ladungen', 'Sand ist nicht bindig und leicht'], quelle: 'VL10, S. 51' },
+        { id: 'k10-11', typ: 'paare', wichtig: 2, frage: 'Was gehört zusammen?', paare: [['Kompetenz', 'größtes Korn, das bewegt werden kann'], ['Kapazität', 'Menge, die bewegt werden kann']], quelle: 'VL10, S. 52' },
+      ] },
+    { id: 'fracht', titel: 'Die Fracht', figur: 'flussfracht',
+      text: `==Je weiter der Transport, desto runder und kleiner== werden die Gerölle.`,
+      fragen: [
+        { id: 'k10-12', typ: 'offen', wichtig: 2, frage: 'Nenne die **Frachtarten** eines Flusses.', bildLoesung: 'flussfracht', antwort: 'Lösungsfracht (gelöste Ionen und Moleküle), Schwebfracht oder Suspension (feine Teilchen, durch Turbulenz in Schwebe), Geröll- oder Bodenfracht (Gleiten, Rollen, Springen an der Sohle) und Schwimmfracht (z. B. Holz).', kernpunkte: ['Lösungsfracht', 'Schwebfracht (Suspension)', 'Geröll- oder Bodenfracht', 'Schwimmfracht'], quelle: 'VL10, S. 53–54' },
+      ] },
+    { id: 'faecher', titel: 'Schwemmfächer und Schwemmkegel', figur: 'schwemmfaecher',
+      text: `- **Kegel** haben steile Flanken, **Fächer** sanfte.
+- **Schotter-** heißt überwiegend Kies, **Schwemm-** überwiegend Sand.
+
+Ein *Schuttkegel* entsteht dagegen durch Sturz, nicht durch Wasser.`,
+      fragen: [
+        { id: 'k10-13', typ: 'offen', wichtig: 2, frage: 'Warum entstehen **Schwemmfächer** am Talausgang?', bildLoesung: 'schwemmfaecher', antwort: 'Beim Austritt aus dem engen, steilen Tal nimmt das Gefälle ab. Damit sinkt die Schleppkraft schnell, das Belastungsverhältnis wird größer als 1 und der Fluss lagert sein Material fächerförmig ab, grobes zuerst.', kernpunkte: ['Gefälle nimmt am Talausgang ab', 'Schleppkraft sinkt', 'Material wird fächerförmig abgelagert'], quelle: 'VL10, S. 57' },
+        { id: 'k10-14', typ: 'paare', frage: 'Ordne zu.', paare: [['Schotterkegel', 'Kies, steile Flanken'], ['Schwemmkegel', 'Sand, steile Flanken'], ['Schotterfächer', 'Kies, sanfte Flanken'], ['Schwemmfächer', 'Sand, sanfte Flanken']], quelle: 'VL10, S. 59' },
+      ] },
+    { id: 'delta', titel: 'Deltas', figur: 'deltatypen',
+      text: `Ein ==Delta== entsteht, wo der Fluss **mehr Sediment** bringt, als Wellen und Gezeiten wegräumen.
+
+Drei Kräfte formen es: **Fluss, Wellen, Gezeiten**. Mehr dazu im Kapitel Küsten.`,
+      fragen: [
+        { id: 'k10-15', typ: 'offen', wichtig: 3, frage: 'Wie entsteht ein **Delta**? Nenne drei Typen mit Beispiel.', bildLoesung: 'deltatypen', antwort: 'Ein Delta entsteht an der Mündung, wenn die Sedimentzufuhr größer ist als die Umlagerung durch Wellen und Gezeiten. Das Land wächst ins Meer oder in den See, der Fluss wird länger. Beispiele: Vogelfußdelta (Mississippi), Bogendelta (Niger), Spitzdelta (Tiber).', kernpunkte: ['Sedimentzufuhr größer als Umlagerung', 'Land wächst ins Wasser vor', 'Drei Typen mit Beispiel'], quelle: 'VL10, S. 64–65' },
+        { id: 'k10-16', typ: 'paare', frage: 'Welcher Fluss hat welches Delta?', paare: [['Mississippi', 'Vogelfußdelta'], ['Tiber', 'Spitzdelta'], ['Niger', 'Bogendelta'], ['Ebro', 'Flügeldelta'], ['Rhein und Maas', 'Ästuardelta']], quelle: 'VL10, S. 65' },
+        { id: 'k10-17', typ: 'karte', frage: 'Welche drei Kräfte bestimmen die Form eines Deltas?', antwort: '**Fluss**, **Wellen** und **Gezeiten**.', quelle: 'VL10, S. 66' },
+      ] },
+    { id: 'grundriss', titel: 'Der Fluss von oben', figur: 'flussgrundriss',
+      text: `==Sinuosität== = Flusslänge ÷ Tallänge.
+
+Der Grundriss hängt ab von: Stabilität des Ufers, Bettfracht, Korngröße, Sedimentfracht, Fließgeschwindigkeit und Schleppkraft.`,
+      fragen: [
+        { id: 'k10-18', typ: 'offen', wichtig: 3, frage: 'Beschreibe die vier **Grundrissformen** von Flüssen.', bildLoesung: 'flussgrundriss', antwort: 'Gestreckt: Sinuosität unter 1,3. Mäandrierend: Sinuosität über 1,5, viele Schlingen. Verwildert (braided): viele Arme zwischen unbewachsenen Schotterbänken, hohe Sedimentfracht und schwankender Abfluss. Anastomosierend: mehrere Arme um stabile, bewachsene Inseln bei sehr geringem Gefälle.', kernpunkte: ['Gestreckt: Sinuosität < 1,3', 'Mäandrierend: Sinuosität > 1,5', 'Verwildert: kahle Schotterbänke', 'Anastomosierend: bewachsene Inseln'], quelle: 'VL10, S. 83–85' },
+        { id: 'k10-19', typ: 'zahl', frage: 'Ein Fluss ist 18 km lang, sein Tal 10 km. Wie groß ist die Sinuosität?', loesung: 1.8, einheit: '', toleranz: 0, erklaerung: '18 / 10 = 1,8. Der Fluss mäandriert.', quelle: 'VL10, S. 74 und 83' },
+      ] },
+    { id: 'maeander', titel: 'Mäander', figur: 'maeander',
+      text: `**Freie Mäander** pendeln in einer breiten Aue (Weser bei Nienburg). **Talmäander** sind mit dem ganzen Tal in den Fels eingeschnitten (Main bei Würzburg).`,
+      fragen: [
+        { id: 'k10-20', typ: 'offen', wichtig: 3, frage: 'Skizziere einen **Mäander** und erkläre Prallhang und Gleithang.', bildLoesung: 'maeander', antwort: 'Am Prallhang (Außenseite) liegt der Stromstrich, das Wasser ist schnell und tief (Kolk) und erodiert das steile Ufer. Am Gleithang (Innenseite) fließt es langsam und lagert Material ab, das Ufer ist flach. Dazwischen liegen flache Schwellen (Riffles).', kernpunkte: ['Prallhang außen: Erosion, steil', 'Gleithang innen: Ablagerung, flach', 'Stromstrich am Prallhang', 'Kolk und Schwelle'], quelle: 'VL10, S. 74–77' },
+        { id: 'k10-21', typ: 'mc', frage: 'Welche Art von Mäandern hat der Main bei Würzburg?', optionen: [{ t: 'Talmäander', r: true }, { t: 'Freie Mäander', warum: 'Dafür steht in der Vorlesung die Weser bei Nienburg.' }, { t: 'Gar keine, er ist gestreckt' }, { t: 'Er ist verwildert' }], quelle: 'VL10, S. 82' },
+      ] },
+    { id: 'umlaufberg', titel: 'Umlaufberg und Altarm', figur: 'maeanderdurchbruch',
+      text: `Beispiele: **Lauffen am Neckar** (Umlaufberg mit verlassener Schlinge) und die **Volkacher Mainschleife**.`,
+      fragen: [
+        { id: 'k10-22', typ: 'offen', wichtig: 2, frage: 'Wie entsteht ein **Umlaufberg**?', bildLoesung: 'maeanderdurchbruch', antwort: 'Eine Mäanderschlinge wächst, weil die Prallhänge zurückweichen. Ihr Hals wird immer schmaler, bis der Fluss durchbricht und den kürzeren Weg nimmt. Der umflossene Berg bleibt als Umlaufberg stehen, die alte Schlinge als Altarm.', kernpunkte: ['Schlinge wächst durch Prallhangerosion', 'Hals wird schmal', 'Fluss bricht durch', 'Umlaufberg und Altarm bleiben'], quelle: 'VL10, S. 75–79' },
+      ] },
+    { id: 'netze', titel: 'Flussnetze', figur: 'flussnetze',
+      text: `Das Muster verrät den **Untergrund**. Weitere Formen sind *gefiedert* und *ringförmig radial*.`,
+      fragen: [
+        { id: 'k10-23', typ: 'paare', wichtig: 2, frage: 'Welches Muster passt zu welchem Untergrund?', paare: [['dendritisch', 'gleichmäßiges Gestein'], ['rechtwinklig', 'stark geklüfteter Fels'], ['spalierartig', 'Sättel und Mulden'], ['radial', 'einzelner Vulkan']], quelle: 'VL10, S. 89' },
+      ] },
+    { id: 'ordnung', titel: 'Flussordnung', figur: 'flussordnung',
+      text: `Quellbäche haben die Ordnung **1**.`,
+      fragen: [
+        { id: 'k10-24', typ: 'mc', wichtig: 2, frage: 'Ein Fluss 2. Ordnung mündet in einen Fluss 3. Ordnung. Welche Ordnung gilt danach nach **Strahler**?', optionen: [{ t: '3', r: true }, { t: '4', warum: 'Die Ordnung steigt nur, wenn zwei gleich hohe zusammenkommen.' }, { t: '5', warum: 'Addiert wird bei Shreve.' }, { t: '2' }], quelle: 'VL10, S. 90' },
+        { id: 'k10-25', typ: 'mc', frage: 'Und nach **Shreve**, wenn die Werte 2 und 3 sind?', optionen: [{ t: '5', r: true }, { t: '3', warum: 'Das wäre die Zählung nach Strahler.' }, { t: '4' }, { t: '6' }], quelle: 'VL10, S. 90' },
+      ] },
+    { id: 'talformen', titel: 'Talformen', figur: 'talformen',
+      text: `Entscheidend ist: Was ist stärker, **Tiefenerosion** oder **Hangabtrag**? Und lagert der Fluss ab?
+
+Ein *Trogtal* (U-Form) ist eine Sonderform: Es stammt vom Gletscher.`,
+      fragen: [
+        { id: 'k10-26', typ: 'offen', wichtig: 3, frage: 'Skizziere **Klamm**, **Kerbtal**, **Sohlental** und **Muldental** und erkläre die Unterschiede.', bildLoesung: 'talformen', antwort: 'Klamm: senkrechte Wände, sehr starke Tiefenerosion. Kerbtal: V-Form, Tiefenerosion und Hangabtrag wirken zusammen. Sohlental: breiter Talboden, erst Akkumulation, dann Seitenerosion. Muldental: sanfte Hänge, Hangabtrag mindestens so stark wie die Tiefenerosion.', kernpunkte: ['Klamm: senkrecht, starke Tiefenerosion', 'Kerbtal: V-Form', 'Sohlental: breiter Boden durch Akkumulation', 'Muldental: Hangabtrag überwiegt'], quelle: 'VL10, S. 93–102' },
+        { id: 'k10-27', typ: 'mc', frage: 'Warum hat ein Canyon Treppenstufen?', optionen: [{ t: 'Waagrechte Schichten sind verschieden hart', r: true }, { t: 'Gletscher haben ihn ausgeschliffen' }, { t: 'Der Fluss fließt dort schießend' }, { t: 'Der Meeresspiegel ist gestiegen' }], quelle: 'VL10, S. 93 und 99' },
+      ] },
+    { id: 'antezedent', titel: 'Durchbruchstal: antezedent', figur: 'antezedent',
+      text: `Beim ==antezedenten== Durchbruch ist der **Fluss älter** als das Gebirge. Beispiel: der **Rhein** im Rheinischen Schiefergebirge.`,
+      fragen: [
+        { id: 'k10-28', typ: 'offen', wichtig: 3, frage: 'Unterscheide **antezedente** und **epigenetische** Durchbruchstäler. Nenne je ein Beispiel.', antwort: 'Antezedent: Der Fluss war zuerst da. Das Gebirge hob sich langsam, der Fluss schnitt sich gleichzeitig ein. Beispiel: Rhein im Rheinischen Schiefergebirge. Epigenetisch: Der Fluss floss auf jungen, flach lagernden Schichten, schnitt sich ein und traf auf verdeckte harte Gesteine. Beispiel: Donau bei Kelheim.', kernpunkte: ['Antezedent: Fluss älter als die Hebung', 'Beispiel Rhein (Schiefergebirge)', 'Epigenetisch: von Deckschichten in harten Untergrund', 'Beispiel Donau bei Kelheim'], quelle: 'VL10, S. 107–110' },
+      ] },
+    { id: 'epigenetisch', titel: 'Durchbruchstal: epigenetisch', figur: 'epigenetisch',
+      text: `Beim ==epigenetischen== Durchbruch lag der harte Rücken **verborgen** unter weichen Schichten. Beispiel: die **Donau** bei Kelheim.`,
+      fragen: [
+        { id: 'k10-29', typ: 'paare', frage: 'Ordne zu.', paare: [['antezedent', 'Rhein im Rheinischen Schiefergebirge'], ['epigenetisch', 'Donau bei Kelheim']], quelle: 'VL10, S. 108 und 110' },
+      ] },
+    { id: 'profil', titel: 'Das Längsprofil', figur: 'laengsprofil',
+      text: `==Erosionsbasis== = die Höhe, bis zu der sich ein Fluss höchstens einschneiden kann. Endgültig ist das der **Meeresspiegel**.`,
+      fragen: [
+        { id: 'k10-30', typ: 'offen', wichtig: 3, frage: 'Was ist die **Erosionsbasis**? Skizziere das Längsprofil eines Flusses.', bildLoesung: 'laengsprofil', antwort: 'Die Erosionsbasis begrenzt die Tiefenerosion nach unten. Endgültige Erosionsbasis ist das Meer, regionale sind z. B. Seen. Das Längsprofil strebt ein Ausgleichsgefälle an: im Oberlauf steil, im Unterlauf flach.', kernpunkte: ['Untergrenze der Flusserosion', 'Meer als endgültige Erosionsbasis', 'Regionale Erosionsbasis, z. B. ein See', 'Profil: oben steil, unten flach'], quelle: 'VL10, S. 112–113' },
+      ] },
+    { id: 'basis', titel: 'Die Erosionsbasis ändert sich', figur: 'erosionsbasis',
+      text: `Im Letzten Glazialmaximum lag der Meeresspiegel rund **130 m tiefer** als heute.
+
+Weitere Ursachen: Hebung oder Senkung, Aufschüttung an der Mündung, Änderungen im Flusslauf.`,
+      fragen: [
+        { id: 'k10-31', typ: 'offen', wichtig: 2, frage: 'Wodurch kann sich die **Erosionsbasis** ändern und was folgt daraus?', antwort: 'Durch Anstieg oder Absinken des Meeresspiegels, Hebung oder Senkung im Einzugsgebiet, Aufschüttung an der Mündung und Laufveränderungen wie Anzapfung. Sinkt die Basis, verstärkt sich die Erosion. Steigt sie, wird aufgeschüttet.', kernpunkte: ['Meeresspiegel', 'Hebung oder Senkung', 'Aufschüttung oder Anzapfung', 'Tiefer: Erosion, höher: Aufschüttung'], quelle: 'VL10, S. 116' },
+      ] },
+    { id: 'zonen', titel: 'Drei Zonen eines Flusses', figur: 'talzonen',
+      text: `Von oben nach unten ändert sich, was der Fluss tut: **liefern, weitergeben, ablagern**.`,
+      fragen: [
+        { id: 'k10-32', typ: 'offen', frage: 'Wie ändern sich **Abfluss**, **Schleppkraft** und **gespeichertes Sediment** flussabwärts?', bildLoesung: 'talzonen', antwort: 'Der Abfluss nimmt flussabwärts zu. Die Schleppkraft steigt zunächst, erreicht im oberen Mittellauf ihr Maximum und nimmt dann mit dem Gefälle ab. Das gespeicherte Sediment nimmt zum Unterlauf stark zu.', kernpunkte: ['Abfluss nimmt zu', 'Schleppkraft: erst Maximum, dann Abnahme', 'Sedimentspeicher nimmt zu'], quelle: 'VL10, S. 114 (Abbildung)' },
+      ] },
+    { id: 'anzapfung', titel: 'Flussanzapfung', figur: 'anzapfung',
+      text: `Durch rückschreitende Erosion kann ein Fluss einem anderen das Wasser **stehlen**.
+
+Auch der **Main** hat eine solche Geschichte: Sein Oberlauf floss früher Richtung Donau.`,
+      fragen: [
+        { id: 'k10-33', typ: 'offen', wichtig: 2, frage: 'Erkläre eine **Flussanzapfung** am Beispiel der Wutach.', bildLoesung: 'anzapfung', antwort: 'Ein Nebenfluss des Rheins schnitt sich durch rückschreitende Erosion immer weiter ein, weil die Erosionsbasis des Rheins tiefer liegt. Er erreichte einen Zufluss der Donau und lenkte ihn um. Seitdem fließt dessen Oberlauf als Wutach zum Rhein.', kernpunkte: ['Rückschreitende Erosion', 'Tiefer liegende Erosionsbasis des Rheins', 'Oberlauf der Donau wird umgelenkt'], quelle: 'VL10, S. 120 (Karte)' },
+      ] },
+    { id: 'felsterrasse', titel: 'Felssohlenterrassen', figur: 'felssohlenterrasse',
+      text: `==Flussterrassen== sind Reste alter Talböden. Eine Felssohlenterrasse besteht aus **Fels**, mit höchstens dünner Schotterdecke.`,
+      fragen: [
+        { id: 'k10-34', typ: 'reihe', frage: 'Ordne die Phasen einer **Felssohlenterrasse**.', schritte: ['Tiefenerosion', 'Seitenerosion', 'erneute Tiefenerosion'], quelle: 'VL10, S. 122' },
+      ] },
+    { id: 'schotterterrasse', titel: 'Aufschüttungsterrassen', figur: 'aufschuettungsterrasse',
+      text: `Eine Aufschüttungsterrasse besteht aus **Schotter und Sand**. Ursache sind oft Klimaschwankungen: Sie ändern Abfluss und Schuttmenge, also das Belastungsverhältnis.`,
+      fragen: [
+        { id: 'k10-35', typ: 'offen', wichtig: 3, frage: 'Wie entstehen **Felssohlen-** und **Aufschüttungsterrassen**?', bildLoesung: 'aufschuettungsterrasse', antwort: 'Felssohlenterrasse: Tiefenerosion, dann Seitenerosion (breiter Talboden im Fels), dann erneute Tiefenerosion. Aufschüttungsterrasse: Tiefenerosion, dann Aufschüttung von Schotter und Sand, dann erneute Tiefenerosion. Die Reste des alten Talbodens bleiben als Terrasse stehen.', kernpunkte: ['Fels: Tiefen-, Seiten-, Tiefenerosion', 'Aufschüttung: Tiefenerosion, Akkumulation, Tiefenerosion', 'Terrasse = Rest des alten Talbodens'], quelle: 'VL10, S. 122–123' },
+      ] },
+    { id: 'rhein', titel: 'Terrassentreppe am Rhein', figur: 'rheinterrassen',
+      text: `Wo sich das Land **hebt**, gilt: ==Je höher die Terrasse, desto älter.==
+
+Auch am **Main** gibt es Haupt-, Mittel- und Niederterrassen.`,
+      fragen: [
+        { id: 'k10-36', typ: 'reihe', wichtig: 2, frage: 'Ordne die Rheinterrassen von alt nach jung.', schritte: ['Höhenterrasse', 'Hauptterrasse', 'Mittelterrasse', 'Niederterrasse'], quelle: 'VL10, S. 130' },
+      ] },
+    { id: 'kreuzung', titel: 'Terrassenkreuzung', figur: 'terrassenkreuzung',
+      text: `Flussabwärts tauchen die Terrassen ab. Im Senkungsgebiet kehrt sich die Reihenfolge um.`,
+      fragen: [
+        { id: 'k10-37', typ: 'offen', wichtig: 2, frage: 'Warum liegt die alte Hauptterrasse bei Andernach **oben**, in den Niederlanden aber **unten**?', bildLoesung: 'terrassenkreuzung', antwort: 'Im Rheinischen Schiefergebirge hebt sich das Land, der Fluss schneidet sich ein und alte Terrassen liegen hoch. In den Niederlanden senkt sich das Land, junge Schotter werden auf alten abgelagert. Dazwischen kreuzen sich die Terrassen.', kernpunkte: ['Hebung: alte Terrassen liegen hoch', 'Senkung: alte Schotter liegen unten', 'Dazwischen Terrassenkreuzung'], quelle: 'VL10, S. 133' },
+      ] },
+  ],
+});
+//# sourceURL=content/k10-fluesse.js
+</script>
+<script>
+/* Kapitel 11: Litorale Formen und Prozesse (VL11). Seitenangaben = Seite der PDF-Datei. */
+'use strict';
+
+Atlas.figur('kueste-begriffe', {
+  titel: 'Ufer und Schorre', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL11, S. 24 (Baumhauer 2012)',
+  svg: `<rect width="360" height="220" class="f-himmel"/><path d="M190 110H360V160L190 114z" class="f-wasser"/><path d="M0 34H60Q80 40 92 78Q110 96 190 110L360 156V220H0z" class="f-huegel rand"/>
+    <g data-teil="ufer"><path d="M60 194H188" class="l-warm" stroke-width="5"/></g><g data-teil="schorre"><path d="M194 194H350" class="l-kalt" stroke-width="5"/></g><g data-teil="strand"><path d="M96 82Q120 98 188 110" class="l-tinte" stroke-width="5"/></g><g data-teil="strandlinie"><circle cx="190" cy="110" r="7" class="f-glut rand"/></g><g data-teil="grenze"><path d="M60 22V60" class="l-tinte" stroke-width="2.4" stroke-dasharray="5 4"/></g><path d="M60 60V200M190 118V200" class="l-fein"/>`,
+  teile: [
+    { id: 'ufer', name: 'Ufer', x: 124, y: 172, text: 'Von der Strandlinie bis dorthin, wo das Meer gerade noch wirkt.' },
+    { id: 'schorre', name: 'Schorre', x: 280, y: 172, text: 'Der Bereich unter Wasser, in dem die Wellen ständig Material bewegen.' },
+    { id: 'strand', name: 'Strand', x: 136, y: 72, text: 'Der flache Teil des Ufers.' },
+    { id: 'strandlinie', name: 'Strandlinie', x: 206, y: 82, text: 'Hier trifft das mittlere Wasser auf das Land.' },
+    { id: 'grenze', name: 'Grenze der Meereswirkung', x: 84, y: 24, text: 'So weit landwärts reicht der Einfluss des Meeres.' },
+  ],
+});
+
+/* Meeresspiegel (m) nach VL11, S. 34, grob abgelesen */
+const MSP = [[21, -130], [18, -128], [15, -112], [13, -92], [11.5, -82], [10.5, -80], [10, -72], [9, -48], [8, -28], [7, -16], [6, -9], [5, -5], [3, -2], [0, 0]];
+const mspWert = (k) => { for (let i = 1; i < MSP.length; i++) if (k >= MSP[i][0]) { const [a, b] = MSP[i - 1], [c, d] = MSP[i]; return b + (d - b) * (a - k) / (a - c); } return 0; };
+Atlas.figur('meeresspiegel', {
+  titel: 'Der Meeresspiegel nach der Eiszeit', breite: 360, hoehe: 230, quelle: 'eigenes Diagramm nach VL11, S. 31 und 34 (Schwarzer et al. 2019); Werte grob abgelesen',
+  svg: `<rect width="360" height="230" class="f-himmel"/><path data-rolle="f" class="f-wasser" opacity=".7"/><path d="M${MSP.map(([k, m]) => `${(340 - k * 13.6).toFixed(1)} ${(30 - m * 1.25).toFixed(1)}`).join('L')}" class="l-kalt" stroke-width="4"/><path d="M50 30H340M50 20V200H346" class="l-tinte" stroke-width="1.6"/>${[0, -50, -100].map((m) => Skizze.text(44, 34 - m * 1.25, m === 0 ? '0 m' : '−' + -m, 't-klein', 'end')).join('')}${[20, 15, 10, 5].map((k) => Skizze.text(340 - k * 13.6, 216, k + '.000', 't-klein')).join('')}${Skizze.text(336, 216, 'heute', 't-klein')}<circle data-rolle="p" r="7" class="f-glut rand"/>`,
+  regler: { name: 'Jahre vor heute', min: -21, max: 0, schritt: 0.5, start: -21, male(svg, w) { const k = -w, m = mspWert(k), x = 340 - k * 13.6, y = 30 - m * 1.25, p = svg.querySelector('[data-rolle=p]'); p.setAttribute('cx', x); p.setAttribute('cy', y); svg.querySelector('[data-rolle=f]').setAttribute('d', `M50 ${y}H340V200H50z`); return (k ? 'vor ' + (k * 1000).toLocaleString('de-DE') + ' Jahren' : 'heute') + ' · etwa ' + (Math.round(m) ? '−' + -Math.round(m) : '0') + ' m · ' + (k > 18 ? 'Eiszeit: Viel Wasser steckt im Eis' : k > 10 ? 'Das Eis schmilzt, das Meer steigt' : k > 7 ? 'Die Nordsee wird überflutet' : 'Die heutige Küste entsteht'); } },
+});
+
+const DG = Skizze.karte(360, [-11, 48.5, 13, 61]);
+const dgOrt = (o, a) => { const [x, y] = DG.xy(o, a); return { x: Math.round(x), y: Math.round(y) }; };
+Atlas.figur('doggerland', {
+  titel: 'Als die Nordsee Land war', breite: 360, hoehe: DG.hoehe, quelle: 'eigene Karte nach VL11, S. 32 (National Geographic 2012); Flächen stark vereinfacht. Umrisse: Natural Earth',
+  svg: `<rect width="360" height="${DG.hoehe}" class="f-tief"/><g data-teil="land"><path d="${DG.weg([[-9, 49.6], [-5, 48.4], [2, 48.4], [9, 48.4], [9.5, 56], [8, 57.2], [5, 56.6], [3, 57.6], [0, 58.6], [-2, 59.6], [-5, 59.2], [-8, 58], [-9, 56], [-11, 54.5], [-11, 51.5]])}z" class="f-huegel rand"/></g>${DG.land}<g data-teil="dogger"><path d="${DG.weg([[1, 54.6], [2.4, 55.4], [4.4, 55.6], [4, 54.9], [2, 54.2]])}z" class="f-boden rand"/></g><g data-teil="kanal"><path d="${DG.weg([[-4, 49.6], [-1, 50.2], [1.4, 50.9]])}" class="l-wasser" stroke-width="6"/></g>`,
+  teile: [
+    { id: 'land', name: 'Trockengefallenes Land', ...dgOrt(4.2, 53.7), text: 'Rund 130 m tieferer Meeresspiegel: Große Teile der Nordsee lagen trocken (**Doggerland**).' },
+    { id: 'dogger', name: 'Doggerbank', ...dgOrt(2.6, 56.4), text: 'Heute eine Untiefe. Sie wurde erst spät überflutet.' },
+    { id: 'kanal', name: 'Ärmelkanal', ...dgOrt(-4.6, 50.4), text: 'Beim Anstieg öffnete sich der Kanal, Großbritannien wurde zur Insel.' },
+  ],
+});
+
+Atlas.figur('gezeiten', {
+  titel: 'Springtide und Nipptide', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL11, S. 36 (Grotzinger & Jordan 2017); nicht maßstäblich',
+  svg: `<rect width="360" height="220" class="f-dunkel"/>${Skizze.sonne(34, 110, 16)}<circle cx="216" cy="110" r="84" class="l-fein" fill="none"/><g data-rolle="b"></g><circle cx="216" cy="110" r="30" class="f-land rand"/>`,
+  regler: { name: 'Tag im Mondmonat', min: 0, max: 29, start: 0, male(svg, w) { w = +w; const a = Math.PI + w / 29.5 * 2 * Math.PI, mx = 216 + 84 * Math.cos(a), my = 110 - 84 * Math.sin(a), k = Math.cos(2 * a), hub = 1 + 0.46 * k, rx = 34 + 12 * hub, ry = 48 - 10 * hub, win = Math.atan2(-Math.sin(2 * a) , Math.cos(2 * a) + 0.46) / 2 * 180 / Math.PI; svg.querySelector('[data-rolle=b]').innerHTML = `<ellipse cx="216" cy="110" rx="${rx.toFixed(1)}" ry="${Math.max(31, ry).toFixed(1)}" transform="rotate(${win.toFixed(1)} 216 110)" class="f-wasser rand"/><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="11" class="f-weiss rand"/><path d="M${mx.toFixed(1)} ${(my - 11).toFixed(1)}a11 11 0 0 1 0 22z" class="f-dunkel"/>`; const phase = w < 2 || w > 27 ? 'Neumond' : Math.abs(w - 14.75) < 2 ? 'Vollmond' : Math.abs(w - 7.4) < 2 ? 'erstes Viertel' : Math.abs(w - 22) < 2 ? 'letztes Viertel' : 'dazwischen'; return `Tag ${w} · ${phase}: ` + (k > 0.6 ? 'Sonne und Mond ziehen in einer Linie → **Springtide**, großer Tidenhub' : k < -0.6 ? 'Sonne und Mond ziehen im rechten Winkel → **Nipptide**, kleiner Tidenhub' : 'mittlerer Tidenhub').replace(/\*\*/g, ''); } },
+});
+
+Atlas.figur('tidenkurve', {
+  titel: 'Ebbe und Flut', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL11, S. 37 (Dikau et al. 2019)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><path d="M30 170Q70 176 104 110T180 44Q220 44 252 110T320 156L340 146V200H30z" class="f-wasser"/><path d="M30 20V200H350" class="l-tinte" stroke-width="1.6"/><g data-teil="flut"><path d="M44 172Q72 166 104 110T180 44" class="l-kalt" stroke-width="5"/></g><g data-teil="ebbe"><path d="M180 44Q220 44 252 110T316 156" class="l-warm" stroke-width="5"/></g><g data-teil="hoch"><circle cx="180" cy="44" r="7" class="f-weiss rand"/></g><g data-teil="niedrig"><circle cx="318" cy="156" r="7" class="f-weiss rand"/></g><g data-teil="hub"><path d="M180 60V170" class="l-tinte" stroke-width="2.4" stroke-dasharray="5 4"/><path d="M172 60H188M172 170H188" class="l-tinte" stroke-width="2.4"/></g>${Skizze.text(336, 214, 'Zeit')}${Skizze.text(36, 16, 'Wasserstand', '', 'start')}`,
+  teile: [
+    { id: 'flut', name: 'Flut', x: 82, y: 104, text: '**Steigendes** Wasser. Dauert gut sechs Stunden.' },
+    { id: 'ebbe', name: 'Ebbe', x: 280, y: 104, text: '**Fallendes** Wasser.' },
+    { id: 'hoch', name: 'Hochwasser', x: 180, y: 20, text: 'Der höchste Stand.' },
+    { id: 'niedrig', name: 'Niedrigwasser', x: 318, y: 184, text: 'Der tiefste Stand.' },
+    { id: 'hub', name: 'Tidenhub', x: 206, y: 128, text: 'Höhenunterschied zwischen Hoch- und Niedrigwasser.' },
+  ],
+});
+
+const kKreis = (x, y, r, f = 1) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${(r * f).toFixed(1)}" class="l-tinte a-fliesst" stroke-width="2.2" fill="none"/>`;
+Atlas.figur('orbitalbewegung', {
+  titel: 'Wasser kreist, die Welle wandert', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL11, S. 39 und 45 (Dikau et al. 2019)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M0 74Q45 34 90 74T180 74T270 74T360 74V230H0z" class="f-wasser"/><g data-teil="orbital">${[[45, 1], [225, 1], [135, 1], [315, 1]].map(([x]) => kKreis(x, 82, 15) + kKreis(x, 114, 9) + kKreis(x, 138, 5)).join('')}</g><g data-teil="laenge"><path d="M45 34H225M45 26V46M225 26V46" class="l-tinte" stroke-width="2.4"/></g><g data-teil="hoehe"><path d="M336 54V94M328 54H344M328 94H344" class="l-warm" stroke-width="2.8"/></g><g data-teil="basis"><path d="M0 162H360" class="l-kalt" stroke-width="3" stroke-dasharray="8 5"/></g>${Skizze.pfeil('M130 206H232', 'tinte')}${Skizze.text(180, 196, 'Richtung der Welle', 't-klein')}`,
+  teile: [
+    { id: 'laenge', name: 'Wellenlänge (L)', x: 136, y: 22, text: 'Abstand von Kamm zu Kamm.' },
+    { id: 'hoehe', name: 'Wellenhöhe (H)', x: 318, y: 32, text: 'Abstand vom Tal zum Kamm.' },
+    { id: 'orbital', name: 'Orbitalbewegung', x: 72, y: 114, text: 'Das Wasser **kreist** fast auf der Stelle. Nur die **Energie** wandert weiter.' },
+    { id: 'basis', name: 'Wellenbasis (L/2)', x: 40, y: 180, text: 'Unterhalb der halben Wellenlänge bewegt sich fast nichts mehr.' },
+  ],
+});
+
+Atlas.figur('brandung', {
+  titel: 'Eine Welle läuft auf den Strand', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL11, S. 40–42 (Ahnert 2015)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><path d="M0 74Q40 62 80 74T146 72Q166 54 184 72Q196 44 214 70L222 56Q236 40 246 58Q238 56 238 70L262 82Q290 84 316 78L300 220H0z" class="f-wasser"/><path d="M0 190L90 176L250 98L320 76L360 62V220H0z" class="f-huegel rand"/>
+    <g data-teil="duenung"><path d="M0 74Q40 62 80 74T140 73" class="l-kalt" stroke-width="4"/></g><g data-teil="tiefe"><path d="M90 78V172" class="l-tinte" stroke-width="2.4" stroke-dasharray="5 4"/></g><g data-teil="steiler"><path d="M146 72Q166 54 184 72Q196 44 214 70" class="l-warm" stroke-width="4"/></g><g data-teil="brecher"><path d="M214 70L222 56Q236 40 246 58Q238 56 238 70" class="f-weiss rand"/></g><g data-teil="schwall">${Skizze.pfeil('M262 78L318 68', 'wasser')}</g>`,
+  teile: [
+    { id: 'duenung', name: 'Dünung', x: 40, y: 44, text: 'Tiefes Wasser: Die Wellen spüren den Boden nicht.' },
+    { id: 'tiefe', name: 'Tiefe = halbe Wellenlänge', x: 112, y: 128, text: 'Ab hier berührt die Welle den Boden und wird **gebremst**.' },
+    { id: 'steiler', name: 'Welle wird höher und steiler', x: 172, y: 32, text: 'Die Wellenlänge nimmt ab, die Höhe nimmt zu.' },
+    { id: 'brecher', name: 'Brecher', x: 236, y: 26, text: 'Der Kamm überschlägt sich.' },
+    { id: 'schwall', name: 'Schwall', x: 300, y: 44, text: 'Das Wasser läuft den Strand hinauf und als Sog wieder zurück.' },
+  ],
+});
+
+Atlas.figur('brechertypen', {
+  titel: 'Drei Arten von Brechern', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL11, S. 47–49',
+  svg: `<rect width="360" height="200" class="f-himmel"/><g data-teil="schwall"><path d="M4 110Q30 96 52 106Q60 92 74 104L112 122V190H4z" class="f-wasser rand"/><path d="M4 170L114 124V194H4z" class="f-huegel rand"/>${Skizze.steine(50, 96, 34, 10, 9, [2, 4], 'f-weiss')}</g><g data-teil="sturz"><path d="M124 116Q146 116 158 82Q180 52 206 76Q190 72 186 90Q184 104 200 114L236 118V190H124z" class="f-wasser rand"/><path d="M124 186L196 146L236 112V194H124z" class="f-huegel rand"/></g><g data-teil="reflexion"><path d="M246 116Q270 104 296 112L316 116V190H246z" class="f-wasser rand"/><path d="M314 74H356V194H246V180H314z" class="f-fels rand"/><path d="M306 112Q296 60 282 46M308 110Q304 54 304 34M310 110Q316 60 328 44" class="l-wasser a-fliesst" stroke-width="4"/></g>`,
+  teile: [
+    { id: 'schwall', name: 'Schwallbrecher', x: 58, y: 66, text: '**Flacher** Strand, niedrige Wellen. Die Welle schäumt langsam aus.' },
+    { id: 'sturz', name: 'Sturzbrecher', x: 176, y: 34, text: '**Steilere** Schorre: Der Kamm stürzt im Bogen nach vorn.' },
+    { id: 'reflexion', name: 'Reflexionsbrecher', x: 268, y: 72, text: 'Die Welle prallt gegen ein **Hindernis**, z. B. Fels oder Kaimauer.' },
+  ],
+});
+
+Atlas.figur('flachkueste', {
+  titel: 'Profil einer Flachküste', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL11, S. 53 (Zepp 2017), Beispiel Wangerooge',
+  svg: `<rect width="360" height="230" class="f-himmel"/><rect y="112" width="212" height="60" class="f-wasser"/><path d="M0 146Q22 128 44 146Q66 164 96 146Q120 116 138 124Q152 132 164 120Q176 110 188 122Q200 130 210 112Q222 100 236 112Q244 118 252 108L300 100Q316 60 326 46Q342 38 360 52V230H0z" class="f-huegel rand"/><path d="M0 96H240" class="l-kalt" stroke-width="2" stroke-dasharray="7 5"/><path d="M0 112H150" class="l-kalt" stroke-width="2"/>${Skizze.text(6, 90, 'Hochwasser', 't-klein', 'start')}${Skizze.text(6, 126, 'Niedrigwasser', 't-klein', 'start')}
+    <g data-teil="riff"><path d="M6 144Q22 128 40 144z" class="f-boden rand"/></g><g data-teil="schorre"><path d="M4 196H96" class="l-kalt" stroke-width="5"/></g><g data-teil="nass"><path d="M102 196H226" class="l-gruen" stroke-width="5"/></g><g data-teil="trocken"><path d="M232 196H304" class="l-warm" stroke-width="5"/></g><g data-teil="wall"><path d="M206 116Q222 98 240 114z" class="f-boden rand"/></g><g data-teil="duene"><path d="M306 88Q318 56 326 46Q342 38 360 52V96z" class="f-land rand"/></g>`,
+  teile: [
+    { id: 'schorre', name: 'Schorre', x: 50, y: 214, text: 'Immer unter Wasser, bis zum mittleren Niedrigwasser.' },
+    { id: 'riff', name: 'Riff oder Barre', x: 40, y: 164, text: 'Rücken aus Sand und Kies, parallel zum Strand.' },
+    { id: 'nass', name: 'Nassstrand', x: 164, y: 214, text: 'Wird bei jeder Flut überspült.' },
+    { id: 'wall', name: 'Strandwall', x: 222, y: 76, text: 'Der Rücksog nimmt nur Feines mit, **Grobes bleibt liegen**.' },
+    { id: 'trocken', name: 'Trockenstrand', x: 270, y: 214, text: 'Nur bei Sturmfluten unter Wasser.' },
+    { id: 'duene', name: 'Düne', x: 332, y: 24, text: 'Vom Wind aus trockenem Sand aufgebaut.' },
+  ],
+});
+
+Atlas.figur('wellenrefraktion', {
+  titel: 'Wellen biegen sich zur Landspitze', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL11, S. 54–55 (Ahnert 2015)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="240" class="f-wasser"/><g data-teil="front">${[214, 190, 166].map((y, i) => `<path d="M0 ${y - 0}Q90 ${y - i * 14} 180 ${y + i * 8}Q270 ${y - i * 14} 360 ${y}" class="l-weiss l-tinte" stroke-width="2.4"/>`).join('')}<path d="M0 136Q90 88 140 146Q180 186 220 146Q270 88 360 136" class="l-tinte" stroke-width="2.4"/></g><path d="M0 0H360V108Q300 40 250 70Q214 96 196 142Q180 162 164 142Q146 96 110 70Q60 40 0 108z" class="f-land rand"/>
+    <g data-teil="spitze"><path d="M144 104Q152 120 164 142Q180 162 196 142Q208 120 216 104" class="l-warm" stroke-width="6"/>${Skizze.pfeil('M120 200L156 156', 'warm')}${Skizze.pfeil('M240 200L204 156', 'warm')}${Skizze.pfeil('M180 226V170', 'warm')}</g><g data-teil="bucht"><path d="M22 84Q64 48 104 68" class="f-huegel rand"/><path d="M338 84Q296 48 256 68" class="f-huegel rand"/>${Skizze.pfeil('M66 190L44 100', 'tinte')}${Skizze.pfeil('M294 190L316 100', 'tinte')}</g>`,
+  teile: [
+    { id: 'front', name: 'Wellenfront', x: 24, y: 222, text: 'Im flachen Wasser wird sie gebremst und schwenkt parallel zur Küste ein.' },
+    { id: 'spitze', name: 'Landspitze', x: 180, y: 96, text: 'Hier sammelt sich die Energie: **Abtragung**.' },
+    { id: 'bucht', name: 'Bucht', x: 74, y: 88, text: 'Hier verteilt sich die Energie: **Ablagerung**, oft mit Sandstrand.' },
+  ],
+});
+
+Atlas.figur('strandversatz', {
+  titel: 'Sand wandert die Küste entlang', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL11, S. 56 (Strahler & Strahler 1999)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-wasser"/><rect width="360" height="110" class="f-huegel"/><path d="M0 110H360" class="l-wasser" stroke-width="3"/>${[20, 100, 180].map((x) => `<path d="M${x - 20} 146L${x + 60} 204" class="l-tinte" stroke-width="2.4"/>`).join('')}${Skizze.pfeil('M40 202L66 166', 'kalt')}${Skizze.pfeil('M264 196H346', 'warm')}${Skizze.text(304, 182, 'Küstenströmung', 't-klein')}<path data-rolle="spur" class="l-warm" stroke-width="3" fill="none"/><circle data-rolle="korn" r="7" class="f-glut rand"/>`,
+  regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { const p = w / 100 * 6; let d = 'M30 118', x = 30, y = 118; for (let i = 0; i < 6; i++) { const f = Math.max(0, Math.min(1, p - i)); if (!f) break; const h = Math.min(1, f * 2), z = Math.max(0, f * 2 - 1); x = 30 + i * 48 + h * 48; y = 118 - h * 62; d += `L${x.toFixed(1)} ${y.toFixed(1)}`; if (z) { y = 56 + z * 62; d += `L${x.toFixed(1)} ${y.toFixed(1)}`; } } svg.querySelector('[data-rolle=spur]').setAttribute('d', d); const k = svg.querySelector('[data-rolle=korn]'); k.setAttribute('cx', x); k.setAttribute('cy', y); return w === '0' || +w === 0 ? 'Ein Sandkorn liegt am Wassersaum' : p % 1 < 0.5 && p < 6 ? 'Schwall: schräg den Strand hinauf' : 'Sog: gerade zurück ins Wasser'; } },
+});
+
+const NEHR = [['Hinter einer Landspitze wächst ein Haken aus Sand', 0.3], ['Der Haken wird länger', 0.6], ['Die Nehrung trennt die Bucht fast ab: eine Lagune (Haff)', 0.88], ['Die Nehrung schließt sich: ein Strandsee', 1], ['Der Strandsee verlandet', 1]];
+Atlas.figur('nehrung', {
+  titel: 'Vom Haken zum Strandsee', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL11, S. 58 (Leser 2003)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-wasser"/><g data-rolle="s"></g><path d="M0 84Q60 78 84 92Q92 170 180 176Q270 172 284 92Q310 78 360 84V230H0z" class="f-land rand"/><g data-rolle="n"></g>${Skizze.pfeil('M20 50H120', 'warm')}${Skizze.pfeil('M160 44H260', 'warm')}${Skizze.text(70, 36, 'Sand wandert', 't-klein')}`,
+  regler: { name: 'Phase', min: 1, max: 5, start: 1, male(svg, w) { w = +w; const [t, l] = NEHR[w - 1], x = 80 + l * 208; svg.querySelector('[data-rolle=s]').innerHTML = w >= 4 ? '<path d="M80 90H288Q280 176 180 180Q88 176 80 90z" class="f-eis"/>' : ''; svg.querySelector('[data-rolle=n]').innerHTML = `<path d="M70 80Q${(80 + x) / 2} 74 ${x} ${w < 4 ? 92 : 82}Q${x + 6} ${w < 4 ? 104 : 92} ${x - 8} ${w < 4 ? 104 : 94}Q${(80 + x) / 2} 92 80 96z" class="f-huegel rand"/>` + (w === 5 ? '<path d="M94 100Q104 166 180 170Q262 166 274 100Q250 126 220 122Q180 104 150 124Q116 130 94 100z" class="f-wald" opacity=".75"/>' : '') + (w === 3 ? Skizze.text(180, 142, 'Haff', 't-klein') : w === 4 ? Skizze.text(180, 142, 'Strandsee', 't-klein') : ''); return t; } },
+});
+
+Atlas.figur('steilkueste', {
+  titel: 'Profil einer Steilküste', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL11, S. 60–63 (Dikau et al. 2019)',
+  svg: `<rect width="360" height="240" class="f-himmel"/><path d="M150 164H360V214H150z" class="f-wasser"/><path d="M0 30H116L122 90L118 142Q96 154 122 168L300 184Q322 186 328 214H360V240H0z" class="f-fels rand"/><g data-teil="hang"><path d="M116 30L122 90L118 142" class="l-warm" stroke-width="5"/></g><g data-teil="kehle"><path d="M118 142Q96 154 122 168L132 168V142z" class="f-tief rand"/></g><g data-teil="halde"><path d="M124 168L130 148Q150 156 172 172z" class="f-boden rand"/>${Skizze.steine(130, 154, 40, 14, 10, [2.5, 5])}</g><g data-teil="plattform"><path d="M176 172L300 184" class="l-tinte" stroke-width="5"/></g><g data-teil="geroell">${Skizze.steine(206, 168, 60, 8, 9, [3, 5])}</g><path d="M130 158H360" class="l-kalt" stroke-width="2" stroke-dasharray="7 5"/>`,
+  teile: [
+    { id: 'hang', name: 'Kliffhang', x: 144, y: 74, text: 'Die steile Wand. Sie bricht immer wieder nach.' },
+    { id: 'kehle', name: 'Brandungshohlkehle', x: 78, y: 152, text: 'Die Brandung höhlt den Fuß der Wand aus.' },
+    { id: 'halde', name: 'Kliffhalde', x: 172, y: 134, text: 'Abgestürztes Material am Fuß.' },
+    { id: 'geroell', name: 'Brandungsgeröll', x: 244, y: 142, text: 'Runde Steine: Die Wellen reiben sie über den Fels.' },
+    { id: 'plattform', name: 'Abrasionsplattform', x: 250, y: 208, text: 'Flache Felsfläche. Sie wird breiter, je weiter das Kliff zurückweicht.' },
+  ],
+});
+
+Atlas.figur('kliffrueckgang', {
+  titel: 'Ein Kliff weicht zurück', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL11, S. 61–64',
+  svg: `<rect width="360" height="220" class="f-himmel"/><g data-rolle="b"></g>`,
+  regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { const a = w / 100, n = Math.min(3, Math.floor(a * 4)), p = a === 1 ? 1 : (a * 4) % 1, x = 262 - n * 48, k = p < 0.7 ? p / 0.7 * 34 : 0, ab = p >= 0.7, xx = ab ? x - 48 : x; svg.querySelector('[data-rolle=b]').innerHTML = `<rect x="${xx - 40}" y="140" width="${400 - xx}" height="70" class="f-wasser"/><path d="M0 40H${xx}V136Q${xx - k * 1.3} ${148} ${xx} 162L290 176Q320 178 326 206H360V220H0z" class="f-fels rand"/>` + (ab ? `<path d="M${xx} 162L${xx + 8} 130L${xx + 56} 166z" class="f-boden rand"/>` + Skizze.steine(xx + 6, 142, 44, 20, 14, [3, 6]) : '') + `<path d="M262 40V160" class="l-warm" stroke-width="2" stroke-dasharray="5 4"/>` + Skizze.text(262, 30, 'früher', 't-klein'); return ab ? 'Der Überhang stürzt ab, die Kliffhalde schützt kurz' : k > 3 ? 'Die Brandung höhlt den Fuß aus' + (n ? ', die Abrasionsplattform ist schon breiter' : '') : n ? 'Die Trümmer sind abgeräumt, es geht von vorn los' : 'Die Wellen treffen auf eine Felswand'; } },
+});
+
+Atlas.figur('valentin', {
+  titel: 'Küsten nach Valentin', breite: 360, hoehe: 300, quelle: 'eigene Skizze nach VL11, S. 71 (Valentin 1952)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="300" class="f-himmel"/><g data-teil="gewinn"><path d="M94 62A124 124 0 0 1 266 238z" class="f-land rand"/></g><g data-teil="verlust"><path d="M94 62A124 124 0 0 0 266 238z" class="f-wasser rand"/></g><g data-teil="stationaer"><path d="M78 46L282 254" class="l-tinte" stroke-width="5"/></g><g data-teil="auf">${Skizze.pfeil('M180 142V62', 'tinte')}</g><g data-teil="ab">${Skizze.pfeil('M180 158V238', 'tinte')}</g><g data-teil="aufbau">${Skizze.pfeil('M188 150H268', 'tinte')}</g><g data-teil="zerstoert">${Skizze.pfeil('M172 150H92', 'tinte')}</g>`,
+  teile: [
+    { id: 'gewinn', name: 'Vorgerückte Küste', x: 252, y: 76, text: '**Landgewinn**: Die Küste schiebt sich meerwärts vor.' },
+    { id: 'verlust', name: 'Zurückgewichene Küste', x: 108, y: 224, text: '**Landverlust**: Das Meer dringt vor.' },
+    { id: 'auf', name: 'Auftauchung', x: 154, y: 84, text: 'Das Land hebt sich oder der Meeresspiegel sinkt.' },
+    { id: 'ab', name: 'Untertauchung', x: 206, y: 214, text: 'Das Land sinkt oder der Meeresspiegel steigt.' },
+    { id: 'aufbau', name: 'Vorbau durch Sedimentation', x: 252, y: 128, text: 'Material wird abgelagert.' },
+    { id: 'zerstoert', name: 'Zerstörung durch Abtragung', x: 104, y: 172, text: 'Die Brandung trägt das Land ab.' },
+    { id: 'stationaer', name: 'Stationäre Küste', x: 306, y: 270, text: 'Gewinn und Verlust gleichen sich aus.' },
+  ],
+});
+
+const kK = (id, i, svg) => `<g data-teil="${id}" transform="translate(${6 + (i % 3) * 118} ${36 + Math.floor(i / 3) * 124})"><rect width="112" height="88" class="f-wasser rand"/>${svg}</g>`;
+const kM = (i) => ({ x: 62 + (i % 3) * 118, y: 20 + Math.floor(i / 3) * 124 });
+Atlas.figur('kuesten-gewinn', {
+  titel: 'Vorgerückte Küsten', breite: 360, hoehe: 256, quelle: 'eigene Skizze nach VL11, S. 75–93 (Valentin 1952, Dikau et al. 2019)',
+  svg: `<rect width="360" height="256" class="f-himmel"/>${kK('aufgetaucht', 0, '<rect width="112" height="56" class="f-himmel"/><path d="M0 10H34V28H62V46H86V62H112V88H0z" class="f-fels rand"/>' + Skizze.pfeil('M20 80V40', 'warm'))}${kK('mangroven', 1, '<rect width="112" height="58" class="f-himmel"/><path d="M0 78L112 68V88H0z" class="f-boden"/>' + [26, 58, 90].map((x) => `<path d="M${x} 44L${x - 10} 76M${x} 44L${x + 10} 76M${x} 30V76" class="l-tinte" stroke-width="2"/><ellipse cx="${x}" cy="26" rx="18" ry="12" class="f-wald"/>`).join(''))}${kK('korallen', 2, '<ellipse cx="56" cy="44" rx="48" ry="36" class="f-glut rand"/><ellipse cx="56" cy="44" rx="40" ry="29" class="f-eis"/><path d="M40 40Q50 24 66 36Q76 48 62 58Q42 60 40 40z" class="f-land rand"/>')}
+    ${kK('nehrung', 3, '<path d="M0 60Q20 46 30 56Q36 82 60 82Q88 80 90 56L112 50V88H0z" class="f-land rand"/><path d="M20 48Q56 38 94 50V56Q56 46 24 56z" class="f-huegel rand"/>')}${kK('watt', 4, '<path d="M0 66L112 58V88H0z" class="f-land rand"/><path d="M0 34L112 26V58L0 66z" class="f-boden"/><path d="M22 26V60M58 24V52M58 40L74 52M92 22V50" class="l-wasser" stroke-width="3"/><ellipse cx="38" cy="24" rx="13" ry="5" class="f-huegel rand"/><ellipse cx="76" cy="20" rx="13" ry="5" class="f-huegel rand"/>')}${kK('delta', 5, '<path d="M0 88V60Q20 58 28 40Q56 6 84 40Q92 58 112 60V88z" class="f-land rand"/><path d="M56 88V58L36 34M56 58V20M56 58L78 34" class="l-kalt" stroke-width="3"/>')}`,
+  teile: [
+    { id: 'aufgetaucht', name: 'Aufgetauchte Küste', ...kM(0), text: 'Durch **Hebung**: Alte Abrasionsplattformen liegen als Stufen über dem Meer.' }, { id: 'mangroven', name: 'Mangrovenküste', ...kM(1), text: 'Von **Pflanzen** aufgebaut (phytogen).' }, { id: 'korallen', name: 'Korallenküste', ...kM(2), text: 'Von **Tieren** aufgebaut (zoogen).' },
+    { id: 'nehrung', name: 'Haff- und Nehrungsküste', ...kM(3), text: 'Bei **schwachen** Gezeiten: Strandversatz baut Nehrungen auf.' }, { id: 'watt', name: 'Wattküste', ...kM(4), text: 'Bei **starken** Gezeiten: Watt, Priele, Inseln und Ästuare, z. B. Ostfriesland.' }, { id: 'delta', name: 'Deltaküste', ...kM(5), text: 'Von einem **Fluss** aufgebaut, z. B. an der Lena.' },
+  ],
+});
+
+Atlas.figur('kuesten-verlust', {
+  titel: 'Zurückgewichene Küsten', breite: 360, hoehe: 256, quelle: 'eigene Skizze nach VL11, S. 98–117 (Valentin 1952, Dikau et al. 2019)',
+  svg: `<rect width="360" height="256" class="f-himmel"/>${kK('fjord', 0, '<path d="M0 0H112V88H0z" class="f-himmel"/><path d="M0 6L22 0L34 44Q56 84 78 44L90 0L112 6V88H0z" class="f-fels rand"/><path d="M31 34H81L78 44Q56 84 34 44z" class="f-wasser rand"/>')}${kK('schaeren', 1, [[20, 20], [48, 14], [84, 22], [30, 46], [64, 40], [94, 52], [18, 70], [50, 68], [78, 74]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="${9 + i % 3 * 2}" ry="${5 + i % 2 * 2}" class="f-fels rand"/>`).join(''))}${kK('foerde', 2, '<path d="M0 26Q30 22 44 26Q46 50 56 74Q62 50 66 24Q90 20 112 24V88H0z" class="f-land rand"/>')}
+    ${kK('bodden', 3, '<path d="M0 50Q14 40 24 54Q34 70 48 58Q54 44 64 58Q76 76 88 60Q98 44 112 54V88H0z" class="f-land rand"/><ellipse cx="38" cy="34" rx="13" ry="7" class="f-land rand"/><ellipse cx="78" cy="38" rx="10" ry="7" class="f-land rand"/>')}${kK('rias', 4, '<path d="M0 0H112V88H0z" class="f-land"/><path d="M0 0H30Q26 16 44 24L80 20L46 32Q30 34 32 44Q50 52 90 56L52 62Q34 62 32 88H0z" class="f-wasser rand"/><path d="M80 20L112 14M90 56L112 58" class="l-wasser" stroke-width="3"/>')}${kK('zerstoert', 5, '<rect width="112" height="62" class="f-himmel"/><path d="M0 14H52V56Q42 62 54 70L112 76V88H0z" class="f-fels rand"/>' + Skizze.steine(56, 60, 24, 10, 8, [2, 4]))}`,
+  teile: [
+    { id: 'fjord', name: 'Fjordküste', ...kM(0), text: 'Überflutetes **Trogtal** eines Gletschers. Beispiel Norwegen.' }, { id: 'schaeren', name: 'Schärenküste', ...kM(1), text: 'Überflutete, vom Eis rundgeschliffene Felsbuckel. Beispiel Finnland.' }, { id: 'foerde', name: 'Fördenküste', ...kM(2), text: 'Ehemalige **Schmelzwasserrinnen** unter dem Eis. Beispiel Schleswig-Holstein.' },
+    { id: 'bodden', name: 'Boddenküste', ...kM(3), text: 'Überflutete **Grundmoränenlandschaft**. Beispiel Fischland-Darß-Zingst.' }, { id: 'rias', name: 'Riasküste', ...kM(4), text: 'Überflutete **Flusstäler**. Beispiele Galicien und Sydney.' }, { id: 'zerstoert', name: 'Kliffküste', ...kM(5), text: 'Durch die Brandung **zerstört**. Beispiel französische Kanalküste.' },
+  ],
+});
+
+Atlas.figur('fjord-ria', {
+  titel: 'Fjord und Ria im Vergleich', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL11, S. 102 und 108',
+  svg: `<rect width="360" height="220" class="f-himmel"/><g data-rolle="b"></g>${Skizze.text(90, 210, 'Fjord')}${Skizze.text(270, 210, 'Ria')}`,
+  regler: { name: 'Phase', min: 1, max: 3, start: 1, male(svg, w) { w = +w; const V = (x) => `<path d="M${x} 20L${x + 44} 60L${x + 82} 170L${x + 120} 60L${x + 164} 20V194H${x}z" class="f-fels rand"/>`, U2 = `<path d="M8 20L34 40Q44 176 90 180Q136 176 146 40L172 20V194H8z" class="f-fels rand"/>`; let s = w === 1 ? V(8) : U2; s += V(188); if (w === 2) s += `<path d="M31 50Q46 174 90 180Q134 174 149 50Q90 32 31 50z" class="f-eis rand"/>`; if (w === 1) s += `<path d="M86 158H94L90 170zM266 158H274L270 170z" class="f-wasser rand"/>`; if (w === 2) s += `<path d="M266 158H274L270 170z" class="f-wasser rand"/>`; if (w === 3) s += `<path d="M37 90Q52 176 90 180Q128 176 143 90zM243 90H297L270 170z" class="f-wasser rand"/>`; svg.querySelector('[data-rolle=b]').innerHTML = s; return ['Beide beginnen als Flusstal', 'Links formt ein Gletscher das Tal zum Trog um', 'Das Meer steigt: links ein Fjord (U-Form), rechts eine Ria (V-Form)'][w - 1]; } },
+});
+
+const KE = Skizze.karte(360, [-12, 36, 32, 71]);
+const keOrt = (o, a, dx = 0, dy = 0) => { const [x, y] = KE.xy(o, a); return { x: Math.round(x + dx), y: Math.round(y + dy) }; };
+const keP = (id, o, a) => { const [x, y] = KE.xy(o, a); return `<g data-teil="${id}"><circle cx="${x}" cy="${y}" r="7" class="f-glut rand"/></g>`; };
+Atlas.figur('kuesten-europa', {
+  titel: 'Küstentypen in Europa', breite: 360, hoehe: KE.hoehe, quelle: 'eigene Karte nach den Beispielen aus VL11, S. 85–108. Umrisse: Natural Earth',
+  svg: `<rect width="360" height="${KE.hoehe}" class="f-wasser"/>${KE.land}${keP('fjord', 6, 61)}${keP('schaeren', 21.8, 60.2)}${keP('foerde', 10, 54.6)}${keP('bodden', 12.8, 54.4)}${keP('rias', -8.9, 42.5)}${keP('bruch', 15.6, 43.8)}${keP('watt', 7.2, 53.6)}${keP('kliff', 1, 49.9)}`,
+  teile: [
+    { id: 'fjord', name: 'Fjordküste', ...keOrt(6, 61, -24), text: 'Norwegen.' }, { id: 'schaeren', name: 'Schärenküste', ...keOrt(21.8, 60.2, 0, 24), text: 'Finnland.' }, { id: 'foerde', name: 'Fördenküste', ...keOrt(10, 54.6, -8, -26), text: 'Ostseeküste von Schleswig-Holstein.' }, { id: 'bodden', name: 'Boddenküste', ...keOrt(12.8, 54.4, 24, 4), text: 'Fischland-Darß-Zingst.' },
+    { id: 'watt', name: 'Wattküste', ...keOrt(7.2, 53.6, -20, -22), text: 'Ostfriesland.' }, { id: 'kliff', name: 'Kliffküste', ...keOrt(1, 49.9, -26, 6), text: 'Französische Kanalküste.' }, { id: 'rias', name: 'Riasküste', ...keOrt(-8.9, 42.5, 26), text: 'Galicien (Spanien).' }, { id: 'bruch', name: 'Bruch- und Verwerfungsküste', ...keOrt(15.6, 43.8, 26), text: 'Kroatien, östliche Adria.' },
+  ],
+});
+
+Atlas.kapitel({
+  id: 'k11', nr: 11, titel: 'Küsten', untertitel: 'VL 11', farbe: 'wasser',
+  abschnitte: [
+    { id: 'begriff', titel: 'Was ist eine Küste?', figur: 'kueste-begriffe',
+      text: `==Küste== = Übergangsbereich zwischen Land und Meer. Sie reicht so weit ins Land, wie das Meer wirkt, und so weit ins Meer, wie das Land wirkt.
+
+==Litorale Prozesse== = Erosion, Transport und Ablagerung durch **Wellen und Strömungen** des Meeres.
+
+Rund **40 %** der Menschen leben in einem 100 km breiten Küstensaum.`,
+      fragen: [
+        { id: 'k11-01', typ: 'offen', wichtig: 2, frage: 'Definiere **Küste** und **litorale Prozesse**.', antwort: 'Die Küste ist der Übergangsbereich zwischen Land und Meer, in dem die Dynamik des Meeres auf die Strukturen des Festlands trifft. Litorale Prozesse sind Erosion, Transport und Akkumulation durch Meerwasserbewegung, also Wellen und Strömung.', kernpunkte: ['Übergangsbereich Land und Meer', 'Erosion, Transport, Akkumulation', 'Durch Wellen und Strömung'], quelle: 'VL11, S. 21' },
+      ] },
+    { id: 'meeresspiegel', titel: 'Der Meeresspiegel steigt', figur: 'meeresspiegel',
+      text: `Im Letzten Glazialmaximum (vor 26.500–19.000 Jahren) lag das Meer rund **130 m tiefer**, weil viel Wasser im Eis gebunden war.
+
+- ==Transgression==: Das Meer dringt vor.
+- ==Regression==: Das Meer zieht sich zurück.`,
+      fragen: [
+        { id: 'k11-02', typ: 'offen', wichtig: 2, frage: 'Wie veränderte sich der **Meeresspiegel** seit dem Letzten Glazialmaximum und warum?', antwort: 'Damals lag er rund 130 m tiefer, weil viel Wasser in den Eisschilden gebunden war. Mit dem Abschmelzen stieg er zuerst schnell, seit etwa 7.000 Jahren nur noch langsam und mit Unterbrechungen. In dieser Zeit entstand die heutige Küste.', kernpunkte: ['Rund 130 m tiefer', 'Wasser war im Eis gebunden', 'Schneller Anstieg beim Abschmelzen', 'Später nur noch langsam'], quelle: 'VL11, S. 31–34' },
+        { id: 'k11-03', typ: 'paare', wichtig: 2, frage: 'Was bedeutet was?', paare: [['Transgression', 'Das Meer dringt aufs Land vor'], ['Regression', 'Das Meer zieht sich zurück']], quelle: 'VL11, S. 34 und 70' },
+      ] },
+    { id: 'doggerland', titel: 'Doggerland', figur: 'doggerland',
+      text: `Mit dem tiefen Meeresspiegel konnte man **zu Fuß** nach England gehen.`,
+      fragen: [
+        { id: 'k11-04', typ: 'wf', frage: 'Während der letzten Eiszeit waren Großbritannien und das europäische Festland verbunden.', wahr: true, erklaerung: 'Der Meeresspiegel lag rund 130 m tiefer, große Teile der Nordsee waren Land.', quelle: 'VL11, S. 32' },
+      ] },
+    { id: 'tiden', titel: 'Ebbe und Flut', figur: 'tidenkurve',
+      text: `Von einem Hochwasser zum nächsten vergehen etwa **zwölfeinhalb Stunden**.`,
+      fragen: [
+        { id: 'k11-05', typ: 'paare', frage: 'Ordne zu.', paare: [['Flut', 'Das Wasser steigt'], ['Ebbe', 'Das Wasser fällt'], ['Tidenhub', 'Unterschied zwischen Hoch- und Niedrigwasser']], quelle: 'VL11, S. 37' },
+      ] },
+    { id: 'springtide', titel: 'Springtide und Nipptide', figur: 'gezeiten',
+      text: `Gezeiten entstehen durch die Anziehung von **Mond und Sonne**.`,
+      fragen: [
+        { id: 'k11-06', typ: 'offen', wichtig: 2, frage: 'Wie entstehen **Springtide** und **Nipptide**?', antwort: 'Bei Neumond und Vollmond stehen Sonne, Mond und Erde in einer Linie. Ihre Anziehung addiert sich, der Tidenhub ist besonders groß: Springtide. Bei Halbmond wirken sie im rechten Winkel und schwächen sich ab, der Tidenhub ist klein: Nipptide.', kernpunkte: ['Neu- und Vollmond: alles in einer Linie', 'Springtide: großer Tidenhub', 'Halbmond: rechter Winkel', 'Nipptide: kleiner Tidenhub'], quelle: 'VL11, S. 36' },
+      ] },
+    { id: 'wellen', titel: 'Wie Wellen funktionieren', figur: 'orbitalbewegung',
+      text: `Der Motor ist der **Wind**. Eine Welle ist **Energie**, die durch das Wasser wandert.
+
+Geschwindigkeit = Wellenlänge ÷ Periode: ==V = L / T==`,
+      fragen: [
+        { id: 'k11-07', typ: 'offen', wichtig: 3, frage: 'Erkläre die **Orbitalbewegung** und die **Wellenbasis**.', bildLoesung: 'orbitalbewegung', antwort: 'In einer Welle kreisen die Wasserteilchen, nur die Energie wandert weiter. Mit der Tiefe werden die Kreise kleiner. Unterhalb etwa der halben Wellenlänge (Wellenbasis, L/2) ist kaum noch Bewegung. Ist das Wasser flacher, erreicht die Bewegung den Boden.', kernpunkte: ['Wasserteilchen kreisen', 'Energie wandert, nicht das Wasser', 'Kreise werden mit der Tiefe kleiner', 'Wellenbasis bei L/2'], quelle: 'VL11, S. 39 und 45' },
+        { id: 'k11-08', typ: 'zahl', frage: 'Eine Welle ist 60 m lang und hat eine Periode von 8 s. Wie schnell ist sie?', loesung: 7.5, einheit: 'm/s', toleranz: 0, erklaerung: 'V = L / T = 60 / 8 = 7,5 m/s.', quelle: 'VL11, S. 45' },
+      ] },
+    { id: 'brandung', titel: 'Warum Wellen brechen', figur: 'brandung',
+      text: `Im flachen Wasser wird die Welle **langsamer, kürzer, höher und steiler**, bis sie bricht.`,
+      fragen: [
+        { id: 'k11-09', typ: 'offen', wichtig: 3, frage: 'Was passiert mit einer **Welle**, wenn sie sich dem Strand nähert?', bildLoesung: 'brandung', antwort: 'Sobald die Wassertiefe kleiner als die halbe Wellenlänge ist, bremst der Boden die Welle. Bei gleicher Periode wird die Wellenlänge kürzer, die Welle höher und steiler. Schließlich bricht sie und läuft als Schwall auf den Strand.', kernpunkte: ['Ab Tiefe < L/2 bremst der Boden', 'Wellenlänge nimmt ab', 'Wellenhöhe und Steilheit nehmen zu', 'Welle bricht, Schwall'], quelle: 'VL11, S. 40–46' },
+      ] },
+    { id: 'brecher', titel: 'Brechertypen', figur: 'brechertypen',
+      text: `Die Form des Brechers hängt vor allem davon ab, wie **steil** die Schorre ist.`,
+      fragen: [
+        { id: 'k11-10', typ: 'paare', frage: 'Welcher Brecher entsteht wo?', paare: [['Schwallbrecher', 'flacher Strand'], ['Sturzbrecher', 'steilere Schorre'], ['Reflexionsbrecher', 'Fels oder Kaimauer']], quelle: 'VL11, S. 47–49' },
+      ] },
+    { id: 'flachkueste', titel: 'Die Flachküste', figur: 'flachkueste',
+      text: `Die typische Abfolge der Formen an einer Küste heißt ==litorale Serie==. An der Flachküste: Schorre, Nassstrand, Strandwall, Trockenstrand, Dünen.`,
+      fragen: [
+        { id: 'k11-11', typ: 'offen', wichtig: 3, frage: 'Skizziere das Profil einer **Flachküste** und benenne die Formen.', bildLoesung: 'flachkueste', antwort: 'Vom Meer zum Land: Schorre mit Riffen oder Barren (ständig bewegt, bis zum mittleren Niedrigwasser), Nassstrand, Strandwall, Trockenstrand und Dünen.', kernpunkte: ['Schorre mit Riff oder Barre', 'Nassstrand', 'Strandwall', 'Trockenstrand', 'Dünen'], quelle: 'VL11, S. 53 und 64' },
+        { id: 'k11-12', typ: 'offen', frage: 'Wie entsteht ein **Strandwall**?', antwort: 'Der Schwall trägt grobes und feines Material den Strand hinauf. Der Rücksog ist schwächer und kann nur feine Teilchen zurücktransportieren. Das grobe Material häuft sich zu einem Wall an.', kernpunkte: ['Schwall bringt Material hinauf', 'Sog nimmt nur Feines mit', 'Grobes häuft sich an'], quelle: 'VL11, S. 53' },
+      ] },
+    { id: 'refraktion', titel: 'Wellenrefraktion', figur: 'wellenrefraktion',
+      text: `==Refraktion== = Wellen ändern im flachen Wasser ihre Richtung und laufen fast parallel auf die Küste zu.
+
+So werden Landspitzen abgetragen und Buchten aufgefüllt. Am Ende steht eine gerade ==Ausgleichsküste==.`,
+      fragen: [
+        { id: 'k11-13', typ: 'offen', wichtig: 3, frage: 'Erkläre die **Wellenrefraktion** und ihre Folgen für Landspitzen und Buchten.', bildLoesung: 'wellenrefraktion', antwort: 'Vor Landspitzen wird das Wasser früher seicht. Die Wellen werden dort gebremst und schwenken auf die Spitze ein. Die Energie konzentriert sich, die Landspitze wird abgetragen. In Buchten verteilt sich die Energie, dort wird Material abgelagert.', kernpunkte: ['Wellen werden im Flachen gebremst und gebogen', 'Energie sammelt sich an der Landspitze: Abtrag', 'Energie verteilt sich in der Bucht: Ablagerung'], quelle: 'VL11, S. 54–55' },
+      ] },
+    { id: 'strandversatz', titel: 'Strandversatz', figur: 'strandversatz',
+      text: `Der Schwall läuft **schräg** auf den Strand, der Sog **gerade** zurück. So wandert der Sand im Zickzack.`,
+      fragen: [
+        { id: 'k11-14', typ: 'offen', wichtig: 3, frage: 'Skizziere und erkläre den **Strandversatz**.', bildLoesung: 'strandversatz', antwort: 'Wellen treffen meist schräg auf die Küste. Der Schwall trägt Sand schräg den Strand hinauf. Der Sog folgt dem Gefälle und fließt senkrecht zur Küste zurück. Die Körner bewegen sich dadurch im Zickzack entlang der Küste.', kernpunkte: ['Wellen laufen schräg auf', 'Schwall schräg hinauf', 'Sog senkrecht zurück', 'Sand wandert im Zickzack entlang der Küste'], quelle: 'VL11, S. 56' },
+      ] },
+    { id: 'nehrung', titel: 'Haken, Nehrung, Haff', figur: 'nehrung',
+      text: `Der wandernde Sand baut neue Formen: ==Haken → Nehrung → Haff (Lagune) → Strandsee==.`,
+      fragen: [
+        { id: 'k11-15', typ: 'reihe', wichtig: 2, frage: 'Ordne die Entwicklung.', schritte: ['Haken', 'Nehrung', 'Lagune (Haff)', 'Strandsee', 'Verlandung'], quelle: 'VL11, S. 58' },
+        { id: 'k11-16', typ: 'offen', wichtig: 2, frage: 'Wie entsteht ein **Strandsee**?', bildLoesung: 'nehrung', antwort: 'Strandversatz lagert hinter einer Landspitze Sand ab, ein Haken wächst in die Bucht. Er wird zur Nehrung und trennt eine Lagune (Haff) ab. Schließt sie sich ganz, entsteht ein Strandsee, der später verlandet.', kernpunkte: ['Strandversatz baut einen Haken', 'Haken wird zur Nehrung', 'Lagune wird abgetrennt', 'Verschluss: Strandsee'], quelle: 'VL11, S. 58' },
+      ] },
+    { id: 'steilkueste', titel: 'Die Steilküste', figur: 'steilkueste',
+      text: `==Abrasion== = Abschleifen des Felsens durch Brandung und mitgeführtes Geröll.`,
+      fragen: [
+        { id: 'k11-17', typ: 'offen', wichtig: 3, frage: 'Skizziere das Profil einer **Steilküste** und benenne die Formen.', bildLoesung: 'steilkueste', antwort: 'Kliffhang (steile Wand), Brandungshohlkehle am Fuß, Kliffhalde aus abgestürztem Material und davor die flache Abrasionsplattform mit Brandungsgeröll.', kernpunkte: ['Kliffhang', 'Brandungshohlkehle', 'Kliffhalde', 'Abrasionsplattform'], quelle: 'VL11, S. 61–64' },
+      ] },
+    { id: 'kliff', titel: 'Das Kliff wandert', figur: 'kliffrueckgang',
+      text: `Aushöhlen, Abstürzen, Abräumen: Der Kreislauf wiederholt sich, solange die Brandung den Fuß erreicht.`,
+      fragen: [
+        { id: 'k11-18', typ: 'reihe', wichtig: 2, frage: 'Ordne, wie ein Kliff zurückweicht.', schritte: ['Brandung trifft die Wand', 'Eine Hohlkehle entsteht', 'Der Überhang stürzt ab', 'Wellen räumen die Kliffhalde ab', 'Die Abrasionsplattform ist breiter'], quelle: 'VL11, S. 61–64' },
+      ] },
+    { id: 'valentin', titel: 'Küsten einteilen', figur: 'valentin',
+      text: `Valentin (1952) fragt: **Gewinnt** oder **verliert** das Land?
+
+Vier Prozesse entscheiden: Auftauchen, Untertauchen, Aufbauen, Zerstören.`,
+      fragen: [
+        { id: 'k11-19', typ: 'offen', wichtig: 3, frage: 'Erkläre die **Küstenklassifikation** nach Valentin.', bildLoesung: 'valentin', antwort: 'Valentin unterscheidet vorgerückte Küsten (Landgewinn) und zurückgewichene Küsten (Landverlust). Vorgerückte sind aufgetaucht oder aufgebaut, zurückgewichene untergetaucht oder zerstört. Heben sich die Prozesse auf, ist die Küste stationär.', kernpunkte: ['Vorgerückt = Landgewinn', 'Aufgetaucht oder aufgebaut', 'Zurückgewichen = Landverlust', 'Untergetaucht oder zerstört'], quelle: 'VL11, S. 70–75 und 95' },
+      ] },
+    { id: 'gewinn', titel: 'Küsten mit Landgewinn', figur: 'kuesten-gewinn',
+      text: `Weitere Beispiele: **vulkanische** Küsten (Hawaii) und vom **Menschen** gebaute Küsten (Eindeichungen am Dollart).`,
+      fragen: [
+        { id: 'k11-20', typ: 'paare', wichtig: 2, frage: 'Was hat die Küste aufgebaut?', paare: [['Mangrovenküste', 'Pflanzen'], ['Korallenküste', 'Tiere'], ['Nehrungsküste', 'Strandversatz bei schwachen Gezeiten'], ['Wattküste', 'starke Gezeiten'], ['Deltaküste', 'Fluss']], quelle: 'VL11, S. 79–88' },
+      ] },
+    { id: 'verlust', titel: 'Küsten mit Landverlust', figur: 'kuesten-verlust',
+      text: `Untergetauchte Küsten heißen auch **Ingressionsküsten**.
+
+Zu den zerstörten Küsten gehören außerdem:
+
+- **Thermoabrasionsküste**: Permafrost taut und bricht ab (Alaska)
+- **Eiskliffküste**: Gletscher endet am Wasser (Patagonien)
+- **Bioerosionsküste**: Lebewesen wie Seeigel zerstören den Fels`,
+      fragen: [
+        { id: 'k11-21', typ: 'paare', wichtig: 3, frage: 'Was wurde überflutet?', paare: [['Fjordküste', 'Trogtäler von Gletschern'], ['Riasküste', 'Flusstäler'], ['Fördenküste', 'Schmelzwasserrinnen unter dem Eis'], ['Boddenküste', 'Grundmoränenlandschaft']], quelle: 'VL11, S. 102–109' },
+        { id: 'k11-22', typ: 'mc', frage: 'Der Dollart entstand ab 1362 durch …', optionen: [{ t: 'große Sturmfluten', r: true }, { t: 'einen Gletscher' }, { t: 'einen Vulkanausbruch' }, { t: 'die Hebung des Landes', warum: 'Hebung führt zu Landgewinn.' }], quelle: 'VL11, S. 107' },
+      ] },
+    { id: 'fjordria', titel: 'Fjord oder Ria?', figur: 'fjord-ria',
+      text: `Beide sind ertrunkene Täler. Der Unterschied: **Wer hat das Tal geformt?**`,
+      fragen: [
+        { id: 'k11-23', typ: 'offen', wichtig: 3, frage: 'Unterscheide **Fjord** und **Ria**.', bildLoesung: 'fjord-ria', antwort: 'Ein Fjord ist ein überflutetes Trogtal: Ein Gletscher hat es U-förmig und tief ausgeschürft, z. B. in Norwegen. Eine Ria ist ein überflutetes Flusstal, z. B. in Galicien. Beide entstanden durch den Meeresspiegelanstieg.', kernpunkte: ['Fjord: Trogtal, vom Gletscher geformt', 'Ria: Flusstal', 'Beide durch Meeresspiegelanstieg überflutet', 'Beispiele Norwegen und Galicien'], quelle: 'VL11, S. 102 und 108' },
+      ] },
+    { id: 'europa', titel: 'Küsten in Europa', figur: 'kuesten-europa',
+      text: `Merke dir zu jedem Typ **einen Ort**.`,
+      fragen: [
+        { id: 'k11-24', typ: 'paare', wichtig: 2, frage: 'Welcher Küstentyp liegt wo?', paare: [['Norwegen', 'Fjordküste'], ['Finnland', 'Schärenküste'], ['Schleswig-Holstein (Ostsee)', 'Fördenküste'], ['Fischland-Darß-Zingst', 'Boddenküste'], ['Galicien', 'Riasküste']], quelle: 'VL11, S. 102–108' },
+      ] },
+  ],
+});
+//# sourceURL=content/k11-kuesten.js
 </script>
 <script>
 /* Klausur WS 26/27: 45 min, 75 % Geomorphologie (offene Fragen), 25 % Boden (Single Choice).
