@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Gebaut 31.12.2026, 12:40. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
+<!-- Gebaut 31.12.2026, 12:55. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
@@ -139,7 +139,7 @@ input[type=date], input[type=search], textarea, .zahl { min-height: 46px; paddin
 .bildtext { margin-top: 12px; padding: 2px 0 2px 14px; border-left: 3px solid var(--thema); min-height: 48px; } .bildtext p { margin: 2px 0 0; }
 .schritte { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; } .punkte { display: flex; gap: 6px; } .punkte i { width: 20px; height: 5px; border-radius: 3px; background: var(--linie); } .punkte i.an { background: var(--thema); }
 .legende { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 0 12px; margin-top: 10px; } .legende button { min-height: 44px; display: flex; align-items: center; gap: 9px; padding: 4px 0; border: 0; background: none; text-align: left; font-size: 15px; line-height: 1.2; } .legende .an { font-weight: 700; } .legende .an i { background: var(--k-ziel); color: #fff; }
-.regler { margin-top: 12px; } .regler label { display: flex; justify-content: space-between; font-weight: 600; } .regler output { font-variant-numeric: tabular-nums; } .regler input { width: 100%; height: 44px; margin: 0; accent-color: var(--haupt); touch-action: pan-y; }
+.regler { margin-top: 12px; } .regler label { display: flex; justify-content: space-between; gap: 14px; font-weight: 600; } .regler output { font-variant-numeric: tabular-nums; text-align: right; } .regler input { width: 100%; height: 44px; margin: 0; accent-color: var(--haupt); touch-action: pan-y; }
 .mini { flex: none; width: 104px; pointer-events: none; } .kugel { height: 72px; display: grid; place-items: center; border: 1px solid var(--k-rand); border-radius: 3px; background: var(--k-meer); color: var(--k-fluss); } .kugel svg { width: 40px; height: 40px; }
 .galerie { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .galerie button { border: 0; padding: 0; background: none; text-align: left; font-size: 14px; line-height: 1.25; } .galerie .mini { width: 100%; margin-bottom: 6px; }
 
@@ -185,12 +185,17 @@ summary { display: flex; align-items: center; gap: 12px; min-height: 44px; curso
 
 @media (prefers-reduced-motion: reduce) { #toast, .marke i, .fortschritt i { transition: none; } }
 
+/* Folienbilder aus dem privaten Bilderpaket */
+.folien { margin-top: 26px; } .folien figure { margin: 0 0 20px; } .folie { display: block; width: 100%; padding: 0; border: 1px solid var(--linie); border-radius: 10px; overflow: hidden; background: #fff; }
+.folie img, .foliefeld img { display: block; width: 100%; height: auto; } .folie { min-height: 44px; }
+.foliefeld { max-height: 72vh; overflow: auto; border: 1px solid var(--linie); border-radius: 10px; background: #fff; -webkit-overflow-scrolling: touch; } .foliefeld.gross img { width: 300%; max-width: none; }
+
   </style>
 </head>
 <body>
   <noscript>Lerni 2 braucht JavaScript.</noscript>
 <script>const APP = {"name": "Lerni 2", "kurzname": "Lerni 2", "kuerzel": "lerni2", "farbe": "#14607a", "url": "https://additiv3.github.io/lerni2/"};
-const BUILD = {"id": "3cc5a1e-20261231124103", "stamp": "31.12.2026, 12:40", "commit": "3cc5a1e"};</script>
+const BUILD = {"id": "7370846-20261231125521", "stamp": "31.12.2026, 12:55", "commit": "7370846"};</script>
 <script>
 /* Hilfsfunktionen: DOM, Datum, Text, Zufall, toleranter Textvergleich.
    Läuft auch in Node (tools/check.js): beim Laden nichts am DOM anfassen. */
@@ -2821,6 +2826,33 @@ Atlas.figur('wilson-zyklus', {
   ],
 });
 
+Atlas.figur('kontinentalraender', {
+  titel: 'Zwei Arten von Kontinentalrändern', breite: 360, hoehe: 316, quelle: 'eigene Skizze nach VL04, S. 96–97',
+  svg: `${Skizze.spitzen()}<rect width="360" height="316" class="f-himmel"/><path d="M0 60H360V150H0z" class="f-glut" opacity=".45"/>
+    <path d="M0 46H136V66H0z" class="f-wasser"/><path d="M150 74L170 48L204 44L216 26L228 30L242 14L256 28L270 40L300 46H360V104H206z" class="f-huegel rand"/>
+    <g data-teil="abtauchen"><path d="M0 62H112Q140 64 158 82L226 150H190L140 98Q128 88 108 88H0z" class="f-fels rand"/><g class="a-fliesst">${Skizze.pfeil('M20 76H84', 'tinte')}</g></g>
+    <g data-teil="rinne"><path d="M108 62Q136 62 152 78L160 62L148 46H108z" class="f-tief"/></g>
+    <g data-teil="vulkan"><path d="M242 98V20" class="l-warm" stroke-width="4"/><path d="M226 34L238 12H246L258 32z" class="f-glut rand"/><g class="a-steigt">${Skizze.wolke(242, 4, 0.35, 'f-wolke')}</g></g>
+    <g data-teil="beben"><path d="M170 92L176 86L182 98L188 84L194 100L200 92" class="l-warm" stroke-width="3"/></g>
+    <rect y="150" width="360" height="16" class="f-weiss"/>
+    <path d="M0 236H360V316H0z" class="f-glut" opacity=".45"/><path d="M0 212H150L200 212V240H0z" class="f-wasser"/>
+    <g data-teil="platte"><path d="M0 240H128L176 262V276H0z" class="f-fels rand"/><path d="M128 240L190 218L214 204L360 200V284H176L150 262z" class="f-huegel rand"/></g>
+    <g data-teil="uebergang"><path d="M128 240L190 218L214 204V212H190L150 240z" class="f-boden rand"/><path d="M150 240V276" class="l-tinte" stroke-width="2" stroke-dasharray="4 5"/></g>
+    ${Skizze.text(8, 18, 'Aktiv', 't-klein', 'start')}${Skizze.text(8, 184, 'Passiv', 't-klein', 'start')}`,
+  teile: [
+    { id: 'abtauchen', name: 'Abtauchende Ozeanplatte', x: 52, y: 104, text: 'Der Rand des Kontinents ist hier **zugleich Plattengrenze**. Beispiel: Westen Südamerikas.' },
+    { id: 'rinne', name: 'Tiefseerinne', x: 130, y: 40, text: 'Hier biegt die Ozeanplatte nach unten ab.' },
+    { id: 'beben', name: 'Erdbebenzone', x: 180, y: 124, text: 'Zwischen den Platten bebt es häufig.' },
+    { id: 'vulkan', name: 'Gebirge mit Vulkanen', x: 290, y: 26, text: 'Magma steigt auf, die Kruste wird zusammengeschoben: die Anden.' },
+    { id: 'uebergang', name: 'Übergang Ozean–Kontinent', x: 176, y: 196, text: 'Ozeanischer und kontinentaler Teil gehören zu **derselben Platte**. Keine Subduktion. Beispiel: Westen Afrikas.' },
+    { id: 'platte', name: 'Eine gemeinsame Platte', x: 288, y: 248, text: 'Die Plattengrenze liegt weit draußen im Ozean, am mittelozeanischen Rücken.' },
+  ],
+  schritte: [
+    { titel: 'Aktiver Rand', text: 'Die Ozeanplatte taucht unter den Kontinent. Rinne, Erdbeben, Vulkane und Gebirge gehören zusammen.', zeigt: ['abtauchen', 'rinne', 'beben', 'vulkan'] },
+    { titel: 'Passiver Rand', text: 'Ozean und Kontinent sitzen auf **einer** Platte. Hier taucht nichts ab.', zeigt: ['uebergang', 'platte'] },
+  ],
+});
+
 Atlas.kapitel({
   id: 'k04', nr: 4, titel: 'Platten­tektonik', untertitel: 'VL 4', farbe: 'relief',
   abschnitte: [
@@ -2916,7 +2948,7 @@ So erklärt sich, warum in jungen Faltengebirgen viele **ältere** Gesteine vork
     { id: 'hotspot-karte', titel: 'Wo liegen Hot Spots?', figur: 'hotspots-welt',
       text: `Die gestrichelten Ketten zeigen, wohin die Platte über den Hot Spot gewandert ist. In Deutschland wird ein Hot Spot unter der **Eifel** vermutet.`,
       fragen: [] },
-    { id: 'raender', titel: 'Aktive und passive Kontinentalränder',
+    { id: 'raender', titel: 'Aktive und passive Kontinentalränder', figur: 'kontinentalraender',
       text: `- **Aktiver Kontinentalrand**: Er fällt mit einer Plattengrenze (Subduktionszone) zusammen. Vulkane, Erdbeben, Gebirge. Beispiel: ==Westen Südamerikas==
 - **Passiver Kontinentalrand**: Er ist nur die Grenze zum ozeanischen Teil **derselben** Platte. Beispiel: ==Westen Afrikas==
 
@@ -6785,6 +6817,72 @@ const Store = {
 //# sourceURL=js/kern/store.js
 </script>
 <script>
+/* Privates Bilderpaket: Folienbilder, die nur auf dem eigenen Gerät liegen (nie im Netz, nie in dist/).
+   Die Datei entsteht auf dem PC mit tools/bilderpaket.py. Hier wird sie gelesen und in IndexedDB abgelegt.
+   Aufbau: 'LERNIBILD1\n', 4 Byte Länge (little endian), JSON-Kopf { app, v, stand, bilder: [{ id, ort, t, q, b, h, von, n }] }, Bilddaten.
+   ort = Kapitel/Abschnitt. liste ist der Kopf im Speicher; die Bilder selbst holt url(id) erst beim Anzeigen. */
+'use strict';
+
+const Bilderpaket = {
+  MARKE: 'LERNIBILD1\n',
+  name: APP.kuerzel + '.bilder',                    // Name der Datenbank
+  stand: null, liste: [], _nachOrt: {},
+
+  /* Kopf lesen; bytes = Uint8Array der ganzen Datei. Wirft eine verständliche Meldung, wenn etwas nicht stimmt. */
+  lesen(bytes) {
+    const m = this.MARKE.length, text = (a, b) => new TextDecoder().decode(bytes.subarray(a, b));
+    if (bytes.length < m + 4 || text(0, m) !== this.MARKE) throw new Error('Das ist kein Bilderpaket.');
+    const n = bytes[m] + bytes[m + 1] * 256 + bytes[m + 2] * 65536 + bytes[m + 3] * 16777216, ab = m + 4 + n;
+    let kopf = null; try { kopf = JSON.parse(text(m + 4, ab)); } catch (e) { throw new Error('Das Bilderpaket ist beschädigt oder unvollständig.'); }
+    if (kopf.app !== APP.kuerzel) throw new Error('Dieses Bilderpaket gehört zu einer anderen App.');
+    if (kopf.v !== 1) throw new Error('Dieses Bilderpaket ist neuer als die App. Bitte zuerst die App aktualisieren.');
+    if (!Array.isArray(kopf.bilder) || kopf.bilder.some((b) => ab + b.von + b.n > bytes.length)) throw new Error('Das Bilderpaket ist beschädigt oder unvollständig.');
+    return { stand: kopf.stand, bilder: kopf.bilder, daten: (b) => bytes.slice(ab + b.von, ab + b.von + b.n) };
+  },
+  _merke(stand, liste) {
+    this.stand = stand; this.liste = liste; this._nachOrt = {};
+    for (const b of liste) (this._nachOrt[b.ort] || (this._nachOrt[b.ort] = [])).push(b);
+  },
+  fuer(ort) { return this._nachOrt[ort] || []; },
+  finde(id) { return this.liste.find((b) => b.id === id); },
+  groesse() { return this.liste.reduce((s, b) => s + b.n, 0); },
+
+  /* ---------- IndexedDB ---------- */
+  _db() {
+    return new Promise((ok, nein) => {
+      const r = indexedDB.open(this.name, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('b');
+      r.onsuccess = () => ok(r.result); r.onerror = () => nein(r.error);
+    });
+  },
+  async _tu(art, fn) {
+    const db = await this._db();
+    try {
+      return await new Promise((ok, nein) => {
+        const t = db.transaction('b', art), r = fn(t.objectStore('b'));
+        t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => nein(t.error || new Error('Speichern abgebrochen'));
+      });
+    } finally { db.close(); }
+  },
+  /* Beim Start: Kopf aus dem Speicher holen. Ohne Paket oder ohne IndexedDB bleibt die Liste leer. */
+  async start() {
+    try { const k = await this._tu('readonly', (s) => s.get('kopf')); this._merke(k ? k.stand : null, k ? k.bilder : []); } catch (e) { this._merke(null, []); }
+    return this.liste.length;
+  },
+  /* Neues Paket ersetzt das alte in einem Schritt: Geht etwas schief, bleibt das alte erhalten. */
+  async laden(bytes) {
+    const p = this.lesen(bytes);
+    try { await this._tu('readwrite', (s) => { s.clear(); for (const b of p.bilder) s.put(p.daten(b).buffer, 'b:' + b.id); s.put({ stand: p.stand, bilder: p.bilder }, 'kopf'); }); }
+    catch (e) { throw new Error('Speichern ging nicht (' + (e && e.name || 'Fehler') + '). Ist genug Platz auf dem Gerät frei?'); }
+    this._merke(p.stand, p.bilder); return p.bilder.length;
+  },
+  async entfernen() { await this._tu('readwrite', (s) => { s.clear(); }); this._merke(null, []); },
+  /* Adresse für <img>; nach dem Anzeigen mit URL.revokeObjectURL freigeben */
+  async url(id) { const d = await this._tu('readonly', (s) => s.get('b:' + id)); return d ? URL.createObjectURL(new Blob([d], { type: 'image/webp' })) : null; },
+};
+//# sourceURL=js/kern/bilderpaket.js
+</script>
+<script>
 /* Klimadiagramm nach Walter/Lieth aus Monatswerten: 10 °C ≙ 20 mm, über 100 mm gestaucht (1 : 10).
    Humide Monate schraffiert, aride gepunktet. Gibt SVG-Text zurück. */
 'use strict';
@@ -7408,6 +7506,7 @@ Object.assign(App, {
     if (a.figur) inhalt.push(Figur.schau(a.figur));
     if (a.kartenset) inhalt.push(this.kartensetSchau(Atlas.sets[a.kartenset]));
     if (a.text) inhalt.push(el('div', { class: 'lesetext md', html: U.md(a.text) }));
+    const folien = this.folienGalerie(kid + '/' + aid); if (folien) inhalt.push(folien);
     if (n) inhalt.push(el('button', { class: 'zeile naechster', onclick: () => this.ersetze(this.abschnitt, kid, n.id) }, [el('div', { class: 'zb' }, [el('div', { class: 'zm', text: 'Nächster Abschnitt' }), el('div', { class: 'zt', text: n.titel })]), el('span', { class: 'pf', html: ICON.pfeil })]));
     return this.seite({ titel: a.titel, ueber: k.titel + ' · ' + (i + 1) + ' von ' + k.abschnitte.length, zurueck: true, farbe: k.farbe, inhalt, ohneTabs: true,
       fuss: a.alle.length ? [el('button', { id: 'abfragen', class: 'btn haupt breit gross', text: 'Abfragen', onclick: () => this.starteRunde('abschnitt', a.alle, a.titel) })] : null });
@@ -7426,6 +7525,64 @@ Object.assign(App, {
   },
 });
 //# sourceURL=js/seiten/kapitel.js
+</script>
+<script>
+/* Folienbilder aus dem privaten Bilderpaket: Galerie im Abschnitt, Großansicht, Laden und Entfernen in den Einstellungen. */
+'use strict';
+
+Object.assign(App, {
+  /* Bild aus dem Paket; gibt den Speicher beim Verlassen der Seite frei */
+  folienBild(b) {
+    const img = el('img', { alt: b.t, width: b.b, height: b.h, style: `aspect-ratio:${b.b}/${b.h}` }); let url = null, weg = false;
+    Bilderpaket.url(b.id).then((u) => { if (!u) return; if (weg) URL.revokeObjectURL(u); else { url = u; img.src = u; } }).catch(() => { /* Bild bleibt leer */ });
+    this.beiEnde(() => { weg = true; if (url) URL.revokeObjectURL(url); });
+    return img;
+  },
+  folienGalerie(ort) {
+    const l = Bilderpaket.fuer(ort); if (!l.length) return null;
+    return el('section', { class: 'folien' }, [el('h2', { text: 'Aus der Vorlesung' }), ...l.map((b) => el('figure', {}, [
+      el('button', { class: 'folie', 'aria-label': b.t + ' vergrößern', onclick: () => this.oeffne(this.folieGross, b.id) }, [this.folienBild(b)]),
+      el('figcaption', {}, [el('b', { text: b.t }), document.createTextNode(' · ' + b.q)])]))]);
+  },
+  /* Großansicht: Antippen wechselt zwischen ganzer Breite und dreifacher Größe zum Herumschieben */
+  folieGross(id) {
+    const b = Bilderpaket.finde(id); if (!b) return this.seite({ titel: 'Folienbild', zurueck: true, inhalt: [el('p', { text: 'Dieses Bild ist nicht mehr im Bilderpaket.' })] });
+    const img = this.folienBild(b), hinweis = el('p', { class: 'muted small center', text: 'Bild antippen zum Vergrößern' });
+    const feld = el('div', { class: 'foliefeld', role: 'button', tabindex: '0', 'aria-label': 'Vergrößern', onclick: (e) => {
+      const r = img.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, gross = feld.classList.toggle('gross');
+      hinweis.textContent = gross ? 'Verschieben mit dem Finger, antippen zum Verkleinern' : 'Bild antippen zum Vergrößern';
+      if (gross) { feld.scrollLeft = x * img.offsetWidth - feld.clientWidth / 2; feld.scrollTop = y * img.offsetHeight - feld.clientHeight / 2; }
+    } }, [img]);
+    return this.seite({ titel: b.t, ueber: 'Aus der Vorlesung', zurueck: true, ohneTabs: true, inhalt: [feld, hinweis, el('p', { class: 'small', text: 'Quelle: ' + b.q })] });
+  },
+
+  /* ---------- Einstellungen ---------- */
+  folienEinstellung() {
+    const n = Bilderpaket.liste.length;
+    return el('div', { class: 'card', id: 'bilderpaket' }, [
+      el('p', { class: 'small', html: 'Folienbilder aus deiner Vorlesung liegen <b>nur auf deinem Gerät</b>, nicht im Netz. Lege die Datei <b>Lerni2-Bilderpaket.lerni</b> vom PC in iCloud Drive und lade sie hier. Danach stehen die Bilder in den Abschnitten, auch offline.' }),
+      el('p', { class: 'muted small', text: n ? U.plural(n, 'Bild', 'Bilder') + ' geladen · ' + U.fmtInt(Bilderpaket.groesse() / 1e6) + ' MB · Stand ' + Bilderpaket.stand.split('-').reverse().join('.') : 'Noch kein Bilderpaket geladen' }),
+      el('div', { class: 'row wrap' }, [
+        el('button', { class: 'btn' + (n ? '' : ' haupt'), html: ICON.hoch + (n ? ' Neues Paket laden' : ' Bilderpaket laden'), onclick: () => this.folienLaden() }),
+        n ? el('button', { class: 'btn', text: 'Entfernen', onclick: async () => {
+          if (!(await this.bestaetigen('Folienbilder entfernen?', 'Die Bilder verschwinden von diesem Gerät. Dein Lernstand bleibt. Du kannst das Paket jederzeit wieder laden.', 'Entfernen', true))) return;
+          await Bilderpaket.entfernen(); this.toast('Folienbilder entfernt'); this.neu();
+        } }) : null,
+      ]),
+    ]);
+  },
+  folienLaden() {
+    const inp = el('input', { type: 'file', style: 'display:none' });       // ohne accept: iOS graut unbekannte Endungen sonst aus
+    inp.addEventListener('change', async () => {
+      const f = inp.files && inp.files[0]; inp.remove(); if (!f) return;
+      this.toast('Bilder werden geladen …', 60000);
+      try { const n = await Bilderpaket.laden(new Uint8Array(await f.arrayBuffer())); this.toast(U.plural(n, 'Bild', 'Bilder') + ' geladen'); this.neu(); }
+      catch (e) { this.toast('Laden ging nicht'); this.dialog({ titel: 'Laden ging nicht', text: U.esc(e.message) }); }
+    });
+    document.body.appendChild(inp); inp.click();
+  },
+});
+//# sourceURL=js/seiten/folien.js
 </script>
 <script>
 /* Atlas: Weltkarte zum Erkunden (Globus/flach, physisch/politisch, Namen, Suche) und alle Abbildungen als Galerie. */
@@ -7615,6 +7772,8 @@ Object.assign(App, {
     inhalt.push(el('div', { class: 'card' }, [zeile('Farben', null, this.wahl([['auto', 'Auto'], ['hell', 'Hell'], ['dunkel', 'Dunkel']], set.theme, (v) => setze('theme', v))),
       zeile('Bewegte Abbildungen', null, this.wahl([['auto', 'An'], ['aus', 'Aus']], set.bewegung, (v) => setze('bewegung', v)))]));
 
+    inhalt.push(el('h2', { class: 'abschnitt', text: 'Folienbilder' }), this.folienEinstellung());
+
     const S = Store.data.sich;
     inhalt.push(el('h2', { class: 'abschnitt', text: 'Sicherung' }));
     inhalt.push(el('div', { class: 'card' }, [
@@ -7711,6 +7870,7 @@ function appStart() {
   App.init();
   App.tab('start');
   Store.dauerhaft();
+  Bilderpaket.start().then((n) => { const cur = App.stapel[App.stapel.length - 1]; if (n && cur && [App.abschnitt, App.einstellungen].includes(cur.fn)) App.neu(); });
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && typeof BUILD !== 'undefined') {
     navigator.serviceWorker.register('sw.js').catch(() => { /* ohne Service Worker geht es auch, nur nicht offline */ });
@@ -7730,7 +7890,7 @@ function appStart() {
 }
 
 /* Debug-Hülle für Konsole und Selbsttest */
-window.app = { App, Store, Atlas, Geo, Lernlogik, Bewerter, Updates };
+window.app = { App, Store, Atlas, Geo, Lernlogik, Bewerter, Updates, Bilderpaket };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', appStart); else appStart();
 //# sourceURL=js/main.js
 </script>

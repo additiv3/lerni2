@@ -4,13 +4,13 @@
    Ergebnis: window.selbsttest = { ok, fails, errors, n, ms, karteMs } – fails und errors müssen leer sein.
    Der Lernstand wird vorher gesichert und danach wiederhergestellt.
    Neue Funktion → hier einen Abschnitt fang('…', () => { … }) ergänzen. */
-(function () {
+(async function () {
   'use strict';
-  const t0 = performance.now(), fails = [], errors = [];
+  const t0 = performance.now(), fails = [], errors = [], zeiten = {};
   let n = 0, bild = 0;
   const ok = (cond, text) => { n++; if (!cond) fails.push(text); };
   const gleich = (a, b, text) => ok(JSON.stringify(a) === JSON.stringify(b), text + ' – erwartet ' + JSON.stringify(b) + ', war ' + JSON.stringify(a));
-  const fang = (text, fn) => { try { fn(); } catch (e) { errors.push(text + ': ' + (e && e.stack || e)); } };
+  const fang = (text, fn) => { const t1 = performance.now(); try { fn(); } catch (e) { errors.push(text + ': ' + (e && e.stack || e)); } if (!text.startsWith('Seite ')) zeiten[text] = Math.round(performance.now() - t1); };
   const onErr = (e) => errors.push('window.onerror: ' + (e.message || e.reason || e));
   window.addEventListener('error', onErr); window.addEventListener('unhandledrejection', onErr);
 
@@ -94,8 +94,9 @@
   /* ---------- Speicher und alle Seiten; Tippflächen und Breite in beiden Farbschemata ---------- */
   fang('Sicherung', () => { const vorher = JSON.stringify(Store.data.k), t = Store.exportText(); Store.data = Store.defaults(); Store.importText(t); gleich(JSON.stringify(Store.data.k), vorher, 'Sicherung hin und zurück'); Store.zuruecksetzen(); ok(Store.vorImportZurueck() && JSON.stringify(Store.data.k) === vorher, 'Zurückholen'); });
   fang('Seiten', () => {
+    const vomStart = () => { App.reiter = 'start'; App.stapel = [{ fn: App.home, args: [] }]; };       // Startseite nur auf den Stapel legen, nicht jedes Mal zeichnen (spart fast eine Minute)
     const seiten = [['Start', () => App.tab('start')], ['Atlas', () => App.tab('atlas')], ['Üben', () => App.tab('ueben')], ['Stand', () => App.tab('stand')], ['Einstellungen', () => App.oeffne(App.einstellungen)], ['Bildnachweis', () => App.oeffne(App.bildnachweis)]];
-    for (const k of Atlas.kapitelListe) { seiten.push([k.id, () => { App.tab('start'); App.oeffne(App.kapitel, k.id); }]); for (const a of k.abschnitte) seiten.push([k.id + '/' + a.id, () => { App.tab('start'); App.oeffne(App.abschnitt, k.id, a.id); }]); }
+    for (const k of Atlas.kapitelListe) { seiten.push([k.id, () => { vomStart(); App.oeffne(App.kapitel, k.id); }]); for (const a of k.abschnitte) seiten.push([k.id + '/' + a.id, () => { vomStart(); App.oeffne(App.abschnitt, k.id, a.id); }]); }
     for (const theme of ['dunkel', 'hell']) { Store.data.set.theme = theme; App.theme(); for (const [name, fn] of seiten) fang('Seite ' + name, () => {
       fn(); ok(txt($('.kopf h1')).length > 0, name + ': ohne Titel'); ok(App.stapel.length === 1 || !!$('.kopf .ib'), name + ': ohne Zurück'); ok(App.view.scrollWidth <= App.view.clientWidth + 1, name + ': breiter als der Bildschirm (' + App.view.scrollWidth + ')');
       const klein = $$('button').filter((b) => { const r = b.getBoundingClientRect(); return r.width && (r.height < 43.5 || r.width < 43.5); }); ok(!klein.length, name + ': Tippfläche zu klein: ' + klein.map((b) => txt(b) || b.className).slice(0, 3).join(', '));
@@ -104,12 +105,30 @@
     App.bestaetigen('Test', 'Text'); const d = document.querySelector('.dlg'); klick([...d.querySelectorAll('button')].find((b) => txt(b) === 'Abbrechen')); ok(!document.querySelector('.dlg'), 'Dialog schließt');
   });
 
+  /* ---------- Privates Bilderpaket: laden, anzeigen, vergrößern, entfernen (in einer eigenen Test-Datenbank) ---------- */
+  {
+    const B = window.app.Bilderpaket, alt = [B.name, B.stand, B.liste]; B.name = APP.kuerzel + '.bilder.test';
+    try {
+      const k = Atlas.kapitelListe[0], a = k.abschnitte[0], c = document.createElement('canvas'); c.width = 40; c.height = 30; c.getContext('2d').fillRect(0, 0, 40, 30);
+      const bild = new Uint8Array(await (await new Promise((f) => c.toBlob(f))).arrayBuffer()), kopf = new TextEncoder().encode(JSON.stringify({ app: APP.kuerzel, v: 1, stand: '2026-12-31', bilder: [{ id: 't1', ort: k.id + '/' + a.id, t: 'Testbild', q: 'VL01, S. 1', b: 40, h: 30, von: 0, n: bild.length }] }));
+      const paket = new Uint8Array(15 + kopf.length + bild.length); paket.set(new TextEncoder().encode(B.MARKE)); new DataView(paket.buffer).setUint32(11, kopf.length, true); paket.set(kopf, 15); paket.set(bild, 15 + kopf.length);
+      const da = async (f) => { for (let i = 0; i < 60 && !f(); i++) await new Promise((z) => setTimeout(z, 50)); return !!f(); };
+      gleich(await B.laden(paket), 1, 'Bilderpaket geladen'); B._merke(null, []); gleich(await B.start(), 1, 'Bilderpaket nach Neustart noch da');
+      App.oeffne(App.abschnitt, k.id, a.id); ok(/Testbild · VL01, S. 1/.test(txt($('.folien'))), 'Folienbild im Abschnitt mit Quelle'); $('.folien').scrollIntoView(); ok(await da(() => $('.folie img').naturalWidth === 40), 'Folienbild erscheint');
+      klick($('.folie')); ok(txt($('.kopf h1')) === 'Testbild' && await da(() => $('.foliefeld img').naturalWidth === 40), 'Großansicht'); klick($('.foliefeld')); ok($('.foliefeld').scrollWidth > $('.foliefeld').clientWidth * 2 && App.view.scrollWidth <= App.view.clientWidth + 1, 'Vergrößern bleibt im Rahmen');
+      App.oeffne(App.einstellungen); ok(/1 Bild geladen/.test(txt($('#bilderpaket'))), 'Einstellungen zeigen das Paket');
+      await B.laden(new Uint8Array(20)).then(() => ok(false, 'kaputtes Paket angenommen'), (e) => ok(/kein Bilderpaket/.test(e.message) && B.liste.length === 1, 'kaputtes Paket lässt das alte stehen'));
+      await B.entfernen(); App.neu(); ok(/Noch kein/.test(txt($('#bilderpaket'))) && await B.start() === 0, 'Bilderpaket entfernt');
+    } catch (e) { errors.push('Bilderpaket: ' + (e && e.stack || e)); }
+    indexedDB.deleteDatabase(B.name); B.name = alt[0]; B._merke(alt[1], alt[2]);
+  }
+
   /* ---------- Aufräumen, Ergebnis ---------- */
   window.removeEventListener('error', onErr); window.removeEventListener('unhandledrejection', onErr);
   Store.data = JSON.parse(altStand); Store.save(); App.theme();
   KEYS.forEach((k, i) => { if (altKeys[i] == null) localStorage.removeItem(k); else localStorage.setItem(k, altKeys[i]); });
   App.tab('start');
-  const res = { ok: !fails.length && !errors.length, fails, errors, n, ms: Math.round(performance.now() - t0), karteMs: Math.round(bild) };
+  const res = { ok: !fails.length && !errors.length, fails, errors, n, ms: Math.round(performance.now() - t0), karteMs: Math.round(bild), zeiten };
   window.selbsttest = res;
   const zeilen = ['Selbsttest: ' + (res.ok ? 'alles in Ordnung' : 'PROBLEME') + ' · ' + n + ' Prüfungen · ' + res.ms + ' ms'].concat(errors.map((e) => 'FEHLER ' + e), fails.map((f) => 'NICHT ERFÜLLT ' + f));
   console[res.ok ? 'log' : 'error'](zeilen.join('\n'));
