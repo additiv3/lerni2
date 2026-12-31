@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Gebaut 31.12.2026, 12:32. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
+<!-- Gebaut 31.12.2026, 12:39. Nicht direkt öffnen: py tools/build.py setzt CSS, Code und Inhalte ein und schreibt dist/index.html -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
@@ -190,7 +190,7 @@ summary { display: flex; align-items: center; gap: 12px; min-height: 44px; curso
 <body>
   <noscript>Lerni 2 braucht JavaScript.</noscript>
 <script>const APP = {"name": "Lerni 2", "kurzname": "Lerni 2", "kuerzel": "lerni2", "farbe": "#14607a", "url": "https://additiv3.github.io/lerni2/"};
-const BUILD = {"id": "36ada27-20261231123206", "stamp": "31.12.2026, 12:32", "commit": "36ada27"};</script>
+const BUILD = {"id": "73bd192-20261231123912", "stamp": "31.12.2026, 12:39", "commit": "73bd192"};</script>
 <script>
 /* Hilfsfunktionen: DOM, Datum, Text, Zufall, toleranter Textvergleich.
    Läuft auch in Node (tools/check.js): beim Laden nichts am DOM anfassen. */
@@ -5943,6 +5943,303 @@ In Mitteleuropa wird Löss bis zu 40 m mächtig.`,
   ],
 });
 //# sourceURL=content/k13-wind.js
+</script>
+<script>
+/* Kapitel 16: Karst (VL16). Seitenangaben = Seite der PDF-Datei. */
+'use strict';
+
+/* Kalkstein mit Bankung und Klüften als Hintergrundmuster */
+const ksKluft = (x, y, b, h, dy = 22, dx = 34) => { let d = ''; for (let j = 0, yy = y + dy; yy < y + h; yy += dy, j++) d += `M${x} ${yy}H${x + b}`; for (let j = 0, yy = y; yy < y + h; yy += dy, j++) for (let xx = x + (j % 2 ? dx / 2 : dx); xx < x + b; xx += dx) d += `M${xx} ${yy}V${Math.min(yy + dy, y + h)}`; return `<path d="${d}" class="l-fein" stroke-width="1"/>`; };
+const kvK = (id, x, y, svg) => `<g data-teil="${id}" transform="translate(${x} ${y})"><rect width="166" height="84" class="f-himmel rand"/>${svg}</g>`;
+
+Atlas.figur('karst-voraussetzungen', {
+  titel: 'Was Karst braucht', breite: 360, hoehe: 262, quelle: 'eigene Skizze nach VL16, S. 4',
+  svg: `${Skizze.spitzen()}<rect width="360" height="262" class="f-himmel"/>${kvK('gestein', 8, 36, `<path d="M0 22H166V84H0z" class="f-fels rand"/>${ksKluft(0, 22, 166, 62, 20, 30)}`)}${kvK('wasser', 186, 36, `${Skizze.wolke(83, 24, 0.7)}${Skizze.regen(40, 36, 88, 34, 9)}`)}${kvK('wege', 8, 166, `<path d="M0 20H166V84H0z" class="f-fels rand"/><path d="M46 20L50 84M112 20L106 84" class="l-wasser" stroke-width="7"/>${Skizze.pfeil('M48 8V40', 'wasser')}${Skizze.pfeil('M111 8V40', 'wasser')}`)}${kvK('rein', 186, 166, `<path d="M20 20H146V72H20z" class="f-schnee rand"/><circle cx="60" cy="50" r="4" class="f-dunkel"/><circle cx="112" cy="38" r="3" class="f-dunkel"/>`)}`,
+  teile: [
+    { id: 'gestein', name: 'Lösliches Gestein', x: 90, y: 20, text: 'Vor allem Kalkstein und Dolomit, auch Gips.' }, { id: 'wasser', name: 'Wasser', x: 268, y: 20, text: 'Löst das Gestein und trägt es fort.' },
+    { id: 'wege', name: 'Wege für das Wasser', x: 90, y: 150, text: 'Klüfte und Schichtfugen lassen es tief eindringen (Wasserwegsamkeit).' }, { id: 'rein', name: 'Reines Gestein', x: 268, y: 150, text: 'Wenig unlösliche Reste, die die Klüfte verstopfen.' },
+  ],
+});
+
+const ksD = Skizze.karte(330, [5.6, 47.1, 15.2, 55.1], ['DEU'], 'f-land');
+const ksP = (id, klasse, pts) => `<g data-teil="${id}"><path d="${ksD.weg(pts)}" class="${klasse}" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const ksM = (o, a, dx = 0, dy = 0) => { const [x, y] = ksD.xy(o, a); return { x: Math.round(x + dx), y: Math.round(y + dy) }; };
+Atlas.figur('karst-deutschland', {
+  titel: 'Karst in Deutschland', breite: 330, hoehe: ksD.hoehe, quelle: 'eigene Karte nach VL16, S. 8 (Nationalatlas 2002); Gebiete stark vereinfacht. Umriss: Natural Earth',
+  svg: `<rect width="330" height="${ksD.hoehe}" class="f-himmel"/>${ksD.land}${ksP('muschelkalk', 'l-warm', [[8.3, 47.9], [8.8, 48.7], [9.6, 49.4], [9.9, 49.9], [10.4, 50.6], [11.2, 51.1]])}${ksP('alb', 'l-kalt', [[8.8, 48.0], [9.8, 48.5], [10.8, 48.9], [11.5, 49.2], [11.3, 49.8]])}${ksP('alpen', 'l-wasser', [[10.3, 47.45], [11.4, 47.55], [12.9, 47.6]])}${ksP('gips', 'l-tinte', [[10.2, 51.75], [11.1, 51.5]])}${ksP('riffe', 'l-gruen', [[7.4, 51.35], [8.4, 51.42]])}`,
+  teile: [
+    { id: 'muschelkalk', name: 'Muschelkalk', ...ksM(9.9, 49.9, -24, 0), text: 'Kalk der Trias, auch rund um **Würzburg**.' }, { id: 'alb', name: 'Schwäbische und Fränkische Alb', ...ksM(10.8, 48.9, 10, 26), text: 'Oberer **Jura**: Kalk in der Schwäbischen, Dolomit in der Fränkischen Alb.' }, { id: 'alpen', name: 'Alpen', ...ksM(12.4, 47.6, 0, -24), text: 'Hochgebirgskarst mit Karren auf nacktem Fels.' },
+    { id: 'gips', name: 'Harzrand', ...ksM(10.7, 51.6, 0, -24), text: 'Karst im **Gips** des Zechsteins.' }, { id: 'riffe', name: 'Sauerland', ...ksM(7.9, 51.4, 0, -24), text: 'Kalk aus Riffen des **Devons**.' },
+  ],
+});
+
+Atlas.figur('kohlensaeure', {
+  titel: 'Wie Wasser Kalk löst', breite: 360, hoehe: 250, quelle: 'eigene Skizze nach VL16, S. 10–13',
+  svg: `${Skizze.spitzen()}<rect width="360" height="250" class="f-himmel"/><rect y="86" width="360" height="40" class="f-erde rand"/><rect y="126" width="360" height="124" class="f-fels rand"/>${ksKluft(0, 126, 360, 124)}${Skizze.wolke(80, 32, 0.8)}<g data-teil="regen">${Skizze.regen(46, 48, 70, 34, 8)}</g><g data-teil="boden"><circle cx="150" cy="106" r="5" class="f-weiss rand"/><circle cx="172" cy="100" r="4" class="f-weiss rand"/><circle cx="190" cy="112" r="5" class="f-weiss rand"/><circle cx="212" cy="104" r="4" class="f-weiss rand"/></g><g data-teil="loesung"><path d="M176 126Q160 156 184 182Q196 206 180 250H206Q222 206 208 178Q190 154 200 126z" class="f-wasser rand"/></g><g data-teil="sinter"><path d="M262 140Q318 132 336 170V236H250V172Q250 146 262 140z" class="f-himmel rand"/><path d="M276 140L282 172L288 138zM304 142L310 164L316 146z" class="f-schnee rand"/><path d="M274 236L283 204L292 236z" class="f-schnee rand"/></g>`,
+  teile: [
+    { id: 'regen', name: 'Regen nimmt CO₂ auf', x: 132, y: 58, text: 'H₂O + CO₂ ↔ H₂CO₃ (Kohlensäure).' }, { id: 'boden', name: 'CO₂ aus dem Boden', x: 246, y: 104, text: 'Bodentiere, Wurzeln und Mikroben atmen viel CO₂ aus.' }, { id: 'loesung', name: 'Kalk löst sich', x: 146, y: 190, text: 'CaCO₃ + H₂CO₃ ↔ Ca(HCO₃)₂. Das Produkt ist **wasserlöslich**.' }, { id: 'sinter', name: 'Kalk fällt wieder aus', x: 318, y: 204, text: 'Verliert das Wasser CO₂, läuft die Reaktion **rückwärts**: Sinter und Tropfstein entstehen.' },
+  ],
+});
+
+Atlas.figur('karst-temperatur', {
+  titel: 'Kalt oder warm: Wo löst es sich besser?', breite: 360, hoehe: 210, quelle: 'eigene Skizze nach VL16, S. 11; Kurven schematisch, ohne Messwerte',
+  svg: `<rect width="360" height="210" class="f-himmel"/><path d="M44 20V176H346" class="l-tinte" stroke-width="1.6"/><path d="M54 40Q130 120 336 150" class="l-kalt" stroke-width="4"/><path d="M54 164Q220 150 336 40" class="l-warm" stroke-width="4"/>${Skizze.text(196, 200, 'Temperatur', 't-klein')}${Skizze.text(66, 34, 'CO₂-Aufnahme des Wassers', 't-klein', 'start')}${Skizze.text(322, 32, 'CO₂ aus dem Boden', 't-klein', 'end')}<path data-rolle="l" class="l-fein" stroke-width="2"/>`,
+  regler: { name: 'Temperatur', min: 0, max: 100, start: 10, male(svg, w) { svg.querySelector('[data-rolle=l]').setAttribute('d', `M${54 + w * 2.82} 44V176`); return w < 35 ? 'Kalt: Wasser nimmt viel CO₂ auf, aber der Boden liefert wenig' : w < 65 ? 'Zwei Effekte wirken gegeneinander' : 'Warm: Wasser hält weniger CO₂, dafür liefert das Bodenleben sehr viel'; } },
+});
+
+const ksK = (id, i, svg) => `<g data-teil="${id}" transform="translate(${6 + i * 118} 36)"><rect width="112" height="128" class="f-himmel rand"/>${svg}</g>`;
+Atlas.figur('karren', {
+  titel: 'Drei Arten von Karren', breite: 360, hoehe: 176, quelle: 'eigene Skizze nach VL16, S. 17–22 (Ahnert 1996, Leser 2003)',
+  svg: `<rect width="360" height="176" class="f-himmel"/>${ksK('loch', 0, '<path d="M0 46H112V128H0z" class="f-fels rand"/><path d="M14 46Q18 66 32 64Q46 62 44 46zM62 46Q64 78 80 78Q98 76 96 46z" class="f-wasser rand"/>')}${ksK('rillen', 1, `<path d="M0 26L112 92V128H0z" class="f-fels rand"/>${[0, 1, 2, 3].map((i) => `<path d="M${6 + i * 4} ${44 + i * 20}L${92} ${94 + i * 9}" class="l-wasser" stroke-width="4"/>`).join('')}`)}${ksK('kluft', 2, '<path d="M0 46H26L30 112L36 46H74L79 122L86 46H112V128H0z" class="f-fels rand"/>')}`,
+  teile: [
+    { id: 'loch', name: 'Lochkarren', x: 62, y: 20, text: 'Regenwasser bleibt in kleinen Mulden stehen und löst rundliche Löcher.' }, { id: 'rillen', name: 'Rillenkarren', x: 180, y: 20, text: 'Wasser läuft auf **geneigtem**, kluftfreiem Fels ab: parallele Rillen, einige cm breit.' }, { id: 'kluft', name: 'Kluftkarren', x: 298, y: 20, text: 'Wasser sickert in **Klüfte** und weitet sie zu tiefen Spalten. Meist auf ebenem Fels.' },
+  ],
+});
+
+Atlas.figur('karstsystem', {
+  titel: 'Eine Karstlandschaft', breite: 360, hoehe: 260, quelle: 'eigene Skizze nach VL16, S. 23 und 76 (Dikau et al. 2019, Menschede 2018)',
+  svg: `<rect width="360" height="260" class="f-himmel"/><path d="M0 70H58Q76 100 94 70H142L152 78L162 70H214Q236 92 258 70H300L330 196H360V260H0z" class="f-fels rand"/>${ksKluft(0, 110, 296, 150, 30, 46)}<g data-teil="doline"><path d="M58 70Q76 100 94 70" class="l-warm" stroke-width="5"/></g><g data-teil="ponor"><path d="M108 66L142 68L152 78L162 70" class="l-wasser" stroke-width="5"/><path d="M148 76Q140 110 156 140Q148 166 154 196H164Q160 166 168 140Q152 110 157 76z" class="f-wasser rand"/></g><g data-teil="trockental"><path d="M214 70Q236 92 258 70" class="l-gruen" stroke-width="5"/></g><g data-teil="hoehle"><path d="M40 196Q60 138 100 146Q140 150 156 180Q190 146 236 160Q262 176 270 196z" class="f-himmel rand"/><path d="M76 150L82 172L88 147zM208 154L214 176L220 156z" class="f-schnee rand"/><path d="M96 196L104 176L112 196z" class="f-schnee rand"/></g><g data-teil="fluss"><path d="M30 196H332V206H30z" class="f-wasser"/><path d="M60 201H320" class="l-tief a-fliesst" stroke-width="2"/></g><g data-teil="quelle"><path d="M324 196Q344 198 360 214V226Q340 210 324 206z" class="f-wasser rand"/></g>`,
+  teile: [
+    { id: 'doline', name: 'Doline', x: 76, y: 40, text: 'Runde, geschlossene Hohlform.' }, { id: 'ponor', name: 'Ponor (Schluckloch)', x: 146, y: 40, text: 'Hier verschwindet ein Bach im Untergrund.' }, { id: 'trockental', name: 'Trockental', x: 236, y: 44, text: 'Ein Bach hat es geschaffen, heute fließt keiner mehr.' }, { id: 'hoehle', name: 'Höhle mit Tropfsteinen', x: 60, y: 122, text: 'Stalaktiten hängen von der Decke, Stalagmiten wachsen vom Boden.' }, { id: 'fluss', name: 'Höhlenfluss', x: 190, y: 228, text: 'Das Wasser fließt unterirdisch ab.' }, { id: 'quelle', name: 'Karstquelle', x: 338, y: 172, text: 'Hier tritt das Wasser gebündelt und kräftig aus.' },
+  ],
+});
+
+Atlas.figur('trockental', {
+  titel: 'Wie ein Tal trockenfällt', breite: 360, hoehe: 210, quelle: 'eigene Skizze nach VL16, S. 24; die Zwischenschritte sind vereinfacht.',
+  svg: '<rect width="360" height="210" class="f-himmel"/><g data-rolle="b"></g>',
+  regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { const t = Math.min(1, w / 50) * 56, v = Math.max(0, w - 50) / 50, b = 60 + t; svg.querySelector('[data-rolle=b]').innerHTML = `<path d="M0 60H110L${166 - t * 0.2} ${b}H${194 + t * 0.2}L250 60H360V210H0z" class="f-fels rand"/>${ksKluft(0, 130, 360, 80)}` + (v < 0.5 ? `<path d="M${166 - t * 0.2} ${b - 6}H${194 + t * 0.2}V${b}H${166 - t * 0.2}z" class="f-wasser"/>` : '') + (v > 0 ? `<path d="M174 ${b}V${b + 50 * v}M186 ${b}V${b + 60 * v}" class="l-wasser a-fliesst" stroke-width="4"/><path d="M0 190H360V210H0z" class="f-wasser"/>` : ''); return w < 20 ? 'Ein Bach fließt an der Oberfläche' : w <= 50 ? 'Der Bach schneidet ein Tal ein' : w < 80 ? 'Klüfte weiten sich, das Wasser versickert' : 'Das Tal bleibt, der Bach fließt unterirdisch'; } },
+});
+
+Atlas.figur('loesungsdoline', {
+  titel: 'Lösungsdoline', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL16, S. 30 (Ahnert 2015)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="200" class="f-himmel"/><g data-rolle="b"></g>`,
+  regler: { name: 'Zeit', min: 0, max: 100, start: 0, male(svg, w) { const t = w * 0.62, r = 20 + w * 0.9; svg.querySelector('[data-rolle=b]').innerHTML = `<path d="M0 50H${180 - r}Q${180 - r * 0.3} ${50 + t} 180 ${50 + t}Q${180 + r * 0.3} ${50 + t} ${180 + r} 50H360V200H0z" class="f-fels rand"/>${ksKluft(0, 122, 360, 78, 24, 40)}<path d="M180 ${50 + t}V200M168 ${54 + t}V200" class="l-wasser a-fliesst" stroke-width="${(2 + w * 0.03).toFixed(1)}"/>` + (w > 10 ? Skizze.pfeil(`M${180 - r - 10} 38Q${180 - r * 0.5} 44 ${166} ${40 + t * 0.7}`, 'wasser') + Skizze.pfeil(`M${180 + r + 10} 38Q${180 + r * 0.5} 44 194 ${40 + t * 0.7}`, 'wasser') : ''); return w < 10 ? 'Zwei Klüfte kreuzen sich: Hier versickert besonders viel Wasser' : w < 70 ? 'Der Kalk löst sich, eine Mulde entsteht' : 'Die Mulde sammelt Wasser von allen Seiten und wächst dadurch schneller'; } },
+});
+
+Atlas.figur('einsturzdoline', {
+  titel: 'Einsturzdoline', breite: 360, hoehe: 210, quelle: 'eigene Skizze nach VL16, S. 33 (Ahnert 2015)',
+  svg: `<rect width="360" height="210" class="f-himmel"/><rect y="46" width="360" height="164" class="f-fels rand"/>${ksKluft(0, 46, 360, 164, 24, 40)}<g data-rolle="b"></g>`,
+  regler: { name: 'Phase', min: 1, max: 4, start: 1, male(svg, w) { w = +w; svg.querySelector('[data-rolle=b]').innerHTML = [`<path d="M100 184Q110 130 180 128Q250 130 260 184z" class="f-himmel rand"/>`, `<path d="M100 184Q104 90 180 72Q256 90 260 184z" class="f-himmel rand"/>${Skizze.steine(130, 164, 100, 18, 14, [5, 8])}`, `<path d="M134 44V96Q100 130 100 184H260Q260 130 226 96V44z" class="f-himmel"/><path d="M134 46V96Q100 130 100 184H260Q260 130 226 96V46" class="l-tinte" stroke-width="1.4"/>${Skizze.steine(120, 136, 120, 46, 40, [6, 10])}`, `<path d="M96 44Q150 110 156 140H204Q210 110 264 44z" class="f-himmel"/><path d="M96 46Q150 110 156 140H204Q210 110 264 46" class="l-tinte" stroke-width="1.4"/>${Skizze.steine(150, 126, 60, 60, 34, [6, 10])}`][w - 1]; return ['Lösung schafft eine Höhle', 'Die Höhlendecke wird dünner, Blöcke fallen', 'Die Decke bricht ein: ein offenes Loch mit steilen Wänden', 'Wände stürzen nach: Das Loch wird zum Trichter'][w - 1]; } },
+});
+
+Atlas.figur('doline-erdfall', {
+  titel: 'Drei Wege zum Loch', breite: 360, hoehe: 190, quelle: 'eigene Skizze nach VL16, S. 29–35 (Dikau et al. 2019)',
+  svg: `<rect width="360" height="190" class="f-himmel"/><g data-teil="loesung"><path d="M6 60H30Q50 110 62 110Q74 110 94 60H118V180H6z" class="f-fels rand"/><path d="M62 110V180" class="l-wasser" stroke-width="4"/></g><g data-teil="einsturz"><path d="M124 60H160V104Q142 124 144 156H216Q218 124 200 104V60H236V180H124z" class="f-fels rand"/>${Skizze.steine(152, 134, 56, 20, 14, [4, 7])}</g><g data-teil="erdfall"><path d="M242 96H284Q264 124 264 160H332Q332 124 312 96H354V180H242z" class="f-fels rand"/><path d="M242 60H274L284 96H242zM354 60H322L312 96H354z" class="f-boden rand"/>${Skizze.steine(276, 128, 44, 30, 18, [4, 7], 'f-boden')}</g>`,
+  teile: [
+    { id: 'loesung', name: 'Lösungsdoline', x: 62, y: 34, text: 'Lösung von **oben**, langsam, an Kluftkreuzungen.' }, { id: 'einsturz', name: 'Einsturzdoline', x: 180, y: 34, text: 'Eine Höhlendecke aus **löslichem** Gestein bricht ein.' }, { id: 'erdfall', name: 'Erdfall', x: 298, y: 34, text: 'Die Höhle bricht ein und mit ihr das **nicht lösliche** Gestein darüber (braun).' },
+  ],
+});
+
+Atlas.figur('doline-uvala-polje', {
+  titel: 'Doline, Uvala, Polje', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL16, S. 29, 38 und 39; Größen nicht maßstäblich',
+  svg: `<rect width="360" height="230" class="f-himmel"/><g data-teil="doline"><path d="M10 60H40Q60 100 80 60H110V100H10z" class="f-fels rand"/></g><g data-teil="uvala"><path d="M130 60H156Q176 98 196 78Q216 104 236 74Q254 100 276 60H350V108H130z" class="f-fels rand"/></g><g data-teil="polje"><path d="M10 150H46L70 192H282L306 150H350V220H10z" class="f-fels rand"/><path d="M70 192H282L278 184H66z" class="f-land"/><path d="M96 186H250" class="l-wasser" stroke-width="5"/><path d="M250 186Q256 200 252 220" class="l-wasser" stroke-width="5"/></g>`,
+  teile: [
+    { id: 'doline', name: 'Doline', x: 60, y: 34, text: 'Rund, wenige bis Hunderte Meter groß.' }, { id: 'uvala', name: 'Uvala', x: 214, y: 40, text: 'Mehrere Dolinen sind **zusammengewachsen**: länglich, mit mehreren tiefen Stellen.' }, { id: 'polje', name: 'Polje', x: 176, y: 146, text: 'Mehrere Kilometer groß, **ebener Boden**, kein Abfluss an der Oberfläche.' },
+  ],
+});
+
+Atlas.figur('polje', {
+  titel: 'Wasser in einer Polje', breite: 360, hoehe: 210, quelle: 'eigene Skizze nach VL16, S. 39 und 42 (Lexikon der Geowissenschaften)',
+  svg: `<rect width="360" height="210" class="f-himmel"/><path d="M0 60H40L78 142H148L160 104Q172 92 184 104L196 142H286L322 60H360V210H0z" class="f-fels rand"/>${ksKluft(0, 166, 360, 44)}<g data-rolle="b"></g><g data-teil="quelle"><path d="M0 116Q40 118 66 122" class="l-wasser" stroke-width="6"/></g><g data-teil="boden"><path d="M78 142H148M196 142H286" class="l-warm" stroke-width="7"/></g><g data-teil="hum"><path d="M148 142L160 104Q172 92 184 104L196 142" class="l-gruen" stroke-width="5"/></g><g data-teil="ponor"><path d="M270 142Q266 172 280 208" class="l-wasser" stroke-width="7"/></g>`,
+  regler: { name: 'Niederschlag', min: 0, max: 100, start: 20, male(svg, w) { const h = w < 50 ? 0 : (w - 50) * 0.8; svg.querySelector('[data-rolle=b]').innerHTML = h > 2 ? `<path d="M${78 - h * 0.46} ${142 - h}H${286 + h * 0.44}L286 142H196L184 104Q172 92 160 104L148 142H78z" class="f-wasser"/>` : '<path d="M66 122L82 136H268" class="l-wasser" stroke-width="4"/>'; return w < 50 ? 'Der Bach kommt aus der Quelle und verschwindet im Ponor' : 'Der Ponor schafft die Menge nicht: Die Polje wird überflutet'; } },
+  teile: [
+    { id: 'quelle', name: 'Karstquelle', x: 24, y: 92, text: 'Am Rand tritt Wasser aus.' }, { id: 'boden', name: 'Ebener Poljenboden', x: 226, y: 172, text: 'Bedeckt mit unlöslichen Verwitterungsresten. Oft Ackerland.' }, { id: 'hum', name: 'Hum', x: 172, y: 72, text: 'Ein Restberg aus Kalk.' }, { id: 'ponor', name: 'Ponor', x: 300, y: 178, text: 'Schluckloch an der tiefsten Stelle.' },
+  ],
+});
+
+Atlas.figur('polje-entstehung', {
+  titel: 'Eine Polje entsteht', breite: 360, hoehe: 210, quelle: 'eigene Skizze nach VL16, S. 41 (Leser 2003)',
+  svg: '<rect width="360" height="210" class="f-himmel"/><g data-rolle="b"></g>',
+  regler: { name: 'Phase', min: 1, max: 3, start: 1, male(svg, w) { w = +w; const p = [['M90 78Q150 64 220 76T360 72V210H60z', 'M40 74Q90 84 130 76', 'M130 76Q136 120 150 160'], ['M90 100H200Q230 60 270 74Q310 70 360 74V210H60z', 'M40 80L92 98H190', 'M190 98Q196 130 210 170'], ['M90 122H176L186 92Q198 82 208 94L216 122H306L322 78H360V210H60z', 'M40 88L92 120H290', 'M290 120Q288 150 300 184']][w - 1]; svg.querySelector('[data-rolle=b]').innerHTML = `<path d="${p[0]}" class="f-fels rand"/>${ksKluft(110, 140, 250, 70)}<path d="M0 40Q40 44 64 ${64 + w * 10}L96 ${70 + w * 18}L74 210H0z" class="f-dunkel rand"/>` + (w === 1 ? '' : w === 2 ? '<path d="M96 100H200V108H96z" class="f-glut"/>' : '<path d="M96 122H176V132H96zM216 122H306V132H216z" class="f-glut"/>') + `<path d="${p[1]}" class="l-wasser" stroke-width="5"/><path d="${p[2]}" class="l-wasser a-fliesst" stroke-width="4"/>`; return ['Ein Fluss kommt vom unlöslichen Gestein (dunkel) auf den Kalk und verschwindet im Ponor', 'Der Kalk wird gelöst und niedriger. Unlösliche Reste (orange) bleiben liegen', 'Eine weite Ebene mit einzelnen Restbergen: Randebene und Polje'][w - 1]; } },
+});
+
+Atlas.figur('tropischer-karst', {
+  titel: 'Von der Doline zum Turmkarst', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL16, S. 44, 52 und 53 (Dikau et al. 2019, Zepp et al. 2023)',
+  svg: '<rect width="360" height="220" class="f-himmel"/><g data-rolle="b"></g>',
+  regler: { name: 'Phase', min: 1, max: 4, start: 1, male(svg, w) { w = +w; const p = ['M0 60H40Q66 104 92 60H140Q166 104 192 60H240Q266 104 292 60H360V220H0z', 'M0 64Q36 70 44 160H76Q86 70 116 64Q148 70 156 160H188Q198 70 228 64Q260 70 268 160H300Q310 70 360 66V220H0z', 'M0 90Q24 110 34 160H92Q104 72 128 64Q152 72 164 160H214Q226 80 248 70Q272 80 284 160H336Q346 110 360 100V220H0z', 'M0 160H88L96 84Q112 50 130 84L138 160H240L246 70Q264 44 280 70L288 160H360V220H0z'][w - 1]; svg.querySelector('[data-rolle=b]').innerHTML = `<path d="${p}" class="f-fels rand"/><path d="M0 166H360V220H0z" class="f-wasser" opacity=".55"/>` + (w > 1 ? '' : ''); return ['Dolinen im Kalk, das Grundwasser (blau) liegt tiefer', 'Cockpits: Der Boden erreicht das Grundwasser und wird breiter statt tiefer', 'Kegelkarst: Die Ebenen zwischen den Bergen wachsen', 'Turmkarst: Steile Türme ragen aus einer weiten Ebene'][w - 1]; } },
+});
+
+Atlas.figur('turmkarst-franken', {
+  titel: 'Türme in der Frankenalb', breite: 360, hoehe: 200, quelle: 'eigene Skizze nach VL16, S. 48–49 (Eberle et al. 2023)',
+  svg: '<rect width="360" height="200" class="f-himmel"/><g data-rolle="b"></g>',
+  regler: { name: 'Zeit', min: 1, max: 4, start: 1, male(svg, w) { w = +w; const k = 'M0 100H30L38 58Q48 46 58 60L66 130H110L118 50Q132 34 146 52L152 140H226L234 64Q246 48 258 66L264 128H300L308 76Q320 62 332 78L338 110H360V200H0z', fuell = [200, 26, 84, 116][w - 1]; svg.querySelector('[data-rolle=b]').innerHTML = (w > 1 ? `<path d="M0 ${fuell}H360V200H0z" class="f-huegel rand"/>` : '') + `<path d="${k}" class="f-fels rand"/>`; return ['Untere Kreide: Im tropischen Klima entstehen Türme im Jurakalk', 'Obere Kreide: Sedimente begraben die Türme', 'Paläogen und Neogen: Die Abtragung legt sie frei', 'Heute: Türme ragen heraus, zum Beispiel bei Tüchersfeld'][w - 1]; } },
+});
+
+Atlas.figur('sinterterrassen', {
+  titel: 'Sinterterrassen', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL16, S. 60 und 63 (Zepp 2011)',
+  svg: `${Skizze.spitzen()}<rect width="360" height="230" class="f-himmel"/><path d="M0 40H40V96H138V146H236V194H360V230H0z" class="f-fels rand"/><g data-teil="becken"><path d="M40 82H126V96H40zM138 132H224V146H138zM236 180H348V194H236z" class="f-wasser"/></g><g data-teil="rand"><path d="M122 96V76Q134 72 140 80V122Q132 120 130 96zM220 146V126Q232 122 238 130V172Q230 170 228 146z" class="f-schnee rand"/></g><g data-teil="fall"><path d="M8 34H40V80" class="l-wasser a-fliesst" stroke-width="5"/><path d="M134 74Q146 80 146 130M232 124Q244 130 244 178" class="l-wasser a-fliesst" stroke-width="5"/></g><g data-teil="co2">${Skizze.pfeil('M150 78V38', 'tinte')}${Skizze.pfeil('M248 126V84', 'tinte')}</g>`,
+  teile: [
+    { id: 'fall', name: 'Turbulenter Überlauf', x: 62, y: 34, text: 'An der Kante wirbelt das Wasser.' }, { id: 'co2', name: 'CO₂ entweicht', x: 190, y: 44, text: 'Beim Wirbeln geht besonders viel CO₂ verloren.' }, { id: 'rand', name: 'Kalkrand wächst', x: 274, y: 146, text: 'Am Überlauf fällt Kalk aus, der Rand wächst nach vorn.' }, { id: 'becken', name: 'Sinterbecken', x: 84, y: 120, text: 'Treppenförmig übereinander liegende Schüsseln.' },
+  ],
+});
+
+Atlas.figur('tropfstein', {
+  titel: 'Ein Tropfstein wächst', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL16, S. 13, 76 und 105',
+  svg: '<rect width="360" height="230" class="f-himmel"/><path d="M0 0H360V46H0zM0 200H360V230H0z" class="f-fels rand"/><g data-rolle="b"></g>',
+  regler: { name: 'Zeit', min: 0, max: 100, start: 10, male(svg, w) { const a = w * 0.76, b = w * 0.72; svg.querySelector('[data-rolle=b]').innerHTML = `<path d="M${180 - 6 - w * 0.2} 46L180 ${50 + a}L${186 + w * 0.2} 46z" class="f-schnee rand"/><path d="M${170 - w * 0.24} 200Q180 ${198 - b * 1.4} ${190 + w * 0.24} 200z" class="f-schnee rand"/>` + (w < 97 ? `<path d="M180 ${54 + a}V${194 - b * 0.7}" class="l-wasser a-fliesst" stroke-width="4"/>` : '<path d="M176 60H184V190H176z" class="f-schnee"/>') + (w > 25 ? Skizze.text(214, 74, 'Stalaktit', 't-klein', 'start') + Skizze.text(214, 184, 'Stalagmit', 't-klein', 'start') : ''); return w < 20 ? 'Kalkhaltiges Wasser tropft von der Decke' : w < 97 ? 'Jeder Tropfen verliert CO₂ und lässt etwas Kalk zurück' : 'Beide sind zusammengewachsen: eine Tropfsteinsäule'; } },
+});
+
+Atlas.figur('karstzonen', {
+  titel: 'Stockwerke im Karst', breite: 360, hoehe: 240, quelle: 'eigene Skizze nach VL16, S. 77 und 82 (Zepp 2023)',
+  svg: `<rect width="360" height="240" class="f-himmel"/><g data-teil="vados"><path d="M0 40H250L280 92H0z" class="f-huegel rand"/></g><g data-teil="hochwasser"><path d="M0 92H280L306 146H0z" class="f-fels rand"/></g><g data-teil="phreatisch"><path d="M0 146H306L330 160H360V240H0z" class="f-dunkel rand"/></g><path d="M40 40Q50 90 86 140Q130 196 210 206Q258 196 300 148M150 40Q146 90 176 118Q214 126 288 110M176 118Q160 160 150 192" fill="none" class="l-wasser" stroke-width="9"/><g data-rolle="w"></g>`,
+  regler: { name: 'Wasserstand', min: 0, max: 100, start: 0, male(svg, w) { const y = 146 - w * 0.54; svg.querySelector('[data-rolle=w]').innerHTML = `<path d="M0 ${y}H${306 - w * 0.26}" class="l-warm" stroke-width="3" stroke-dasharray="7 5"/>`; return w < 50 ? 'Trockenzeit: Karstwasserspiegel tief, nur der untere Quelltopf schüttet' : 'Nach viel Regen: Spiegel hoch, auch die Hochwasserquelle schüttet'; } },
+  teile: [
+    { id: 'vados', name: 'Vadose Zone', x: 208, y: 66, text: '**Ungesättigt**: Wasser sickert nur hindurch, in den Hohlräumen ist Luft.' }, { id: 'hochwasser', name: 'Hochwasserzone (epiphreatisch)', x: 236, y: 146, text: '**Zeitweise** gesättigt: Der Karstwasserspiegel schwankt hier.' }, { id: 'phreatisch', name: 'Phreatische Zone', x: 60, y: 206, text: '**Dauernd** gesättigt.' },
+  ],
+});
+
+const mkX = (c) => 48 + c * 5.4, mkY = (k) => 190 - k * 0.56, mkS = (c) => 273 * Math.pow(c / 47, 0.385);
+Atlas.figur('mischungskorrosion', {
+  titel: 'Mischungskorrosion', breite: 360, hoehe: 226, quelle: 'eigenes Diagramm nach VL16, S. 80 (Zepp 2023, nach Bögli 1964); Kurve vereinfacht',
+  svg: `<rect width="360" height="226" class="f-himmel"/><path d="M48 20V190H350" class="l-tinte" stroke-width="1.6"/><path d="M${Array.from({ length: 28 }, (_, i) => `${mkX(i * 2).toFixed(1)} ${mkY(mkS(i * 2)).toFixed(1)}`).join('L')}" class="l-warm" stroke-width="4"/><path d="M${mkX(2)} ${mkY(80)}L${mkX(47)} ${mkY(273)}" class="l-tinte" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${mkX(2)}" cy="${mkY(80)}" r="6" class="f-glut rand"/><circle cx="${mkX(47)}" cy="${mkY(273)}" r="6" class="f-glut rand"/>${Skizze.text(72, 158, 'Wasser 1', 't-klein', 'start')}${Skizze.text(mkX(47), 26, 'Wasser 2', 't-klein')}${Skizze.text(60, 34, 'Kalk fällt aus', 't-klein', 'start')}${Skizze.text(340, 176, 'Kalk wird gelöst', 't-klein', 'end')}${Skizze.text(200, 214, 'CO₂ im Wasser', 't-klein')}${Skizze.text(40, 14, 'Kalk', 't-klein', 'middle')}<circle data-rolle="p" r="8" class="f-wasser rand"/>`,
+  regler: { name: 'Anteil Wasser 2 (%)', min: 0, max: 100, start: 0, male(svg, w) { const a = w / 100, p = svg.querySelector('[data-rolle=p]'); p.setAttribute('cx', mkX(2 + 45 * a)); p.setAttribute('cy', mkY(80 + 193 * a)); return w < 4 ? 'Nur Wasser 1: Es ist gesättigt und löst keinen Kalk mehr' : w > 96 ? 'Nur Wasser 2: auch gesättigt, löst auch nichts mehr' : 'Gemischt: Der Punkt liegt unter der Kurve. Das Wasser kann wieder Kalk lösen'; } },
+});
+
+Atlas.figur('zeller-stollen', {
+  titel: 'Trinkwasser aus dem Karst: Zell', breite: 360, hoehe: 220, quelle: 'eigene Skizze nach VL16, S. 88 und 97–98; nicht maßstäblich',
+  svg: `${Skizze.spitzen()}<rect width="360" height="220" class="f-himmel"/><path d="M0 60Q60 62 96 74L128 142L160 84Q220 70 264 88L306 172H360V220H0z" class="f-fels rand"/><g data-teil="leiter"><path d="M0 154H298L306 172H0z" class="f-wasser"/>${Skizze.pfeil('M30 163H110', 'tinte')}${Skizze.pfeil('M180 163H262', 'tinte')}</g><g data-teil="klueftig"><path d="M200 78V154M224 78V154M246 82V154M40 62V154M66 64V154" class="l-tinte" stroke-width="2"/></g><g data-teil="graben"><path d="M96 74L128 142L160 84" class="l-warm" stroke-width="5"/></g><g data-teil="werk">${Skizze.haus(318, 172, 1.2)}</g>`,
+  teile: [
+    { id: 'leiter', name: 'Karstgrundwasserleiter', x: 146, y: 194, text: 'Der Grundwasserstrom fließt zum Main.' }, { id: 'graben', name: 'Klingengraben', x: 128, y: 52, text: 'Tief eingeschnitten: Das Grundwasser liegt hier nur **wenige Meter** unter der Oberfläche (geringer Flurabstand).' }, { id: 'klueftig', name: 'Klüfte', x: 236, y: 52, text: 'Schmutz erreicht die Quellen in **wenigen Stunden**, fast ohne Filterung.' }, { id: 'werk', name: 'Wasserwerk Zell', x: 326, y: 130, text: 'Seit 1900. Liefert rund **50 %** des Würzburger Trinkwassers.' },
+  ],
+});
+
+Atlas.figur('stalagmit-archiv', {
+  titel: 'Tropfsteine speichern Klima', breite: 360, hoehe: 230, quelle: 'eigene Skizze nach VL16, S. 101–105 (Walker et al. 2018, Nehme & Deininger 2017); Lagen schematisch',
+  svg: `<rect width="360" height="230" class="f-himmel"/><path d="M0 206H360V230H0z" class="f-fels rand"/><g data-teil="alt"><path d="M104 206Q108 130 128 118H232Q252 130 256 206z" class="f-schnee rand"/><path d="M112 180Q180 160 248 180M118 156Q180 138 242 156" class="l-fein" stroke-width="2"/></g><g data-teil="grenze"><path d="M122 118H238L232 106H128z" class="f-glut rand"/></g><g data-teil="jung"><path d="M128 106H232Q220 30 180 26Q140 30 128 106z" class="f-huegel rand"/><path d="M136 84Q180 66 224 84M146 60Q180 46 214 60" class="l-fein" stroke-width="2"/></g>`,
+  teile: [
+    { id: 'jung', name: 'Junge Lagen', x: 270, y: 60, text: 'Außen und oben liegt das jüngste Material.' }, { id: 'grenze', name: 'Grenze vor 4250 Jahren', x: 84, y: 112, text: 'Der asiatische Sommermonsun wird plötzlich schwächer. Hier beginnt das **späte Holozän** (Meghalayum).' }, { id: 'alt', name: 'Alte Lagen', x: 284, y: 160, text: 'Unten und innen liegt das älteste Material.' },
+  ],
+});
+
+Atlas.kapitel({
+  id: 'k16', nr: 16, titel: 'Karst', untertitel: 'VL 16', farbe: 'gestein',
+  abschnitte: [
+    { id: 'grundlagen', titel: 'Was ist Karst?', figur: 'karst-voraussetzungen',
+      text: `==Karst== = Formen und Landschaften, die durch **Lösung** von Gestein und Abfuhr des Gelösten entstehen, vor allem in Kalk.
+
+Der Name kommt von einer Kalkhochfläche in Slowenien (Kras).`,
+      fragen: [
+        { id: 'k16-01', typ: 'offen', wichtig: 3, frage: 'Definiere **Karst** und nenne die vier Voraussetzungen.', bildLoesung: 'karst-voraussetzungen', antwort: 'Karst bezeichnet Formen und Landschaften, die durch Lösungsprozesse und die Abfuhr der gelösten Stoffe entstehen, vor allem in Kalk. Voraussetzungen: lösliches Gestein, Wasser, Wasserwegsamkeit und mineralogisch reines Gestein.', kernpunkte: ['Formen durch Lösung und Abfuhr', 'Lösliches Gestein, vor allem Kalk', 'Wasser und Wasserwegsamkeit', 'Reines Gestein'], quelle: 'VL16, S. 4' },
+      ] },
+    { id: 'verbreitung', titel: 'Karst in Deutschland', figur: 'karst-deutschland',
+      text: `Weltweit bedeckt reines Karbonatgestein rund **12,5 %** der Landfläche.
+
+Bei Würzburg verkarstet der **Muschelkalk**.`,
+      fragen: [
+        { id: 'k16-02', typ: 'mc', wichtig: 2, frage: 'Welches Gestein verkarstet im Raum Würzburg?', optionen: [{ t: 'Muschelkalk', r: true }, { t: 'Oberer Jura', warum: 'Er bildet die Schwäbische und Fränkische Alb.' }, { t: 'Devonischer Riffkalk', warum: 'Er kommt im Rheinischen Schiefergebirge vor.' }], quelle: 'VL16, S. 8 und 89–90' },
+      ] },
+    { id: 'loesung', titel: 'Kohlensäureverwitterung', figur: 'kohlensaeure',
+      text: `Wasser + CO₂ = **Kohlensäure**. Sie löst Kalk.
+
+==Gleichgewichtsreaktion==: Sie läuft in beide Richtungen. Kommt CO₂ dazu, löst sich Kalk. Geht CO₂ verloren, fällt Kalk aus.`,
+      fragen: [
+        { id: 'k16-03', typ: 'offen', wichtig: 3, frage: 'Erkläre die **Kohlensäureverwitterung** mit Reaktionsgleichung.', bildLoesung: 'kohlensaeure', antwort: 'Wasser nimmt CO₂ aus Luft und Boden auf, es entsteht Kohlensäure: H₂O + CO₂ ↔ H₂CO₃. Sie löst Kalk: CaCO₃ + H₂CO₃ ↔ Ca(HCO₃)₂. Das Kalziumhydrogenkarbonat ist wasserlöslich und wird abtransportiert. Die Reaktion ist umkehrbar.', kernpunkte: ['H₂O + CO₂ ↔ H₂CO₃', 'CaCO₃ + H₂CO₃ ↔ Ca(HCO₃)₂', 'Produkt ist wasserlöslich', 'Umkehrbar: Kalk kann ausfallen'], quelle: 'VL16, S. 10–13' },
+        { id: 'k16-04', typ: 'mc', wichtig: 2, frage: 'Was passiert, wenn kalkgesättigtes Wasser CO₂ verliert?', optionen: [{ t: 'Kalk fällt aus', r: true }, { t: 'Es löst mehr Kalk', warum: 'Dafür müsste CO₂ dazukommen.' }, { t: 'Nichts' }], quelle: 'VL16, S. 13' },
+      ] },
+    { id: 'temperatur', titel: 'Der Einfluss der Temperatur', figur: 'karst-temperatur',
+      text: `**Kaltes** Wasser nimmt mehr CO₂ auf. **Warme** Böden erzeugen aber mehr davon.`,
+      fragen: [
+        { id: 'k16-05', typ: 'offen', wichtig: 2, frage: 'Wie wirkt sich die **Temperatur** auf die Kohlensäureverwitterung aus?', bildLoesung: 'karst-temperatur', antwort: 'Kaltes Wasser kann mehr CO₂ aufnehmen, das spricht für stärkere Lösung bei Kälte. Bei Wärme ist aber das Bodenleben aktiver, die Atmung der Mikroben erhöht den CO₂-Gehalt im Bodenwasser. Beide Effekte wirken gegeneinander.', kernpunkte: ['Kaltes Wasser nimmt mehr CO₂ auf', 'Wärme: mehr Bodenleben', 'Mehr CO₂ im Bodenwasser', 'Gegenläufige Effekte'], quelle: 'VL16, S. 11' },
+      ] },
+    { id: 'karren', titel: 'Karren', figur: 'karren',
+      text: `==Karren== = kleine Lösungsformen an der Gesteinsoberfläche, Zentimeter bis Meter groß.`,
+      fragen: [
+        { id: 'k16-06', typ: 'paare', wichtig: 2, frage: 'Wie entsteht welche Karre?', paare: [['Lochkarren', 'Wasser steht in kleinen Mulden'], ['Rillenkarren', 'Wasser läuft über geneigten Fels'], ['Kluftkarren', 'Wasser weitet Klüfte']], quelle: 'VL16, S. 17–22' },
+      ] },
+    { id: 'system', titel: 'Das ganze Karstsystem', figur: 'karstsystem',
+      text: `Oben fehlt das Wasser, **unten** fließt es: Karstgebiete sind an der Oberfläche Wassermangelgebiete.`,
+      fragen: [
+        { id: 'k16-07', typ: 'offen', wichtig: 3, frage: 'Skizziere eine **Karstlandschaft** mit mindestens fünf Formen.', bildLoesung: 'karstsystem', antwort: 'An der Oberfläche: Dolinen, Trockental und Ponor, in dem ein Bach verschwindet. Im Untergrund: Höhle mit Stalaktiten und Stalagmiten und ein Höhlenfluss. Am Rand tritt das Wasser in einer Karstquelle aus.', kernpunkte: ['Doline', 'Trockental', 'Ponor', 'Höhle mit Tropfsteinen', 'Karstquelle'], quelle: 'VL16, S. 23 und 76' },
+      ] },
+    { id: 'trockental', titel: 'Trockentäler', figur: 'trockental',
+      text: `Beispiel: das obere Dürrbachtal bei Würzburg.`,
+      fragen: [
+        { id: 'k16-08', typ: 'luecke', frage: 'Ergänze.', text: 'Ein lineares Tal im Karst ohne heutiges Gerinne heißt [[Trockental]].', quelle: 'VL16, S. 24' },
+      ] },
+    { id: 'loesungsdoline', titel: 'Lösungsdolinen', figur: 'loesungsdoline',
+      text: `==Doline== = geschlossene, fast kreisrunde Hohlform, wenige bis Hunderte Meter groß.`,
+      fragen: [
+        { id: 'k16-09', typ: 'offen', wichtig: 3, frage: 'Erkläre die Entstehung einer **Lösungsdoline**.', bildLoesung: 'loesungsdoline', antwort: 'An Kluftkreuzungen versickert besonders viel Wasser und löst den Kalk. Das Gelöste wird in die Tiefe abgeführt, eine Mulde entsteht. Sie zieht Wasser von allen Seiten an, deshalb verstärkt sich die Lösung selbst.', kernpunkte: ['Starke Lösung an Kluftkreuzungen', 'Abfuhr nach unten', 'Mulde sammelt Wasser', 'Selbstverstärkung'], quelle: 'VL16, S. 30' },
+      ] },
+    { id: 'einsturz', titel: 'Einsturzdolinen', figur: 'einsturzdoline',
+      text: `Hier kommt die Form von **unten**: Zuerst ist die Höhle da.`,
+      fragen: [
+        { id: 'k16-10', typ: 'reihe', wichtig: 2, frage: 'Ordne die Entstehung einer Einsturzdoline.', schritte: ['Höhle entsteht durch Lösung', 'Höhlendecke bricht ein', 'Offenes Loch mit steilen Wänden', 'Wände stürzen nach, Trichter entsteht'], quelle: 'VL16, S. 33' },
+      ] },
+    { id: 'erdfall', titel: 'Doline oder Erdfall?', figur: 'doline-erdfall',
+      text: `==Erdfall== = Einbruch, bei dem auch **nicht lösliches** Gestein über der Höhle nachstürzt. In Würzburg gab es mehrere.`,
+      fragen: [
+        { id: 'k16-11', typ: 'offen', wichtig: 3, frage: 'Unterscheide **Lösungsdoline**, **Einsturzdoline** und **Erdfall**.', bildLoesung: 'doline-erdfall', antwort: 'Die Lösungsdoline entsteht langsam durch Lösung von oben. Die Einsturzdoline entsteht, wenn eine Höhlendecke einbricht. Beim Erdfall stürzt auch das nicht verkarstungsfähige Deckgebirge über der Höhle mit ein.', kernpunkte: ['Lösungsdoline: Lösung von oben', 'Einsturzdoline: Höhlendecke bricht ein', 'Erdfall: nicht lösliches Deckgebirge stürzt nach'], quelle: 'VL16, S. 30–35' },
+      ] },
+    { id: 'hohlformen', titel: 'Doline, Uvala, Polje', figur: 'doline-uvala-polje',
+      text: `Von klein nach groß. Beispiel für eine Uvala: der Funtensee in den Berchtesgadener Alpen.`,
+      fragen: [
+        { id: 'k16-12', typ: 'reihe', wichtig: 2, frage: 'Ordne die Hohlformen von klein nach groß.', schritte: ['Karre', 'Doline', 'Uvala', 'Polje'], quelle: 'VL16, S. 17, 29, 38 und 39' },
+      ] },
+    { id: 'polje', titel: 'Die Polje', figur: 'polje',
+      text: `==Polje== = große, geschlossene Hohlform mit **ebenem Boden**, ohne Abfluss an der Oberfläche.`,
+      fragen: [
+        { id: 'k16-13', typ: 'offen', wichtig: 3, frage: 'Was ist eine **Polje** und warum wird sie manchmal überflutet?', bildLoesung: 'polje', antwort: 'Eine Polje ist eine kilometergroße, geschlossene Hohlform mit ebenem Boden. Wasser tritt in Karstquellen aus und verschwindet in Ponoren, einen oberirdischen Abfluss gibt es nicht. Bei starkem Niederschlag schaffen die Ponore die Wassermenge nicht, die Polje wird überflutet.', kernpunkte: ['Große, geschlossene Hohlform', 'Ebener Boden', 'Quelle und Ponor, kein Abfluss oben', 'Überflutung: Ponore sind überlastet'], quelle: 'VL16, S. 39' },
+      ] },
+    { id: 'poljebildung', titel: 'Wie eine Polje entsteht', figur: 'polje-entstehung',
+      text: `Der Boden aus **unlöslichen Resten** hält das Wasser oben. Darum wird die Polje breiter statt tiefer.`,
+      fragen: [
+        { id: 'k16-14', typ: 'mc', frage: 'Woraus besteht der Boden einer Polje?', optionen: [{ t: 'aus unlöslichen Verwitterungsresten', r: true }, { t: 'aus reinem Kalk', warum: 'Der Kalk wurde ja gelöst und abgeführt.' }, { t: 'aus Kalksinter' }], quelle: 'VL16, S. 41' },
+      ] },
+    { id: 'tropen', titel: 'Tropischer Karst', figur: 'tropischer-karst',
+      text: `Bei uns prägen **Hohlformen** den Karst, in den Tropen **Vollformen** (Kegel und Türme).`,
+      fragen: [
+        { id: 'k16-15', typ: 'offen', wichtig: 3, frage: 'Erkläre die Entwicklung von der Doline über **Cockpits** zum **Turmkarst**.', bildLoesung: 'tropischer-karst', antwort: 'Erreicht der Boden einer Doline das Grundwasser, wird sie nicht mehr tiefer. Die Lösung wirkt am Hangfuß zur Seite, ein Cockpit mit flachem Boden entsteht. Die Flächen zwischen den Bergen wachsen, die Hänge weichen zurück. Es bleiben Kegel und schließlich steile Türme.', kernpunkte: ['Doline erreicht das Grundwasser', 'Lösung wirkt seitlich am Hangfuß', 'Cockpit mit flachem Boden', 'Kegel und Türme bleiben übrig'], quelle: 'VL16, S. 52–53' },
+      ] },
+    { id: 'franken', titel: 'Tropische Türme in Franken', figur: 'turmkarst-franken',
+      text: `Die Felstürme bei **Tüchersfeld** sind Erben eines tropischen Klimas.`,
+      fragen: [
+        { id: 'k16-16', typ: 'offen', wichtig: 2, frage: 'Warum gibt es **Turmkarst** in der Frankenalb?', bildLoesung: 'turmkarst-franken', antwort: 'Die Kalke stammen aus einem tropischen Flachmeer der Jurazeit. In der unteren Kreide verkarsteten sie unter tropischem Klima. In der oberen Kreide wurden die Türme begraben und seit dem Paläogen wieder freigelegt.', kernpunkte: ['Kalke aus dem Jurameer', 'Verkarstung in der unteren Kreide', 'Überdeckung in der oberen Kreide', 'Spätere Freilegung'], quelle: 'VL16, S. 48–49' },
+      ] },
+    { id: 'sinter', titel: 'Kalk kommt zurück: Sinter', figur: 'sinterterrassen',
+      text: `==Sinter== = Kalk, der aus Wasser ausgefallen ist.`,
+      fragen: [
+        { id: 'k16-17', typ: 'offen', wichtig: 2, frage: 'Wie entstehen **Sinterterrassen**?', bildLoesung: 'sinterterrassen', antwort: 'Kalkgesättigtes Wasser fließt über eine Gefällstrecke. Am Überlauf entweicht durch Turbulenz viel CO₂, Kalk fällt aus. Die Ränder wachsen, treppenförmige Becken entstehen.', kernpunkte: ['Kalkgesättigtes Wasser', 'Turbulenz: CO₂ entweicht', 'Kalk fällt am Überlauf aus', 'Treppenförmige Becken'], quelle: 'VL16, S. 60' },
+      ] },
+    { id: 'tropfstein', titel: 'Tropfsteine', figur: 'tropfstein',
+      text: `Stalak**t**it hängt an der Decke: **t** wie Tropfen. Stalagmit steht auf dem Boden.`,
+      fragen: [
+        { id: 'k16-18', typ: 'mc', frage: 'Welcher Tropfstein hängt von der Decke?', optionen: [{ t: 'Stalaktit', r: true }, { t: 'Stalagmit', warum: 'Er wächst vom Boden nach oben.' }], quelle: 'VL16, S. 76' },
+      ] },
+    { id: 'zonen', titel: 'Wasser im Karst', figur: 'karstzonen',
+      text: `- ==vados== = nicht mit Wasser gesättigt
+- ==phreatisch== = dauernd gesättigt
+
+Dazwischen schwankt der **Karstwasserspiegel**.`,
+      fragen: [
+        { id: 'k16-19', typ: 'offen', wichtig: 3, frage: 'Beschreibe die **hydrologischen Zonen** im Karst.', bildLoesung: 'karstzonen', antwort: 'Oben liegt die vadose Zone, sie ist ungesättigt, das Wasser sickert hindurch. Darunter folgt die Hochwasserzone, die nur zeitweise gesättigt ist. Ganz unten liegt die dauernd gesättigte phreatische Zone.', kernpunkte: ['Vados: ungesättigt', 'Hochwasserzone: zeitweise gesättigt', 'Phreatisch: dauernd gesättigt', 'Karstwasserspiegel schwankt'], quelle: 'VL16, S. 77 und 82' },
+      ] },
+    { id: 'mischung', titel: 'Mischungskorrosion', figur: 'mischungskorrosion',
+      text: `Der Trick der Höhlenbildung: Zwei **gesättigte** Wässer treffen sich. Die Mischung ist **untersättigt** und löst wieder Kalk.`,
+      fragen: [
+        { id: 'k16-20', typ: 'offen', wichtig: 3, frage: 'Erkläre die **Mischungskorrosion** und ihre Bedeutung für Höhlen.', bildLoesung: 'mischungskorrosion', antwort: 'Mischen sich zwei kalkgesättigte Wässer mit verschiedenem CO₂-Gehalt, ist das Mischwasser untersättigt, weil die Sättigungskurve gekrümmt ist. CO₂ wird frei und kann wieder Kalk lösen. So können tief im Gestein Höhlen entstehen, ohne dass CO₂ von außen kommt.', kernpunkte: ['Zwei gesättigte Wässer', 'Verschiedener CO₂-Gehalt', 'Mischung ist untersättigt', 'Löst Kalk: Höhlenbildung'], quelle: 'VL16, S. 78–80' },
+      ] },
+    { id: 'zell', titel: 'Trinkwasser aus dem Karst', figur: 'zeller-stollen',
+      text: `Karstwasser versorgt rund **20–25 %** der Weltbevölkerung. Es ist leicht zu verschmutzen, weil Klüfte kaum filtern.`,
+      fragen: [
+        { id: 'k16-21', typ: 'offen', wichtig: 3, frage: 'Warum ist Karstgrundwasser besonders **gefährdet**? Beispiel Zeller Stollen.', bildLoesung: 'zeller-stollen', antwort: 'Das Gestein ist stark klüftig, Schmutz gelangt in wenigen Stunden zu den Quellen und wird kaum gefiltert. Am Klingengraben liegt das Grundwasser zudem nur wenige Meter unter der Oberfläche. Die Zeller Stollen liefern etwa die Hälfte des Würzburger Trinkwassers.', kernpunkte: ['Klüfte: schneller Transport', 'Kaum Filterung', 'Geringer Flurabstand am Klingengraben', 'Etwa 50 % des Trinkwassers'], quelle: 'VL16, S. 88 und 98' },
+        { id: 'k16-22', typ: 'zahl', frage: 'Wie viel Prozent der Weltbevölkerung trinken etwa Karstwasser?', loesung: 22.5, einheit: '%', toleranz: 3, erklaerung: 'Rund 20–25 %.', quelle: 'VL16, S. 73' },
+      ] },
+    { id: 'archiv', titel: 'Tropfsteine als Klimaarchiv', figur: 'stalagmit-archiv',
+      text: `Tropfsteine wachsen sehr langsam und speichern **Temperatur und Niederschlag** über Jahrtausende.`,
+      fragen: [
+        { id: 'k16-23', typ: 'wf', frage: 'Die Grenze zwischen mittlerem und spätem Holozän wurde an einem Tropfstein festgelegt.', wahr: true, erklaerung: 'In einer Höhle in Meghalaya (Indien), vor rund 4250 Jahren. Daher der Name Meghalayum.', quelle: 'VL16, S. 101–104' },
+      ] },
+    { id: 'silikat', titel: 'Karst ohne Kalk',
+      text: `==Pseudokarst== = Lösungsformen in anderen Gesteinen, viel schwächer als im Kalk.
+
+==Silikatkarst== = Pseudokarst in **Granit und Sandstein**, am stärksten in den feuchten Tropen und Subtropen.`,
+      fragen: [
+        { id: 'k16-24', typ: 'mc', frage: 'Was ist Silikatkarst?', optionen: [{ t: 'Lösungsformen in Granit oder Sandstein', r: true }, { t: 'Lösungsformen in Kalk', warum: 'Das ist der eigentliche Karst.' }, { t: 'Karst mit Kalksinter' }], quelle: 'VL16, S. 69' },
+      ] },
+  ],
+});
+//# sourceURL=content/k16-karst.js
 </script>
 <script>
 /* Klausur WS 26/27: 45 min, 75 % Geomorphologie (offene Fragen), 25 % Boden (Single Choice).
