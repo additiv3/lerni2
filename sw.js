@@ -1,35 +1,27 @@
-/* Service Worker: offline lernen, online immer die neueste Version.
-   Vorlage: tools/build.py setzt Build-Kennung und Kürzel aus projekt.json ein und schreibt dist/sw.js. */
-const CACHE = 'lerni2-042675c-20270101003940';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
+/* Service Worker: startet die App sofort aus dem Speicher, auch ohne Netz. Neue Versionen lädt er im Hintergrund.
+   Vorlage: tools/build.py setzt Build-Kennung und Kürzel aus projekt.json ein und schreibt dist/sw.js.
+
+   Jede Version hat ihren eigenen Speicher (CACHE). Ändert sich diese Datei (neue Build-Kennung), lädt der Browser sie neu,
+   install holt die ganze neue Version, activate räumt die alte weg. Danach lädt die Seite neu (Updates in js/main.js).
+   Scheitert der Abruf der Seite, scheitert install, und die alte Version bleibt vollständig stehen. */
+const CACHE = 'lerni2-d8b6663-20270101025555';
+const SEITE = './index.html';
+const ASSETS = ['./manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
+const frisch = (u) => new Request(u, { cache: 'reload' });
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(ASSETS.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(async (c) => {
+    const r = await fetch(frisch(SEITE)); if (!r.ok || !(await r.clone().text()).includes('d8b6663-20270101025555')) throw new Error('Seite passt nicht zur Version');   // der Server liefert noch die alte Seite
+    await c.put(SEITE, r); await Promise.all(ASSETS.map((u) => c.add(frisch(u)).catch(() => {}))); await self.skipWaiting();
+  }));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('lerni2-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-
-/* Netz zuerst (höchstens 4 s warten, dann Speicher), damit eine neue Version sofort da ist und die App im Funkloch trotzdem startet */
-function netzZuerst(req) {
-  return new Promise((resolve) => {
-    let fertig = false;
-    const ausCache = () => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('./index.html'));
-    const t = setTimeout(() => { ausCache().then((hit) => { if (hit && !fertig) { fertig = true; resolve(hit); } }); }, 4000);
-    // Neue Anfrage nur aus der URL: Seitenaufrufe (mode 'navigate') lassen sich in älterem Safari nicht mit Optionen kopieren
-    fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })).then((res) => {
-      clearTimeout(t);
-      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); }
-      if (!fertig) { fertig = true; resolve(res); }
-    }).catch(() => { clearTimeout(t); ausCache().then((hit) => { if (!fertig) { fertig = true; resolve(hit || Response.error()); } }); });
-  });
-}
-
 self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('/version.json') || url.pathname.endsWith('/selftest.js')) return;   // immer frisch aus dem Netz
-  e.respondWith(netzZuerst(req));
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/version.json') || url.pathname.endsWith('/selftest.js') || url.searchParams.has('selftest')) return;   // immer frisch aus dem Netz
+  const ziel = req.mode === 'navigate' ? SEITE : req;
+  e.respondWith(caches.open(CACHE).then((c) => c.match(ziel, { ignoreSearch: true })).then((hit) => hit || fetch(req)));
 });

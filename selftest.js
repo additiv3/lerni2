@@ -114,30 +114,43 @@
     for (const s of Atlas.faden.siehe) for (const [x, y] of [s, s.slice().reverse()]) { App.oeffne(App.abschnitt, ...x.split('/')); const z = Atlas.ort(y).a.titel; ok($$('.siehe .chip').some((c) => txt(c).endsWith(text(z))), x + ': Verweis auf ' + y); }
   });
 
+  fang('Tagesplan', () => {
+    Store.data = Store.defaults(); App.tab('start'); ok(/^0 von 15 Minuten/.test($('.leiste').getAttribute('aria-label')) && /Lernen · \d+ min/.test(txt($('#startHeute'))), 'Startseite zeigt den Tagesplan');
+    gleich($$('.insel').length, Atlas.kapitelListe.length, 'eine Insel je Kapitel'); gleich($$('.archipel').length, Atlas.teileListe().length, 'ein Archipel je Teil');
+    const I = $$('.insel').map((b) => b.getBoundingClientRect()), R = $('.inseln').getBoundingClientRect(); ok(I.every((r) => r.left >= R.left - 1 && r.right <= R.right + 1 && r.bottom <= R.bottom + 1), 'Inseln im Rahmen'); ok(!I.some((a, i) => I.some((b, j) => j > i && a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 6 && b.top < a.bottom - 6)), 'Inseln überdecken sich nicht');
+    klick($('#startHeute')); ok(txt($('.kopf h1')) === 'Heute lernen' && /^1\//.test(txt($('.zaehler'))), 'Tagesplan startet'); const F = App.stapel[1].args[0].r.folge.slice(); for (const f of F) Store.antwort(f, 1, false, 10);
+    App.tab('start'); ok(/Tagesziel geschafft/.test(txt($('.heute'))) && txt($('#startHeute')) === 'Mehr üben', 'Tagesziel geschafft'); App.tab('ueben'); ok($('#modus-heute').disabled, 'Üben: Heute ist geschafft');
+    App.oeffne(App.einstellungen); klick(knopf($$('.seg button'), '30')); ok(Store.data.set.tagMin === 30, 'Lernzeit pro Tag'); App.tab('start'); ok(/Weiterlernen/.test(txt($('#startHeute'))), 'mehr Lernzeit, mehr Plan'); App.tab('stand'); klick($('#aussicht')); ok(txt($('.kopf h1')) === 'Einstellungen', 'Aussicht führt zur Lernzeit');
+    $('.seite').getAnimations().forEach((a) => a.finish()); App.view.scrollTop = 300; ok(Math.abs($('.kopf').getBoundingClientRect().top - App.view.getBoundingClientRect().top) < 1, 'Kopf mit Zurück bleibt stehen');
+    const w = (x0, x1, y1) => { const ev = (n, k, x, y) => { const e = new Event(n, { bubbles: true }); e[k] = [{ clientX: x, clientY: y }]; $('.inhalt').dispatchEvent(e); }; ev('touchstart', 'touches', x0, 300); ev('touchend', 'changedTouches', x1, y1); };
+    w(100, 260, 300); w(8, 120, 420); ok(App.stapel.length === 2, 'Wischen: nur vom Rand und waagerecht'); w(8, 160, 310); ok(App.stapel.length === 1, 'Wischen vom Rand geht zurück');
+  });
+
   fang('Fachbegriffe', () => {
     Store.data = Store.defaults(); const B = Atlas.begriffListe, titel = () => txt($('.kopf h1')), dlg = () => document.querySelector('.dlg'), zu = (t) => klick([...dlg().querySelectorAll('button')].find((b) => txt(b) === t)); if (!B.length) return;
-    App.tab('ueben'); klick(knopf($$('.zeile'), 'Lexikon')); gleich($$('.begriff').length, B.length, 'Lexikon zeigt jeden Begriff');
+    App.tab('stand'); klick($('#standBegriffe')); gleich($$('.begriff').length, B.length, 'Lexikon zeigt jeden Begriff');
     for (const b of B) { tipp($('.suche input'), b.name); ok(!!$('[data-begriff="' + b.id + '"]'), 'Lexikon findet „' + b.name + '“'); }
     tipp($('.suche input'), 'qqqq'); ok(!!$('.leer'), 'Suche ohne Treffer'); const b = B[0], F = Atlas.ort(b.kapitel + '/' + b.abschnitt).a; tipp($('.suche input'), b.name); klick($('[data-begriff="' + b.id + '"]')); ok(txt(dlg()).includes(text(b.text)), 'Dialog erklärt den Begriff'); zu('Zum Abschnitt'); klick($('.kopf .ib')); ok(titel() === 'Lexikon' || !dlg(), 'Dialog geschlossen');
     App.tab('start'); klick($('#schnell-begriffe')); ok(titel() === 'Fachbegriffe' && !!$('.zaehler'), 'Schnellstart Fachbegriffe'); klick($('.kopf .ib'));
     App.oeffne(App.kapitel, b.kapitel); klick($('#kapitelBegriffe')); gleich($$('.begriff').length, Atlas.kapitelById[b.kapitel].begriffe.length, 'Fachbegriffe eines Kapitels'); klick($('#lexikonUeben')); ok(!!$('.zaehler'), 'Kapitelbegriffe üben'); klick($('.kopf .ib')); klick($('.kopf .ib'));
     App.oeffne(App.abschnitt, b.kapitel, b.abschnitt); gleich($$('.begriffe dt').length, F.begriffe.length, 'Fachbegriffe im Abschnitt'); klick($('#begriffeUeben')); ok(!!$('.zaehler'), 'Abschnittsbegriffe üben');
     let v = 0; for (const K of Atlas.kapitelListe) for (const a of K.abschnitte) { const d = document.createElement('div'); d.innerHTML = U.md(a.text || ''); const vor = d.textContent; App.verlinke(d); ok(d.textContent === vor, K.id + '/' + a.id + ': Verlinken ändert den Text'); v += d.querySelectorAll('.fb').length; } ok(v > 50, 'Begriffe in Texten antippbar (' + v + ')');
-    App.tab('atlas'); tipp($('.suche input'), b.name); klick($('.treffer [data-begriff="' + b.id + '"]')); ok(!!dlg(), 'Atlas-Suche erklärt Fachbegriffe'); zu('Schließen'); ok(!dlg(), 'Dialog zu');
+    App._atlasTeil = 'karte'; App.tab('atlas'); tipp($('.suche input'), b.name); klick($('.treffer [data-begriff="' + b.id + '"]')); ok(!!dlg(), 'Atlas-Suche erklärt Fachbegriffe'); zu('Schließen'); ok(!dlg(), 'Dialog zu');
   });
 
   /* ---------- Speicher und alle Seiten; Tippflächen und Breite in beiden Farbschemata ---------- */
   fang('Sicherung', () => { const vorher = JSON.stringify(Store.data.k), t = Store.exportText(); Store.data = Store.defaults(); Store.importText(t); gleich(JSON.stringify(Store.data.k), vorher, 'Sicherung hin und zurück'); Store.zuruecksetzen(); ok(Store.vorImportZurueck() && JSON.stringify(Store.data.k) === vorher, 'Zurückholen'); });
   fang('Seiten', () => {
     const vomStart = () => { App.reiter = 'start'; App.stapel = [{ fn: App.home, args: [] }]; };       // Startseite nur auf den Stapel legen, nicht jedes Mal zeichnen (spart fast eine Minute)
-    const seiten = [['Start', () => App.tab('start')], ['Atlas', () => App.tab('atlas')], ['Üben', () => App.tab('ueben')], ['Themen', () => App.oeffne(App.themen)], ['Lexikon', () => App.oeffne(App.lexikon)], ['Lexikon Kapitel', () => App.oeffne(App.lexikon, Atlas.kapitelListe[0].id)], ['Stand', () => App.tab('stand')], ['Einstellungen', () => App.oeffne(App.einstellungen)], ['Bildnachweis', () => App.oeffne(App.bildnachweis)]];
+    const seiten = [['Start', () => App.tab('start')], ['Atlas', () => { App._atlasTeil = 'karte'; App.tab('atlas'); }], ['Atlas Abbildungen', () => { App._atlasTeil = 'bilder'; App.tab('atlas'); }], ['Atlas Begriffe', () => { App._atlasTeil = 'begriffe'; App.tab('atlas'); }], ['Üben', () => App.tab('ueben')], ['Themen', () => App.oeffne(App.themen)], ['Lexikon', () => App.oeffne(App.lexikon)], ['Lexikon Kapitel', () => App.oeffne(App.lexikon, Atlas.kapitelListe[0].id)], ['Stand', () => App.tab('stand')], ['Einstellungen', () => App.oeffne(App.einstellungen)], ['Bildnachweis', () => App.oeffne(App.bildnachweis)]];
     for (const k of Atlas.kapitelListe) { seiten.push([k.id, () => { vomStart(); App.oeffne(App.kapitel, k.id); }]); for (const a of k.abschnitte) seiten.push([k.id + '/' + a.id, () => { vomStart(); App.oeffne(App.abschnitt, k.id, a.id); }]); }
     for (const theme of ['dunkel', 'hell']) { Store.data.set.theme = theme; App.theme(); for (const [name, fn] of seiten) fang('Seite ' + name, () => {
       fn(); $$('details.begriffe').forEach((d) => { d.open = true; }); ok(txt($('.kopf h1')).length > 0, name + ': ohne Titel'); ok(App.stapel.length === 1 || !!$('.kopf .ib'), name + ': ohne Zurück'); ok(App.view.scrollWidth <= App.view.clientWidth + 1, name + ': breiter als der Bildschirm (' + App.view.scrollWidth + ')');
       const klein = $$('button').filter((b) => { const r = b.getBoundingClientRect(); return r.width && (r.height < 43.5 || r.width < 43.5); }); ok(!klein.length, name + ': Tippfläche zu klein: ' + klein.map((b) => txt(b) || b.className).slice(0, 3).join(', '));
     }); }
-    App.tab('atlas'); tipp($('.suche input'), 'donau'); ok(/Donau/.test(txt($('.treffer'))), 'Suche findet die Donau'); klick($('.treffer button')); ok(/Donau/.test(txt($('.karteninfo'))), 'Suche zeigt die Donau');
-    const D = $$('details.klappe'); D.forEach((d) => { d.open = true; d.dispatchEvent(new Event('toggle')); }); gleich($$('.galerie button').length, Object.keys(Atlas.figuren).length, 'Galerie zeigt jede Abbildung einmal'); tipp($('.suche input'), 'pingo'); ok(/Pingo/.test(txt($('.treffer'))), 'Suche findet Fachbegriffe');
+    App._atlasTeil = 'karte'; App.tab('atlas'); klick($('#kartennamen')); ok(App._karte.namen === false, 'Kartennamen aus'); klick($('#kartennamen')); tipp($('.suche input'), 'donau'); ok(/Donau/.test(txt($('.treffer'))), 'Suche findet die Donau'); klick($('.treffer button')); ok(/Donau/.test(txt($('.karteninfo'))), 'Suche zeigt die Donau');
+    tipp($('.suche input'), 'pingo'); ok(/Pingo/.test(txt($('.treffer'))), 'Suche findet Fachbegriffe'); klick(knopf($$('#atlasWahl button'), 'Begriffe')); ok($$('.begriff').length === Atlas.begriffListe.length && !$('.kopf .ib'), 'Begriffe im Atlas'); klick(knopf($$('#atlasWahl button'), 'Bilder'));
+    const D = $$('details.klappe'); D.forEach((d) => { d.open = true; d.dispatchEvent(new Event('toggle')); }); gleich($$('.galerie button').length, Object.keys(Atlas.figuren).length, 'Galerie zeigt jede Abbildung einmal'); App._atlasTeil = 'karte';
     App.bestaetigen('Test', 'Text'); const d = document.querySelector('.dlg'); klick([...d.querySelectorAll('button')].find((b) => txt(b) === 'Abbrechen')); ok(!document.querySelector('.dlg'), 'Dialog schließt');
   });
 
